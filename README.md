@@ -37,7 +37,7 @@ This repository does **not** contain any game assets or assembly whatsoever. An 
 
 Supported versions:
 
-- `GP7E01`: Rev 0 (USA)
+- `GP7E01`: Rev 1 (USA)
 
 Dependencies
 ============
