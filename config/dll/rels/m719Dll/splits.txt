@@ -5,3 +5,16 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m719Dll/executor.c:
+	.text       start:0x00000000 end:0x000000A0
+
+REL/m719Dll/main.c:
+	.text       start:0x000000A0 end:0x0000ACF4
+	.rodata     start:0x00000000 end:0x000003B0
+	.data       start:0x00000000 end:0x000007B7
+	.bss        start:0x00000000 end:0x000004F0
+
+REL/m719Dll/runtime.c:
+	.text       start:0x0000ACF4 end:0x0000B738
+	.rodata     start:0x000003B0 end:0x000003C8

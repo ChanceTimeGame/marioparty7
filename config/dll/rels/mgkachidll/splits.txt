@@ -5,3 +5,30 @@ Sections:
 	.rodata     type:rodata align:8
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/mgkachidll/main.c:
+	.text       start:0x00000000 end:0x0000F114
+	.rodata     start:0x00000000 end:0x000003A8
+	.data       start:0x00000000 end:0x000002D8
+	.bss        start:0x00000000 end:0x00000258
+
+REL/mgkachidll/mgpicker.c:
+	.text       start:0x0000F114 end:0x0000FA2C
+	.rodata     start:0x000003A8 end:0x000003C8
+	.bss        start:0x00000258 end:0x000002A0
+
+REL/mgkachidll/sub.c:
+	.text       start:0x0000FA2C end:0x000111D4
+	.rodata     start:0x000003C8 end:0x00000418
+	.data       start:0x000002D8 end:0x000002E8
+	.bss        start:0x000002A0 end:0x00000358
+
+REL/mgkachidll/confetti.c:
+	.text       start:0x000111D4 end:0x00011AF0
+	.rodata     start:0x00000418 end:0x00000468
+	.data       start:0x000002E8 end:0x00000301
+	.bss        start:0x00000358 end:0x00004E64
+
+REL/mgkachidll/runtime.c:
+	.text       start:0x00011AF0 end:0x00012534
+	.rodata     start:0x00000468 end:0x00000480

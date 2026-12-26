@@ -1,0 +1,1207 @@
+// Board camera: motion, focus targets, view presets, camera stack and audio listener.
+#include "dolphin.h"
+#include "dolphin/math.h"
+#include "string.h"
+
+#include "game/board/camera.h"
+#include "game/flag.h"
+#include "game/gamework.h"
+#include "game/hu3d.h"
+#include "game/audio.h"
+#include "game/object.h"
+#include "game/process.h"
+#include "humath.h"
+
+/* Board engine functions used here; no shared board headers exist yet. */
+extern OMOBJMAN *MBObjMan;
+extern int MBKillCheck(void);
+extern int MBPauseFlagCheck(void);
+extern u32 MBRandMod(u32 range);
+extern float MBAngleLerp(float start, float end, float t);
+extern void MBModelPosGet(s16 modelId, Vec *pos);
+extern void MBMasuPosGet(s16 masuId, Vec *pos);
+extern void MBPlayerPosGet(int playerNo, Vec *pos);
+extern s16 MBPlayerModelGet(int playerNo);
+
+#define FLAG_BOARD_CAMERAMOT 65562
+
+#define MB_CAMERA_STACK_MAX 16
+
+#define MBNO_MAX 11
+
+#define RANDF() ((float)MBRandMod(0x10000000) * (1.0f / 268435456.0f))
+
+typedef struct listenerParam_s {
+    float sndDist;
+    float sndSpeed;
+    float startDis;
+    float frontSurDis;
+    float backSurDis;
+} LISTENERPARAM;
+
+typedef struct listenerParamEntry_s {
+    int no;
+    LISTENERPARAM param;
+} LISTENERPARAMENTRY;
+
+static inline int MBBoardNoGet(void)
+{
+    return GwSystem.boardNo;
+}
+
+static void CameraUpdate(OMOBJ *obj);
+static void Camera0LayerHook(s16 layerNo);
+static void Camera1LayerHook(s16 layerNo);
+static void Camera2LayerHook(s16 layerNo);
+static void CameraMotionMain(MBCAMERA *cameraP);
+static BOOL CameraFocusPointCalc(HuVecF *center, HuVecF *focusPos);
+static float CameraTargetCalc(HuVecF *rot, float fov, HuVecF *center);
+static void CameraMotionSet(MBCAMERA *cameraP);
+static void DefaultPosHook(MBCAMERA *cameraP);
+static void CameraPosViewSet(HuVecF *pos, HuVecF *rot, HuVecF *offset, float zoom,
+                             float fov, s16 maxTime);
+static void CameraMasuViewNextSet(s16 masuId, int viewNo, int maxTime, HuVecF *offset);
+
+static const HuVecF PlayerViewAngle[3] = {
+    { -35, 0, 0 },
+    { -35, 0, 0 },
+    { -35, 0, 0 },
+};
+
+static const MBVIEW ViewData[] = {
+    { -35, 1600, 30 },
+    { -35, 2000, 30 },
+    { -35, 3000, 30 },
+};
+
+static const HuVecF PlayerViewOfs = { 0, 100, 0 };
+
+static MBCAMERA CameraStack[MB_CAMERA_STACK_MAX];
+static MBCAMERA CameraCur;
+
+static OMOBJ *CameraObj;
+static s16 LightTypeBackup[2];
+static s16 CameraStackLevel;
+
+// Initializes board camera state, audio listening, and per-camera render hooks at board startup.
+void MBCameraCreate(void)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    const LISTENERPARAMENTRY listenerParamTbl[MBNO_MAX] = {
+        { 0, { 8000, 1000, 0, 4000, 4000 } },
+        { 1, { 8000, 1000, 0, 4000, 4000 } },
+        { 2, { 8000, 1000, 0, 4000, 4000 } },
+        { 3, { 8000, 1000, 0, 4000, 4000 } },
+        { 4, { 8000, 1000, 0, 4000, 4000 } },
+        { 5, { 8000, 1000, 0, 4000, 4000 } },
+        { 6, { 8000, 1000, 0, 4000, 4000 } },
+        { 7, { 8000, 1000, 0, 4000, 4000 } },
+        { 8, { 8000, 1000, 0, 4000, 4000 } },
+        { 9, { 8000, 1000, 0, 4000, 4000 } },
+        { 10, { 8000, 1000, 0, 4000, 4000 } },
+    };
+    const LISTENERPARAM *listenerParam;
+    HU3D_CAMERA *cam;
+    HuVecF pos;
+    HuVecF dir;
+    int i;
+    memset(&CameraStack[0], 0, sizeof(CameraStack));
+    memset(&CameraCur, 0, sizeof(CameraCur));
+    cameraP->attr = 0;
+    cameraP->fov = 30;
+    cameraP->near = 100;
+    cameraP->far = 20000;
+    cameraP->aspect = 1.2f;
+    cameraP->viewportX = 0;
+    cameraP->viewportY = 0;
+    cameraP->viewportH = 480;
+    cameraP->viewportW = 640;
+    cameraP->viewportNear = 0;
+    cameraP->viewportFar = 1;
+    cameraP->up.x = cameraP->up.z = 0;
+    cameraP->up.y = 1;
+    cameraP->quakeTime = 0;
+    cameraP->eye.x = cameraP->eye.y = cameraP->eye.z = 0;
+    cameraP->center.x = cameraP->center.y = cameraP->center.z = 0;
+    cameraP->offset.x = cameraP->offset.y = cameraP->offset.z = 0;
+    cameraP->posHook = DefaultPosHook;
+    cameraP->zoom = ViewData[2].zoom;
+    cameraP->rot.x = ViewData[2].rotX;
+    cameraP->rot.y = cameraP->rot.z = 0;
+    cameraP->bit = (1 << 0) | (1 << 1);
+    cameraP->speed = 0.15f;
+    cameraP->focusNum = 0;
+    memset(&cameraP->focus[0], 0, MB_CAMERA_FOCUS_MAX * sizeof(MBCAMERAFOCUS));
+    cameraP->curveType = MB_CAMERA_CURVE_LINEAR;
+    cameraP->time = 0;
+    cameraP->maxTime = -1;
+    Hu3DNoSyncSet(1);
+    Hu3DCameraCreate(cameraP->bit | (1 << 2));
+    cam = &Hu3DCamera[2];
+    cam->pos.x = cam->pos.y = cam->pos.z = 0;
+    cam->target.z = -100;
+    Hu3DCameraScissorSet(cameraP->bit, cameraP->viewportX, cameraP->viewportY, cameraP->viewportW,
+                         cameraP->viewportH);
+    cameraP->center.x = cameraP->center.y = cameraP->center.z = 0;
+    for(i = 0; i < MBNO_MAX; i++) {
+        if(listenerParamTbl[i].no == MBBoardNoGet()) {
+            break;
+        }
+    }
+    if(i >= MBNO_MAX) {
+        i = 0;
+    }
+    listenerParam = &listenerParamTbl[i].param;
+    pos.x = pos.y = 0;
+    pos.z = 100000;
+    dir.x = 0;
+    dir.y = 0;
+    dir.z = -1;
+    PSVECNormalize(&dir, &dir);
+    HuAudFXListnerSetEX(&pos, &dir, listenerParam->sndDist, listenerParam->sndSpeed,
+                        listenerParam->startDis, listenerParam->frontSurDis,
+                        listenerParam->backSurDis);
+    CameraObj = omAddObjEx(MBObjMan, 32256, 0, 0, -1, CameraUpdate);
+    Hu3DCameraLayerHookSet((1 << 0), 0, Camera0LayerHook);
+    Hu3DCameraLayerHookSet((1 << 1), 0, Camera1LayerHook);
+    Hu3DCameraLayerHookSet((1 << 2), 0, Camera2LayerHook);
+    omSetStatBit(CameraObj, (1 << 5));
+    LightTypeBackup[0] = LightTypeBackup[1] = -1;
+}
+
+// Restores the first global light and disables the second before camera 0 draws its layer.
+static void Camera0LayerHook(s16 layerNo)
+{
+    HU3D_LIGHT *light = &Hu3DGlobalLight[0];
+    if(LightTypeBackup[0] != -1) {
+        light->type = LightTypeBackup[0];
+    }
+    light = &Hu3DGlobalLight[1];
+    if(light->type != -1) {
+        LightTypeBackup[1] = light->type;
+        light->type = -1;
+    }
+}
+
+// Disables the first light, restores the second, and clears depth before camera 1 draws.
+static void Camera1LayerHook(s16 layerNo)
+{
+    HU3D_LIGHT *light = &Hu3DGlobalLight[0];
+    if(light->type != -1) {
+        LightTypeBackup[0] = light->type;
+        light->type = -1;
+    }
+    light = &Hu3DGlobalLight[1];
+    if(LightTypeBackup[1] != -1) {
+        light->type = LightTypeBackup[1];
+    }
+    Hu3DZClear();
+}
+
+// Clears the depth buffer before camera 2 draws its layer.
+static void Camera2LayerHook(s16 layerNo)
+{
+    Hu3DZClear();
+}
+
+// Updates the board camera and audio listener each object-manager frame; registered by
+// MBCameraCreate.
+static void CameraUpdate(OMOBJ *obj)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    HuVecF dir;
+    if(MBKillCheck()) {
+        omDelObjEx(HuPrcCurrentGet(), obj);
+        return;
+    }
+    if(MBPauseFlagCheck()) {
+        return;
+    }
+    Hu3DCameraPerspectiveSet(cameraP->bit, cameraP->fov, cameraP->near, cameraP->far,
+                             cameraP->aspect);
+    Hu3DCameraViewportSet(cameraP->bit, cameraP->viewportX, cameraP->viewportY, cameraP->viewportW,
+                          cameraP->viewportH, cameraP->viewportNear, cameraP->viewportFar);
+    CameraMotionMain(cameraP);
+    cameraP->posHook(cameraP);
+    cameraP->dispOn = TRUE;
+    Hu3DCameraPosSetV(cameraP->bit, &cameraP->eye, &cameraP->up, &cameraP->center);
+    PSVECSubtract(&cameraP->center, &cameraP->eye, &dir);
+    PSVECNormalize(&dir, &dir);
+    HuAudFXListnerUpdate(&cameraP->eye, &dir);
+}
+
+// Advances a scripted camera motion or eases the camera toward its current focus targets each
+// frame.
+static void CameraMotionMain(MBCAMERA *cameraP)
+{
+    HuVecF pos;
+    float zoom;
+    float time;
+    if(_CheckFlag(FLAG_BOARD_CAMERAMOT)) {
+        CameraMotionSet(cameraP);
+        return;
+    }
+    if(cameraP->focusNum == 0) {
+        return;
+    }
+    zoom = CameraTargetCalc(&cameraP->rot, cameraP->fov, &pos);
+    PSVECAdd(&pos, &cameraP->offset, &pos);
+    time = (cameraP->moveOn) ? cameraP->speed : 1.0f;
+    cameraP->center.x += time * (pos.x - cameraP->center.x);
+    cameraP->center.y += time * (pos.y - cameraP->center.y);
+    cameraP->center.z += time * (pos.z - cameraP->center.z);
+    if(zoom < 0.0f) {
+        return;
+    }
+    if(cameraP->moveOn) {
+        cameraP->zoom += 0.2f * (zoom - cameraP->zoom);
+    } else {
+        cameraP->zoom = zoom;
+    }
+}
+
+// Computes the center of the axis-aligned bounds of all configured position, model, or space focus
+// targets.
+static BOOL CameraFocusPointCalc(HuVecF *center, HuVecF *focusPos)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    int i;
+    HuVecF targetEnd;
+    HuVecF targetBegin;
+    HuVecF apos;
+    if(cameraP->focusNum == 0) {
+        return FALSE;
+    }
+    for(i = 0; i < cameraP->focusNum; i++) {
+        switch(cameraP->focus[i].type) {
+            case MB_CAMERA_FOCUS_POS:
+                apos = cameraP->focus[i].pos;
+                break;
+            case MB_CAMERA_FOCUS_MODEL:
+                MBModelPosGet(cameraP->focus[i].targetId, &apos);
+                break;
+            case MB_CAMERA_FOCUS_MASU:
+                MBMasuPosGet(cameraP->focus[i].targetId, &apos);
+                break;
+        }
+        if(i == 0) {
+            targetEnd = targetBegin = apos;
+        } else {
+            if(apos.x < targetEnd.x) {
+                targetEnd.x = apos.x;
+            } else if(apos.x > targetBegin.x) {
+                targetBegin.x = apos.x;
+            }
+            if(apos.y < targetEnd.y) {
+                targetEnd.y = apos.y;
+            } else if(apos.y > targetBegin.y) {
+                targetBegin.y = apos.y;
+            }
+            if(apos.z < targetEnd.z) {
+                targetEnd.z = apos.z;
+            } else if(apos.z > targetBegin.z) {
+                targetBegin.z = apos.z;
+            }
+        }
+        if(focusPos) {
+            focusPos[i] = apos;
+        }
+    }
+    center->x = targetEnd.x+(0.5f*(targetBegin.x-targetEnd.x));
+    center->y = targetEnd.y+(0.5f*(targetBegin.y-targetEnd.y));
+    center->z = targetEnd.z+(0.5f*(targetBegin.z-targetEnd.z));
+    return TRUE;
+}
+
+// Computes the zoom needed to frame every focus target from the supplied camera angle and field of
+// view.
+static float CameraTargetCalc(HuVecF *rot, float fov, HuVecF *center)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    int i, j;
+    HuVecF localCenter;
+    HuVecF focusPos[MB_CAMERA_FOCUS_MAX];
+    HuVecF dir[2];
+    HuVecF ofs2;
+    HuVecF ofs1;
+    HuVecF rot2;
+    HuVecF rot1;
+    HuVecF aim;
+    float targetDist[2];
+    float len;
+    float zoom;
+    float weight;
+    float zoomMax;
+    if(rot == NULL) {
+        rot = &cameraP->rot;
+    }
+    if(fov < 0.0f) {
+        fov = cameraP->fov;
+    }
+    if(CameraFocusPointCalc(&localCenter, focusPos)) {
+        *center = localCenter;
+    }
+    if(cameraP->focusNum < 2) {
+        return -1;
+    }
+    rot2.x = sin(M_PI*rot->y/180.0)*sin(M_PI*rot->x/180.0);
+    rot2.y = cos(M_PI*rot->x/180.0);
+    rot2.z = cos(M_PI*rot->y/180.0)*sin(M_PI*rot->x/180.0);
+    rot1.x = -sin(M_PI*rot->y/180.0)*cos(M_PI*rot->x/180.0);
+    rot1.y = sin(M_PI*rot->x/180.0);
+    rot1.z = -cos(M_PI*rot->y/180.0)*cos(M_PI*rot->x/180.0);
+    PSVECCrossProduct(&rot2, &rot1, &dir[0]);
+    PSVECNormalize(&dir[0], &dir[0]);
+    PSVECCrossProduct(&dir[0], &rot1, &dir[1]);
+    PSVECNormalize(&dir[1], &dir[1]);
+    for(i = 0; i < 2; i++) {
+        targetDist[i] = -((center->x*dir[i].x)+(center->y*dir[i].y)+(center->z*dir[i].z));
+    }
+    zoomMax = 0;
+    for(i = 0; i < cameraP->focusNum; i++) {
+        for(j = 0; j < 2; j++) {
+            len = ((dir[j].x * focusPos[i].x) + (dir[j].y * focusPos[i].y) +
+                   (dir[j].z * focusPos[i].z)) +
+                  targetDist[j];
+            ofs2.x = focusPos[i].x-(dir[j].x*len);
+            ofs2.y = focusPos[i].y-(dir[j].y*len);
+            ofs2.z = focusPos[i].z-(dir[j].z*len);
+            weight = ((ofs2.z * rot1.z) +
+                      (((ofs2.y * rot1.y) + ((ofs2.x * rot1.x) - (center->x * rot1.x))) -
+                       (center->y * rot1.y))) -
+                     (center->z * rot1.z);
+            ofs1.x = center->x+(weight*rot1.x);
+            ofs1.y = center->y+(weight*rot1.y);
+            ofs1.z = center->z+(weight*rot1.z);
+            PSVECSubtract(&ofs2, &ofs1, &aim);
+            len = PSVECMag(&aim);
+            if(j != 0) {
+                len /= cameraP->aspect;
+            }
+            zoom =
+                len/(sin(M_PI*(fov*0.5f)/180.0)/cos(M_PI*(fov*0.5f)
+                /180.0));
+            zoom += -weight;
+            if(zoom > zoomMax) {
+                zoomMax = zoom;
+            }
+        }
+    }
+    zoomMax *= 1.3f;
+    if(zoomMax < ViewData[2].zoom) {
+        zoomMax = ViewData[2].zoom;
+    }
+    return zoomMax;
+}
+
+// Interpolates the active camera motion keys once per frame until its timer reaches the duration.
+static void CameraMotionSet(MBCAMERA *cameraP)
+{
+    MBCAMERAVIEWKEY *key1 = &cameraP->viewKey[0];
+    MBCAMERAVIEWKEY *key2 = &cameraP->viewKey[1];
+    float weight;
+    float t;
+    HuVecF pos;
+    if(++cameraP->time >= cameraP->maxTime) {
+        _ClearFlag(FLAG_BOARD_CAMERAMOT);
+    }
+    t = (float)cameraP->time / (float)cameraP->maxTime;
+    switch(cameraP->curveType) {
+        case MB_CAMERA_CURVE_LINEAR:
+            weight = t;
+            break;
+        case MB_CAMERA_CURVE_SIN:
+            weight = sin(M_PI*(90.0f * t)/180.0);
+            break;
+        case MB_CAMERA_CURVE_SIN2:
+            weight = sin(M_PI*(90.0f * t)/180.0);
+            weight = weight * weight;
+            break;
+        case MB_CAMERA_CURVE_COS:
+            weight = 1.0 - cos(M_PI*(90.0f * t)/180.0);
+            break;
+        case MB_CAMERA_CURVE_COS2:
+            weight = 1.0 - cos(M_PI*(90.0f * t)/180.0);
+            weight = weight * weight;
+            break;
+    }
+    if(!CameraFocusPointCalc(&pos, NULL)) {
+        pos = key2->pos;
+    }
+    cameraP->offset.x = key1->ofs.x+(weight*(key2->ofs.x-key1->ofs.x));
+    cameraP->offset.y = key1->ofs.y+(weight*(key2->ofs.y-key1->ofs.y));
+    cameraP->offset.z = key1->ofs.z+(weight*(key2->ofs.z-key1->ofs.z));
+    PSVECAdd(&pos, &cameraP->offset, &pos);
+    cameraP->fov = key1->fov+(weight*(key2->fov-key1->fov));
+    cameraP->zoom = key1->zoom+(weight*(key2->zoom-key1->zoom));
+    cameraP->rot.x = MBAngleLerp(key1->rot.x, key2->rot.x, weight);
+    cameraP->rot.y = MBAngleLerp(key1->rot.y, key2->rot.y, weight);
+    cameraP->rot.z = MBAngleLerp(key1->rot.z, key2->rot.z, weight);
+    cameraP->center.x = key1->pos.x+(weight*(pos.x-key1->pos.x));
+    cameraP->center.y = key1->pos.y+(weight*(pos.y-key1->pos.y));
+    cameraP->center.z = key1->pos.z+(weight*(pos.z-key1->pos.z));
+}
+
+// Derives eye and up vectors from the board camera state and applies any active shake.
+static void DefaultPosHook(MBCAMERA *cameraP)
+{
+    cameraP->eye.x =
+        (sin(M_PI*cameraP->rot.y/180.0)*cos(M_PI*cameraP->rot.x/180.0)
+        *cameraP->zoom)+cameraP->center.x;
+    cameraP->eye.y = (-sin(M_PI*cameraP->rot.x/180.0)*cameraP->zoom)+cameraP->center.y;
+    cameraP->eye.z =
+        (cos(M_PI*cameraP->rot.y/180.0)*cos(M_PI*cameraP->rot.x/180.0)
+        *cameraP->zoom)+cameraP->center.z;
+    cameraP->up.x =
+        sin(M_PI*cameraP->rot.y/180.0)*sin(M_PI*cameraP->rot.x/180.0);
+    cameraP->up.y = cos(M_PI*cameraP->rot.x/180.0);
+    cameraP->up.z =
+        cos(M_PI*cameraP->rot.y/180.0)*sin(M_PI*cameraP->rot.x/180.0);
+    if(cameraP->quake) {
+        cameraP->eye.x += (RANDF()-0.5f)*cameraP->quakePower;
+        cameraP->eye.y += (RANDF()-0.5f)*cameraP->quakePower;
+        cameraP->eye.z += (RANDF()-0.5f)*cameraP->quakePower;
+        if(--cameraP->quakeTime == 0) {
+            cameraP->quake = FALSE;
+            cameraP->quakeTime = 0;
+            cameraP->quakePower = 0;
+        }
+    }
+}
+
+// Sets the current camera distance from its center of interest.
+void MBCameraZoomSet(float zoom)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->zoom = zoom;
+}
+
+// Returns the current camera distance from its center of interest.
+float MBCameraZoomGet(void)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    return cameraP->zoom;
+}
+
+// Sets the camera's X and Y angles from a vector; the supplied Z angle is ignored.
+void MBCameraRotSetV(HuVecF *rot)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->rot.x = rot->x;
+    cameraP->rot.y = rot->y;
+}
+
+// Sets the camera's X and Y angles; rotZ is accepted but does not affect the camera.
+void MBCameraRotSet(float rotX, float rotY, float rotZ)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->rot.x = rotX;
+    cameraP->rot.y = rotY;
+}
+
+// Copies the current camera rotation to the caller.
+void MBCameraRotGet(HuVecF *rot)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    *rot = cameraP->rot;
+}
+
+// Sets the camera center and clears all focus targets.
+void MBCameraPosTargetSetV(HuVecF *center)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->focusNum = 0;
+    cameraP->center.x = center->x;
+    cameraP->center.y = center->y;
+    cameraP->center.z = center->z;
+}
+
+// Sets the camera center and clears all focus targets.
+void MBCameraPosTargetSet(float centerX, float centerY, float centerZ)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->focusNum = 0;
+    cameraP->center.x = centerX;
+    cameraP->center.y = centerY;
+    cameraP->center.z = centerZ;
+}
+
+// Copies the current camera center to the caller.
+void MBCameraPosTargetGet(HuVecF *center)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    *center = cameraP->center;
+}
+
+// Sets the camera eye position directly.
+void MBCameraPosSetV(HuVecF *eye)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->eye.x = eye->x;
+    cameraP->eye.y = eye->y;
+    cameraP->eye.z = eye->z;
+}
+
+// Sets the camera eye position directly.
+void MBCameraPosSet(float eyeX, float eyeY, float eyeZ)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->eye.x = eyeX;
+    cameraP->eye.y = eyeY;
+    cameraP->eye.z = eyeZ;
+}
+
+// Copies the current camera eye position to the caller.
+void MBCameraPosGet(HuVecF *eye)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    *eye = cameraP->eye;
+}
+
+// Sets the offset applied between the focus center and the camera center.
+void MBCameraOffsetSetV(HuVecF *offset)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->offset = *offset;
+}
+
+// Sets the offset applied between the focus center and the camera center.
+void MBCameraOffsetSet(float offsetX, float offsetY, float offsetZ)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->offset.x = offsetX;
+    cameraP->offset.y = offsetY;
+    cameraP->offset.z = offsetZ;
+}
+
+// Copies the current focus offset to the caller.
+void MBCameraOffsetGet(HuVecF *offset)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    *offset = cameraP->offset;
+}
+
+// Selects the camera transition curve, clamping negative values to the linear curve.
+void MBCameraCurveTypeSet(int curveType)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    if(curveType < 0) {
+        cameraP->curveType = 0;
+    } else {
+        cameraP->curveType = curveType;
+    }
+}
+
+// Returns the selected camera transition curve.
+s16 MBCameraCurveTypeGet(void)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    return cameraP->curveType;
+}
+
+// Returns the normalized direction from the camera eye toward its center, when nonzero.
+void MBCameraDirGet(HuVecF *dir)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    PSVECSubtract(&cameraP->center, &cameraP->eye, dir);
+    if(dir->x != 0.0f || dir->y != 0.0f || dir->z != 0.0f) {
+        PSVECNormalize(dir, dir);
+    }
+}
+
+// Returns the normalized direction from the camera eye to pos, when nonzero.
+void MBCameraPosDirGet(HuVecF *pos, HuVecF *dir)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    PSVECSubtract(pos, &cameraP->eye, dir);
+    if(dir->x != 0.0f || dir->y != 0.0f || dir->z != 0.0f) {
+        PSVECNormalize(dir, dir);
+    }
+}
+
+// Selects a custom per-frame look-at callback or restores the board camera callback for NULL.
+void MBCameraPosHookSet(MBCAMERAPOSHOOK posHook)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    if(posHook != NULL) {
+        cameraP->posHook = posHook;
+    } else {
+        cameraP->posHook = DefaultPosHook;
+    }
+}
+
+// Selects which hardware cameras receive board camera updates.
+void MBCameraBitSet(u16 bit)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->bit = bit;
+}
+
+// Sets the camera field of view in degrees.
+void MBCameraFovSet(float fov)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->fov = fov;
+}
+
+// Sets the render scissor rectangle in screen coordinates.
+void MBCameraScissorSet(int x, int y, int w, int h)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    Hu3DCameraScissorSet(cameraP->bit, x, y, w, h);
+}
+
+// Sets the near and far clipping distances.
+void MBCameraNearFarSet(float near, float far)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->near = near;
+    cameraP->far = far;
+}
+
+// Writes clipping distances only for non-NULL output pointers.
+void MBCameraNearFarGet(float *near, float *far)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    if(near) {
+        *near = cameraP->near;
+    }
+    if(far) {
+        *far = cameraP->far;
+    }
+}
+
+// Builds the current camera look-at matrix.
+void MBCameraLookAtGet(Mtx lookAt)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    MTXLookAt(lookAt, &cameraP->eye, &cameraP->up, &cameraP->center);
+}
+
+// Builds the inverse of the current camera look-at matrix.
+void MBCameraLookAtInvGet(Mtx lookAtInv)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    Mtx temp;
+    MTXLookAt(temp, &cameraP->eye, &cameraP->up, &cameraP->center);
+    MTXInverse(temp, lookAtInv);
+}
+
+// Returns the board's active camera state.
+MBCAMERA *MBCameraGet(void)
+{
+    return &CameraCur;
+}
+
+int MBCameraPush(void)
+{
+    int i;
+    for(i = 0; i < MB_CAMERA_STACK_MAX; i++) {
+        if(!CameraStack[i].dispOn) {
+            break;
+        }
+    }
+    memcpy(&CameraStack[i], &CameraCur, sizeof(MBCAMERA));
+    CameraStackLevel = i + 1;
+    return i + 1;
+}
+
+// Starts a transition to a saved camera view and restores its focus targets; used by board view
+// changes such as leaving the scroll map.
+void MBCameraIdPop(s16 idx, int maxTime)
+{
+    MBCAMERA *cameraP = &CameraStack[idx - 1];
+    int i;
+    cameraP->dispOn = FALSE;
+    if(cameraP->focusNum == 0) {
+        CameraPosViewSet(&cameraP->center, &cameraP->rot, &cameraP->offset, cameraP->zoom,
+                        cameraP->fov, (s16) maxTime);
+    } else {
+        CameraPosViewSet(NULL, &cameraP->rot, &cameraP->offset, cameraP->zoom, cameraP->fov,
+                        (s16) maxTime);
+    }
+    CameraCur.focusNum = cameraP->focusNum;
+    for(i = 0; i < CameraCur.focusNum; i++) {
+        CameraCur.focus[i] = cameraP->focus[i];
+    }
+}
+
+// Starts a transition back to the most recently saved board camera after a temporary sequence.
+void MBCameraPop(int maxTime)
+{
+    s16 idx = CameraStackLevel;
+    MBCAMERA *cameraP = &CameraStack[idx - 1];
+    int i;
+    cameraP->dispOn = FALSE;
+    if(cameraP->focusNum == 0) {
+        CameraPosViewSet(&cameraP->center, &cameraP->rot, &cameraP->offset, cameraP->zoom,
+                        cameraP->fov, (s16) maxTime);
+    } else {
+        CameraPosViewSet(NULL, &cameraP->rot, &cameraP->offset, cameraP->zoom, cameraP->fov,
+                        (s16) maxTime);
+    }
+    CameraCur.focusNum = cameraP->focusNum;
+    for(i = 0; i < CameraCur.focusNum; i++) {
+        CameraCur.focus[i] = cameraP->focus[i];
+    }
+}
+
+// Tests whether a world-space sphere intersects the active camera's view bounds.
+BOOL MBCameraCullCheck(HuVecF *pos, float radius)
+{
+    MBCAMERA *cameraP = &CameraCur;
+    Mtx lookAt;
+    HuVecF viewPos;
+    float tanHalfFov;
+    float boundX;
+    float boundY;
+    float r;
+    if(!cameraP->dispOn) {
+        return FALSE;
+    }
+    MTXLookAt(lookAt, &cameraP->eye, &cameraP->up, &cameraP->center);
+    PSMTXMultVec(lookAt, pos, &viewPos);
+    tanHalfFov =
+        sin(M_PI*(cameraP->fov*0.5f)/180.0)/cos(M_PI*(cameraP->fov*0.5f)
+        /180.0);
+    boundX = 1.2f*(tanHalfFov*-viewPos.z);
+    boundY = tanHalfFov*-viewPos.z;
+    r = radius/cos(M_PI*(cameraP->fov*0.5f)/180.0);
+    if(fabs(viewPos.x)-r < boundX) {
+        if(fabs(viewPos.y)-r < boundY) {
+            if((viewPos.z-radius) <= 0.0f) {
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+
+// Sets whether camera motion toward focus targets is eased.
+void MBCameraSkipSet(BOOL moveOn)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->moveOn = moveOn;
+}
+
+// Sets the per-frame easing factor used while the camera follows focus targets; negative restores
+// the standard factor.
+void MBCameraSpeedSet(float speed)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    if(speed < 0.0f) {
+        cameraP->speed = 0.15f;
+    } else {
+        cameraP->speed = speed;
+    }
+}
+
+// Clears the current camera focus target list.
+void MBCameraFocusReset(void)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->focusNum = 0;
+}
+
+// Replaces the current focus list with one fixed world-space point.
+void MBCameraFocusPosSet(HuVecF *pos)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    MBCameraFocusReset();
+    MBCameraFocusPosAdd(pos);
+}
+
+// Adds a fixed point to the camera focus list and resumes eased tracking outside a scripted move.
+void MBCameraFocusPosAdd(HuVecF *pos)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->focus[cameraP->focusNum].type = MB_CAMERA_FOCUS_POS;
+    cameraP->focus[cameraP->focusNum].pos = *pos;
+    cameraP->focusNum++;
+    if(!_CheckFlag(FLAG_BOARD_CAMERAMOT)) {
+        MBCameraOffsetSet(0, 0, 0);
+    }
+    MBCameraSkipSet(TRUE);
+    MBCameraSpeedSet(0.15f);
+}
+
+// Replaces the focus list with a player when playerNo is valid; used by board events framing a
+// player.
+void MBCameraFocusPlayerSet(int playerNo)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    MBCameraFocusReset();
+    if(playerNo >= 0) {
+        MBCameraFocusPlayerAdd(playerNo);
+    }
+}
+
+// Adds a player's model as a focus target and, outside scripted motion, sets the view offset above
+// the board surface.
+void MBCameraFocusPlayerAdd(int playerNo)
+{
+    MBCameraFocusModelAdd(MBPlayerModelGet(playerNo));
+    if(!_CheckFlag(FLAG_BOARD_CAMERAMOT)) {
+        MBCameraOffsetSet(0, 100, 0);
+    }
+    MBCameraSkipSet(TRUE);
+    MBCameraSpeedSet(0.15f);
+}
+
+// Replaces the focus list with a model when modelId is valid.
+void MBCameraFocusModelSet(MBMODELID modelId)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    MBCameraFocusReset();
+    if(modelId > 0) {
+        MBCameraFocusModelAdd(modelId);
+    }
+}
+
+// Adds a model to the focus list and resumes eased tracking outside a scripted move.
+void MBCameraFocusModelAdd(MBMODELID modelId)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->focus[cameraP->focusNum].type = MB_CAMERA_FOCUS_MODEL;
+    cameraP->focus[cameraP->focusNum].targetId = modelId;
+    cameraP->focusNum++;
+    if(!_CheckFlag(FLAG_BOARD_CAMERAMOT)) {
+        MBCameraOffsetSet(0, 0, 0);
+    }
+    MBCameraSkipSet(TRUE);
+    MBCameraSpeedSet(0.15f);
+}
+
+// Replaces the focus list with a board space when masuId is valid.
+void MBCameraFocusMasuSet(int masuId)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    MBCameraFocusReset();
+    if(masuId > 0) {
+        MBCameraFocusMasuAdd(masuId);
+    }
+}
+
+// Adds a board space to the focus list and resumes eased tracking outside a scripted move.
+void MBCameraFocusMasuAdd(int masuId)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->focus[cameraP->focusNum].type = MB_CAMERA_FOCUS_MASU;
+    cameraP->focus[cameraP->focusNum].targetId = masuId;
+    cameraP->focusNum++;
+    if(!_CheckFlag(FLAG_BOARD_CAMERAMOT)) {
+        MBCameraOffsetSet(0, 0, 0);
+    }
+    MBCameraSkipSet(TRUE);
+    MBCameraSpeedSet(0.15f);
+}
+
+// Builds a linear camera transition from the current view to supplied values, retaining current
+// values for NULL or negative inputs and clamping duration to at least one frame.
+static void CameraPosViewSet(HuVecF *pos, HuVecF *rot, HuVecF *offset, float zoom, float fov,
+                            s16 maxTime)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    MBCAMERAVIEWKEY *key1 = &cameraP->viewKey[0];
+    MBCAMERAVIEWKEY *key2 = &cameraP->viewKey[1];
+    HuVecF rotTmp;
+    HuVecF posTmp;
+    HuVecF ofsTmp;
+    MBCameraCurveTypeSet(MB_CAMERA_CURVE_LINEAR);
+    key1->fov = cameraP->fov;
+    key1->zoom = cameraP->zoom;
+    key1->rot = cameraP->rot;
+    key1->pos = cameraP->center;
+    key1->ofs = cameraP->offset;
+    key2->fov = (fov < 0.0f) ? key1->fov : fov;
+    key2->zoom = (zoom < 0.0f) ? key1->zoom : zoom;
+    if(!rot) {
+        rotTmp = key1->rot;
+    } else {
+        rotTmp = *rot;
+    }
+    key2->rot = rotTmp;
+    if(!pos) {
+        posTmp = key1->pos;
+    } else {
+        posTmp = *pos;
+    }
+    key2->pos = posTmp;
+    if(!offset) {
+        ofsTmp = key1->ofs;
+    } else {
+        ofsTmp = *offset;
+    }
+    key2->ofs = ofsTmp;
+    _SetFlag(FLAG_BOARD_CAMERAMOT);
+    cameraP->time = 0;
+    if(maxTime < 1) {
+        maxTime = 1;
+    }
+    cameraP->maxTime = maxTime;
+}
+
+// Builds a linear camera transition from the current view to supplied values, retaining current
+// values for NULL or negative inputs and clamping duration to at least one frame.
+static inline void CameraPosViewSetI(HuVecF *pos, const HuVecF *rot,
+    const HuVecF *offset, float zoom, float fov,
+                                    s16 maxTime)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    MBCAMERAVIEWKEY *key1 = &cameraP->viewKey[0];
+    MBCAMERAVIEWKEY *key2 = &cameraP->viewKey[1];
+    HuVecF ofsTmp;
+    HuVecF posTmp;
+    HuVecF rotTmp;
+    MBCameraCurveTypeSet(MB_CAMERA_CURVE_LINEAR);
+    key1->fov = cameraP->fov;
+    key1->zoom = cameraP->zoom;
+    key1->rot = cameraP->rot;
+    key1->pos = cameraP->center;
+    key1->ofs = cameraP->offset;
+    key2->fov = (fov < 0.0f) ? key1->fov : fov;
+    key2->zoom = (zoom < 0.0f) ? key1->zoom : zoom;
+    if(!rot) {
+        rotTmp = key1->rot;
+    } else {
+        rotTmp = *rot;
+    }
+    key2->rot = rotTmp;
+    if(!pos) {
+        posTmp = key1->pos;
+    } else {
+        posTmp = *pos;
+    }
+    key2->pos = posTmp;
+    if(!offset) {
+        ofsTmp = key1->ofs;
+    } else {
+        ofsTmp = *offset;
+    }
+    key2->ofs = ofsTmp;
+    _SetFlag(FLAG_BOARD_CAMERAMOT);
+    cameraP->time = 0;
+    if(maxTime < 1) {
+        maxTime = 1;
+    }
+    cameraP->maxTime = maxTime;
+}
+
+// Animates the camera toward a world-space position and optional rotation, offset, zoom, and field
+// of view; used by board events for fixed shots.
+void MBCameraPosViewSet(HuVecF *pos, const HuVecF *rot,
+    const HuVecF *offset, float zoom, float fov, s16 maxTime)
+{
+    HuVecF ofs;
+    if(!offset) {
+        ofs.x = ofs.y = ofs.z = 0;
+    } else {
+        ofs = *offset;
+    }
+    CameraPosViewSetI(pos, rot, (HuVecF *)&ofs, zoom, fov, maxTime);
+    if(pos) {
+        MBCameraFocusPosSet(pos);
+    }
+}
+
+// Animates toward a player's position, using a 100-unit Y offset by default; player -1 keeps the
+// current center and uses the supplied view values.
+void MBCameraPlayerViewSet(s16 playerNo, const HuVecF *rot,
+    const HuVecF *offset, float zoom, float fov,
+                        s16 maxTime)
+{
+    HuVecF pos;
+    HuVecF ofs;
+    if(playerNo == -1) {
+        CameraPosViewSetI(NULL, rot, offset, zoom, fov, maxTime);
+    } else {
+        MBPlayerPosGet(playerNo, &pos);
+        if(!offset) {
+            ofs.x = ofs.z = 0;
+            ofs.y = 100;
+        } else {
+            ofs = *offset;
+        }
+        CameraPosViewSetI((HuVecF *)&pos, rot, (HuVecF *)&ofs, zoom, fov, maxTime);
+        MBCameraFocusPlayerSet(playerNo);
+    }
+}
+
+// Animates toward a model's stored base position; model -1 keeps the current center, and a NULL
+// offset defaults to zero.
+void MBCameraModelViewSet(MBMODELID modelId, const HuVecF *rot,
+    const HuVecF *offset, float zoom, float fov,
+                     s16 maxTime)
+{
+    HuVecF pos;
+    HuVecF ofs;
+    if(modelId == -1) {
+        CameraPosViewSetI(NULL, rot, offset, zoom, fov, maxTime);
+    } else {
+        MBModelPosGet(modelId, &pos);
+        if(!offset) {
+            ofs.x = ofs.y = ofs.z = 0;
+        } else {
+            ofs = *offset;
+        }
+        CameraPosViewSetI((HuVecF *)&pos, rot, (HuVecF *)&ofs, zoom, fov, maxTime);
+        MBCameraFocusModelSet(modelId);
+    }
+}
+
+// Animates the camera to a board space, or continues with supplied view values when masuId is -1.
+void MBCameraMasuViewSet(s16 masuId, const HuVecF *rot,
+    const HuVecF *offset, float zoom, float fov, s16 maxTime)
+{
+    HuVecF pos;
+    HuVecF ofs;
+    if(masuId == -1) {
+        CameraPosViewSetI(NULL, rot, offset, zoom, fov, maxTime);
+    } else {
+        MBMasuPosGet(masuId, &pos);
+        if(!offset) {
+            ofs.x = ofs.y = ofs.z = 0;
+        } else {
+            ofs = *offset;
+        }
+        CameraPosViewSetI((HuVecF *)&pos, rot, (HuVecF *)&ofs, zoom, fov, maxTime);
+        MBCameraFocusMasuSet(masuId);
+    }
+}
+
+BOOL MBCameraMotionCheck(void)
+{
+    return _CheckFlag(FLAG_BOARD_CAMERAMOT) ? FALSE : TRUE;
+}
+
+// Yields the calling process until a scripted camera move ends, then yields one extra frame.
+void MBCameraMotionWait(void)
+{
+    while(!MBCameraMotionCheck()) {
+        HuPrcVSleep();
+    }
+    HuPrcVSleep();
+}
+
+// Ends an active scripted move immediately and applies its destination camera values.
+void MBCameraMotionStop(void)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    if(_CheckFlag(FLAG_BOARD_CAMERAMOT)) {
+        _ClearFlag(FLAG_BOARD_CAMERAMOT);
+        cameraP->fov = cameraP->viewKey[1].fov;
+        cameraP->zoom = cameraP->viewKey[1].zoom;
+        cameraP->rot = cameraP->viewKey[1].rot;
+        cameraP->center = cameraP->viewKey[1].pos;
+        cameraP->offset = cameraP->viewKey[1].ofs;
+        cameraP->time = cameraP->maxTime;
+    }
+}
+
+// Starts a shake that offsets the camera eye with power-scaled random values for maxTime frames.
+void MBCameraQuakeSet(int maxTime, float power)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->quake = TRUE;
+    cameraP->quakePower = power;
+    cameraP->quakeTime = maxTime;
+}
+
+// Clears the active shake and its remaining frame count.
+void MBCameraQuakeReset(void)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    cameraP->quake = FALSE;
+    cameraP->quakePower = 0;
+    cameraP->quakeTime = 0;
+}
+
+// Applies one of the board's standard player views over maxTime frames; called for player framing.
+void MBCameraViewSetTime(int playerNo, int viewNo, int maxTime)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    HuVecF rot;
+    rot.x = ViewData[viewNo].rotX;
+    rot.y = rot.z = 0;
+    MBCameraPlayerViewSet(playerNo, &rot, NULL, ViewData[viewNo].zoom, ViewData[viewNo].fov, maxTime);
+}
+
+void MBCameraViewSet(int playerNo, int viewNo)
+{
+    MBCameraViewSetTime(playerNo, viewNo, 21);
+}
+
+void MBCameraViewWarp(int playerNo, int viewNo)
+{
+    MBCameraViewSetTime(playerNo, viewNo, -1);
+}
+
+void MBCameraViewGet(int viewNo, MBVIEW *viewP)
+{
+    memcpy(viewP, &ViewData[viewNo], sizeof(MBVIEW));
+}
+
+// Returns the first standard view whose zoom is at least the current distance, falling back to 0.
+int MBCameraViewNoGet(void)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    int i;
+    for(i = 0; i < 3; i++) {
+        if(cameraP->zoom <= ViewData[i].zoom) {
+            break;
+        }
+    }
+    if(i >= 3) {
+        return 0;
+    } else {
+        return i;
+    }
+}
+
+float MBCameraViewZoomGet(int viewNo)
+{
+    return ViewData[viewNo].zoom;
+}
+
+float MBCameraViewRotXGet(int viewNo)
+{
+    return ViewData[viewNo].rotX;
+}
+
+HuVecF *MBCameraPlayerViewAngleGet(int viewNo)
+{
+    return (HuVecF *)&PlayerViewAngle[viewNo];
+}
+
+HuVecF *MBCameraPlayerViewOfsGet(void)
+{
+    return (HuVecF *)&PlayerViewOfs;
+}
+
+static void CameraMasuViewNextSet(s16 masuId, int viewNo, int maxTime, HuVecF *offset)
+{
+    MBCAMERA *cameraP = MBCameraGet();
+    const HuVecF rot = { -35, 0, 0 };
+    MBCameraMasuViewSet(masuId, &rot, offset, ViewData[viewNo].zoom, ViewData[viewNo].fov,
+                        maxTime);
+}
+
+void MBCameraMasuViewNextSet(s16 masuId, int viewNo)
+{
+    CameraMasuViewNextSet(masuId, viewNo, 21, NULL);
+}
+
+void MBCameraMasuViewNextSnapSet(int masuId, int viewNo)
+{
+    CameraMasuViewNextSet(masuId, viewNo, -1, NULL);
+}
+
+void MBCameraPlayerViewNextSet(int playerNo, int viewNo)
+{
+    CameraMasuViewNextSet(GwPlayer[playerNo].masuId, viewNo, 21, (HuVecF *)&PlayerViewOfs);
+}
+
+void MBCameraPlayerViewNextSnapSet(int playerNo, int viewNo)
+{
+    CameraMasuViewNextSet(GwPlayer[playerNo].masuId, viewNo, -1, (HuVecF *)&PlayerViewOfs);
+}

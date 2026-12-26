@@ -5,3 +5,33 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/bdresultdll/executor.c:
+	.text       start:0x00000000 end:0x000000A0
+
+REL/bdresultdll/main.c:
+	.text       start:0x000000A0 end:0x00016BE4
+	.rodata     start:0x00000000 end:0x00000FA0
+	.data       start:0x00000000 end:0x00000C48
+	.bss        start:0x00000000 end:0x00000DF8
+
+REL/bdresultdll/sub.c:
+	.text       start:0x00016BE4 end:0x00017BC8
+	.rodata     start:0x00000FA0 end:0x00000FF8
+	.data       start:0x00000C48 end:0x00000C50
+	.bss        start:0x00000DF8 end:0x00000E00
+
+REL/bdresultdll/effect.c:
+	.text       start:0x00017BC8 end:0x0001DC48
+	.rodata     start:0x00000FF8 end:0x00001118
+	.data       start:0x00000C50 end:0x00000C70
+	.bss        start:0x00000E00 end:0x00000FCC
+
+REL/bdresultdll/host.c:
+	.text       start:0x0001DC48 end:0x0001E684
+	.rodata     start:0x00001118 end:0x00001120
+	.data       start:0x00000C70 end:0x00000EB0
+
+REL/bdresultdll/runtime.c:
+	.text       start:0x0001E684 end:0x0001F0C8
+	.rodata     start:0x00001120 end:0x00001138

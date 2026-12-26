@@ -5,3 +5,21 @@ Sections:
 	.rodata     type:rodata align:8
 	.data       type:data align:32
 	.bss        type:bss align:8
+
+REL/bootDll/executor.c:
+	.text       start:0x00000000 end:0x000000A0
+
+REL/bootDll/main.c:
+	.text       start:0x000000A0 end:0x00003330
+	.rodata     start:0x00000000 end:0x000000B4
+	.data       start:0x00000000 end:0x000031E8
+	.bss        start:0x00000000 end:0x00000090
+
+REL/bootDll/language.c:
+	.text       start:0x00003330 end:0x00004470
+	.rodata     start:0x000000B8 end:0x00000158
+	.data       start:0x000031E8 end:0x00003211
+
+REL/bootDll/runtime.c:
+	.text       start:0x00004470 end:0x00004EB4
+	.rodata     start:0x00000158 end:0x00000170

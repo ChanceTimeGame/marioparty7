@@ -5,3 +5,38 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/mgdecadll/executor.c:
+	.text       start:0x00000000 end:0x000000A0
+
+REL/mgdecadll/main.c:
+	.text       start:0x000000A0 end:0x00005260
+	.rodata     start:0x00000000 end:0x00000168
+	.data       start:0x00000000 end:0x00000BF8
+	.bss        start:0x00000000 end:0x00000120
+
+REL/mgdecadll/window.c:
+	.text       start:0x00005260 end:0x0000662C
+	.rodata     start:0x00000168 end:0x00000198
+	.bss        start:0x00000120 end:0x00000130
+
+REL/mgdecadll/message.c:
+	.text       start:0x0000662C end:0x00007F2C
+	.rodata     start:0x00000198 end:0x000001A8
+	.data       start:0x00000BF8 end:0x00000F20
+
+REL/mgdecadll/board.c:
+	.text       start:0x00007F2C end:0x0000B4F8
+	.rodata     start:0x000001A8 end:0x00000208
+	.data       start:0x00000F20 end:0x00001578
+	.bss        start:0x00000130 end:0x00000150
+
+REL/mgdecadll/confetti.c:
+	.text       start:0x0000B4F8 end:0x0000BE24
+	.rodata     start:0x00000208 end:0x00000258
+	.data       start:0x00001578 end:0x00001591
+	.bss        start:0x00000150 end:0x00003D5C
+
+REL/mgdecadll/runtime.c:
+	.text       start:0x0000BE24 end:0x0000C868
+	.rodata     start:0x00000258 end:0x00000270

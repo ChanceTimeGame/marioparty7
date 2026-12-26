@@ -5,3 +5,13 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/mdbank7dll/main.c:
+	.text       start:0x00000000 end:0x0001C3A8
+	.rodata     start:0x00000000 end:0x00000350
+	.data       start:0x00000000 end:0x00005F2B
+	.bss        start:0x00000000 end:0x00002288
+
+REL/mdbank7dll/runtime.c:
+	.text       start:0x0001C3A8 end:0x0001CDEC
+	.rodata     start:0x00000350 end:0x00000368

@@ -3,6 +3,2747 @@ object: orig/GP7E01/sys/main.dol
 hash: d4e5a0f8b4b1a6b6ab67d0514b7696e64072167e
 symbols: config/GP7E01/symbols.txt
 splits: config/GP7E01/splits.txt
+extract:
+  - symbol: ank8x8_4b
+    header: ank8x8_4b.inc
+  - symbol: Ascii8x8_1bpp
+    header: Ascii8x8_1bpp.inc
+  - symbol: refMapData0
+    header: refMapData0.inc
+  - symbol: refMapData1
+    header: refMapData1.inc
+  - symbol: refMapData2
+    header: refMapData2.inc
+  - symbol: refMapData3
+    header: refMapData3.inc
+  - symbol: refMapData4
+    header: refMapData4.inc
+  - symbol: toonMapData
+    header: toonMapData.inc
+  - symbol: toonMapData2
+    header: toonMapData2.inc
+  - symbol: hiliteData
+    header: hiliteData.inc
+  - symbol: hiliteData2
+    header: hiliteData2.inc
+  - symbol: hiliteData3
+    header: hiliteData3.inc
+  - symbol: hiliteData4
+    header: hiliteData4.inc
+  - symbol: coveropen_en
+    header: coveropen_en.inc
+  - symbol: fatalerror_en
+    header: fatalerror_en.inc
+  - symbol: loading_en
+    header: loading_en.inc
+  - symbol: nodisc_en
+    header: nodisc_en.inc
+  - symbol: retryerror_en
+    header: retryerror_en.inc
+  - symbol: wrongdisc_en
+    header: wrongdisc_en.inc
+force_active:
+  - _kerjmp_OSDumpStopwatch
+  - _kerjmp_PSVECDotProduct
+  - _kerjmp_PSVECDistance
+  - _kerjmp_PSVECSquareDistance
+  - _kerjmp_VIGetDTVStatus
+  - _kerjmp_OSGetProgressiveMode
+  - _kerjmp_OSSetProgressiveMode
+  - _kerjmp_PSVECSubtract
+  - _kerjmp_PSMTXTranspose
+  - _kerjmp_C_VECReflect
+  - _kerjmp_PSMTXInvXpose
+  - _kerjmp_PSMTXRotRad
+  - _kerjmp_PSMTXRotAxisRad
+  - _kerjmp_PSVECMag
+  - _kerjmp_PSVECScale
+  - _kerjmp_PSMTXMultVecSR
+  - _kerjmp_C_QUATRotAxisRad
+  - _kerjmp_C_QUATMtx
+  - _kerjmp_C_QUATAdd
+  - _kerjmp_C_QUATSlerp
+  - _kerjmp_fn_800A7F90
+  - _kerjmp_fn_800A7ED0
+  - _kerjmp_PSMTXQuat
+  - _kerjmp_PSQUATMultiply
+  - _kerjmp_fn_800A8004
+  - _kerjmp_fn_800A7FB0
+  - _kerjmp_fn_800A7F74
+  - _kerjmp_fn_800A7EF4
+  - _kerjmp_OSTicksToCalendarTime
+  - _kerjmp_PSMTXTransApply
+  - _kerjmp_PSMTXScaleApply
+  - _kerjmp_OSGetLanguage
+  - _kerjmp_PSMTXMultVecArraySR
+  - _kerjmp_fn_800A7A8C
+  - _kerjmp_SIGetTypeString
+  - _kerjmp_OSCheckActiveThreads
+  - _kerjmp_OSGetThreadPriority
+  - _kerjmp_OSInitSemaphore
+  - _kerjmp_OSIsThreadTerminated
+  - _kerjmp_OSSignalSemaphore
+  - _kerjmp_OSWaitSemaphore
+  - _kerjmp_log
+  - _kerjmp_exp
+  - _kerjmp_GXWaitDrawDone
+  - _kerjmp_GXProject
+  - _kerjmp_GXGetProjectionv
+  - _kerjmp_GXGetViewportv
+  - _kerjmp_GXPixModeSync
+  - _kerjmp_GXSetIndTexOrder
+  - _kerjmp_GXSetIndTexMtx
+  - _kerjmp_GXSetTevIndWarp
+  - _kerjmp_GXSetTexCoordScaleManually
+  - _kerjmp_GXSetTevIndTile
+  - _kerjmp_GXNtsc480Prog
+  - _kerjmp_GXNtsc480Int
+  - _kerjmp_GXNtsc240Int
+  - _kerjmp_GXSetVtxDescv
+  - _kerjmp_GXDrawSphere
+  - _kerjmp_GXDrawCylinder
+  - _kerjmp_GXGetTexObjWidth
+  - _kerjmp_GXGetTexObjHeight
+  - _kerjmp_GXGetTexObjFmt
+  - _kerjmp_GXGetTexObjData
+  - _kerjmp_omSetStatBit
+  - _kerjmp_GMesKillCheck
+  - _kerjmp_WipeCheckEnd
+  - _kerjmp_WipeTypeGet
+  - _kerjmp_omMakeGroupEx
+  - _kerjmp_omGetGroupMemberListEx
+  - _kerjmp_GMesDispSet
+  - _kerjmp_GMesKill
+  - _kerjmp_ClusterAdjustObject
+  - _kerjmp_printWin
+  - _kerjmp_print8
+  - _kerjmp_HuSysVWaitSet
+  - _kerjmp_GMesGet
+  - _kerjmp_omObjManPause
+  - _kerjmp_GMesInit
+  - _kerjmp_GMesCreate
+  - _kerjmp_omDelObjEx
+  - _kerjmp_GMesPosSet
+  - _kerjmp_atan2
+  - _kerjmp_atan2f
+  - _kerjmp_cos
+  - _kerjmp_GMesStatGet
+  - _kerjmp_Center
+  - _kerjmp_CRotM
+  - _kerjmp_CenterM
+  - _kerjmp_CZoomM
+  - _kerjmp_omOutViewMulti
+  - _kerjmp_omOutView
+  - _kerjmp_omAddObjEx
+  - _kerjmp_omInitObjMan
+  - _kerjmp_rand8
+  - _kerjmp_frandmod
+  - _kerjmp_frandom
+  - _kerjmp_SetDefLight
+  - _kerjmp_HuSetVecF
+  - _kerjmp_HuSubVecF
+  - _kerjmp_frandf
+  - _kerjmp_GMesSprKill
+  - _kerjmp_mtxRotCat
+  - _kerjmp_MgScoreBoxInit
+  - _kerjmp_MgScoreBoxCreate
+  - _kerjmp_MgScoreBoxCreateRound
+  - _kerjmp_MgScoreBoxCreateChar
+  - _kerjmp_MgScoreBoxCreateCharMulti
+  - _kerjmp_MgScoreBoxColorSet
+  - _kerjmp_MgScoreBoxCharColorSet
+  - _kerjmp_MgScoreBoxTPLvlSet
+  - _kerjmp_MgScoreBoxPosSet
+  - _kerjmp_MgScoreBoxDispSet
+  - _kerjmp_GMesStrWinCreate
+  - _kerjmp_Hu3DCameraLayerHookSet
+  - _kerjmp_Hu3DCameraLayerHookReset
+  - _kerjmp_Hu3DLayerHookSet
+  - _kerjmp_Hu3DLayerHookReset
+  - _kerjmp_Hu3DNoSyncSet
+  - _kerjmp_Hu3DModelCreate
+  - _kerjmp_Hu3DModelLink
+  - _kerjmp_Hu3DHookFuncCreate
+  - _kerjmp_Hu3DModelPosSet
+  - _kerjmp_Hu3DModelPosSetV
+  - _kerjmp_Hu3DModelRotSet
+  - _kerjmp_Hu3DModelRotSetV
+  - _kerjmp_Hu3DModelScaleSet
+  - _kerjmp_Hu3DModelScaleSetV
+  - _kerjmp_Hu3DModelPosGet
+  - _kerjmp_Hu3DModelRotGet
+  - _kerjmp_Hu3DModelScaleGet
+  - _kerjmp_Hu3DModelKill
+  - _kerjmp_Hu3DModelAllKill
+  - _kerjmp_Hu3DModelAttrSet
+  - _kerjmp_Hu3DModelAttrReset
+  - _kerjmp_Hu3DModelAttrGet
+  - _kerjmp_Hu3DModelMotionAttrGet
+  - _kerjmp_Hu3DBGColorSet
+  - _kerjmp_Hu3DModelCameraSet
+  - _kerjmp_Hu3DModelLayerSet
+  - _kerjmp_Hu3DModelTPLvlSet
+  - _kerjmp_Hu3DModelHookSet
+  - _kerjmp_Hu3DModelHookReset
+  - _kerjmp_Hu3DModelHookObjReset
+  - _kerjmp_Hu3DModelAmbSet
+  - _kerjmp_Hu3DModelShadowDispOn
+  - _kerjmp_Hu3DModelShadowDispOff
+  - _kerjmp_Hu3DModelProjectionSet
+  - _kerjmp_Hu3DModelProjectionReset
+  - _kerjmp_Hu3DModelObjPosGet
+  - _kerjmp_Hu3DModelObjMtxGet
+  - _kerjmp_Hu3DModelHiliteTypeSet
+  - _kerjmp_Hu3DModelReflectTypeSet
+  - _kerjmp_Hu3DModelHiliteMapSet
+  - _kerjmp_Hu3DReflectModelSet
+  - _kerjmp_Hu3DModelMatHookSet
+  - _kerjmp_Hu3DModelDebug
+  - _kerjmp_Hu3DModelMtxSet
+  - _kerjmp_Hu3DModelMtxGet
+  - _kerjmp_Hu3DModelShadowMapColorSet
+  - _kerjmp_Hu3DModelShadowMapObjColorSet
+  - _kerjmp_Hu3DModelDieCreate
+  - _kerjmp_Hu3DModelLinkDieCreate
+  - _kerjmp_Hu3DBloomCreate
+  - _kerjmp_Hu3DBloomSet
+  - _kerjmp_Hu3DBloomFadeSet
+  - _kerjmp_tevStageNum
+  - _kerjmp_texGenNum
+  - _kerjmp_Hu3DModelImmDrawInit
+  - _kerjmp_Hu3DModelImmDrawEnd
+  - _kerjmp_Hu3DModelImmDraw
+  - _kerjmp_HuPadInit
+  - _kerjmp_HuPadRead
+  - _kerjmp_HuPadRumbleSet
+  - _kerjmp_HuPadRumbleStop
+  - _kerjmp_HuPadRumbleAllStop
+  - _kerjmp_HuPadStatGet
+  - _kerjmp_HuPadRumbleGet
+  - _kerjmp_HuPadStkDirGet
+  - _kerjmp_HuPadSubStkDirGet
+  - _kerjmp_Hu3DCameraCreate
+  - _kerjmp_Hu3DCameraPerspectiveSet
+  - _kerjmp_Hu3DCameraViewportSet
+  - _kerjmp_Hu3DCameraScissorSet
+  - _kerjmp_Hu3DCameraPosSet
+  - _kerjmp_Hu3DCameraKill
+  - _kerjmp_Hu3DCameraPosGet
+  - _kerjmp_Hu3DCameraPosSetV
+  - _kerjmp_Hu3DCameraAllKill
+  - _kerjmp_Hu3DCameraSet
+  - _kerjmp_Hu3DCameraMotionOn
+  - _kerjmp_Hu3DCameraMotionStart
+  - _kerjmp_Hu3DCameraMotionOff
+  - _kerjmp_Hu3DModelCameraCreate
+  - _kerjmp_Hu3DModelCameraInfoSet
+  - _kerjmp_Hu3DCameraPerspectiveGet
+  - _kerjmp_Hu3DCameraReflectCreate
+  - _kerjmp_Hu3DCameraReflectKill
+  - _kerjmp_Hu3DLighInit
+  - _kerjmp_Hu3DGLightCreate
+  - _kerjmp_Hu3DGLightCreateV
+  - _kerjmp_Hu3DGLightKill
+  - _kerjmp_Hu3DLightAllKill
+  - _kerjmp_Hu3DLightSet
+  - _kerjmp_Hu3DGLightSpotSet
+  - _kerjmp_Hu3DGLightInfinitytSet
+  - _kerjmp_Hu3DGLightPointSet
+  - _kerjmp_Hu3DGLightColorSet
+  - _kerjmp_Hu3DGLightPosSetV
+  - _kerjmp_Hu3DGLightPosSet
+  - _kerjmp_Hu3DGLightPosAimSetV
+  - _kerjmp_Hu3DGLightPosAimSet
+  - _kerjmp_Hu3DGLightStaticSet
+  - _kerjmp_Hu3DLLightParamGet
+  - _kerjmp_Hu3DGLightParamGet
+  - _kerjmp_Hu3DGLightPosAngleSet
+  - _kerjmp_Hu3DModelLightBitSet
+  - _kerjmp_Hu3DModelLightBitReset
+  - _kerjmp_Hu3DModelLightInfoSet
+  - _kerjmp_Hu3DModelLightIdGet
+  - _kerjmp_Hu3DReflectMapSet
+  - _kerjmp_Hu3DReflectNoSet
+  - _kerjmp_Hu3DFogSet
+  - _kerjmp_Hu3DFogClear
+  - _kerjmp_Hu3DModelObjPtrGet
+  - _kerjmp_Hu3DModelShadowSet
+  - _kerjmp_Hu3DModelShadowReset
+  - _kerjmp_Hu3DShadowCreate
+  - _kerjmp_Hu3DShadowPosSet
+  - _kerjmp_Hu3DShadowTPLvlSet
+  - _kerjmp_Hu3DShadowColSet
+  - _kerjmp_Hu3DShadowMultiCreate
+  - _kerjmp_Hu3DShadowMultiPosSet
+  - _kerjmp_Hu3DShadowMultiSizeSet
+  - _kerjmp_Hu3DShadowMultiColSet
+  - _kerjmp_Hu3DShadowMultiTPLvlSet
+  - _kerjmp_Hu3DModelShadowMapSet
+  - _kerjmp_Hu3DModelShadowMapObjSet
+  - _kerjmp_Hu3DModelShadowMapObjReset
+  - _kerjmp_Hu3DModelShadowMapReset
+  - _kerjmp_Hu3DShadowSizeSet
+  - _kerjmp_Hu3DMipMapSet
+  - _kerjmp_Hu3DModelClusterAttrSet
+  - _kerjmp_Hu3DModelClusterAttrReset
+  - _kerjmp_Hu3DLLightCreate
+  - _kerjmp_Hu3DLLightCreateV
+  - _kerjmp_Hu3DLLightSpotSet
+  - _kerjmp_Hu3DLLightInfinitytSet
+  - _kerjmp_Hu3DLLightPointSet
+  - _kerjmp_Hu3DLLightKill
+  - _kerjmp_Hu3DLLightColorSet
+  - _kerjmp_Hu3DLLightPosSetV
+  - _kerjmp_Hu3DLLightPosSet
+  - _kerjmp_Hu3DLLightPosAimSetV
+  - _kerjmp_Hu3DLLightPosAimSet
+  - _kerjmp_Hu3DLLightStaticSet
+  - _kerjmp_Hu3DLLightPosAngleSet
+  - _kerjmp_Hu3DShineSet
+  - _kerjmp_Hu3DObjHiliteMapSet
+  - _kerjmp_Hu3DAnimInit
+  - _kerjmp_Hu3DAnimCreate
+  - _kerjmp_Hu3DAnimAnimSet
+  - _kerjmp_Hu3DAnimLink
+  - _kerjmp_Hu3DAnimKill
+  - _kerjmp_Hu3DAnimAllKill
+  - _kerjmp_Hu3DAnimSet
+  - _kerjmp_Hu3DAnimExec
+  - _kerjmp_Hu3DAnimAttrSet
+  - _kerjmp_Hu3DAnimAttrReset
+  - _kerjmp_Hu3DAnimSpeedSet
+  - _kerjmp_Hu3DAnimBankSet
+  - _kerjmp_Hu3DAnmNoSet
+  - _kerjmp_Hu3DTexScrollCreate
+  - _kerjmp_Hu3DTexScrollPosSet
+  - _kerjmp_Hu3DTexScrollPosMoveSet
+  - _kerjmp_Hu3DTexScrollRotSet
+  - _kerjmp_Hu3DTexScrollRotMoveSet
+  - _kerjmp_Hu3DTexScrollKill
+  - _kerjmp_Hu3DTexScrollAllKill
+  - _kerjmp_Hu3DTexScrollPauseDisableSet
+  - _kerjmp_Hu3DParticleCreate
+  - _kerjmp_Hu3DParticleScaleSet
+  - _kerjmp_Hu3DParticleZRotSet
+  - _kerjmp_Hu3DParticleColSet
+  - _kerjmp_Hu3DParticleTPLvlSet
+  - _kerjmp_Hu3DParticleBlendModeSet
+  - _kerjmp_Hu3DParticleHookSet
+  - _kerjmp_Hu3DParticleCntSet
+  - _kerjmp_Hu3DParticleAttrSet
+  - _kerjmp_Hu3DParticleAttrReset
+  - _kerjmp_Hu3DParticleAnimModeSet
+  - _kerjmp_Hu3DParManInit
+  - _kerjmp_Hu3DParManCreate
+  - _kerjmp_Hu3DParManKill
+  - _kerjmp_Hu3DParManAllKill
+  - _kerjmp_Hu3DParManPtrGet
+  - _kerjmp_Hu3DParManAttrSet
+  - _kerjmp_Hu3DParManAttrReset
+  - _kerjmp_Hu3DParManPosSet
+  - _kerjmp_Hu3DParManVecSet
+  - _kerjmp_Hu3DParManRotSet
+  - _kerjmp_Hu3DParManModelIDGet
+  - _kerjmp_Hu3DParManLink
+  - _kerjmp_Hu3DParManTimeLimitSet
+  - _kerjmp_Hu3DParManColorSet
+  - _kerjmp_Hu3DParManLayerSet
+  - _kerjmp_Hu3DWaterCreate
+  - _kerjmp_Hu3DWaterTexPosSet
+  - _kerjmp_Hu3DWaterTexScaleSet
+  - _kerjmp_Hu3DWaterPadYSet
+  - _kerjmp_Hu3DWaterGlowSet
+  - _kerjmp_Hu3DWaterIndTexMtxSet
+  - _kerjmp_Hu3DWaterHiliteSet
+  - _kerjmp_Hu3DWaterHiliteTPLvlSet
+  - _kerjmp_Hu3DWaterCameraSet
+  - _kerjmp_Hu3DWaterWaveCreate
+  - _kerjmp_Hu3DMotionCreate
+  - _kerjmp_Hu3DMotionInit
+  - _kerjmp_Hu3DMotionModelCreate
+  - _kerjmp_Hu3DMotionKill
+  - _kerjmp_Hu3DMotionAllKill
+  - _kerjmp_Hu3DMotionSet
+  - _kerjmp_Hu3DMotionExec
+  - _kerjmp_Hu3DSubMotionExec
+  - _kerjmp_Hu3DMotionNext
+  - _kerjmp_Hu3DMotionTimeSet
+  - _kerjmp_Hu3DMotionTimeGet
+  - _kerjmp_Hu3DMotionMaxTimeGet
+  - _kerjmp_Hu3DMotionStartEndSet
+  - _kerjmp_Hu3DMotionMotionMaxTimeGet
+  - _kerjmp_Hu3DMotionEndCheck
+  - _kerjmp_Hu3DMotionShiftSet
+  - _kerjmp_Hu3DMotionIDGet
+  - _kerjmp_Hu3DMotionShiftIDGet
+  - _kerjmp_Hu3DMotionShiftTimeGet
+  - _kerjmp_Hu3DMotionShiftMaxTimeGet
+  - _kerjmp_Hu3DMotionShiftStartEndSet
+  - _kerjmp_Hu3DMotionShiftSpeedSet
+  - _kerjmp_Hu3DMotionSpeedSet
+  - _kerjmp_Hu3DMotionShapeSpeedSet
+  - _kerjmp_Hu3DMotionShapeTimeSet
+  - _kerjmp_Hu3DMotionShapeTimeGet
+  - _kerjmp_Hu3DMotionNoMotSet
+  - _kerjmp_Hu3DMotionNoMotReset
+  - _kerjmp_Hu3DMotionForceSet
+  - _kerjmp_Hu3DMotionShapeSet
+  - _kerjmp_Hu3DMotionShapeIDGet
+  - _kerjmp_Hu3DMotionShapeMaxTimeGet
+  - _kerjmp_Hu3DMotionClusterSet
+  - _kerjmp_Hu3DMotionClusterNoSet
+  - _kerjmp_Hu3DMotionShapeReset
+  - _kerjmp_Hu3DMotionClusterReset
+  - _kerjmp_Hu3DJointMotion
+  - _kerjmp_Hu3DMotionOverlaySet
+  - _kerjmp_Hu3DMotionOverlayReset
+  - _kerjmp_Hu3DMotionOverlayTimeGet
+  - _kerjmp_Hu3DMotionOverlayTimeSet
+  - _kerjmp_Hu3DMotionOverlaySpeedSet
+  - _kerjmp_Hu3DMotionOverlayMaxTimeGet
+  - _kerjmp_Hu3DMotionOverlayEndCheck
+  - _kerjmp_Hu3DModelObjDrawInit
+  - _kerjmp_Hu3DModelObjDraw
+  - _kerjmp_Hu3DModelObjPtrDraw
+  - _kerjmp_Hu3DMotionCalc
+  - _kerjmp_Hu3DMotionShapeStartEndSet
+  - _kerjmp_Hu3DSubMotionSet
+  - _kerjmp_Hu3DSubMotionReset
+  - _kerjmp_Hu3DSubMotionTimeSet
+  - _kerjmp_Hu3DMotionShiftTimeSet
+  - _kerjmp_Hu3DMotionClusterSpeedSet
+  - _kerjmp_Hu3DMotionClusterTimeSet
+  - _kerjmp_Hu3DMotionClusterMaxTimeGet
+  - _kerjmp_Hu3DMotionAttrSet
+  - _kerjmp_Hu3DMotionAttrReset
+  - _kerjmp_Hu3DMotionTimingHookSet
+  - _kerjmp_Hu3DMotionTimingHookReset
+  - _kerjmp_Hu3DMatLightSet
+  - _kerjmp_Hu3DFbCopyLayerSet
+  - _kerjmp_Hu3DFbCopyExec
+  - _kerjmp_Hu3DZClear
+  - _kerjmp_Hu3DZClearLayerSet
+  - _kerjmp_CamMotionEx
+  - _kerjmp_CamMotionEx2
+  - _kerjmp_CamMotionExPathGet
+  - _kerjmp_CamMotionExPath
+  - _kerjmp_Hu3D2Dto3D
+  - _kerjmp_Hu3D3Dto2D
+  - _kerjmp_Hu3DMtxRotGet
+  - _kerjmp_Hu3DMtxTransGet
+  - _kerjmp_Hu3DMtxScaleGet
+  - _kerjmp_Hu3DProjectionCreate
+  - _kerjmp_Hu3DProjectionPosSet
+  - _kerjmp_Hu3DProjectionTPLvlSet
+  - _kerjmp_Hu3DProjectionKill
+  - _kerjmp_HuAudInit
+  - _kerjmp_HuAudStreamPlay
+  - _kerjmp_HuAudAllStop
+  - _kerjmp_HuAudFadeOut
+  - _kerjmp_HuAudStreamPauseOn
+  - _kerjmp_HuAudStreamPauseOff
+  - _kerjmp_HuAudStreamFadeOut
+  - _kerjmp_HuAudStreamVolSet
+  - _kerjmp_HuAudFXPlay
+  - _kerjmp_HuAudFXPlayVol
+  - _kerjmp_HuAudFXPlayVolPan
+  - _kerjmp_HuAudFXPlayPan
+  - _kerjmp_HuAudFXPlayDelay
+  - _kerjmp_HuAudFXPlayDelayVol
+  - _kerjmp_HuAudFXPlayDelayPan
+  - _kerjmp_HuAudFXPlayDelayVolPan
+  - _kerjmp_HuAudFXStop
+  - _kerjmp_HuAudFXFadeOut
+  - _kerjmp_HuAudFXPanning
+  - _kerjmp_HuAudSeqPlay
+  - _kerjmp_HuAudSeqStop
+  - _kerjmp_HuAudSeqFadeOut
+  - _kerjmp_HuAudSeqMidiCtrlGet
+  - _kerjmp_HuAudFXListnerSet
+  - _kerjmp_HuAudFXListnerUpdate
+  - _kerjmp_HuAudFXEmiterPlay
+  - _kerjmp_HuAudFXEmiterUpDate
+  - _kerjmp_HuAudFXListnerKill
+  - _kerjmp_HuAudFXStatusGet
+  - _kerjmp_HuAudFXPitchSet
+  - _kerjmp_HuAudFXVolSet
+  - _kerjmp_HuAudDllSndGrpSet
+  - _kerjmp_HuAudSndGrpSetSet
+  - _kerjmp_HuAudSndGrpSet
+  - _kerjmp_HuAudSndCommonGrpSet
+  - _kerjmp_HuAudSStreamPlay
+  - _kerjmp_HuAudSStreamStop
+  - _kerjmp_HuAudSStreamFadeOut
+  - _kerjmp_HuAudSStreamAllFadeOut
+  - _kerjmp_HuAudSStreamAllStop
+  - _kerjmp_HuAudSStreamStatGet
+  - _kerjmp_HuAudSStreamPause
+  - _kerjmp_HuAudSStreamPauseFadeOut
+  - _kerjmp_HuAudSStreamParamSet
+  - _kerjmp_PlayerFXPlay
+  - _kerjmp_CharFXPlay
+  - _kerjmp_CharFXPlayVol
+  - _kerjmp_CharFXPlayPan
+  - _kerjmp_CharFXPlayVolPan
+  - _kerjmp_CharFXPlayVolPanDelay
+  - _kerjmp_CharFXPlayDelay
+  - _kerjmp_CharFXPlayVolDelay
+  - _kerjmp_CharFXPlayPanDelay
+  - _kerjmp_PlayerFXPlayPos
+  - _kerjmp_CharFXPlayPos
+  - _kerjmp_PlayerFXStop
+  - _kerjmp_CharFXStop
+  - _kerjmp_HuAudAUXSet
+  - _kerjmp_HuAudSStreamChanPlay
+  - _kerjmp_HuAudBGMPlay
+  - _kerjmp_HuAudJinglePlay
+  - _kerjmp_msmMusPlay
+  - _kerjmp_espInit
+  - _kerjmp_espEntry
+  - _kerjmp_espKill
+  - _kerjmp_espGrpIDGet
+  - _kerjmp_espDispOn
+  - _kerjmp_espDispOff
+  - _kerjmp_espAttrSet
+  - _kerjmp_espAttrReset
+  - _kerjmp_espPosSet
+  - _kerjmp_espPosGet
+  - _kerjmp_espScaleSet
+  - _kerjmp_espZRotSet
+  - _kerjmp_espTPLvlSet
+  - _kerjmp_espColorSet
+  - _kerjmp_espSpeedSet
+  - _kerjmp_espBankSet
+  - _kerjmp_espDrawNoSet
+  - _kerjmp_espPriSet
+  - _kerjmp_HuPrcInit
+  - _kerjmp_HuPrcCall
+  - _kerjmp_HuPrcCreate
+  - _kerjmp_HuPrcKill
+  - _kerjmp_HuPrcEnd
+  - _kerjmp_HuPrcWakeup
+  - _kerjmp_HuPrcSleep
+  - _kerjmp_HuPrcVSleep
+  - _kerjmp_HuPrcCurrentGet
+  - _kerjmp_HuPrcDestructorSet
+  - _kerjmp_HuPrcDestructorSet2
+  - _kerjmp_HuPrcChildCreate
+  - _kerjmp_HuPrcChildLink
+  - _kerjmp_HuPrcChildUnlink
+  - _kerjmp_HuPrcChildKill
+  - _kerjmp_HuPrcMemAlloc
+  - _kerjmp_HuPrcMemFree
+  - _kerjmp_Hu3DParManVacumeSet
+  - _kerjmp_HuDataInit
+  - _kerjmp_HuDataDirRead
+  - _kerjmp_HuDataRead
+  - _kerjmp_HuDataReadNum
+  - _kerjmp_HuDataReadMulti
+  - _kerjmp_HuDataDirReadAsync
+  - _kerjmp_HuDataDirReadNumAsync
+  - _kerjmp_HuDataSelHeapRead
+  - _kerjmp_HuDataSelHeapReadNum
+  - _kerjmp_HuDataGetSize
+  - _kerjmp_HuDataDirClose
+  - _kerjmp_HuDataDirCloseNum
+  - _kerjmp_HuDataDirCloseAll
+  - _kerjmp_HuDataClose
+  - _kerjmp_HuDataCloseMulti
+  - _kerjmp_HuDataReadNumHeapShortForce
+  - _kerjmp_HuDataDirCancel
+  - _kerjmp_HuDataDVDDirOpen
+  - _kerjmp_HuDataDVDDirClose
+  - _kerjmp_HuDataDVDDirFileRead
+  - _kerjmp_ARRegisterDMACallback
+  - _kerjmp_ARGetDMAStatus
+  - _kerjmp_ARStartDMA
+  - _kerjmp_ARInit
+  - _kerjmp_ARAlloc
+  - _kerjmp_ARFree
+  - _kerjmp_ARGetSize
+  - _kerjmp_ARSetSize
+  - _kerjmp_HuSprBegin
+  - _kerjmp_HuSprCall
+  - _kerjmp_HuSprFinish
+  - _kerjmp_HuSprAnimRead
+  - _kerjmp_HuSprCreate
+  - _kerjmp_HuSprGrpCreate
+  - _kerjmp_HuSprGrpMemberSet
+  - _kerjmp_HuSprGrpMemberKill
+  - _kerjmp_HuSprGrpKill
+  - _kerjmp_HuSprKill
+  - _kerjmp_HuSprAnimKill
+  - _kerjmp_HuSprAttrSet
+  - _kerjmp_HuSprAttrReset
+  - _kerjmp_HuSprAttrGet
+  - _kerjmp_HuSprPosSet
+  - _kerjmp_HuSprScaleSet
+  - _kerjmp_HuSprZRotSet
+  - _kerjmp_HuSprGrpPosSet
+  - _kerjmp_HuSprGrpZRotSet
+  - _kerjmp_HuSprGrpScaleSet
+  - _kerjmp_HuSprTPLvlSet
+  - _kerjmp_HuSprColorSet
+  - _kerjmp_HuSprSpeedSet
+  - _kerjmp_HuSprBankSet
+  - _kerjmp_HuSprGrpDrawNoSet
+  - _kerjmp_HuSprDrawNoSet
+  - _kerjmp_HuSprPriSet
+  - _kerjmp_HuSprFuncCreate
+  - _kerjmp_HuSprAnimMake
+  - _kerjmp_HuSprGrpCenterSet
+  - _kerjmp_HuSprAnimLock
+  - _kerjmp_AnimDebug
+  - _kerjmp_HuSprExecLayerSet
+  - _kerjmp_HuSprSprBGSet
+  - _kerjmp_HuSprBGSet
+  - _kerjmp_HuSprGrpScissorSet
+  - _kerjmp_HuSprScissorSet
+  - _kerjmp_HuSprGrpTPLvlSet
+  - _kerjmp_HuSprExecLayerCameraSet
+  - _kerjmp_HuSprAnimNoSet
+  - _kerjmp_HuSprAnimNoSetPause
+  - _kerjmp_HuSpr3DHookSet
+  - _kerjmp_HuSpr3DAlloc
+  - _kerjmp_HuSpr3DSet
+  - _kerjmp_HuSpr3DRotSet
+  - _kerjmp_HuSpr3DDepthSet
+  - _kerjmp_HuSpr3DColorSet
+  - _kerjmp_HuSpr3DColorReset
+  - _kerjmp_HuMemMemoryNumSet
+  - _kerjmp_HuARMalloc
+  - _kerjmp_HuARFree
+  - _kerjmp_HuAR_DVDtoARAM
+  - _kerjmp_HuAR_MRAMtoARAM
+  - _kerjmp_HuAR_MRAMtoARAM2
+  - _kerjmp_HuAR_ARAMtoMRAM
+  - _kerjmp_HuAR_ARAMtoMRAMNum
+  - _kerjmp_HuARDMACheck
+  - _kerjmp_HuARDirCheck
+  - _kerjmp_HuARDirFree
+  - _kerjmp_HuAR_ARAMtoMRAMFileRead
+  - _kerjmp_HuAudFXListnerSetEX
+  - _kerjmp_HuWindowInit
+  - _kerjmp_HuWinInit
+  - _kerjmp_HuWinCreate
+  - _kerjmp_HuWinKill
+  - _kerjmp_HuWinAllKill
+  - _kerjmp_HuWinMesSet
+  - _kerjmp_HuWinInsertMesSet
+  - _kerjmp_HuWinChoiceGet
+  - _kerjmp_HuWinChoiceSet
+  - _kerjmp_HuWinChoiceNumGet
+  - _kerjmp_HuWinMesWait
+  - _kerjmp_HuWinSprKill
+  - _kerjmp_HuWinMesRead
+  - _kerjmp_HuWinAnimSet
+  - _kerjmp_HuWinSprSet
+  - _kerjmp_HuWinSprPosSet
+  - _kerjmp_HuWinSprIDGet
+  - _kerjmp_HuWinMesMaxSizeGet
+  - _kerjmp_HuWinInsertMesSizeGet
+  - _kerjmp_HuWinMesMaxSizeBetGet
+  - _kerjmp_HuWinExCreate
+  - _kerjmp_HuWinDispOn
+  - _kerjmp_HuWinDispOff
+  - _kerjmp_HuWinExOpen
+  - _kerjmp_HuWinExClose
+  - _kerjmp_HuWinExKill
+  - _kerjmp_HuWinExSpeakerSet
+  - _kerjmp_HuWinComKeyWait
+  - _kerjmp_HuWinComKeySet
+  - _kerjmp_HuWinComKeyReset
+  - _kerjmp_HuWinDrawNoSet
+  - _kerjmp_HuWinAttrSet
+  - _kerjmp_HuWinAttrReset
+  - _kerjmp_HuWinBGTPLvlSet
+  - _kerjmp_HuWinMesSpeedSet
+  - _kerjmp_HuWinBGColSet
+  - _kerjmp_HuWinChoiceDisable
+  - _kerjmp_HuWinKeyWaitEntry
+  - _kerjmp_HuWinCenterPosSet
+  - _kerjmp_HuWinPosSet
+  - _kerjmp_HuWinZRotSet
+  - _kerjmp_HuWinScaleSet
+  - _kerjmp_HuWinChoiceNowGet
+  - _kerjmp_HuWinStatGet
+  - _kerjmp_HuWinMesColSet
+  - _kerjmp_HuWinScissorSet
+  - _kerjmp_HuWinExCreateFrame
+  - _kerjmp_HuWinPriSet
+  - _kerjmp_HuWinSprPriSet
+  - _kerjmp_HuWinKeyWaitNumGet
+  - _kerjmp_HuWinMesSizeCancelCRSet
+  - _kerjmp_HuWinMesPalSet
+  - _kerjmp_HuWinHomeClear
+  - _kerjmp_HuWinPushKeySet
+  - _kerjmp_HuWinDisablePlayerSet
+  - _kerjmp_HuWinDisablePlayerReset
+  - _kerjmp_HuWinMesPtrGet
+  - _kerjmp_HuWinMesMaxDirGet
+  - _kerjmp_HuWinMesMaxNumGet
+  - _kerjmp_HuWinMesLanguageSet
+  - _kerjmp_HuWinWarningCreate
+  - _kerjmp_HuWinWarningKill
+  - _kerjmp_HuWinWarningOpen
+  - _kerjmp_HuWinWarningClose
+  - _kerjmp_HuWinFrameSet
+  - _kerjmp_HuWinCallbackStub
+  - _kerjmp_HuWinCallbackSet
+  - _kerjmp_HuWinActivePadSet
+  - _kerjmp_HuWinPauseSet
+  - _kerjmp_CharInit
+  - _kerjmp_CharMotionInit
+  - _kerjmp_CharMotionInitAsync
+  - _kerjmp_CharDataClose
+  - _kerjmp_CharModelKill
+  - _kerjmp_CharClose
+  - _kerjmp_CharModelCreate
+  - _kerjmp_CharMotionCreate
+  - _kerjmp_CharMotionNoSet
+  - _kerjmp_CharMotionKill
+  - _kerjmp_CharMotionDataClose
+  - _kerjmp_CharModelDataClose
+  - _kerjmp_CharMotionAMemPGet
+  - _kerjmp_CharMotionSet
+  - _kerjmp_CharMotionTimeSet
+  - _kerjmp_CharMotionTimeGet
+  - _kerjmp_CharMotionMaxTimeGet
+  - _kerjmp_CharMotionEndCheck
+  - _kerjmp_CharMotionShiftIDGet
+  - _kerjmp_CharMotionShiftSet
+  - _kerjmp_CharMotionShiftTimeGet
+  - _kerjmp_CharMotionSpeedSet
+  - _kerjmp_CharModelHookDustCreate
+  - _kerjmp_CharEffectSmokeCreate
+  - _kerjmp_CharEffectSmokeCreateScale
+  - _kerjmp_CharEffectCoinGlowCreate
+  - _kerjmp_CharModelHitCreate
+  - _kerjmp_CharEffectHitCreate
+  - _kerjmp_CharEffectShoeHitCreate
+  - _kerjmp_CharModelShoeHitCreate
+  - _kerjmp_GWCharColorGet
+  - _kerjmp_CharEffectLayerSet
+  - _kerjmp_CharEyeBmpNameTbl
+  - _kerjmp_CharModelEyeBmpGet
+  - _kerjmp_CharMotionVoiceOnSet
+  - _kerjmp_CharNpcDustVoiceOffSet
+  - _kerjmp_CharModelStepSet
+  - _kerjmp_CharModelVoicePanAutoSet
+  - _kerjmp_CharModelVoiceFlagSet
+  - _kerjmp_CharModelLandDustCreate
+  - _kerjmp_CharModelAttrSet
+  - _kerjmp_CharModelAttrReset
+  - _kerjmp_CharMotionStartEndSet
+  - _kerjmp_CharModelHeightGet
+  - _kerjmp_CharModelMotListCreate
+  - _kerjmp_CharEffectDustCreate
+  - _kerjmp_CharEffectCryCreate
+  - _kerjmp_CharModelCryCreate
+  - _kerjmp_CharModelTimingHookNoGet
+  - _kerjmp_CharMotionUpdateSet
+  - _kerjmp_CharModelVoicePanSet
+  - _kerjmp_CharModelVoiceVolSet
+  - _kerjmp_CharWinLoseVoicePlay
+  - _kerjmp_CharLoseVoicePlay
+  - _kerjmp_CharMotionTotalTimeGet
+  - _kerjmp_CharMotionExtraTimeGet
+  - _kerjmp_CharLightCreate
+  - _kerjmp_CharLightCreateV
+  - _kerjmp_CharLightSpotSet
+  - _kerjmp_CharLightInfinitytSet
+  - _kerjmp_CharLightPointSet
+  - _kerjmp_CharLightColorSet
+  - _kerjmp_CharLightPosAimSetV
+  - _kerjmp_CharLightPosAimSet
+  - _kerjmp_CharLightStaticSet
+  - _kerjmp_CharEffectWarnCreate
+  - _kerjmp_CharMotionLoad
+  - _kerjmp_CharNpcDustSet
+  - _kerjmp_HuPrcSetStat
+  - _kerjmp_HuPrcResetStat
+  - _kerjmp_omGameSysInit
+  - _kerjmp_omResetStatBit
+  - _kerjmp_omCurrentOvlGet
+  - _kerjmp_omPauseChk
+  - _kerjmp_omOvlHisChg
+  - _kerjmp_omOvlHisGet
+  - _kerjmp_omovlevtno
+  - _kerjmp_omovlstat
+  - _kerjmp_AddX
+  - _kerjmp_AddZ
+  - _kerjmp_MapObject
+  - _kerjmp_CharObject
+  - _kerjmp_nMap
+  - _kerjmp_nChar
+  - _kerjmp_MapWall
+  - _kerjmp_MapPos
+  - _kerjmp_HitFaceVec
+  - _kerjmp_HitFace
+  - _kerjmp_HitFaceCount
+  - _kerjmp_GwPlayerNum
+  - _kerjmp_GwPlayer
+  - _kerjmp_GwSystem
+  - _kerjmp_GWSinglePrizeFlagSet
+  - _kerjmp_GWSinglePrizeFlagGet
+  - _kerjmp_GWSingleDataInit
+  - _kerjmp_GWSinglePrizeSaveFlagSet
+  - _kerjmp_GWSinglePrizeSaveFlagGet
+  - _kerjmp_GWBankStarAdd
+  - _kerjmp_GWBankStarSub
+  - _kerjmp_GWBankStarGet
+  - _kerjmp_GWBankStarAwardGet
+  - _kerjmp_GWBankStarAwardReset
+  - _kerjmp_GWSaveFlagSet
+  - _kerjmp_GWSaveFlagReset
+  - _kerjmp_GWSaveFlagGet
+  - _kerjmp_GWSingleMgFlagSet
+  - _kerjmp_GWSingleMgWinNumGet
+  - _kerjmp_GWSingleMgWinNumSet
+  - _kerjmp_GWSingleMgRecordNumGet
+  - _kerjmp_GWSingleMgRecordNumSet
+  - _kerjmp_HuTHPSprCreateVol
+  - _kerjmp_HuTHPSprCreate
+  - _kerjmp_HuTHP3DCreateVol
+  - _kerjmp_HuTHP3DCreate
+  - _kerjmp_HuTHPStop
+  - _kerjmp_HuTHPClose
+  - _kerjmp_HuTHPRestart
+  - _kerjmp_HuTHPEndCheck
+  - _kerjmp_HuTHPFrameGet
+  - _kerjmp_HuTHPTotalFrameGet
+  - _kerjmp_HuTHPSetVolume
+  - _kerjmp_THPSimpleGetFrameRate
+  - _kerjmp_HuTHPMatHook
+  - _kerjmp_HuTHPStartCheck
+  - _kerjmp_HuCardCheck
+  - _kerjmp_HuCardMount
+  - _kerjmp_HuCardFormat
+  - _kerjmp_HuCardOpen
+  - _kerjmp_HuCardRead
+  - _kerjmp_HuCardCreate
+  - _kerjmp_HuCardClose
+  - _kerjmp_HuCardWrite
+  - _kerjmp_HuCardDelete
+  - _kerjmp_HuCardSectorSizeGet
+  - _kerjmp_HuCardFreeSpaceGet
+  - _kerjmp_HuCardSlotCheck
+  - _kerjmp_HuCardWriteAsync
+  - _kerjmp_HuCardWriteCheck
+  - _kerjmp_HuCardWriteSleep
+  - _kerjmp_SLFileOpen
+  - _kerjmp_SLFileCreate
+  - _kerjmp_SLFileWrite
+  - _kerjmp_SLFileClose
+  - _kerjmp_SLFileRead
+  - _kerjmp_SLSaveEmptySet
+  - _kerjmp_SLCurSlotNoSet
+  - _kerjmp_SLCurSlotNoGet
+  - _kerjmp_SLSaveDataMake
+  - _kerjmp_SLSaveDataSlotMake
+  - _kerjmp_SLCommonSet
+  - _kerjmp_SLBoardSave
+  - _kerjmp_SLSave
+  - _kerjmp_SLCommonLoad
+  - _kerjmp_SLBoardLoad
+  - _kerjmp_SLLoad
+  - _kerjmp_SLCurBoxNoSet
+  - _kerjmp_SLCurBoxNoGet
+  - _kerjmp_SLSaveFlagSet
+  - _kerjmp_SLSaveFlagGet
+  - _kerjmp_SLCheckSumCheck
+  - _kerjmp_SLCheckSumBoxSlotCheck
+  - _kerjmp_SLCheckSumGet
+  - _kerjmp_SLCheckSumSlotGet
+  - _kerjmp_SLSerialNoGet
+  - _kerjmp_SLSerialNoCheck
+  - _kerjmp_saveExecF
+  - _kerjmp_SLWinIdSet
+  - _kerjmp_SLBoxBackupLoad
+  - _kerjmp_SLBoxBackupSlotLoad
+  - _kerjmp_SLCheckSumBoxSet
+  - _kerjmp_SLBoxDataOffsetGet
+  - _kerjmp_SLSaveBoardTurn
+  - _kerjmp_SLSaveBoardEnd
+  - _kerjmp_SLSaveMode
+  - _kerjmp_curSlotNo
+  - _kerjmp_UnMountCnt
+  - _kerjmp_SLCommonSaveCopy
+  - _kerjmp_SLCommonLoadCopy
+  - _kerjmp_SLSaveLanguageGet
+  - _kerjmp__CheckFlag
+  - _kerjmp__SetFlag
+  - _kerjmp__ClearFlag
+  - _kerjmp_MgDataTbl
+  - _kerjmp_MgModeSubMode
+  - _kerjmp_MgModeScore
+  - _kerjmp_MgModePlayNum
+  - _kerjmp_MgModeWork
+  - _kerjmp_MgModePlayNum_2
+  - _kerjmp_GwCommonBackup
+  - _kerjmp_lbl_802F3128
+  - _kerjmp_MgExitReq
+  - _kerjmp_MgPauseExitF
+  - _kerjmp_MgBoard2Force
+  - _kerjmp_MgNoGet
+  - _kerjmp_MiracleBookEvtNo
+  - _kerjmp_MgSubMode
+  - _kerjmp_MgSubModeGet
+  - _kerjmp_MgModeOrder
+  - _kerjmp_MgDecaScoreCalc
+  - _kerjmp_MgInstExitF
+  - _kerjmp_GWMgRecordSet
+  - _kerjmp_GWMgRecordGet
+  - _kerjmp_GWPlayNumAdd
+  - _kerjmp_GWPlayNumSet
+  - _kerjmp_GWPlayNumGet
+  - _kerjmp_GWCharPlayNumInc
+  - _kerjmp_GWCharPlayNumGet
+  - _kerjmp_GWCharPlayNumSet
+  - _kerjmp_GWBoardMaxStarSet
+  - _kerjmp_GWBoardMaxStarGet
+  - _kerjmp_GWBoardMaxCoinSet
+  - _kerjmp_GWBoardMaxCoinGet
+  - _kerjmp_GWPlayerStarAdd
+  - _kerjmp_GWPlayerStarGet
+  - _kerjmp_GWPlayerStarSet
+  - _kerjmp_GWPlayerCoinAdd
+  - _kerjmp_GWPlayerCoinSet
+  - _kerjmp_GWPlayerCoinGet
+  - _kerjmp_GWMgCustomReset
+  - _kerjmp_GWMgCustomSet
+  - _kerjmp_GWMgCustomGet
+  - _kerjmp_GWMgUnlockGet
+  - _kerjmp_GWMgPlayNumSet
+  - _kerjmp_GWMgPlayNumGet
+  - _kerjmp_GWMgPlayNumAdd
+  - _kerjmp_GWPageReadFlagSet
+  - _kerjmp_GWPageReadFlagGet
+  - _kerjmp_GWMikeActRecordSet
+  - _kerjmp_GWMikeActRecordGet
+  - _kerjmp_GWSaveDebugSet
+  - _kerjmp_MgModeInt
+  - _kerjmp_MgModeFloat
+  - _kerjmp_GwMgDecaScore
+  - _kerjmp_GwLanguage
+  - _kerjmp_fmod
+  - _kerjmp__savegpr_15
+  - _kerjmp__restgpr_15
+  - _kerjmp__savegpr_16
+  - _kerjmp__restgpr_16
+  - _kerjmp___save_gpr
+  - _kerjmp___restore_gpr
+  - _kerjmp_omDBGMenuButton
+  - _kerjmp_omDBGSystemKeyCheckSetup
+  - _kerjmp_msmSeStopAll
+  - _kerjmp_msmSeSetListener
+  - _kerjmp_msmSeUpdataListener
+  - _kerjmp_msmSeGetIndexPtr
+  - _kerjmp_msmMusSetMasterVolume
+  - _kerjmp_msmSysGetOutputMode
+  - _kerjmp_msmSysSetGroupLoadMode
+  - _kerjmp_msmSysDelGroup
+  - _kerjmp_WipeCreate
+  - _kerjmp_WipeColorSet
+  - _kerjmp_omOvlReturnEx
+  - _kerjmp_HuDataGetAsyncStat
+  - _kerjmp_omVibrate
+  - _kerjmp_GMesOvlPrev
+  - _kerjmp_MgTimerCreate
+  - _kerjmp_MgTimerKill
+  - _kerjmp_MgTimerModeGet
+  - _kerjmp_MgTimerModeOnSet
+  - _kerjmp_MgTimerModeOffSet
+  - _kerjmp_MgTimerParamSet
+  - _kerjmp_MgTimerValueGet
+  - _kerjmp_MgTimerDoneCheck
+  - _kerjmp_MgTimerPosSet
+  - _kerjmp_MgTimerPosGet
+  - _kerjmp_MgTimerBackColorSet
+  - _kerjmp_MgTimerColorSet
+  - _kerjmp_MgTimerRecordSet
+  - _kerjmp_MgTimerRecordDispOn
+  - _kerjmp_MgTimerRecordDispOff
+  - _kerjmp_MgScoreInit
+  - _kerjmp_MgScoreKill
+  - _kerjmp_MgScoreModeGet
+  - _kerjmp_MgScoreValueIntSet
+  - _kerjmp_MgScoreValueIntGet
+  - _kerjmp_MgScoreDigitNumSet
+  - _kerjmp_MgScoreDigitNumGet
+  - _kerjmp_MgScorePosSet
+  - _kerjmp_MgScorePosGet
+  - _kerjmp_MgScoreScaleSet
+  - _kerjmp_MgScoreScaleGet
+  - _kerjmp_MgScoreZRotSet
+  - _kerjmp_MgScoreZRotGet
+  - _kerjmp_MgScoreDigitWidthSet
+  - _kerjmp_MgScoreDigitWidthGet
+  - _kerjmp_MgScoreDispOn
+  - _kerjmp_MgScoreDispOff
+  - _kerjmp_MgScoreTPLvlSet
+  - _kerjmp_MgScoreTPLvlGet
+  - _kerjmp_MgScoreModeDefaultSet
+  - _kerjmp_MgScoreCreate
+  - _kerjmp_MgScoreColorSet
+  - _kerjmp_MgScoreDigitScaleSet
+  - _kerjmp_MgScorePriSet
+  - _kerjmp_MgScoreUnitSet
+  - _kerjmp_MgScoreValueSet
+  - _kerjmp_MgScoreValueNowSet
+  - _kerjmp_MgScoreValueGet
+  - _kerjmp_MgScoreSpeedSet
+  - _kerjmp_MgSeqCreate
+  - _kerjmp_MgSeqCreatePrio
+  - _kerjmp_MgSeqKill
+  - _kerjmp_MgSeqModeGet
+  - _kerjmp_MgSeqModeNext
+  - _kerjmp_MgSeqModeSet
+  - _kerjmp_MgSeqRecordSet
+  - _kerjmp_MgSeqModeChangeOff
+  - _kerjmp_MgSeqModeChangeOn
+  - _kerjmp_MgSeqStatGet
+  - _kerjmp_MgSeqWinSet
+  - _kerjmp_MgSeq8PWinSet
+  - _kerjmp_MgSeqDrawSet
+  - _kerjmp_fn_80076948
+  - _kerjmp_MgSeqModeDelaySet
+  - _kerjmp_MgSeqModeHookAdd
+  - _kerjmp_MgSeqModeHookReset
+  - _kerjmp_MgSeqTimerValueGet
+  - _kerjmp_MgSeqFrameNoGet
+  - _kerjmp_MgSeqFrameNoSet
+  - _kerjmp_MgSeqTimerGMesIDGet
+  - _kerjmp_MgSeqTimerKill
+  - _kerjmp_MgSeqStatSet
+  - _kerjmp_MgSeqStatReset
+  - _kerjmp_omCameraViewInit
+  - _kerjmp_omCameraViewSetMulti
+  - _kerjmp_omCameraViewSet
+  - _kerjmp_omCameraViewMoveSimpleMulti
+  - _kerjmp_omCameraViewMoveSimple
+  - _kerjmp_omCameraViewMoveMulti
+  - _kerjmp_omCameraViewMove
+  - _kerjmp_omCameraViewCheck
+  - _kerjmp_MgActorObjectSetup
+  - _kerjmp_MgActorColMapInit
+  - _kerjmp_MgPlayerPadSet
+  - _kerjmp_MgPlayerModeFuncSet
+  - _kerjmp_MgPlayerCreate
+  - _kerjmp_MgPlayerCreateJumpAlt
+  - _kerjmp_MgActorCreate
+  - _kerjmp_MgPlayerColDisable
+  - _kerjmp_MgActorExec
+  - _kerjmp_MgPlayerModeLandSet
+  - _kerjmp_MgPlayerModeSet
+  - _kerjmp_MgPlayerComStkOn
+  - _kerjmp_MgPlayerComStkOff
+  - _kerjmp_MgActorVecChase
+  - _kerjmp_MgActorVecChaseAlways
+  - _kerjmp_MgActorColAttrSet
+  - _kerjmp_MgActorColAttrReset
+  - _kerjmp_MgActorColAttrGet
+  - _kerjmp_MgActorColMapPolyGet
+  - _kerjmp_MgActorPosSet
+  - _kerjmp_MgActorPosSetRaw
+  - _kerjmp_MgActorPosGet
+  - _kerjmp_MgPlayerDespawn
+  - _kerjmp_MgPlayerSpawn
+  - _kerjmp_MgPlayerDespawnSet
+  - _kerjmp_MgPlayerSpawnSet
+  - _kerjmp_MgPlayerVibrateCreate
+  - _kerjmp_MgPlayerVibrateKill
+  - _kerjmp_MgActorColMapAttrParamSet
+  - _kerjmp_MgActorColMapAttrParamGet
+  - _kerjmp_MgActorColMapMaskSet
+  - _kerjmp_MgActorColMapMaskGet
+  - _kerjmp_MgActorColMaskSet
+  - _kerjmp_MgActorColMaskGet
+  - _kerjmp_MgPlayerAttrCheck
+  - _kerjmp_MgPlayerAttrSet
+  - _kerjmp_MgPlayerAttrReset
+  - _kerjmp_MgPlayerModeAttrCheck
+  - _kerjmp_MgPlayerModeAttrReset
+  - _kerjmp_MgPlayerModeAttrSet
+  - _kerjmp_MgPlayerColAttrCheck
+  - _kerjmp_MgPlayerColAttrSet
+  - _kerjmp_MgPlayerStunSet
+  - _kerjmp_MgActorAltColReset
+  - _kerjmp_MgActorAltColSet
+  - _kerjmp_MgActorColCodeSet
+  - _kerjmp_MgActorColNormalSet
+  - _kerjmp_MgActorRotYSet
+  - _kerjmp_MgActorRotYGet
+  - _kerjmp_MgActorPushSet
+  - _kerjmp_MgActorPosSetHit
+  - _kerjmp_MgActorGravitySet
+  - _kerjmp_MgActorVelYSet
+  - _kerjmp_MgActorModeSet
+  - _kerjmp_MgActorVelSet
+  - _kerjmp_fn_80085E24
+  - _kerjmp_CharModelFileNumGet
+  - _kerjmp_CharMotionFileNumGet
+  - _kerjmp_lbl_802F2500
+  - _kerjmp_lbl_802F2504
+  - _kerjmp_lbl_802F2508
+  - _kerjmp__savefpr_22
+  - _kerjmp__restfpr_22
+  - _kerjmp__savefpr_24
+  - _kerjmp__restfpr_24
+  - _kerjmp__savefpr_27
+  - _kerjmp__restfpr_27
+  - _kerjmp__savefpr_28
+  - _kerjmp__restfpr_28
+  - _kerjmp___construct_array
+  - _kerjmp___destroy_arr
+  - _kerjmp___msl_assertion_failed
+  - _kerjmp___nw__FUl
+  - _kerjmp___nwa__FUl
+  - _kerjmp___ptmf_test
+  - _kerjmp___ptmf_scall
+  - _kerjmp___dla__FPv
+  - _kerjmp_lbl_80240108
+  - _kerjmp___ptmf_cmpr
+  - _kerjmp_HuDataDirCancelAsync
+  - _kerjmp_HuDataDirCloseAsync
+  - _kerjmp_HuTHPProcCheck
+  - _kerjmp_MBSaveInit
+  - _kerjmp_MBPartyConfigSet
+  - _kerjmp_MBStoryConfigSet
+  - _kerjmp_fn_8014D430
+  - _kerjmp_fn_8014D518
+  - _kerjmp_HuLoadProcStart
+  - _kerjmp_GwMgNightF
+  - _kerjmp_HuMCSysInit
+  - _kerjmp_HuMCInit
+  - _kerjmp_HuMCClose
+  - _kerjmp_HuMCContextSet
+  - _kerjmp_HuMCResponseGet2
+  - _kerjmp_HuMCStatGet
+  - _kerjmp_HuMCContextCallbackSet
+  - _kerjmp_HuMCResponseGet
+  - _kerjmp_HuMCContextCreate
+  - _kerjmp_HuMCContextKill
+  - _kerjmp_HuMCConfThresholdSet
+  - _kerjmp_HuMCCurResponseGet
+  - _kerjmp_HuMCButtonGet
+  - _kerjmp_HuMCButtonDownGet
+  - _kerjmp_HuMCProbe
+  - _kerjmp_HuMCMount
+  - _kerjmp_HuMicSprCreate
+  - _kerjmp_HuMicSprKill
+  - _kerjmp_HuMCMicGet
+  - _kerjmp_HuMCMicSet
+  - _kerjmp_HuMCSelWinCreate
+  - _kerjmp_HuMCSelWinKill
+  - _kerjmp_HuMCSelWinItemSet
+  - _kerjmp_HuMCSelWinItemRandSet
+  - _kerjmp_HuMCSelWinCheck
+  - _kerjmp_HuMCSelModeGet
+  - _kerjmp_HuMCSelWinContextSet
+  - _kerjmp_HuMCSelWinChoiceGet
+  - _kerjmp_HuMCSelWinContextKill
+  - _kerjmp_HuMCSelAnswerTimeSet
+  - _kerjmp_HuMCSelAnswerTimeGet
+  - _kerjmp_HuMCListenerCreate
+  - _kerjmp_HuMCListenerKill
+  - _kerjmp_HuMCSessionSet
+  - _kerjmp_HuMCSessionKill
+  - _kerjmp_HuMCSessionClose
+  - _kerjmp_HuMCUnkResponseCheck
+  - _kerjmp_HuMCNewResponseGet
+  - _kerjmp_HuMCVolSampleCreate
+  - _kerjmp_HuMCVolGet
+  - _kerjmp_HuMCShiftsSet
+  - _kerjmp_HuMCThreadPriSet
+  - _kerjmp_fn_801536E0
+  - _kerjmp_fn_801536E4
+  - _kerjmp_MBBranchInit
+  - _kerjmp_MBBranchEvent
+  - _kerjmp_MBBranchEventDebug
+  - _kerjmp_MBBranchMoveFlagSet
+  - _kerjmp_MBBranchMoveFlagReset
+  - _kerjmp_MBBranchMoveFlagGet
+  - _kerjmp_MBBranchFlagSet
+  - _kerjmp_MBBranchFlagReset
+  - _kerjmp_MBBranchFlagGet
+  - _kerjmp_MBBranchCheck
+  - _kerjmp_MBBranchComChoiceHookSet
+  - _kerjmp_MBBranchValidLinkNumGet
+  - _kerjmp_MBBranchValidLinkToNumGet
+  - _kerjmp_MBCameraCreate
+  - _kerjmp_MBCameraZoomSet
+  - _kerjmp_MBCameraZoomGet
+  - _kerjmp_MBCameraRotSetV
+  - _kerjmp_MBCameraRotSet
+  - _kerjmp_MBCameraRotGet
+  - _kerjmp_MBCameraPosTargetSetV
+  - _kerjmp_MBCameraPosTargetSet
+  - _kerjmp_MBCameraPosTargetGet
+  - _kerjmp_MBCameraPosSetV
+  - _kerjmp_MBCameraPosSet
+  - _kerjmp_MBCameraPosGet
+  - _kerjmp_MBCameraOffsetSetV
+  - _kerjmp_MBCameraOffsetSet
+  - _kerjmp_MBCameraOffsetGet
+  - _kerjmp_MBCameraDirGet
+  - _kerjmp_MBCameraPosDirGet
+  - _kerjmp_MBCameraPosHookSet
+  - _kerjmp_MBCameraBitSet
+  - _kerjmp_MBCameraFovSet
+  - _kerjmp_MBCameraScissorSet
+  - _kerjmp_MBCameraNearFarSet
+  - _kerjmp_MBCameraNearFarGet
+  - _kerjmp_MBCameraGet
+  - _kerjmp_MBCameraPush
+  - _kerjmp_MBCameraIdPop
+  - _kerjmp_MBCameraPop
+  - _kerjmp_MBCameraLookAtGet
+  - _kerjmp_MBCameraLookAtInvGet
+  - _kerjmp_MBCameraCurveTypeSet
+  - _kerjmp_MBCameraCurveTypeGet
+  - _kerjmp_MBCameraCullCheck
+  - _kerjmp_MBCameraViewSet
+  - _kerjmp_MBCameraViewWarp
+  - _kerjmp_MBCameraViewGet
+  - _kerjmp_MBCameraViewNoGet
+  - _kerjmp_MBCameraViewZoomGet
+  - _kerjmp_MBCameraViewRotXGet
+  - _kerjmp_MBCameraPlayerViewAngleGet
+  - _kerjmp_MBCameraPlayerViewOfsGet
+  - _kerjmp_MBCameraMasuViewNextSet
+  - _kerjmp_MBCameraMasuViewNextSnapSet
+  - _kerjmp_MBCameraPlayerViewNextSet
+  - _kerjmp_MBCameraPlayerViewNextSnapSet
+  - _kerjmp_MBCameraFocusReset
+  - _kerjmp_MBCameraFocusPosSet
+  - _kerjmp_MBCameraFocusPosAdd
+  - _kerjmp_MBCameraFocusPlayerSet
+  - _kerjmp_MBCameraFocusPlayerAdd
+  - _kerjmp_MBCameraFocusModelSet
+  - _kerjmp_MBCameraFocusModelAdd
+  - _kerjmp_MBCameraFocusMasuSet
+  - _kerjmp_MBCameraFocusMasuAdd
+  - _kerjmp_MBCameraSkipSet
+  - _kerjmp_MBCameraSpeedSet
+  - _kerjmp_MBCameraPosViewSet
+  - _kerjmp_MBCameraPlayerViewSet
+  - _kerjmp_MBCameraModelViewSet
+  - _kerjmp_MBCameraMasuViewSet
+  - _kerjmp_MBCameraQuakeSet
+  - _kerjmp_MBCameraQuakeReset
+  - _kerjmp_MBCameraMotionStop
+  - _kerjmp_MBCameraMotionCheck
+  - _kerjmp_MBCameraMotionWait
+  - _kerjmp_MBCapsuleSelect
+  - _kerjmp_MBCapsuleRemove
+  - _kerjmp_fn_8019E998
+  - _kerjmp_fn_8019E99C
+  - _kerjmp_fn_8019E9A0
+  - _kerjmp_fn_8019E9A4
+  - _kerjmp_fn_8019E9A8
+  - _kerjmp_fn_8019E9AC
+  - _kerjmp_MBCapsuleSelectSizeSet
+  - _kerjmp_MBCapsuleEscapeCheck
+  - _kerjmp_MBCapsuleSelResultSet
+  - _kerjmp_MBCapsuleSelResultGet
+  - _kerjmp_MBCapsuleSelResultReset
+  - _kerjmp_MBCapsuleSelFocusSet
+  - _kerjmp_MBMasuCapsuleEvent
+  - _kerjmp_MBCapsuleMasuObjInit
+  - _kerjmp_MBCapsuleMasuObjClose
+  - _kerjmp_MBCapsuleMasuObjCreateAll
+  - _kerjmp_MBCapsuleMasuObjCreate
+  - _kerjmp_MBCapsuleMasuDispSet
+  - _kerjmp_MBCapsulePlayerTake
+  - _kerjmp_MBCapsuleMotionSet
+  - _kerjmp_MBCapsuleMotionUpdate
+  - _kerjmp_MBCapsuleWipeEvent
+  - _kerjmp_MBCapsuleBezier
+  - _kerjmp_MBCapsuleBezierUpdate
+  - _kerjmp_MBCapsuleKinoko
+  - _kerjmp_MBCapsuleKinokoDestroy
+  - _kerjmp_MBCapsuleSKinoko
+  - _kerjmp_MBCapsuleSKinokoDestroy
+  - _kerjmp_MBCapsulePKinoko
+  - _kerjmp_MBCapsulePKinokoDestroy
+  - _kerjmp_MBCapsuleMKinoko
+  - _kerjmp_MBCapsuleMKinokoDestroy
+  - _kerjmp_MBCapsuleHanachan
+  - _kerjmp_MBCapsuleHanachanTeam
+  - _kerjmp_MBCapsuleHanachanDestroy
+  - _kerjmp_MBCapsuleTaihou
+  - _kerjmp_MBCapsuleTaihouTeam
+  - _kerjmp_MBCapsuleTaihouDestroy
+  - _kerjmp_MBCapsuleTaihouFlagSet
+  - _kerjmp_MBCapsuleHone
+  - _kerjmp_MBCapsuleHoneDestroy
+  - _kerjmp_MBKinokoObjCreate
+  - _kerjmp_MBKinokoObjShrinkSet
+  - _kerjmp_MBCapsuleHammerBro
+  - _kerjmp_MBCapsuleHammerBroDestroy
+  - _kerjmp_MBCapsulePakkun
+  - _kerjmp_MBCapsulePakkunDestroy
+  - _kerjmp_MBCapsuleYariho
+  - _kerjmp_MBCapsuleYarihoDestroy
+  - _kerjmp_MBCapsuleKamec
+  - _kerjmp_MBCapsuleKamecDestroy
+  - _kerjmp_MBCapsuleKokameck
+  - _kerjmp_MBCapsuleKokameckDestroy
+  - _kerjmp_MBCapsuleThrowman
+  - _kerjmp_MBCapsuleThrowmanDestroy
+  - _kerjmp_MBCapsuleTeresa
+  - _kerjmp_MBCapsuleTeresaDestroy
+  - _kerjmp_MBTeresaEndHookSet
+  - _kerjmp_MBCapsuleTogezo
+  - _kerjmp_MBCapsuleTogezoDestroy
+  - _kerjmp_MBCapsuleTogezoMetal
+  - _kerjmp_MBCapsuleTogezoMotReset
+  - _kerjmp_MBCapsuleBiriQ
+  - _kerjmp_MBCapsuleBiriQDestroy
+  - _kerjmp_MBCapsuleBiriQMetal
+  - _kerjmp_MBCapsuleBiriQMotReset
+  - _kerjmp_MBBiriQShock
+  - _kerjmp_MBCapsuleMasuEndGet
+  - _kerjmp_MBBiriQShockFGet
+  - _kerjmp_MBBiriQShockFSet
+  - _kerjmp_MBCapsuleTumuji
+  - _kerjmp_MBCapsuleTumujiTeam
+  - _kerjmp_MBCapsuleTumujiMetal
+  - _kerjmp_MBCapsuleTumujiDestroy
+  - _kerjmp_MBCapsuleTumujiMotReset
+  - _kerjmp_MBCapsuleDossun
+  - _kerjmp_MBCapsuleDossunTeam
+  - _kerjmp_MBCapsuleDossunMetal
+  - _kerjmp_MBCapsuleDossunDestroy
+  - _kerjmp_MBCapsuleDossunMotReset
+  - _kerjmp_MBCapsuleDokan
+  - _kerjmp_MBCapsuleDokanTeam
+  - _kerjmp_MBCapsuleDokanMetal
+  - _kerjmp_MBCapsuleDokanDestroy
+  - _kerjmp_MBCapsuleDokanMotReset
+  - _kerjmp_MBCapsuleBomhei
+  - _kerjmp_MBCapsuleBomheiTeam
+  - _kerjmp_MBCapsuleBomheiMetal
+  - _kerjmp_MBCapsuleBomheiDestroy
+  - _kerjmp_MBCapsuleBomheiMotReset
+  - _kerjmp_MBCapsuleSpFire
+  - _kerjmp_MBCapsuleSpFireDestroy
+  - _kerjmp_MBSpFireStart
+  - _kerjmp_MBSpFireMain
+  - _kerjmp_MBSpFireEnd
+  - _kerjmp_MBCapsuleFlower
+  - _kerjmp_MBCapsuleFlowerDestroy
+  - _kerjmp_MBFlowerBegin
+  - _kerjmp_MBFlowerMain
+  - _kerjmp_MBCapsuleTamago
+  - _kerjmp_MBCapsuleTamagoTeam
+  - _kerjmp_MBCapsuleTamagoDestroy
+  - _kerjmp_MBTamagoBegin
+  - _kerjmp_MBTamagoMain
+  - _kerjmp_MBTamagoDispSet
+  - _kerjmp_MBTamagoEnableSet
+  - _kerjmp_MBCapsuleVaccum
+  - _kerjmp_MBCapsuleVaccumDestroy
+  - _kerjmp_MBCapsuleBikkuri
+  - _kerjmp_MBCapsuleBikkuriDestroy
+  - _kerjmp_MBBikkuriMain
+  - _kerjmp_MBBikkuriEnd
+  - _kerjmp_MBBikkuriBegin
+  - _kerjmp_MBBikkuriMasuNextGet
+  - _kerjmp_MBBikkuriMasuHookSet
+  - _kerjmp_MBCapsuleTriKinoko
+  - _kerjmp_MBCapsuleTriKinokoDestroy
+  - _kerjmp_MBSaiRepeat
+  - _kerjmp_MBCapsuleSpecialInit
+  - _kerjmp_MBCapsuleMiniKoopa
+  - _kerjmp_MBCapsuleMiniKoopaDestroy
+  - _kerjmp_MBCapsuleDonkey
+  - _kerjmp_MBCapsuleDonkeyDestroy
+  - _kerjmp_MBCapsuleKoopa
+  - _kerjmp_MBCapsuleKoopaDestroy
+  - _kerjmp_MBCapsuleDuel
+  - _kerjmp_MBCapsuleDuelDestroy
+  - _kerjmp_MBDuelReturnHookSet
+  - _kerjmp_MBCapsuleMic
+  - _kerjmp_MBCapsuleMicDestroy
+  - _kerjmp_MBCapsuleSnapShot
+  - _kerjmp_MBCapsuleSnapShotDestroy
+  - _kerjmp_MBCapsuleCall
+  - _kerjmp_MBCapsuleLandCall
+  - _kerjmp_MBCapsuleTrapCall
+  - _kerjmp_MBCapsuleBegin
+  - _kerjmp_MBCapsuleEnd
+  - _kerjmp_fn_801F7CF0
+  - _kerjmp_MBCapsuleWorkFind
+  - _kerjmp_MBCapsuleWorkTypeFind
+  - _kerjmp_MBCapsuleWorkMasuFind
+  - _kerjmp_MBCapsuleWorkTrapFind
+  - _kerjmp_MBCapsuleReadyWait
+  - _kerjmp_MBMasuDuelEvent
+  - _kerjmp_MBMasuDonkeyEvent
+  - _kerjmp_MBMasuKoopaEvent
+  - _kerjmp_MBMasuMicEvent
+  - _kerjmp_fn_801F7104
+  - _kerjmp_MBMasuDuelReturnEvent
+  - _kerjmp_MBMasuDonkeyReturnEvent
+  - _kerjmp_MBMasuKoopaReturnEvent
+  - _kerjmp_MBMasuMicReturnEvent
+  - _kerjmp_MBMasuMetalEvent
+  - _kerjmp_MBCapsuleMetalOnEvent
+  - _kerjmp_MBCapsuleMetalTimeGet
+  - _kerjmp_MBCapsuleBiriQShockEvent
+  - _kerjmp_MBCapsuleSnapShotEvent
+  - _kerjmp_MBCapsuleSnapShotEnableGet
+  - _kerjmp_MBCapsuleSnapShotHookSet
+  - _kerjmp_MBCapsuleBonusCoinGive
+  - _kerjmp_MBCapsuleCoinGive
+  - _kerjmp_MBCapsuleCoinGiveEvent
+  - _kerjmp_MBCapsuleCoinGiveCheck
+  - _kerjmp_MBCapsuleEventSet
+  - _kerjmp_MBCapsulePrevEventSet
+  - _kerjmp_MBCapsuleKinokoSai
+  - _kerjmp_fn_801F7CD8
+  - _kerjmp_fn_801F7CDC
+  - _kerjmp_fn_801F7CE0
+  - _kerjmp_fn_801F7CE8
+  - _kerjmp_fn_801F7D18
+  - _kerjmp_MBCapsuleObjectSetup
+  - _kerjmp_fn_801F7CF8
+  - _kerjmp_fn_801F7D00
+  - _kerjmp_fn_801F7D08
+  - _kerjmp_fn_801F7D10
+  - _kerjmp_MBCapsuleFuncSet
+  - _kerjmp_MBCapsulePlayerMotionCreate
+  - _kerjmp_MBCapsuleCommonMotionCreate
+  - _kerjmp_MBCapsuleCommonMotionKill
+  - _kerjmp_MBCapsuleModelCreate
+  - _kerjmp_MBCapsuleModelPosSet
+  - _kerjmp_MBCapsulePlayerPosSet
+  - _kerjmp_MBCapsuleSprCreate
+  - _kerjmp_MBCapsuleMalloc
+  - _kerjmp_MBCapsuleModelClose
+  - _kerjmp_MBCapsuleSprClose
+  - _kerjmp_MBCapsuleMallocClose
+  - _kerjmp_MBCapsuleExplodeEffCreate
+  - _kerjmp_MBCapsuleExhaustEffCreate
+  - _kerjmp_MBCapsuleExplodeEffUpdate
+  - _kerjmp_MBCapsuleExplodeEffKill
+  - _kerjmp_MBCapsuleExplodeEffAnimGet
+  - _kerjmp_MBCapsuleExplodeEffAnimSet
+  - _kerjmp_MBCapsuleExplodeEffAdd
+  - _kerjmp_MBCapsuleExplodeEffAdd2
+  - _kerjmp_MBCapsuleExplodeEffScaleSet
+  - _kerjmp_MBCapsuleKillerDustEffAdd
+  - _kerjmp_MBCapsuleExplodeEffCircleAdd
+  - _kerjmp_MBCapsuleDustCloudAdd
+  - _kerjmp_MBCapsuleDustExplodeAdd
+  - _kerjmp_MBCapsuleDustHeavyAdd
+  - _kerjmp_MBCapsuleDustMultiAdd
+  - _kerjmp_MBCapsuleBoostEffCreate
+  - _kerjmp_MBCapsuleBoostEffUpdate
+  - _kerjmp_MBCapsuleBoostEffKill
+  - _kerjmp_MBCapsuleBoostEffTimeGet
+  - _kerjmp_MBCapsuleBoostEffBlendModeSet
+  - _kerjmp_MBCapsuleBoostEffAdd
+  - _kerjmp_MBCapsuleSnowEffCreate
+  - _kerjmp_MBCapsuleSnowEffUpdate
+  - _kerjmp_MBCapsuleSnowEffKill
+  - _kerjmp_MBCapsuleSnowEffDispGet
+  - _kerjmp_MBCapsuleSnowEffAdd
+  - _kerjmp_MBCapsuleGlowEffCreate
+  - _kerjmp_MBCapsuleGlowFireEffCreate
+  - _kerjmp_MBCapsuleGlowEffCreate2
+  - _kerjmp_MBCapsuleGlowEffUpdate
+  - _kerjmp_MBCapsuleGlowEffKill
+  - _kerjmp_MBCapsuleGlowEffDispGet
+  - _kerjmp_MBCapsuleGlowEffPatSet
+  - _kerjmp_MBCapsuleGlowEffBlendModeSet
+  - _kerjmp_MBCapsuleGlowEffAnimSet
+  - _kerjmp_MBCapsuleGlowEffAnimSet2
+  - _kerjmp_MBCapsuleGlowEffAdd
+  - _kerjmp_MBCapsuleGlowEffColorSet
+  - _kerjmp_MBCapsuleGlowEffSzeSet
+  - _kerjmp_MBCapsuleKinokoGlowEffAdd
+  - _kerjmp_MBCapsuleKinokoGlowEffAdd2
+  - _kerjmp_MBCapsuleKinokoGlowEffTimeSet
+  - _kerjmp_MBCapsuleCoinGlowEffAdd
+  - _kerjmp_MBCapsuleBomheiGlowEffAdd
+  - _kerjmp_MBCapsuleFireEffCreate
+  - _kerjmp_MBCapsuleFireEffUpdate
+  - _kerjmp_MBCapsuleFireEffKill
+  - _kerjmp_MBCapsuleFireEffDispGet
+  - _kerjmp_MBCapsuleFireEffAdd
+  - _kerjmp_MBCapsuleFireEffAddMulti
+  - _kerjmp_MBCapsuleRingEffCreate
+  - _kerjmp_MBCapsuleRingHitEffCreate
+  - _kerjmp_MBCapsuleRingEffUpdate
+  - _kerjmp_MBCapsuleRingEffKill
+  - _kerjmp_MBCapsuleRingEffDispGet
+  - _kerjmp_MBCapsuleRingEffAdd
+  - _kerjmp_MBCapsuleRingHitEffAdd
+  - _kerjmp_MBCapsuleRingEffAnimSet
+  - _kerjmp_MBCapsuleElectricEffCreate
+  - _kerjmp_MBCapsuleElectricEffUpdate
+  - _kerjmp_MBCapsuleElectricEffKill
+  - _kerjmp_MBCapsuleElectricEffDispGet
+  - _kerjmp_MBCapsuleElectricEffAdd
+  - _kerjmp_MBCapsuleElectricEffModelSet
+  - _kerjmp_MBCapsuleStarEffCreate
+  - _kerjmp_MBCapsuleStarEffUpdate
+  - _kerjmp_MBCapsuleStarEffKill
+  - _kerjmp_MBCapsuleStarEffDraw
+  - _kerjmp_MBCapsuleStarEffAdd
+  - _kerjmp_MBCapsuleStarEffAlphaSet
+  - _kerjmp_MBCapsuleStarEffTransformSet
+  - _kerjmp_MBCapsuleShootEffCreate
+  - _kerjmp_MBCapsuleShootEffCreate2
+  - _kerjmp_MBCapsuleShootEffUpdate
+  - _kerjmp_MBCapsuleShootEffKill
+  - _kerjmp_MBCapsuleShootEffAdd
+  - _kerjmp_MBCapsuleShootEffTransformSet
+  - _kerjmp_MBCapsuleCoinEffCreate
+  - _kerjmp_MBCapsuleCoinEffUpdate
+  - _kerjmp_MBCapsuleCoinEffKill
+  - _kerjmp_MBCapsuleCoinEffNumGet
+  - _kerjmp_MBCapsuleCoinEffAdd
+  - _kerjmp_MBCapsuleCoinEffMaxYSet
+  - _kerjmp_MBCapsuleCoinShardEffAdd
+  - _kerjmp_MBCapsuleCoinGlowSet
+  - _kerjmp_MBCapsuleCoinAddExec
+  - _kerjmp_MBCapsuleLoseEffCreate
+  - _kerjmp_MBCapsuleLoseEffUpdate
+  - _kerjmp_MBCapsuleLoseEffKill
+  - _kerjmp_MBCapsuleLoseEffNumGet
+  - _kerjmp_MBCapsuleLoseEffObjAdd
+  - _kerjmp_MBCapsuleLoseEffAdd
+  - _kerjmp_MBCapsuleCoinManCreate
+  - _kerjmp_MBCapsuleCoinManUpdate
+  - _kerjmp_MBCapsuleCoinManKill
+  - _kerjmp_MBCapsuleCoinManNumGet
+  - _kerjmp_MBCapsuleCoinManObjAdd
+  - _kerjmp_MBCapsuleCoinManAdd2
+  - _kerjmp_MBCapsuleCoinManAdd
+  - _kerjmp_MBCapsuleStarManCreate
+  - _kerjmp_MBCapsuleStarManUpdate
+  - _kerjmp_MBCapsuleStarManKill
+  - _kerjmp_MBCapsuleStarManNumGet
+  - _kerjmp_MBCapsuleStarManObjAdd
+  - _kerjmp_MBCapsuleStarManAdd2
+  - _kerjmp_MBCapsuleStarManAdd
+  - _kerjmp_MBCapsuleVacuumEffCreate
+  - _kerjmp_MBCapsuleVacuumEffUpdate
+  - _kerjmp_MBCapsuleVacuumEffKill
+  - _kerjmp_MBCapsuleVacuumEffAdd
+  - _kerjmp_MBCapsuleVacuumEffTPLvlSet
+  - _kerjmp_MBCapsuleVacuumCoinCreate
+  - _kerjmp_MBCapsuleVacuumCoinReset
+  - _kerjmp_MBCapsuleVacuumCoinUpdate
+  - _kerjmp_MBCapsuleVacuumCoinNumGet
+  - _kerjmp_MBCapsuleVacuumCoinKill
+  - _kerjmp_MBCapsuleVacuumCoinPosSet
+  - _kerjmp_MBPlayerMoveObjInit
+  - _kerjmp_MBPlayerMoveHitCreate
+  - _kerjmp_MBPlayerMoveEjectCreate
+  - _kerjmp_MBPlayerMoveIdleCreate
+  - _kerjmp_MBPlayerMoveMinYSet
+  - _kerjmp_MBPlayerMoveVelSet
+  - _kerjmp_MBPlayerMoveObjExec
+  - _kerjmp_MBPlayerMoveObjCheck
+  - _kerjmp_MBPlayerMoveObjClose
+  - _kerjmp_MBPlayerMoveObjKill
+  - _kerjmp_MBCapsulePlayerSquishSet
+  - _kerjmp_MBCapsulePlayerSquishVibrateSet
+  - _kerjmp_MBCapsulePlayerStunSet
+  - _kerjmp_MBCapsulePlayerShockSet
+  - _kerjmp_MBCapsuleCullPlayerCheck
+  - _kerjmp_MBCapsuleCullCheck
+  - _kerjmp_MBCapsulePointCullCheck
+  - _kerjmp_MBCapsulePlayerMasuNumGet
+  - _kerjmp_MBCapsulePlayerNoSearch
+  - _kerjmp_MBCapsulePlayerOrderGet
+  - _kerjmp_MBCapsuleMasuNextGet
+  - _kerjmp_MBCapsuleMasuFireNextGet
+  - _kerjmp_MBCapsuleMasuPrevFlagGet
+  - _kerjmp_MBCapsuleMasuPrevGet
+  - _kerjmp_MBCapsuleComBestGet
+  - _kerjmp_MBCapsuleComMasuBestGet
+  - _kerjmp_MBCapsulePlayerBestGet
+  - _kerjmp_MBCapsulePlayerRankGet
+  - _kerjmp_MBCapsuleEffColorSet
+  - _kerjmp_MBCapsulePlayerMotShiftCheck
+  - _kerjmp_MBCapsulePlayerMotShiftSet
+  - _kerjmp_MBCapsulePlayerMotShiftWait
+  - _kerjmp_MBCapsuleModelMotionSet
+  - _kerjmp_MBCapsuleModelMotionUpdate
+  - _kerjmp_MBCapsulePlayerMotionSet
+  - _kerjmp_MBCapsulePlayerMotionSet2
+  - _kerjmp_MBCapsulePlayerMotionUpdate
+  - _kerjmp_MBCapsulePlayerIdleWait
+  - _kerjmp_MBCapsulePlayerRotate
+  - _kerjmp_MBCapsulePlayerIdleSet
+  - _kerjmp_MBCapsulePlayerWinPlay
+  - _kerjmp_MBCapsulePlayerLosePlay
+  - _kerjmp_MBCapsulePlayerWinPlay2
+  - _kerjmp_MBCapsulePlayerLosePlay2
+  - _kerjmp_MBCapsuleCoinDispExec
+  - _kerjmp_MBCapsuleMasuMoveCheck
+  - _kerjmp_MBCapsuleVibrate
+  - _kerjmp_MBCapsuleStatusDispSet
+  - _kerjmp_MBCapsuleDuelStatusOffSet
+  - _kerjmp_MBCapsuleDuelStatusOnSet
+  - _kerjmp_MBCapsuleDuelStatusDispSet
+  - _kerjmp_MBCapsuleStatusDispSetAll
+  - _kerjmp_MBCapsuleStatusDispCheck
+  - _kerjmp_MBCapsulePlayerCoinSubGet
+  - _kerjmp_MBCapsuleAngleWrap
+  - _kerjmp_MBCapsuleAngleLerp
+  - _kerjmp_MBCapsuleAngleSumLerp
+  - _kerjmp_MBCapsuleVecChase
+  - _kerjmp_MBCapsuleMtxChase
+  - _kerjmp_MBCapsuleVecRotGet
+  - _kerjmp_MBCapsuleColorLerp
+  - _kerjmp_MBCapsuleHermiteConstGet
+  - _kerjmp_MBCapsuleHermiteConstGet2
+  - _kerjmp_MBCapsuleHermiteGetV
+  - _kerjmp_MBCapsuleBezierGet
+  - _kerjmp_MBCapsuleBezierGetV
+  - _kerjmp_MBCapsuleBezierSlopeGet
+  - _kerjmp_MBCapsuleBezierNormGetV
+  - _kerjmp_MBShopEventEnableSet
+  - _kerjmp_MBShopInit
+  - _kerjmp_MBShopCreate
+  - _kerjmp_MBShopModelHookInit
+  - _kerjmp_MBShopMasuHookInit
+  - _kerjmp_MBShopMasuEvent
+  - _kerjmp_MBShopModelHookSet
+  - _kerjmp_MBShopMasuHookSet
+  - _kerjmp_MBShopBackObjCreate
+  - _kerjmp_MBShopBackMotObjCreate
+  - _kerjmp_MBShopModelGet
+  - _kerjmp_MBShopMasuModelGet
+  - _kerjmp_MBShopKoopaTimeEvent
+  - _kerjmp_MBShopKoopaCheck
+  - _kerjmp_MBShopVoicePlay
+  - _kerjmp_MBShopVoicePlayPos
+  - _kerjmp_MBCapsuleUse
+  - _kerjmp_fn_801E128C
+  - _kerjmp_fn_801E1290
+  - _kerjmp_MBCapsuleUseEffCreate
+  - _kerjmp_MBCapsuleUseEffModeGet
+  - _kerjmp_MBCapsuleUseEffPosGet
+  - _kerjmp_MBCapsuleUseEffCreate2
+  - _kerjmp_MBCapsuleThrow
+  - _kerjmp_MBCapsuleThrowCheck
+  - _kerjmp_MBCapsuleColCreate
+  - _kerjmp_MBCapsuleColCheck
+  - _kerjmp_MBCapsuleThrowEffCreate
+  - _kerjmp_MBCapsuleThrowEffCheck
+  - _kerjmp_MBCapsuleLaunchCreate
+  - _kerjmp_MBCapsuleLandCreate
+  - _kerjmp_MBCapsuleLandCreate2
+  - _kerjmp_MBCapsuleLaunchMasuCreate
+  - _kerjmp_MBCapsuleLaunchEventSet
+  - _kerjmp_MBCapsuleLaunchFadeSet
+  - _kerjmp_MBCapsuleThrowHookSet
+  - _kerjmp_MBCapsulePosSet
+  - _kerjmp_MBCapsulePosSetInit
+  - _kerjmp_MBCapsuleListInit
+  - _kerjmp_MBCapsuleListRead
+  - _kerjmp_MBCapsuleListCopy
+  - _kerjmp_MBCapsuleListDebug
+  - _kerjmp_MBCapsuleNumInc
+  - _kerjmp_MBCapsuleNumDebug
+  - _kerjmp_MBCapsuleValueMasuIdGet
+  - _kerjmp_MBCapsuleMasuIdGet
+  - _kerjmp_MBCapsuleValuePlayerIdGet
+  - _kerjmp_MBCapsuleMasuPlayerGet2
+  - _kerjmp_MBCapsuleMasuPlayerSet
+  - _kerjmp_MBCapsuleMasuParamSet
+  - _kerjmp_MBCapsuleMasuPlayerGet
+  - _kerjmp_MBCapsuleMasuPlayerNoGet
+  - _kerjmp_MBCapsuleUseModeGet
+  - _kerjmp_MBCapsuleImageTypeGet
+  - _kerjmp_MBCapsuleTrapCheck
+  - _kerjmp_MBCapsuleShopPriceGet
+  - _kerjmp_MBCapsuleSellPriceGet
+  - _kerjmp_MBCapsuleShopPriceMinGet
+  - _kerjmp_MBCapsuleMasuNewCheck
+  - _kerjmp_MBCapsuleSelectComGetHookSet
+  - _kerjmp_MBCapsuleSelectComResultGet
+  - _kerjmp_MBCapsuleSelectComGet
+  - _kerjmp_MBCapsuleRemoveComGet
+  - _kerjmp_MBCapsuleShopComGet
+  - _kerjmp_MBCapsuleThrowAdd
+  - _kerjmp_MBCapsuleTrapAdd
+  - _kerjmp_MBCapsuleMasuSet
+  - _kerjmp_MBCapsuleMdlDataNumGet
+  - _kerjmp_MBCapsuleDescMesGet
+  - _kerjmp_MBCapsuleUseMesGet
+  - _kerjmp_MBCapsuleNameGet
+  - _kerjmp_MBCapsuleMasuImageGet
+  - _kerjmp_MBCapsuleColorGet
+  - _kerjmp_MBCapsuleUseCostGet
+  - _kerjmp_MBCapsuleUseOffCheck
+  - _kerjmp_MBCapsuleValidCheck
+  - _kerjmp_MBCapsuleValidMasuNumGet
+  - _kerjmp_MBCapsuleValidBackMasuNumGet
+  - _kerjmp_MBCapsuleValidFrontMasuNumGet
+  - _kerjmp_MBCapsuleValidListGet
+  - _kerjmp_MBCapsuleNextGet
+  - _kerjmp_MBCapsuleShopListGet
+  - _kerjmp_MBCapsuleShuffleListGet
+  - _kerjmp_MBCapsuleBonusCoinGet
+  - _kerjmp_MBCapsuleDescWinCreate
+  - _kerjmp_MBCapsuleSpecialCheck
+  - _kerjmp_MBCapsuleCharSpecialGet
+  - _kerjmp_MBCapsuleSpecialReplace
+  - _kerjmp_MBCapsulePlace
+  - _kerjmp_MBCapsulePlayerPlace
+  - _kerjmp_MBCapsuleComCheck
+  - _kerjmp_MBCapsuleInit
+  - _kerjmp_MBCapsuleMdlCreate
+  - _kerjmp_MBCapsuleBorderCreate
+  - _kerjmp_MBCapsuleMdlKill
+  - _kerjmp_MBCapsuleBorderKill
+  - _kerjmp_MBCapsuleObjCreate
+  - _kerjmp_MBCapsuleObjKill
+  - _kerjmp_MBCapsuleObjPosSet
+  - _kerjmp_MBCapsuleObjRotSet
+  - _kerjmp_MBCapsuleObjScaleSet
+  - _kerjmp_MBCapsuleObjPosSetV
+  - _kerjmp_MBCapsuleObjRotSetV
+  - _kerjmp_MBCapsuleObjScaleSetV
+  - _kerjmp_MBCapsuleObjPosGet
+  - _kerjmp_MBCapsuleObjRotGet
+  - _kerjmp_MBCapsuleObjScaleGet
+  - _kerjmp_MBCapsuleObjLayerSet
+  - _kerjmp_MBCapsuleObjLayerGet
+  - _kerjmp_MBCapsuleObjAttrSet
+  - _kerjmp_MBCapsuleObjAttrReset
+  - _kerjmp_MBCapsuleObjDispSet
+  - _kerjmp_MBCapsuleObjAlphaSet
+  - _kerjmp_MBCapsuleObjMtxSet
+  - _kerjmp_MBCapsuleObjMtxGet
+  - _kerjmp_MBCapsuleRoulette
+  - _kerjmp_MBCapsuleCameraSet
+  - _kerjmp_MBCapsuleCameraCalc
+  - _kerjmp_MBCoinInit
+  - _kerjmp_MBCoinClose
+  - _kerjmp_MBCoinCollectEffCreate
+  - _kerjmp_MBCoin3EffCreate
+  - _kerjmp_MBCoinEffCreate
+  - _kerjmp_MBCoinDispPlayerCreate
+  - _kerjmp_MBCoinDispCreate
+  - _kerjmp_MBCoinDispKill
+  - _kerjmp_MBCoinDispKillCheck
+  - _kerjmp_MBCoinDispKillAllCheck
+  - _kerjmp_MBCoinAddProcExec
+  - _kerjmp_MBCoinAddAllProcExec
+  - _kerjmp_MBCoinAddExec
+  - _kerjmp_MBCoinAddAllExec
+  - _kerjmp_MBCoinObjCreate
+  - _kerjmp_MBCoinObjCreate2
+  - _kerjmp_MBCoinMdlCreate
+  - _kerjmp_MBCoinMdlCreate2
+  - _kerjmp_MBStarMdlCreate
+  - _kerjmp_MBStarMdlCreate2
+  - _kerjmp_MBCoinMdlNumDec
+  - _kerjmp_MBCoinMdlKill
+  - _kerjmp_MBCoinMdlGet
+  - _kerjmp_MBCoinMdlPosSet
+  - _kerjmp_MBCoinMdlPosSetV
+  - _kerjmp_MBCoinMdlRotSet
+  - _kerjmp_MBCoinMdlRotSetV
+  - _kerjmp_MBCoinMdlScaleSet
+  - _kerjmp_MBCoinMdlScaleSetV
+  - _kerjmp_MBCoinMdlAlphaSet
+  - _kerjmp_MBCoinMdlDispSet
+  - _kerjmp_MBCoinMdlLayerSet
+  - _kerjmp_MBCoinMdlMotSet
+  - _kerjmp_MBCoinMdlPosGet
+  - _kerjmp_MBCoinMdlRotGet
+  - _kerjmp_MBCoinMdlScaleGet
+  - _kerjmp_MBCoinMdlAlphaGet
+  - _kerjmp_MBCoinMdlDispGet
+  - _kerjmp_MBComChoiceLeftSet
+  - _kerjmp_MBComChoiceUpSet
+  - _kerjmp_MBComChoiceRightSet
+  - _kerjmp_MBComChoiceDownSet
+  - _kerjmp_MBComChoiceListDownSet
+  - _kerjmp_MBComChoiceListRightSet
+  - _kerjmp_MBComChoiceListSet
+  - _kerjmp_MBPauseConfig
+  - _kerjmp_MBPauseDispCopyKill
+  - _kerjmp_MBPauseDispCopyCreate
+  - _kerjmp_MBPausePadConfigEnableSet
+  - _kerjmp_MBPauseMicEnableSet
+  - _kerjmp_MBPadDStkRepGetAll
+  - _kerjmp_MBPadBtnDownGetAll
+  - _kerjmp_MBLast5Event
+  - _kerjmp_MBRedKoopaTypeChange
+  - _kerjmp_MBKoopaTimeEvent
+  - _kerjmp_MBKoopaTimeCameraSet
+  - _kerjmp_MBSaiInit
+  - _kerjmp_MBSaiPlayerExec
+  - _kerjmp_MBSaiTutorialExec
+  - _kerjmp_MBSaiMultiExec
+  - _kerjmp_MBSaiSingleExec
+  - _kerjmp_MBSaiChanceTradeExec
+  - _kerjmp_MBSaiChanceCharExec
+  - _kerjmp_MBSaiExec
+  - _kerjmp_MBSaiFadeSet
+  - _kerjmp_MBSaiKill
+  - _kerjmp_MBSaiClose
+  - _kerjmp_MBSaiKillCheck
+  - _kerjmp_MBSaiOtherKillCheck
+  - _kerjmp_MBSaiKillCheckAll
+  - _kerjmp_MBSaiResultGet
+  - _kerjmp_MBSaiOtherResultGet
+  - _kerjmp_MBSaiHitHookSet
+  - _kerjmp_MBSaiTypeGet
+  - _kerjmp_MBSaiTutorialNumSet
+  - _kerjmp_MBSaiTutorialNumGet
+  - _kerjmp_MBSaiValueNoGet
+  - _kerjmp_MBSaiNumKill
+  - _kerjmp_MBSaiNumTeamKill
+  - _kerjmp_MBSaiNumShrinkSet
+  - _kerjmp_MBSaiNumStopCheck
+  - _kerjmp_fn_8018F018
+  - _kerjmp_MBSaiSNpcNumCreate
+  - _kerjmp_MBSaiNumObjCreate
+  - _kerjmp_MBSaiMaxGet
+  - _kerjmp_MBSaiValueMaxGet
+  - _kerjmp_MBSaiPadBtnHookSet
+  - _kerjmp_MBSaiMotHookSet
+  - _kerjmp_MBSaiObjHit
+  - _kerjmp_MBSaiSNpcNumObjCreate
+  - _kerjmp_MBSaiSNpcNumKill
+  - _kerjmp_MBSaiSNpcNumDispSet
+  - _kerjmp_MBSaiSNpcNumSet
+  - _kerjmp_MBSaiSNpcNumPosSet
+  - _kerjmp_MBSaiSNpcNumOfsSet
+  - _kerjmp_MBSaiSNpcNumOfsGet
+  - _kerjmp_MBEffectOldInit
+  - _kerjmp_MBEffectOldClose
+  - _kerjmp_MBEffConfettiCreate
+  - _kerjmp_MBEffConfettiKill
+  - _kerjmp_MBEffConfettiReset
+  - _kerjmp_MBEffFadeOutSet
+  - _kerjmp_MBEffFadeCreate
+  - _kerjmp_MBEffFadeDoneCheck
+  - _kerjmp_MBEffFadeCheck
+  - _kerjmp_MBEffFadeCameraSet
+  - _kerjmp_MBGateInit
+  - _kerjmp_MBGateClose
+  - _kerjmp_MBGateCreate
+  - _kerjmp_MBGateMasuEvent
+  - _kerjmp_MBGateBattanSearch
+  - _kerjmp_MBGateBattanEvent
+  - _kerjmp_MBGateBattanKill
+  - _kerjmp_MBGuideInit
+  - _kerjmp_MBGuideCreateIn
+  - _kerjmp_MBGuideCreateFlag
+  - _kerjmp_MBGuideCreate
+  - _kerjmp_MBGuideKill
+  - _kerjmp_MBGuideEnd
+  - _kerjmp_MBGuideFadeIn
+  - _kerjmp_MBGuideFadeOut
+  - _kerjmp_MBGuideModelGet
+  - _kerjmp_MBGuideIdleCheck
+  - _kerjmp_MBGuideScreenSet
+  - _kerjmp_MBGuideMotionNextSet
+  - _kerjmp_MBGuideMotionSet
+  - _kerjmp_MBGuideMotionShiftSet
+  - _kerjmp_MBGuideMotionStop
+  - _kerjmp_MBGuideMotionCheck
+  - _kerjmp_MBGuideNoGet
+  - _kerjmp_MBGuideSpeakerNoGet
+  - _kerjmp_MBPauseWatchCreate
+  - _kerjmp_MBPauseWatchStop
+  - _kerjmp_MBKillCheck
+  - _kerjmp_MBPauseWatchProcGet
+  - _kerjmp_MBDataRead
+  - _kerjmp_MBObjectSetup
+  - _kerjmp_MBPauseFlagSet
+  - _kerjmp_MBPauseFlagReset
+  - _kerjmp_MBPauseFlagCheck
+  - _kerjmp_MBLightSet
+  - _kerjmp_MBLightReset
+  - _kerjmp_MBLightHookSet
+  - _kerjmp_MBDataDirReadAsync
+  - _kerjmp_MBDataAsyncWait
+  - _kerjmp_MBEventMgCheck
+  - _kerjmp_MBOvlCall
+  - _kerjmp_MBDataClose
+  - _kerjmp_MBPreTurnHookSet
+  - _kerjmp_MBPostTurnHookSet
+  - _kerjmp_MBKoopaMgReturnHookSet
+  - _kerjmp_fn_80152E4C
+  - _kerjmp_fn_80152E54
+  - _kerjmp_fn_80152E5C
+  - _kerjmp_fn_80152E64
+  - _kerjmp_MBKoopaTimeEventHookSet
+  - _kerjmp_MBScrollInit
+  - _kerjmp_MBScrollClose
+  - _kerjmp_MBScrollExec
+  - _kerjmp_MBScrollBeginHookSet
+  - _kerjmp_MBScrollHookSet
+  - _kerjmp_MBMapViewCameraSet
+  - _kerjmp_MBScrollCapsuleHookSet
+  - _kerjmp_MBMapViewHookSet
+  - _kerjmp_MBMapViewSprAdd
+  - _kerjmp_MBStarScrollExec
+  - _kerjmp_MBScrollCapsuleFullExec
+  - _kerjmp_MBMapViewSprKill
+  - _kerjmp_MBMasuInit
+  - _kerjmp_MBMasuClose
+  - _kerjmp_MBMasuWalkEndEvent
+  - _kerjmp_MBMasuDataRead
+  - _kerjmp_MBMasuWalkPreEvent
+  - _kerjmp_MBMasuWalkPostEvent
+  - _kerjmp_MBMasuWalkEnd
+  - _kerjmp_MBMasuWalk
+  - _kerjmp_MBMasuNextSet
+  - _kerjmp_MBMasuNextDispSet
+  - _kerjmp_MBMasuNumGet
+  - _kerjmp_MBMasuRawNumGet
+  - _kerjmp_MBMasuGet
+  - _kerjmp_MBMasuLayerSet
+  - _kerjmp_MBMasuLayerGet
+  - _kerjmp_MBMasuMoveFlagGet
+  - _kerjmp_MBMasuMoveFlagSet
+  - _kerjmp_MBMasuMoveFlagReset
+  - _kerjmp_MBMasuFlagGet
+  - _kerjmp_MBMasuFlagSet
+  - _kerjmp_MBMasuFlagReset
+  - _kerjmp_MBMasuEventValueGet
+  - _kerjmp_MBMasuEventBitGet
+  - _kerjmp_MBMasuTypeGet
+  - _kerjmp_MBMasuTypeSet
+  - _kerjmp_MBMasuTypeChange
+  - _kerjmp_MBMasuDispCheck
+  - _kerjmp_MBMasuCapsuleReset
+  - _kerjmp_MBMasuCapsuleSet
+  - _kerjmp_MBMasuCapsuleGet
+  - _kerjmp_MBMasuPosGet
+  - _kerjmp_MBMasuPosSet
+  - _kerjmp_MBMasuPosSetV
+  - _kerjmp_MBMasuCornerRotPosGet
+  - _kerjmp_MBMasuCornerPosGet
+  - _kerjmp_MBMasuRotGet
+  - _kerjmp_MBMasuRotSet
+  - _kerjmp_MBMasuRotSetV
+  - _kerjmp_MBMasuMtxGet
+  - _kerjmp_MBMasuMtxSet
+  - _kerjmp_MBMasuDispGet
+  - _kerjmp_MBMasuDispSet
+  - _kerjmp_MBMasuDispMoveReset
+  - _kerjmp_MBMasuDispMoveSet
+  - _kerjmp_MBMasuDispMoveGet
+  - _kerjmp_MBMasuDispFlagReset
+  - _kerjmp_MBMasuDispFlagSet
+  - _kerjmp_MBMasuDispFlagGet
+  - _kerjmp_MBMasuModelDispSet
+  - _kerjmp_MBMasuFlowerSkipSet
+  - _kerjmp_MBMasuFlowerSkipGet
+  - _kerjmp_MBMasuLinkGet
+  - _kerjmp_MBMasuLinkNumGet
+  - _kerjmp_MBMasuPathNoLoopCheck
+  - _kerjmp_MBMasuPathCheck
+  - _kerjmp_MBMasuMoveFlagFindLink
+  - _kerjmp_MBMasuMoveFlagMatchFindLink
+  - _kerjmp_MBMasuFlagFindLink
+  - _kerjmp_MBMasuFlagMatchFindLink
+  - _kerjmp_MBMasuTypeFindLink
+  - _kerjmp_MBMasuLinkSrcGet
+  - _kerjmp_MBMasuTypeSearch
+  - _kerjmp_MBMasuTypeSearchEnd
+  - _kerjmp_MBMasuMoveFlagSearch
+  - _kerjmp_MBMasuMoveFlagMatchSearch
+  - _kerjmp_MBMasuMoveFlagSearchEnd
+  - _kerjmp_MBMasuFlagSearch
+  - _kerjmp_MBMasuFlagMatchSearch
+  - _kerjmp_MBMasuFlagSearchEnd
+  - _kerjmp_MBMasuIdSearch
+  - _kerjmp_MBMasuIdSearchEnd
+  - _kerjmp_MBMasuTypeFindPath
+  - _kerjmp_MBMasuTypeFindPathEnd
+  - _kerjmp_MBMasuMoveFlagFindPath
+  - _kerjmp_MBMasuMoveFlagMatchFindPath
+  - _kerjmp_MBMasuMoveFlagMatchFindPathEnd
+  - _kerjmp_MBMasuFlagFindPath
+  - _kerjmp_MBMasuFlagMatchFindPath
+  - _kerjmp_MBMasuFlagMatchFindPathEnd
+  - _kerjmp_MBMasuTypeTblGet
+  - _kerjmp_MBMasuMoveFlagTblGet
+  - _kerjmp_MBMasuMoveFlagMatchTblGet
+  - _kerjmp_MBMasuFlagTblGet
+  - _kerjmp_MBMasuFlagMatchTblGet
+  - _kerjmp_MBMasuTypePathTblGet
+  - _kerjmp_MBMasuTypePathTblGetEnd
+  - _kerjmp_MBMasuMoveFlagPathLenGet
+  - _kerjmp_MBMasuMoveFlagMatchPathLenGet
+  - _kerjmp_MBMasuMoveFlagMatchPathLenGetEnd
+  - _kerjmp_MBMasuMoveFlagFindPath2
+  - _kerjmp_MBMasuFlagPathTblGet
+  - _kerjmp_MBMasuFlagPathTblGetEnd
+  - _kerjmp_MBMasuIdPathTblGet
+  - _kerjmp_MBMasuIdPathTblGetEnd
+  - _kerjmp_MBMasuWalkPostHookSet
+  - _kerjmp_MBMasuHatenaHookSet
+  - _kerjmp_MBMasuWalkPreHookSet
+  - _kerjmp_MBMasuPathCheckHookSet
+  - _kerjmp_MBMasuCapsuleDispSet
+  - _kerjmp_MBMasuCapsuleFadeOnSet
+  - _kerjmp_MBMasuSelfCapsulePassCheck
+  - _kerjmp_MBMasuSelfCapsuleLandCheck
+  - _kerjmp_fn_8017E8CC
+  - _kerjmp_MBMasuCapsuleLandExec
+  - _kerjmp_MBMasuPrizeReset
+  - _kerjmp_MBMasuPKinokoValueGet
+  - _kerjmp_MBCosTabInit
+  - _kerjmp_MBCosTabClose
+  - _kerjmp_MBRandMod
+  - _kerjmp_MBVecMagCheck
+  - _kerjmp_MBAngleAdd
+  - _kerjmp_MBAngleMoveTo
+  - _kerjmp_MBAngleWrap2
+  - _kerjmp_MBVecDistXZ
+  - _kerjmp_MBMtxLookAtCalc
+  - _kerjmp_MBAngleWrapV
+  - _kerjmp_MBAngleWrap
+  - _kerjmp_MBVecDistXZCheck
+  - _kerjmp_MBBezierCalc
+  - _kerjmp_MBBezierCalcV
+  - _kerjmp_MBBezierCalcVList
+  - _kerjmp_MBBezierCalcSlope
+  - _kerjmp_MBBezierCalcSlopeV
+  - _kerjmp_MBHermiteCalc
+  - _kerjmp_MBHermiteCalcV
+  - _kerjmp_MBHermiteCalcSlope
+  - _kerjmp_MB3Dto2D
+  - _kerjmp_MB2Dto3D
+  - _kerjmp_MB3DtoPosNorm
+  - _kerjmp_MBPosNormto3D
+  - _kerjmp_MBPosNormto2D
+  - _kerjmp_MBAngleLerp
+  - _kerjmp_MBAngleEaseOut
+  - _kerjmp_MBAngleEaseIn
+  - _kerjmp_MBModelObjBBoxGet
+  - _kerjmp_MBCosDeg
+  - _kerjmp_MBSinDeg
+  - _kerjmp_MBCosRad
+  - _kerjmp_MBSinRad
+  - _kerjmp_MBMtxRot
+  - _kerjmp_MBMtxRotZYX
+  - _kerjmp_MBMtxRotAxisDeg
+  - _kerjmp_MBMtxRotAxisRad
+  - _kerjmp_MBMtxRotXDeg
+  - _kerjmp_MBMtxRotXRad
+  - _kerjmp_MBMtxRotYDeg
+  - _kerjmp_MBMtxRotYRad
+  - _kerjmp_MBMtxRotZDeg
+  - _kerjmp_MBMtxRotZRad
+  - _kerjmp_MBMtxScaleRotXDeg
+  - _kerjmp_MBMtxScaleRotYDeg
+  - _kerjmp_MBMtxScaleRotZDeg
+  - _kerjmp_MBMtxRotTrigX
+  - _kerjmp_MBMtxRotTrigY
+  - _kerjmp_MBMtxRotTrigZ
+  - _kerjmp_MBMtxRotTrigScaleX
+  - _kerjmp_MBMtxRotTrigScaleY
+  - _kerjmp_MBMtxRotTrigScaleZ
+  - _kerjmp_MBMtxTransCat
+  - _kerjmp_MBModelCullInit
+  - _kerjmp_fn_80156210
+  - _kerjmp_fn_80156274
+  - _kerjmp_fn_8015643C
+  - _kerjmp_fn_80156604
+  - _kerjmp_fn_801567E0
+  - _kerjmp_fn_801569BC
+  - _kerjmp_fn_80156A14
+  - _kerjmp_MBTelopPlayerSkipCreate
+  - _kerjmp_MBTelopPlayerProc
+  - _kerjmp_MBTelopPlayerCreate
+  - _kerjmp_MBTelopCreate
+  - _kerjmp_MBTelopPlayerMain
+  - _kerjmp_MBTelopCheck
+  - _kerjmp_MBTelopTurnCreate
+  - _kerjmp_MBPadStkXGet
+  - _kerjmp_MBPadStkYGet
+  - _kerjmp_MBTauntInit
+  - _kerjmp_MBTauntClose
+  - _kerjmp_MBLanguageGet
+  - _kerjmp_MBLanguageSet
+  - _kerjmp_MBBoardDataNumGet
+  - _kerjmp_MBBoardDataDirRead
+  - _kerjmp_MBBoardARDirClose
+  - _kerjmp_MBKoopaTimeTelopCreate
+  - _kerjmp_MBKoopaTimeTelopCheck
+  - _kerjmp_MBKoopaTimeTelopPosSet
+  - _kerjmp_MBKoopaTimeTelopTPLvlSet
+  - _kerjmp_MBKoopaTimeTelopRise
+  - _kerjmp_MBKoopaTimeTelopDustStart
+  - _kerjmp_MBKoopaTimeTelopFocus
+  - _kerjmp_MBKoopaTimeTelopSprStart
+  - _kerjmp_MBKoopaTimeTelopKill
+  - _kerjmp_MBPadInit
+  - _kerjmp_MBPadRead
+  - _kerjmp_MBPadStkTypeGet
+  - _kerjmp_MBPadStkX
+  - _kerjmp_MBPadStkY
+  - _kerjmp_MBPadStkX2
+  - _kerjmp_MBPadStkY2
+  - _kerjmp_MBPadBtn
+  - _kerjmp_MBPadBtnDown
+  - _kerjmp_MBPadBtnRep
+  - _kerjmp_MBPadBtnA
+  - _kerjmp_MBPadBtnADown
+  - _kerjmp_MBPadBtnARep
+  - _kerjmp_MBPadBtnAOther
+  - _kerjmp_MBPadBtnADownOther
+  - _kerjmp_MBPadBtnARepOther
+  - _kerjmp_MBPadTurnStkX
+  - _kerjmp_MBPadTurnStkY
+  - _kerjmp_MBPadTurnBtn
+  - _kerjmp_MBPadTurnBtnDown
+  - _kerjmp_MBPadTurnBtnRep
+  - _kerjmp_MBModelInit
+  - _kerjmp_MBModelClose
+  - _kerjmp_MBModelKill
+  - _kerjmp_MBModelStub1
+  - _kerjmp_MBModelDataRead
+  - _kerjmp_MBModelCreate
+  - _kerjmp_MBModelDvdFileCreate
+  - _kerjmp_MBModelCharCreate
+  - _kerjmp_MBModelGet
+  - _kerjmp_MBModelDispGet
+  - _kerjmp_MBModelDispSet
+  - _kerjmp_MBModelCameraSet
+  - _kerjmp_MBModelLayerSet
+  - _kerjmp_MBModelLayerGet
+  - _kerjmp_MBModelLayerSetAll
+  - _kerjmp_MBModelIDGet
+  - _kerjmp_MBModelPosGet
+  - _kerjmp_MBModelPosSetV
+  - _kerjmp_MBModelPosSet
+  - _kerjmp_MBModelOffsetGet
+  - _kerjmp_MBModelOffsetSetV
+  - _kerjmp_MBModelOffsetSet
+  - _kerjmp_MBModelRotGet
+  - _kerjmp_MBModelRotSetV
+  - _kerjmp_MBModelRotSet
+  - _kerjmp_MBModelRotYGet
+  - _kerjmp_MBModelRotYSet
+  - _kerjmp_MBModelScaleGet
+  - _kerjmp_MBModelScaleSetV
+  - _kerjmp_MBModelScaleSet
+  - _kerjmp_MBModelMtxGet
+  - _kerjmp_MBModelMtxSet
+  - _kerjmp_MBModelAttrGet
+  - _kerjmp_MBModelAttrSet
+  - _kerjmp_MBModelAttrReset
+  - _kerjmp_MBModelAmbSet
+  - _kerjmp_MBModelAmbSetAll
+  - _kerjmp_MBModelAlphaGet
+  - _kerjmp_MBModelAlphaSet
+  - _kerjmp_MBModelTPLvlGet
+  - _kerjmp_MBModelTPLvlSet
+  - _kerjmp_MBModelFadeSet
+  - _kerjmp_MBModelZWriteOffSet
+  - _kerjmp_MBModelSePlay
+  - _kerjmp_MBMotionVoiceOnSet
+  - _kerjmp_MBModelCullRadiusSet
+  - _kerjmp_MBModelHookSet
+  - _kerjmp_MBModelHookReset
+  - _kerjmp_MBModelHookObjReset
+  - _kerjmp_MBMotionGet
+  - _kerjmp_MBMotionSet
+  - _kerjmp_MBMotionIDCurGet
+  - _kerjmp_MBMotionIDGet
+  - _kerjmp_MBMotionShiftSet
+  - _kerjmp_MBMotionShiftIDGet
+  - _kerjmp_MBMotionPlay
+  - _kerjmp_MBMotionShiftPlay
+  - _kerjmp_MBMotionIdleSet
+  - _kerjmp_MBMotionNoCreate
+  - _kerjmp_MBMotionNoDvdFileCreate
+  - _kerjmp_MBMotionCreate
+  - _kerjmp_MBMotionDvdFileCreate
+  - _kerjmp_MBMotionKill
+  - _kerjmp_MBMotionTimeGet
+  - _kerjmp_MBMotionTimeSet
+  - _kerjmp_MBMotionMaxTimeGet
+  - _kerjmp_MBMotionSpeedGet
+  - _kerjmp_MBMotionSpeedSet
+  - _kerjmp_MBMotionEndCheck
+  - _kerjmp_MBMotionStartEndSet
+  - _kerjmp_MBMotionLoopSet
+  - _kerjmp_MBMotionShapeSet
+  - _kerjmp_MBMotionShapeTimeGet
+  - _kerjmp_MBMotionShapeTimeSet
+  - _kerjmp_MBMotionShapeMaxTimeGet
+  - _kerjmp_MBMotionShapeSpeedGet
+  - _kerjmp_MBMotionShapeSpeedSet
+  - _kerjmp_MBMotionShapeEndCheck
+  - _kerjmp_MBMotionShapeStartEndSet
+  - _kerjmp_MBMotionClusterSet
+  - _kerjmp_MBMotionClusterNoSet
+  - _kerjmp_MBMotionClusterAttrGet
+  - _kerjmp_MBMotionClusterAttrSet
+  - _kerjmp_MBMotionClusterAttrReset
+  - _kerjmp_MBMotionClusterReset
+  - _kerjmp_MBMotionClusterSpeedGet
+  - _kerjmp_MBMotionClusterSpeedSet
+  - _kerjmp_MBMotionClusterTimeGet
+  - _kerjmp_MBMotionClusterTimeSet
+  - _kerjmp_MBMotionClusterMaxTimeGet
+  - _kerjmp_MBModelShadowSet
+  - _kerjmp_MBModelShadowReset
+  - _kerjmp_MBModelShadowMapSet
+  - _kerjmp_MBModelShadowMapReset
+  - _kerjmp_MBModelMasuHookSet
+  - _kerjmp_MBModelMasuHookAttrSet
+  - _kerjmp_MBModelMasuHookAttrReset
+  - _kerjmp_MBModelStub0
+  - _kerjmp_MBOpeningInit
+  - _kerjmp_MBOpeningEventExec
+  - _kerjmp_MBOpeningEventSingle
+  - _kerjmp_MBOpeningEvent
+  - _kerjmp_MBOpeningViewSet
+  - _kerjmp_MBOpeningNearFarSet
+  - _kerjmp_MBOpeningZoomGet
+  - _kerjmp_MBOpeningRotGet
+  - _kerjmp_MBOpeningPosGet
+  - _kerjmp_MBOpeningHelpHookSet
+  - _kerjmp_MBOpeningStarHookSet
+  - _kerjmp_MBOpeningGuideMdlIdGet
+  - _kerjmp_MBOpeningGuidePosRestore
+  - _kerjmp_MBOpeningCameraPosRestore
+  - _kerjmp_MBEffectInit
+  - _kerjmp_MBEffectClose
+  - _kerjmp_MBEffectCreate
+  - _kerjmp_MBEffectColorCreate
+  - _kerjmp_MBEffectKill
+  - _kerjmp_MBEffectHookSet
+  - _kerjmp_MBEffectAttrSet
+  - _kerjmp_MBEffectAttrReset
+  - _kerjmp_MBEffectDispSet2
+  - _kerjmp_MBEffectUnkTotalGet
+  - _kerjmp_MBEffectLink
+  - _kerjmp_MBEffectDispSet
+  - _kerjmp_MBEffectManCreate
+  - _kerjmp_MBEffectManKill
+  - _kerjmp_MBEffectManPosSet
+  - _kerjmp_MBEffectManVecSet
+  - _kerjmp_MBEffectManRotSet
+  - _kerjmp_MBEffectManAttrSet
+  - _kerjmp_MBEffectManAttrReset
+  - _kerjmp_MBEffectExBlendModeSet
+  - _kerjmp_MBPauseInit
+  - _kerjmp_MBPauseCreate
+  - _kerjmp_MBPauseStartCheck
+  - _kerjmp_MBPauseProcCheck
+  - _kerjmp_MBPauseDisableSet
+  - _kerjmp_MBPauseDisableGet
+  - _kerjmp_MBPauseHookPush
+  - _kerjmp_MBPauseHookPop
+  - _kerjmp_MBPauseSet
+  - _kerjmp_MBPauseDispSet
+  - _kerjmp_MBPauseDataDirGet
+  - _kerjmp_MBPauseDataNumGet
+  - _kerjmp_MBPlayerPlayerCheck
+  - _kerjmp_MBPlayerStatusEffSet
+  - _kerjmp_MBPlayerStatusEffGet
+  - _kerjmp_MBPlayerStatusEffReset
+  - _kerjmp_MBPlayerStatusEffCountGet
+  - _kerjmp_MBPlayerStatusEffCountSet
+  - _kerjmp_MBPlayerMetalSet
+  - _kerjmp_MBPlayerEffectSet
+  - _kerjmp_MBPlayerMetalColorSet
+  - _kerjmp_MBPlayerBiriQSet
+  - _kerjmp_MBPlayerGhostSet
+  - _kerjmp_MBPlayerInit
+  - _kerjmp_MBPlayerClose
+  - _kerjmp_MBTurnExec
+  - _kerjmp_MBTutorialTurnExec
+  - _kerjmp_MBPlayerSwap
+  - _kerjmp_MBTeamSwap
+  - _kerjmp_MBPlayerNameMesGet
+  - _kerjmp_MBPlayerNameGet
+  - _kerjmp_MBPlayerTagNameMesGet
+  - _kerjmp_MBPlayerColorGet
+  - _kerjmp_MBPlayerAmbSet
+  - _kerjmp_MBPlayerWorkGet
+  - _kerjmp_MBPlayerAllComCheck
+  - _kerjmp_MBPlayerModelGet
+  - _kerjmp_MBPlayerModelIDGet
+  - _kerjmp_MBPlayerDispSet
+  - _kerjmp_MBPlayerDispGet
+  - _kerjmp_MBPlayerLayerSet
+  - _kerjmp_MBPlayerCameraSet
+  - _kerjmp_MBPlayerCullRadiusSet
+  - _kerjmp_MBPlayerStubValSet
+  - _kerjmp_MBPlayerMtxSet
+  - _kerjmp_MBPlayerMtxGet
+  - _kerjmp_MBPlayerPosSet
+  - _kerjmp_MBPlayerPosSetV
+  - _kerjmp_MBPlayerPosGet
+  - _kerjmp_MBPlayerRotSet
+  - _kerjmp_MBPlayerRotSetV
+  - _kerjmp_MBPlayerRotGet
+  - _kerjmp_MBPlayerRotYSet
+  - _kerjmp_MBPlayerRotYGet
+  - _kerjmp_MBPlayerScaleSet
+  - _kerjmp_MBPlayerScaleSetV
+  - _kerjmp_MBPlayerScaleGet
+  - _kerjmp_MBPlayerCommonMotionCreate
+  - _kerjmp_MBPlayerCommonMotionKill
+  - _kerjmp_MBPlayerCommonMotionClose
+  - _kerjmp_MBPlayerMotionBackupGet
+  - _kerjmp_MBPlayerMotionEndCheck
+  - _kerjmp_MBPlayerMotionEndCheckAll
+  - _kerjmp_MBPlayerMotionEndWait
+  - _kerjmp_MBPlayerMotionMaxTimeGet
+  - _kerjmp_MBPlayerMotionTimeGet
+  - _kerjmp_MBPlayerMotionSet
+  - _kerjmp_MBPlayerMotionBackupSet
+  - _kerjmp_MBPlayerMotionVoiceOnSet
+  - _kerjmp_MBPlayerMotionShiftSet
+  - _kerjmp_MBPlayerMotionCreate
+  - _kerjmp_MBPlayerMotionKill
+  - _kerjmp_MBPlayerMotionSpeedSet
+  - _kerjmp_MBPlayerMotionTimeSet
+  - _kerjmp_MBPlayerMotionStartEndSet
+  - _kerjmp_MBPlayerModelAttrSet
+  - _kerjmp_MBPlayerModelAttrReset
+  - _kerjmp_MBPlayerMotIdleSet
+  - _kerjmp_MBPlayerRotateStart
+  - _kerjmp_MBPlayerRotateCheck
+  - _kerjmp_MBPlayerRotateCheckAll
+  - _kerjmp_MBPlayerRankGet
+  - _kerjmp_MBPlayerCapsuleUseGet
+  - _kerjmp_MBPlayerCapsuleUseSet
+  - _kerjmp_MBPlayerCapsuleRemove
+  - _kerjmp_MBPlayerCapsuleFind
+  - _kerjmp_MBPlayerCapsuleAdd
+  - _kerjmp_MBPlayerCapsuleNumGet
+  - _kerjmp_MBPlayerCapsuleGet
+  - _kerjmp_MBPlayerCapsuleMaxGet
+  - _kerjmp_MBPlayerCapsuleRemoveAll
+  - _kerjmp_MBPlayerCoinAdd
+  - _kerjmp_MBPlayerCoinSet
+  - _kerjmp_MBPlayerCoinGet
+  - _kerjmp_MBPlayerMaxCoinGet
+  - _kerjmp_MBPlayerStarAdd
+  - _kerjmp_MBPlayerStarSet
+  - _kerjmp_MBPlayerStarGet
+  - _kerjmp_MBPlayerGrpFind
+  - _kerjmp_MBPlayerGrpFindOther
+  - _kerjmp_MBPlayerGrpCoinSet
+  - _kerjmp_MBPlayerGrpCoinGet
+  - _kerjmp_MBPlayerGrpStarSet
+  - _kerjmp_MBPlayerGrpStarGet
+  - _kerjmp_MBPlayerGrpRankGet
+  - _kerjmp_MBPlayerGrpFindPlayer
+  - _kerjmp_MBPlayerGrpCapsuleGet
+  - _kerjmp_MBPlayerGrpCapsuleNumGet
+  - _kerjmp_MBPlayerGrpFindOpp
+  - _kerjmp_MBPlayerGrpGetSafe
+  - _kerjmp_MBPlayerGrpCheckSame
+  - _kerjmp_MBPlayerWalkSpeedGet
+  - _kerjmp_MBPlayerWalkExec
+  - _kerjmp_MBPlayerWalkMain
+  - _kerjmp_MBWalkNumCreateColor
+  - _kerjmp_MBWalkNumCreate
+  - _kerjmp_MBWalkNumKill
+  - _kerjmp_MBWalkNumDispSet
+  - _kerjmp_MBPlayerMasuWalkTo
+  - _kerjmp_MBPlayerMasuWalk
+  - _kerjmp_MBPlayerMasuWalkPos
+  - _kerjmp_MBPlayerMasuWalkSpeed
+  - _kerjmp_MBPlayerPosFixSnapSetAll
+  - _kerjmp_MBPlayerPosFix
+  - _kerjmp_MBPlayerPosFix2
+  - _kerjmp_MBPlayerCornerSet
+  - _kerjmp_MBPlayerPosFixCorner
+  - _kerjmp_MBPlayerPosFixAll
+  - _kerjmp_MBPlayerPosFixSnapSet
+  - _kerjmp_MBPlayerPosFixSnapGet
+  - _kerjmp_MBPlayerPosFixUnkFlagSet
+  - _kerjmp_MBPlayerPosFixCheck
+  - _kerjmp_MBPlayerBestPathGet
+  - _kerjmp_MBPlayerPosReset
+  - _kerjmp_MBPlayerPosResetAll
+  - _kerjmp_MBPlayerMasuCornerSet
+  - _kerjmp_MBPlayerMasuCornerGet
+  - _kerjmp_MBPlayerSaiMotExec
+  - _kerjmp_MBPlayerKettouCheck
+  - _kerjmp_MBPlayerBlackoutSet
+  - _kerjmp_MBPlayerBlackoutGet
+  - _kerjmp_MBPlayerWinLoseVoicePlay
+  - _kerjmp_MBPlayerVoicePanPlay
+  - _kerjmp_MBPlayerSePlay
+  - _kerjmp_MBPlayerPreTurnHookSet
+  - _kerjmp_MBPlayerPostTurnHookSet
+  - _kerjmp_MBPlayerWalkHookSet
+  - _kerjmp_MBPlayerSaiTypeGet
+  - _kerjmp_MBPlayerEarlyTurnHookSet
+  - _kerjmp_MBPlayerLateTurnHookSet
+  - _kerjmp_MBMasuBlueEvent
+  - _kerjmp_MBMasuRedEvent
+  - _kerjmp_MBMasuCapsuleCoinEvent
+  - _kerjmp_MBPlayerMoveFlagCheck
+  - _kerjmp_MBPlayerTeamWalkStart
+  - _kerjmp_MBPlayerMoveCheck
+  - _kerjmp_MBPlayerTeamMoveWait
+  - _kerjmp_MBPlayerTeamWalkWait
+  - _kerjmp_MBPlayerStopWait
+  - _kerjmp_MBPlayerTeamWalkStepGet
+  - _kerjmp_MBPlayerFlagSet
+  - _kerjmp_MBPlayerFlagReset
+  - _kerjmp_MBPlayerFlagGet
+  - _kerjmp_MBPlayerNoWalkSet
+  - _kerjmp_MBPlayerNoWalkGet
+  - _kerjmp_MBPlayerPosFixPosGet
+  - _kerjmp_MBPlayerMoveFlagTeamCheck
+  - _kerjmp_MBPlayerMoveFlagCheck2
+  - _kerjmp_MBPlayerMoveFlagTeamCheck2
+  - _kerjmp_MBPlayerGrpPlayerGet
+  - _kerjmp_MBPlayerGrpPlayerGetOther
+  - _kerjmp_MBPlayerOrderReset
+  - _kerjmp_MBPlayerOrderReturnReset
+  - _kerjmp_MBPlayerOtherGet
+  - _kerjmp_MBPlayerCmdProcCreate
+  - _kerjmp_MBPlayerCmdEnd
+  - _kerjmp_MBPlayerCmdProcStart
+  - _kerjmp_MBPlayerCmdProcWait
+  - _kerjmp_MBPlayerCmdMasuGet
+  - _kerjmp_MBPlayerCmdWaitPush
+  - _kerjmp_MBPlayerCmdAngleSetPush
+  - _kerjmp_MBPlayerCmdMotSetPush
+  - _kerjmp_MBPlayerCmdMoveToPush
+  - _kerjmp_MBPlayerCmdMoveToVPush
+  - _kerjmp_MBPlayerCmdMoveOfsPush
+  - _kerjmp_MBPlayerCmdMoveOfsVPush
+  - _kerjmp_MBPlayerCmdMoveToObjPush
+  - _kerjmp_MBPlayerCmdMasuJumpPush
+  - _kerjmp_MBPlayerCmdMasuFlagJumpPush
+  - _kerjmp_MBPlayerCmdCallPush
+  - _kerjmp_MBPlayerCmdSkipPush
+  - _kerjmp_MBPlayerCmdLoopPush
+  - _kerjmp_MBSingleCreate
+  - _kerjmp_MBSingleKill
+  - _kerjmp_MBSingleConfigSet
+  - _kerjmp_MBSingleWin
+  - _kerjmp_MBSingleStop
+  - _kerjmp_MBSingleQuit
+  - _kerjmp_MBBonusBlockInit
+  - _kerjmp_MBBonusBlockEvent
+  - _kerjmp_MBBonusBlockFadeSet
+  - _kerjmp_MBBonusBlockDispSet
+  - _kerjmp_MBMusPlay
+  - _kerjmp_MBMusFadeOut
+  - _kerjmp_MBMusFadeOutSpeed
+  - _kerjmp_MBMusStub
+  - _kerjmp_MBMusParamSet
+  - _kerjmp_MBMusPauseFadeOut
+  - _kerjmp_MBMusStatGet
+  - _kerjmp_MBMusChanGet
+  - _kerjmp_MBAudClose
+  - _kerjmp_MBAudInit
+  - _kerjmp_MBAudStub1
+  - _kerjmp_MBAudStub2
+  - _kerjmp_MBAudFXObjPause
+  - _kerjmp_MBMusBoardPlay
+  - _kerjmp_MBMusCheck
+  - _kerjmp_MBMusEndCheck
+  - _kerjmp_MBMusStopCheck
+  - _kerjmp_MBMusFadeCheck
+  - _kerjmp_MBMusPauseSet
+  - _kerjmp_MBMusJinglePlay
+  - _kerjmp_MBMusJingleWait
+  - _kerjmp_MBMusJingleStatGet
+  - _kerjmp_MBAudFXObjPlay
+  - _kerjmp_MBAudFXObjEmitterPlay
+  - _kerjmp_MBAudFXObjCreate
+  - _kerjmp_MBAudFXObjVolSet
+  - _kerjmp_MBAudFXObjPanning
+  - _kerjmp_MBAudFXObjKill
+  - _kerjmp_MBAudFXObjClose
+  - _kerjmp_MBAudFXObjEmitterSet
+  - _kerjmp_MBAudFXObjEmitterCreate
+  - _kerjmp_MBAudFXObjEmitterUpdate
+  - _kerjmp_MBAudFXObjRefSet
+  - _kerjmp_MBAudFXObjRepeatSet
+  - _kerjmp_MBAudFXPlay
+  - _kerjmp_MBAudFXStop
+  - _kerjmp_MBAudFXStopAll
+  - _kerjmp_MBAudFXPosPlay
+  - _kerjmp_MBAudFXPosPanGet
+  - _kerjmp_MBAudFXPosPanVolGet
+  - _kerjmp_MBAudFXEmitterPlay
+  - _kerjmp_MBAudFXVolSet
+  - _kerjmp_MBAudFXPanning
+  - _kerjmp_MBAudFXPosPanning
+  - _kerjmp_MBAudFXDelaySet
+  - _kerjmp_MBAudGuidePlay
+  - _kerjmp_MBMusBoardFadeOut
+  - _kerjmp_MBMusBoardFadeCheck
+  - _kerjmp_MBMasuStarExec
+  - _kerjmp_MBStarGetEvent
+  - _kerjmp_MBStarGetPosEvent
+  - _kerjmp_MBStarMapViewForceEvent
+  - _kerjmp_MBStarMapViewNextEvent
+  - _kerjmp_MBStarInit
+  - _kerjmp_MBStarClose
+  - _kerjmp_MBStarStub
+  - _kerjmp_MBStarNumSet
+  - _kerjmp_MBStarNumGet
+  - _kerjmp_MBStarFlagInit
+  - _kerjmp_MBStarFlagSet
+  - _kerjmp_MBStarFlagReset
+  - _kerjmp_MBStarFlagGet
+  - _kerjmp_MBStarNextNoSet
+  - _kerjmp_MBStarNoSet
+  - _kerjmp_MBStarNoRandGet
+  - _kerjmp_fn_80185378
+  - _kerjmp_MBStarMasuDispSet
+  - _kerjmp_MBStarDispSetAll
+  - _kerjmp_MBStarObjModelDispSetAll
+  - _kerjmp_MBStarMasuNextSet
+  - _kerjmp_MBStarObjReset
+  - _kerjmp_MBStarGetExec
+  - _kerjmp_MBStarGetTeamExec
+  - _kerjmp_MBStarMoveHookSet
+  - _kerjmp_MBStarMasuFuncSet
+  - _kerjmp_MBStarAddNumSet
+  - _kerjmp_MBStarObjCreate
+  - _kerjmp_MBStarObjPosSet
+  - _kerjmp_MBStarObjRotSet
+  - _kerjmp_MBStarObjScaleSet
+  - _kerjmp_MBStarObjPosSetV
+  - _kerjmp_MBStarObjRotSetV
+  - _kerjmp_MBStarObjScaleSetV
+  - _kerjmp_MBStarObjPosGet
+  - _kerjmp_MBStarObjRotGet
+  - _kerjmp_MBStarObjScaleGet
+  - _kerjmp_MBStarObjDispSet
+  - _kerjmp_MBStarObjDispFlagSet
+  - _kerjmp_MBStarObjKill
+  - _kerjmp_MBStarIdDispSetAll
+  - _kerjmp_MBStarIdDispSet
+  - _kerjmp_MBStarIdFind
+  - _kerjmp_MBZtarObjInit
+  - _kerjmp_MBZtarObjClose
+  - _kerjmp_MBZtarMasuNextSet
+  - _kerjmp_MBZtarGetEvent
+  - _kerjmp_MBZtarGetMainEvent
+  - _kerjmp_MBZtarObjCreate
+  - _kerjmp_MBZtarObjPosSet
+  - _kerjmp_MBZtarObjRotSet
+  - _kerjmp_MBZtarObjScaleSet
+  - _kerjmp_MBZtarObjPosSetV
+  - _kerjmp_MBZtarObjRotSetV
+  - _kerjmp_MBZtarObjScaleSetV
+  - _kerjmp_MBZtarObjPosGet
+  - _kerjmp_MBZtarObjRotGet
+  - _kerjmp_MBZtarObjScaleGet
+  - _kerjmp_MBZtarObjDispSet
+  - _kerjmp_MBZtarObjDispFlagSet
+  - _kerjmp_MBZtarObjKill
+  - _kerjmp_MBStarMapViewEvent
+  - _kerjmp_MBStatusInit
+  - _kerjmp_MBStatusClose
+  - _kerjmp_MBStatusReset
+  - _kerjmp_MBStatusDispGet
+  - _kerjmp_MBStatusDispSet
+  - _kerjmp_MBStatusDispFocusSet
+  - _kerjmp_MBStatusDispSetAll
+  - _kerjmp_MBStatusDispForceSet
+  - _kerjmp_MBStatusDispForceSetAll
+  - _kerjmp_MBStatusMoveCheck
+  - _kerjmp_MBStatusOffCheckAll
+  - _kerjmp_MBSprCreate
+  - _kerjmp_MBStatusPosGet
+  - _kerjmp_MBStatusNoPosGet
+  - _kerjmp_MBStatusCapsuleDispSet
+  - _kerjmp_MBStatusIconSet
+  - _kerjmp_MBSprNumSet
+  - _kerjmp_MBStatusMoveTo
+  - _kerjmp_MBStatusMoveSet
+  - _kerjmp_MBStatusPosOnGet
+  - _kerjmp_MBStatusPosOffGet
+  - _kerjmp_MBStatusRainbowSet
+  - _kerjmp_MBStatusColorSet
+  - _kerjmp_MBStatusColorAllSet
+  - _kerjmp_MBStatusColorGet
+  - _kerjmp_MBStatusLayoutSet
+  - _kerjmp_MBStatusCapsuleFocusSet
+  - _kerjmp_MBStatusNoGet
+  - _kerjmp_MBStatusNoMoveSet
+  - _kerjmp_MBStatusDispBackup
+  - _kerjmp_MBStatusDispRestoreForce
+  - _kerjmp_MBStatusDispRestore
+  - _kerjmp_MBStatusCharSwap
+  - _kerjmp_MBStatusFileGet
+  - _kerjmp_MBStatusAnimGet
+  - _kerjmp_MBStatusBankGet
+  - _kerjmp_MBStatusSprPriGet
+  - _kerjmp_MBStatusSprPosGet
+  - _kerjmp_MBStarLightSet
+  - _kerjmp_MBModelFadeCreate
+  - _kerjmp_MBModelFadeKill
+  - _kerjmp_MBModelFadeTexRotSet
+  - _kerjmp_MBModelFadeTexColorSet
+  - _kerjmp_MBModelMetalCreate
+  - _kerjmp_MBModelMetalKill
+  - _kerjmp_MBModelMetalTPLvlSet
+  - _kerjmp_MBModelMetalColorSet
+  - _kerjmp_MBModelBiriQCreate
+  - _kerjmp_MBModelBiriQKill
+  - _kerjmp_MBModelBiriQColorSet
+  - _kerjmp_MBModelGhostFbCopySizeGet
+  - _kerjmp_MBModelGhostCreate
+  - _kerjmp_MBModelGhostKill
+  - _kerjmp_MBModelGhostTPLvlSet
+  - _kerjmp_MBModelGhostColorSet
+  - _kerjmp_MBTutorialInit
+  - _kerjmp_MBTutorialCreate
+  - _kerjmp_MBTutorialExitReqGet
+  - _kerjmp_MBTutorialExitSet
+  - _kerjmp_MBTutorialExitOnSet
+  - _kerjmp_MBTutorialCall
+  - _kerjmp_MBTutorialMainFuncSet
+  - _kerjmp_MBTutorialSprCreate
+  - _kerjmp_MBTutorialSprDispOn
+  - _kerjmp_MBTutorialSprDispOff
+  - _kerjmp_MBTutorialSprKill
+  - _kerjmp_MBTutorialSprGrpSet
+  - _kerjmp_MBTutorialSprGrpKill
+  - _kerjmp_MBTutorialModelCreate
+  - _kerjmp_MBTutorialModelKill
+  - _kerjmp_MBTutorialGuideCreate
+  - _kerjmp_MBTutorialGuideGet
+  - _kerjmp_MBTutorialGuideClose
+  - _kerjmp_MBTutorialWinWait
+  - _kerjmp_MBTutorialWinClose
+  - _kerjmp_MBTutorialWinMesExec
+  - _kerjmp_MBTutorialWinCreate
+  - _kerjmp_MBTutorialWinMesMasuExec
+  - _kerjmp_MBTutorialWinKeyWait
+  - _kerjmp_MBTutorialViewSet
+  - _kerjmp_MBTutorialViewMasuSet
+  - _kerjmp_MBTutorialVSleep
+  - _kerjmp_MBTutorialCallEnd
+  - _kerjmp_MBTutorialCallWait
+  - _kerjmp_MBTutorialMultiCall
+  - _kerjmp_MBTutorialCallResult
+  - _kerjmp_MBTutorialMesCall
+  - _kerjmp_MBTutorialMesMasuCall
+  - _kerjmp_MBTutorialModeSet
+  - _kerjmp_MBTutorialModeGet
+  - _kerjmp_MBTutorialResultSet
+  - _kerjmp_MBTutorialSceneGet
+  - _kerjmp_MBTutorialTurnCall
+  - _kerjmp_MBTutorialGuideCall
+  - _kerjmp_MBTutorialCapsuleUseCall
+  - _kerjmp_MBTutorialMgCallExec
+  - _kerjmp_MBTutorialMgCallClose
+  - _kerjmp_MBWinInit
+  - _kerjmp_MBWinClose
+  - _kerjmp_MBWinCreate
+  - _kerjmp_MBWinCreateChoice
+  - _kerjmp_MBWinCreateHelp
+  - _kerjmp_MBWinCreateFrame
+  - _kerjmp_MBWinCreateBlank
+  - _kerjmp_MBWinCreateBlankFrame
+  - _kerjmp_MBWinKillAll
+  - _kerjmp_MBWinKill
+  - _kerjmp_MBTopWinKill
+  - _kerjmp_MBWinPosSet
+  - _kerjmp_MBTopWinPosSet
+  - _kerjmp_MBWinPosGet
+  - _kerjmp_MBTopWinPosGet
+  - _kerjmp_MBWinSizeSet
+  - _kerjmp_MBTopWinSizeSet
+  - _kerjmp_MBWinMesMaxSizeGet
+  - _kerjmp_MBTopWinMesMaxSizeGet
+  - _kerjmp_MBWinScaleSet
+  - _kerjmp_MBTopWinScaleSet
+  - _kerjmp_MBWinScaleGet
+  - _kerjmp_MBTopWinScaleGet
+  - _kerjmp_MBWinChoiceGet
+  - _kerjmp_MBTopWinChoiceGet
+  - _kerjmp_MBWinPause
+  - _kerjmp_MBTopWinPause
+  - _kerjmp_MBWinInsertMesSet
+  - _kerjmp_MBTopWinInsertMesSet
+  - _kerjmp_MBWinDoneCheck
+  - _kerjmp_MBTopWinDoneCheck
+  - _kerjmp_MBWinWait
+  - _kerjmp_MBTopWinWait
+  - _kerjmp_MBWinAttrSet
+  - _kerjmp_MBTopWinAttrSet
+  - _kerjmp_MBWinAttrReset
+  - _kerjmp_MBTopWinAttrReset
+  - _kerjmp_MBWinChoiceDisable
+  - _kerjmp_MBTopWinChoiceDisable
+  - _kerjmp_MBWinMesSpeedSet
+  - _kerjmp_MBTopWinMesSpeedSet
+  - _kerjmp_MBWinMesColSet
+  - _kerjmp_MBTopWinMesColSet
+  - _kerjmp_MBWinChoiceNowGet
+  - _kerjmp_MBTopWinChoiceNowGet
+  - _kerjmp_MBWinPriSet
+  - _kerjmp_MBTopWinPriSet
+  - _kerjmp_MBWinChoiceNowGet2
+  - _kerjmp_MBTopWinChoiceNowGet2
+  - _kerjmp_MBWinPlayerDisable
+  - _kerjmp_MBTopWinPlayerDisable
+  - _kerjmp_MBWinIDGet
+  - _kerjmp_MBTopWinIDGet
+  - _kerjmp_MBWinDispSet
+  - _kerjmp_MBTopWinDispSet
+  - _kerjmp_MBWinPauseHook
+  - _kerjmp_MBWinGet
+  - _kerjmp_MBWinCenterGet
+  - _kerjmp_MBWinCenterInsertGet
+  - _kerjmp_MBTopWinCenterInsertGet
+  - _kerjmp_MBWinPadTrigInsertMesSet
+  - _kerjmp_MBWinPadStkInsertMesSet
+  - _kerjmp_fn_801716AC
+  - _kerjmp_MBWipeSpecialInit
+  - _kerjmp_MBWipeSpecialClose
+  - _kerjmp_MBWipeSpecialKill
+  - _kerjmp_MBWipeWait
+  - _kerjmp_MBWipeCreate
+  - _kerjmp_MBWipeFadeOut
+  - _kerjmp_MBWipeFadeIn
+  - _kerjmp_MBWipeWhiteFadeOut
+  - _kerjmp_MBWipeWhiteFadeIn
+  - _kerjmp_MBWipeDissolveFadeOut
+  - _kerjmp_MBWipeDissolveFadeIn
+  - _kerjmp_MBWipeFadeOutTime
+  - _kerjmp_MBWipeFadeInTime
+  - _kerjmp_MBWipeWhiteFadeOutTime
+  - _kerjmp_MBWipeWhiteFadeInTime
+  - _kerjmp_MBWipeDissolveFadeOutTime
+  - _kerjmp_MBWipeDissolveFadeInTime
+  - _kerjmp_MBWipeSpecialCreate
+  - _kerjmp_MBWipeSpecialWait
+  - _kerjmp_MBWipeSpecialFadeOutCreate
+  - _kerjmp_MBWipeSpecialFadeInCreate
+  - _kerjmp_MBWipeSpecialStatGet
+  - _kerjmp_MBWipeFadeInMain
+  - _kerjmp_MBMgCallInit
+  - _kerjmp_MBMgCall
+  - _kerjmp_MBMgCallDuel
+  - _kerjmp_MBMgCallDonkey
+  - _kerjmp_MBMgCallKoopa
+  - _kerjmp_MBMgCallMic
+  - _kerjmp_MBMgCallLast
 # Change this to match the linker verison.
 # See config.example.yml for a list.
 mw_comment_version: 11
@@ -13,36 +2754,175 @@ modules:
   symbols: config/dll/rels/w05dll/symbols.txt
   splits: config/dll/rels/w05dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m785Dll.rel
   hash: c6291f72a8cf0525113632831ce07507fff5379f
   symbols: config/dll/rels/m785Dll/symbols.txt
   splits: config/dll/rels/m785Dll/splits.txt
   links: []
-
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 - object: orig/GP7E01/files/dll/m756DLL.rel
   hash: 75e57d072a1ac31d7a202f72fff60fb696af999f
   symbols: config/dll/rels/m756DLL/symbols.txt
   splits: config/dll/rels/m756DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m761DLL.rel
   hash: 19ae2dae7b3941f81586fa73c09318542e8dba85
   symbols: config/dll/rels/m761DLL/symbols.txt
   splits: config/dll/rels/m761DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mdoption7dll.rel
   hash: 221255cd7e4d385c7c9a8b296e0e6c6aa2150d91
   symbols: config/dll/rels/mdoption7dll/symbols.txt
   splits: config/dll/rels/mdoption7dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m723dll.rel
   hash: 135dfe1a83efcace4e1860b9458aa88531425871
   symbols: config/dll/rels/m723dll/symbols.txt
   splits: config/dll/rels/m723dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/motchk2Dll.rel
   hash: 54d835db51911df455a04b123666a33e905c94fe
@@ -55,6 +2935,29 @@ modules:
   symbols: config/dll/rels/m755dll/symbols.txt
   splits: config/dll/rels/m755dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/meschkdll.rel
   hash: ab6d0a7dda37c71b69fc2ebd996adfdb4796973d
@@ -67,6 +2970,29 @@ modules:
   symbols: config/dll/rels/m752DLL/symbols.txt
   splits: config/dll/rels/m752DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/actmanDLL.rel
   hash: 475197aeabd74ab1b8845e4d2bacd9d848166b32
@@ -85,174 +3011,964 @@ modules:
   symbols: config/dll/rels/m766dll/symbols.txt
   splits: config/dll/rels/m766dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/bootmp7Dll.rel
   hash: f303781a6163e12d11940cdf1f629354b13eacba
   symbols: config/dll/rels/bootmp7Dll/symbols.txt
   splits: config/dll/rels/bootmp7Dll/splits.txt
+  extract:
+  - symbol: nintendoData
+    header: bootmp7Dll/nintendoData.inc
+  - symbol: WarningBlob30C0
+    header: bootmp7Dll/WarningBlob30C0.inc
+  - symbol: WarningBlobA3E0
+    header: bootmp7Dll/WarningBlobA3E0.inc
+  - symbol: WarningBlobAFE0
+    header: bootmp7Dll/WarningBlobAFE0.inc
+  - symbol: WarningBlob12920
+    header: bootmp7Dll/WarningBlob12920.inc
+  - symbol: WarningBlob13500
+    header: bootmp7Dll/WarningBlob13500.inc
+  - symbol: WarningBlob1A4C0
+    header: bootmp7Dll/WarningBlob1A4C0.inc
+  - symbol: WarningBlob1ADE0
+    header: bootmp7Dll/WarningBlob1ADE0.inc
+  - symbol: WarningBlob21F80
+    header: bootmp7Dll/WarningBlob21F80.inc
+  - symbol: WarningBlob22880
+    header: bootmp7Dll/WarningBlob22880.inc
+  - symbol: WarningBlob2A5C0
+    header: bootmp7Dll/WarningBlob2A5C0.inc
+  - symbol: WarningBlob2B1E0
+    header: bootmp7Dll/WarningBlob2B1E0.inc
+  - symbol: WarningBlob32C80
+    header: bootmp7Dll/WarningBlob32C80.inc
+  - symbol: warningData
+    header: bootmp7Dll/warningData.inc
+  - symbol: warningPressStartData
+    header: bootmp7Dll/warningPressStartData.inc
   links: []
-
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - gap7C
+  - CameraMove
+  - EaseSin360
+  - QuadBezier
+  - CubicBezierVec
+  - LanguageSelect
+  - SaveLanguageGet
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
+  - LerpClamp
+  - ModelFaceRotY
+  - ModelMoveBezier
+  - ModelMoveLine
+  - ModelMoveLineFace
+  - Smooth
+  - TitleHide
+  - WarningDataDecode
+  - WarningBlobTbl
 - object: orig/GP7E01/files/dll/m776Dll.rel
   hash: a0e90083dc69b81d63619c85f30264cee404c5b2
   symbols: config/dll/rels/m776Dll/symbols.txt
   splits: config/dll/rels/m776Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m715dll.rel
   hash: e168712724fe8efe755914ac60be6bd585d73bca
   symbols: config/dll/rels/m715dll/symbols.txt
   splits: config/dll/rels/m715dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - fn_1_144C
+  - fn_1_14FC
+  - fn_1_1568
+  - fn_1_1AA8
+  - fn_1_1B1C
+  - fn_1_1D64
+  - fn_1_1E54
+  - fn_1_201C
+  - fn_1_226C
+  - fn_1_378C
+  - fn_1_5560
+  - fn_1_58AC
+  - fn_1_69AC
+  - fn_1_6C34
+  - fn_1_7158
+  - fn_1_72E8
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
 
 - object: orig/GP7E01/files/dll/m732DLL.rel
   hash: bc8082416123e2f1737ab40730091f97ce51063f
   symbols: config/dll/rels/m732DLL/symbols.txt
   splits: config/dll/rels/m732DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m764dll.rel
   hash: 68243ad1eec1d04d4a696dbd74d85785c36cd311
   symbols: config/dll/rels/m764dll/symbols.txt
   splits: config/dll/rels/m764dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m751DLL.rel
   hash: 35ce9c00443c4a8671b1df2cc1d20b180e97c432
   symbols: config/dll/rels/m751DLL/symbols.txt
   splits: config/dll/rels/m751DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/w01Dll.rel
   hash: 797e51011c686cd32d073fb02af0264ab24ba33f
   symbols: config/dll/rels/w01Dll/symbols.txt
   splits: config/dll/rels/w01Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m725DLL.rel
   hash: ef05ed4baa67f2d6bf6f45b9aeb9e958f96f65d5
   symbols: config/dll/rels/m725DLL/symbols.txt
   splits: config/dll/rels/m725DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m783DLL.rel
   hash: 8684cc1062bcca61f335f53aab536c5c7f14f60d
   symbols: config/dll/rels/m783DLL/symbols.txt
   splits: config/dll/rels/m783DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m753DLL.rel
   hash: b658f23fb3b45ba94d95b3ae98efeeae8385a882
   symbols: config/dll/rels/m753DLL/symbols.txt
   splits: config/dll/rels/m753DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m738Dll.rel
   hash: ca946637227444569b7d6d08fdabccaf7c74b733
   symbols: config/dll/rels/m738Dll/symbols.txt
   splits: config/dll/rels/m738Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m743dll.rel
   hash: b6a16d2ca345483b5509df8e78b95febcfb77aeb
   symbols: config/dll/rels/m743dll/symbols.txt
   splits: config/dll/rels/m743dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m760dll.rel
   hash: 1cec518c3d4b9f6d1be4fb04469edfd3d0f0338a
   symbols: config/dll/rels/m760dll/symbols.txt
   splits: config/dll/rels/m760dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m712dll.rel
   hash: e936c74e2bce80abebd1471103af31afd3adf37c
   symbols: config/dll/rels/m712dll/symbols.txt
   splits: config/dll/rels/m712dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/w03Dll.rel
   hash: be6527bcc06dc1e3dc15b7c71da95d9b195d8955
   symbols: config/dll/rels/w03Dll/symbols.txt
   splits: config/dll/rels/w03Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m713dll.rel
   hash: 9d0496be90cd3096dcbd939f7261dcbf0dd8f490
   symbols: config/dll/rels/m713dll/symbols.txt
   splits: config/dll/rels/m713dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/w04Dll.rel
   hash: fab131bdb628a3e7c3ae0fbf165e14edc2e2e44f
   symbols: config/dll/rels/w04Dll/symbols.txt
   splits: config/dll/rels/w04Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/w10Dll.rel
   hash: ad616f0466621a8313c5f94456f0b8cc41aae305
   symbols: config/dll/rels/w10Dll/symbols.txt
   splits: config/dll/rels/w10Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m702DLL.rel
   hash: fa1e81524fdef069d8414260e79cdc9693edb232
   symbols: config/dll/rels/m702DLL/symbols.txt
   splits: config/dll/rels/m702DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m701DLL.rel
   hash: b8d1ecd5e4f240f54d68d26cd8c91435344265d0
   symbols: config/dll/rels/m701DLL/symbols.txt
   splits: config/dll/rels/m701DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m730DLL.rel
   hash: bd894ca80be692e357412fca55f24379c650aa02
   symbols: config/dll/rels/m730DLL/symbols.txt
   splits: config/dll/rels/m730DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - lbl_1_rodata_D40
 
 - object: orig/GP7E01/files/dll/mdmini7dll.rel
   hash: dfb6ec4a77087b8062df2c80475e7971a5e86d2b
   symbols: config/dll/rels/mdmini7dll/symbols.txt
   splits: config/dll/rels/mdmini7dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m790dll.rel
   hash: 43425ced7a3c2535c3981de0d2a4d421bfc3b270
   symbols: config/dll/rels/m790dll/symbols.txt
   splits: config/dll/rels/m790dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m706Dll.rel
   hash: 1107f7d42f97340e0abfd4b8e4277175cd4c4caa
   symbols: config/dll/rels/m706Dll/symbols.txt
   splits: config/dll/rels/m706Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m726DLL.rel
   hash: 87c08ee043aa6be2e41bb430a6688bf53c291889
   symbols: config/dll/rels/m726DLL/symbols.txt
   splits: config/dll/rels/m726DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m704dll.rel
   hash: e16eff33a993f9fe9a9ee6897814db6904f20e8d
   symbols: config/dll/rels/m704dll/symbols.txt
   splits: config/dll/rels/m704dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m729dll.rel
   hash: 860f1189bfecade679267c411aac65b21b5b650a
   symbols: config/dll/rels/m729dll/symbols.txt
   splits: config/dll/rels/m729dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
+  - fn_1_1FB8
+  - fn_1_21B4
+  - fn_1_22F4
+  - fn_1_2EA4
+  - fn_1_2F88
+  - fn_1_3118
+  - fn_1_3160
+  - fn_1_37D4
+  - fn_1_38A8
+  - fn_1_3A40
+  - fn_1_3C30
+  - fn_1_4C24
+  - fn_1_4DC0
+  - fn_1_5398
+  - fn_1_56F8
+  - fn_1_5CF8
+  - fn_1_5E00
+  - fn_1_5FA8
+  - fn_1_603C
+  - fn_1_60C4
+  - fn_1_77A8
+  - fn_1_7D60
+  - fn_1_838C
+  - fn_1_86DC
+  - fn_1_8964
+  - fn_1_94D8
+  - fn_1_9890
+  - fn_1_9C58
+  - fn_1_BDA8
+  - fn_1_C9CC
+  - fn_1_94CC
+  - fn_1_95A4
+  - fn_1_95B4
+  - fn_1_969C
+  - fn_1_96A8
+  - fn_1_96BC
+  - fn_1_98C0
+  - fn_1_9918
+  - fn_1_9CC4
+  - fn_1_BE10
+  - fn_1_C1AC
 
 - object: orig/GP7E01/files/dll/fileseldll.rel
   hash: 71e9345f589e86d0e1268e9e9004699e752e3838
   symbols: config/dll/rels/fileseldll/symbols.txt
   splits: config/dll/rels/fileseldll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - ObjectSetup
+  - FileEaseSin
+  - FileEaseCos
+  - FileStepAvg
+  - NameWinPosSync
+  - NameTextSet
+  - NameMarkClear
+  - NameClose
+  - FileCardWarning
+  - FileCardOpen
+  - FileCardRead
+  - FileCardClose
+  - FileCardWrite
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
 
 - object: orig/GP7E01/files/dll/sequencedll.rel
   hash: e43c589e7e3f779c5df3eeee57de357410826655
@@ -265,24 +3981,118 @@ modules:
   symbols: config/dll/rels/m768dll/symbols.txt
   splits: config/dll/rels/m768dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mggachidll.rel
   hash: 0f71d36430831e1f82196108cb6076f049d95d10
   symbols: config/dll/rels/mggachidll/symbols.txt
   splits: config/dll/rels/mggachidll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mdparty7dll.rel
   hash: 46ea1ad93750c69660cb3567528a0559f77c79f6
   symbols: config/dll/rels/mdparty7dll/symbols.txt
   splits: config/dll/rels/mdparty7dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m786dll.rel
   hash: 94bceabbd3b2da1b907537edd9cc8528a6095dcd
   symbols: config/dll/rels/m786dll/symbols.txt
   splits: config/dll/rels/m786dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/motchkDll.rel
   hash: 37e5c65334deb78dfabb6997c1fc34f3001ea906
@@ -295,18 +4105,154 @@ modules:
   symbols: config/dll/rels/m774Dll/symbols.txt
   splits: config/dll/rels/m774Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - fn_1_F44
+  - fn_1_17AC
+  - fn_1_1868
+  - fn_1_1C30
+  - fn_1_1D58
+  - fn_1_1EC0
+  - fn_1_1FD8
+  - fn_1_2000
+  - fn_1_2068
+  - fn_1_20D0
+  - fn_1_20F8
+  - fn_1_217C
+  - fn_1_23C8
+  - fn_1_2408
+  - fn_1_3050
+  - fn_1_34B0
+  - fn_1_3530
+  - fn_1_3560
+  - fn_1_3598
+  - fn_1_3AA4
+  - fn_1_47A0
+  - fn_1_47E0
+  - fn_1_480C
+  - fn_1_4B48
+  - fn_1_4DD8
+  - fn_1_4E0C
+  - fn_1_5520
+  - fn_1_5564
+  - fn_1_5A60
+  - fn_1_5AAC
+  - fn_1_5B7C
+  - fn_1_5F34
+  - fn_1_6084
+  - fn_1_6344
+  - fn_1_66B0
+  - fn_1_69E4
+  - fn_1_6B88
+  - fn_1_7098
+  - fn_1_8AB0
+  - fn_1_8BCC
+  - fn_1_9DF4
+  - fn_1_9FE4
+  - fn_1_A078
+  - fn_1_A178
+  - fn_1_A2E8
+  - fn_1_A394
+  - fn_1_A398
+  - fn_1_A414
+  - fn_1_A518
+  - fn_1_AB84
+  - fn_1_D1C0
+  - fn_1_DB78
+  - fn_1_DE94
+  - fn_1_E1C0
+  - fn_1_E220
+  - fn_1_E3BC
+  - fn_1_E464
+  - fn_1_E50C
+  - fn_1_EE74
+  - fn_1_11074
+  - fn_1_110D8
+  - fn_1_11148
+  - lbl_1_data_260
+  - lbl_1_rodata_B98
+  - lbl_1_rodata_BF0
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
 
 - object: orig/GP7E01/files/dll/m769Dll.rel
   hash: 2401f214c775e6d0b82d3ab975211e9c69402557
   symbols: config/dll/rels/m769Dll/symbols.txt
   splits: config/dll/rels/m769Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m722DLL.rel
   hash: efa5c562bf0f49cdd50541fe853a78fc03f1e01b
   symbols: config/dll/rels/m722DLL/symbols.txt
   splits: config/dll/rels/m722DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/test8dll.rel
   hash: fefc8eb2d584e3c539865b66d528d232d4633666
@@ -319,336 +4265,1736 @@ modules:
   symbols: config/dll/rels/m787dll/symbols.txt
   splits: config/dll/rels/m787dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m739DLL.rel
   hash: b42c9492b8de457459f726986ca9aa910478662b
   symbols: config/dll/rels/m739DLL/symbols.txt
   splits: config/dll/rels/m739DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m759dll.rel
   hash: 0c0db8b639251606368d20b35c72e11bfc0a6a81
   symbols: config/dll/rels/m759dll/symbols.txt
   splits: config/dll/rels/m759dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
 
 - object: orig/GP7E01/files/dll/mdsel7dll.rel
   hash: 2a7aba5e32bd01c179ab67b24abbd6487cf1fe35
   symbols: config/dll/rels/mdsel7dll/symbols.txt
   splits: config/dll/rels/mdsel7dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m781DLL.rel
   hash: baf89eb90967839a2ebd883d70df67e29bebf49e
   symbols: config/dll/rels/m781DLL/symbols.txt
   splits: config/dll/rels/m781DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/bdresultdll.rel
   hash: b372df85be9a66b2a0413da076b973cafaa265f7
   symbols: config/dll/rels/bdresultdll/symbols.txt
   splits: config/dll/rels/bdresultdll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mgdecadll.rel
   hash: 55630320fd37476c7876486237845983d56d0820
   symbols: config/dll/rels/mgdecadll/symbols.txt
   splits: config/dll/rels/mgdecadll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m779DLL.rel
   hash: 97aa17737b8119ceaf252477564e0470f1006037
   symbols: config/dll/rels/m779DLL/symbols.txt
   splits: config/dll/rels/m779DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m711DLL.rel
   hash: 4600767599d7cfb899f8e1c800c6353a13ff1458
   symbols: config/dll/rels/m711DLL/symbols.txt
   splits: config/dll/rels/m711DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m705dll.rel
   hash: 1542adaca8a62284979460a6377e5a9dc18d0bd1
   symbols: config/dll/rels/m705dll/symbols.txt
   splits: config/dll/rels/m705dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mdmic7dll.rel
   hash: ad42514d07c9524effef86d7d20c2edd5d7c0eb6
   symbols: config/dll/rels/mdmic7dll/symbols.txt
   splits: config/dll/rels/mdmic7dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m780Dll.rel
   hash: 4345a258e4a7dfe44232d724223d0d75791d8685
   symbols: config/dll/rels/m780Dll/symbols.txt
   splits: config/dll/rels/m780Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m741DLL.rel
   hash: eb48cfbc3de4223c2e1ece6f7ef10fa62525fa1d
   symbols: config/dll/rels/m741DLL/symbols.txt
   splits: config/dll/rels/m741DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mgfreedll.rel
   hash: 11b74e623f785f0e4b9ab0931d87ddb67165f6ab
   symbols: config/dll/rels/mgfreedll/symbols.txt
   splits: config/dll/rels/mgfreedll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m748DLL.rel
   hash: aad3b4ceb63882a5c5e7f82341ed14ff94190582
   symbols: config/dll/rels/m748DLL/symbols.txt
   splits: config/dll/rels/m748DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m749DLL.rel
   hash: 4e4c76425b80e026a5a21e8b8bd9bbe3f2b526b2
   symbols: config/dll/rels/m749DLL/symbols.txt
   splits: config/dll/rels/m749DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mdbank7dll.rel
   hash: 578a601a18d731588c4d536395d0a6a1e9912e45
   symbols: config/dll/rels/mdbank7dll/symbols.txt
   splits: config/dll/rels/mdbank7dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m788dll.rel
   hash: 037727fe59ce25e77975aa8611bca8e526ddf19a
   symbols: config/dll/rels/m788dll/symbols.txt
   splits: config/dll/rels/m788dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m733dll.rel
   hash: 2227af318c75279f8aa5579cc42957a48a0b674b
   symbols: config/dll/rels/m733dll/symbols.txt
   splits: config/dll/rels/m733dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/instdll.rel
   hash: acbedfd7ae76594e392eefad676fba0c535f3445
   symbols: config/dll/rels/instdll/symbols.txt
   splits: config/dll/rels/instdll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - fn_1_0
+  - fn_1_9C
+  - fn_1_124
+  - fn_1_168
+  - fn_1_250
+  - fn_1_32C
+  - fn_1_424
+  - fn_1_568
+  - fn_1_85C
+  - fn_1_CDC
+  - fn_1_D00
+  - fn_1_E58
+  - fn_1_E78
+  - fn_1_1374
+  - fn_1_16F4
+  - fn_1_26B4
+  - fn_1_2714
+  - fn_1_2B60
+  - fn_1_3588
+  - fn_1_3654
+  - fn_1_37A4
+  - fn_1_3A08
+  - fn_1_4284
+  - fn_1_4338
+  - fn_1_5B38
+  - fn_1_5C4C
+  - fn_1_5FF0
+  - fn_1_7818
+  - fn_1_793C
+  - fn_1_82C0
+  - fn_1_890C
+  - ObjectSetup
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
+  - gap_4C
+  - gap_03_0000006C_rodata
+  - gap_03_00000094_rodata
+  - gap_03_000000DC_rodata
+  - gap_05_0000003A_bss
 
 - object: orig/GP7E01/files/dll/m778Dll.rel
   hash: 540331a7b47c6435610dc86b99b3ebce1d5e1aa7
   symbols: config/dll/rels/m778Dll/symbols.txt
   splits: config/dll/rels/m778Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m709DLL.rel
   hash: e9593236fb24cfcf8605a16194f67a10fa1cba0e
   symbols: config/dll/rels/m709DLL/symbols.txt
   splits: config/dll/rels/m709DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/bootDll.rel
   hash: 71a69cc47fe3c4de11cfa505dc69a6b49db74ba4
   symbols: config/dll/rels/bootDll/symbols.txt
   splits: config/dll/rels/bootDll/splits.txt
+  extract:
+  - symbol: nintendoData
+    header: bootDll/nintendoData.inc
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - CameraMove
+  - ShuffleS16
+  - EaseSin360
+  - EaseSinOut
+  - EaseCosInOut
+  - TitleShow
+  - TitleHide
+  - AramLoadDir
+  - AramPreloadStart
+  - LanguageSelect
+  - SaveLanguageGet
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
+  - gap88
 
 - object: orig/GP7E01/files/dll/m740dll.rel
   hash: e9326d2fcee9c5f84e6738747eb559dfd189a855
   symbols: config/dll/rels/m740dll/symbols.txt
   splits: config/dll/rels/m740dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - fn_1_448
+  - fn_1_668
+  - fn_1_690
+  - fn_1_6C4
+  - fn_1_1728
+  - fn_1_2434
+  - fn_1_2438
+  - fn_1_2DB0
+  - fn_1_4EB0
+  - fn_1_6840
+  - fn_1_74FC
+  - fn_1_75C4
+  - fn_1_76AC
+  - fn_1_7B4C
+  - fn_1_8840
+  - fn_1_88A8
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
+  - lbl_1_rodata_50
 
 - object: orig/GP7E01/files/dll/w06Dll.rel
   hash: 6fa28809bf626704efa76a57acae9915013fb340
   symbols: config/dll/rels/w06Dll/symbols.txt
   splits: config/dll/rels/w06Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m767dll.rel
   hash: 68243ea3b73e21c0f35ec54a953f3ceb17b8a061
   symbols: config/dll/rels/m767dll/symbols.txt
   splits: config/dll/rels/m767dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m703Dll.rel
   hash: 199a4a0aaaaa04d04450176337811e6225c8159f
   symbols: config/dll/rels/m703Dll/symbols.txt
   splits: config/dll/rels/m703Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m719Dll.rel
   hash: 6904b5347ede50478301d832224c37c0e9d4fe43
   symbols: config/dll/rels/m719Dll/symbols.txt
   splits: config/dll/rels/m719Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m773Dll.rel
   hash: 8f9b7078abafe7f71d0a8974f45b770ca8cbfa17
   symbols: config/dll/rels/m773Dll/symbols.txt
   splits: config/dll/rels/m773Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m791dll.rel
   hash: 9e906fdad2d5fa2870e46b9f019c6650b5ac4470
   symbols: config/dll/rels/m791dll/symbols.txt
   splits: config/dll/rels/m791dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m771Dll.rel
   hash: dd8169b7d06a7c52e5f59bc4257847c73166658f
   symbols: config/dll/rels/m771Dll/symbols.txt
   splits: config/dll/rels/m771Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m737DLL.rel
   hash: f3cfbbd3c6cbc332c8a7abcdd8c0926d6aca25fc
   symbols: config/dll/rels/m737DLL/symbols.txt
   splits: config/dll/rels/m737DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m765dll.rel
   hash: 2dddf3bd23b2f175a1083979dd931424a07ad753
   symbols: config/dll/rels/m765dll/symbols.txt
   splits: config/dll/rels/m765dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/selmenuDll.rel
   hash: de382e8f4c4ed06a933d499a6cf707a5be83f787
   symbols: config/dll/rels/selmenuDll/symbols.txt
   splits: config/dll/rels/selmenuDll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m745DLL.rel
   hash: a6c90524c6a0b6d8fa3342fe666ff631ca03e2ad
   symbols: config/dll/rels/m745DLL/symbols.txt
   splits: config/dll/rels/m745DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mgmitsudll.rel
   hash: c0d1928d0b1b71287b2e1fc1007d5d052665b848
   symbols: config/dll/rels/mgmitsudll/symbols.txt
   splits: config/dll/rels/mgmitsudll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m728dll.rel
   hash: 923d93f3df1b130bd489c73e448c214d142be9c3
   symbols: config/dll/rels/m728dll/symbols.txt
   splits: config/dll/rels/m728dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m750dll.rel
   hash: 3dbdce86ec3dd310e6d7b2a4a3e19da517b93d71
   symbols: config/dll/rels/m750dll/symbols.txt
   splits: config/dll/rels/m750dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m716DLL.rel
   hash: a6858940c487db84c43d8fe499e9dc5879fc91b4
   symbols: config/dll/rels/m716DLL/symbols.txt
   splits: config/dll/rels/m716DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m734dll.rel
   hash: 54d2d8e032ade86cad3db923f29ffa95f725e616
   symbols: config/dll/rels/m734dll/symbols.txt
   splits: config/dll/rels/m734dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m720DLL.rel
   hash: ab9160801a2a7158e4fcf5a4edbf1d330ad4f0c6
   symbols: config/dll/rels/m720DLL/symbols.txt
   splits: config/dll/rels/m720DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m784DLL.rel
   hash: 996eab89b215e157bbc3dba653d712c8e20d5584
   symbols: config/dll/rels/m784DLL/symbols.txt
   splits: config/dll/rels/m784DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mgriverDll.rel
   hash: c01863fc7e78f1ca5a0558d36a6137cba416609c
   symbols: config/dll/rels/mgriverDll/symbols.txt
   splits: config/dll/rels/mgriverDll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - MRiverUnlockAll
+  - MRiverCamPadUpdate
+  - MRiverWorkInit
+  - MRiverSlotAlloc
+  - fn_1_1B88
+  - fn_1_1D34
+  - fn_1_2408
+  - fn_1_2F84
+  - fn_1_777C
+  - MRiverNop
+  - MRiverPause
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
+  - lbl_1_data_0
+  - lbl_1_data_144
+  - lbl_1_data_158
+  - lbl_1_data_164
+  - lbl_1_data_170
+  - lbl_1_bss_8
+  - lbl_1_bss_14
+  - lbl_1_bss_1C
+  - lbl_1_bss_28
 
 - object: orig/GP7E01/files/dll/m754dll.rel
   hash: 9d9d5070bd6bc87d9657f5d895f4876af5f1ae3e
   symbols: config/dll/rels/m754dll/symbols.txt
   splits: config/dll/rels/m754dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m721dll.rel
   hash: 39cdd7f76c623919532e73b05c7559e0744fbe11
   symbols: config/dll/rels/m721dll/symbols.txt
   splits: config/dll/rels/m721dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m758dll.rel
   hash: f284cdd8eaefc5eb00bc56c27abeadec2033cef1
   symbols: config/dll/rels/m758dll/symbols.txt
   splits: config/dll/rels/m758dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/w02dll.rel
   hash: e3b64a685ffddfc482f62af67c3e61ef7c0b6835
   symbols: config/dll/rels/w02dll/symbols.txt
   splits: config/dll/rels/w02dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m708DLL.rel
   hash: 41894c0f435b14bf2d00846e9a1770b68cdd9378
   symbols: config/dll/rels/m708DLL/symbols.txt
   splits: config/dll/rels/m708DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m735DLL.rel
   hash: e34b49a28a7dde7674d94f21db4bc729a442ddcb
   symbols: config/dll/rels/m735DLL/symbols.txt
   splits: config/dll/rels/m735DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m736dll.rel
   hash: 0585f43e849ee3d5a6e38eff32140de218026447
   symbols: config/dll/rels/m736dll/symbols.txt
   splits: config/dll/rels/m736dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m717dll.rel
   hash: 40d3eabaa3b6f84ce163f2e8418040d7a200bd23
   symbols: config/dll/rels/m717dll/symbols.txt
   splits: config/dll/rels/m717dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m707Dll.rel
   hash: 04a4b893133f21b9bccd461c4843a57df8ce9578
   symbols: config/dll/rels/m707Dll/symbols.txt
   splits: config/dll/rels/m707Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m710Dll.rel
   hash: c3fe3dccab186446f9e2000121e72792b3ddb247
   symbols: config/dll/rels/m710Dll/symbols.txt
   splits: config/dll/rels/m710Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/endingdll.rel
   hash: f6357df21e42e1b3fd6fe9e491341ea237b50949
   symbols: config/dll/rels/endingdll/symbols.txt
   splits: config/dll/rels/endingdll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m763dll.rel
   hash: 91dfa8c8fe1de2d2d4bf6a4a08ed9aea8dd89353
   symbols: config/dll/rels/m763dll/symbols.txt
   splits: config/dll/rels/m763dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m770Dll.rel
   hash: b16214eeae3f6fb896d8742ea7f3e705fe056687
   symbols: config/dll/rels/m770Dll/symbols.txt
   splits: config/dll/rels/m770Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mde3dll.rel
   hash: 015b558e73dc327d0649d72e176ffc05cd6297a1
@@ -661,123 +6007,694 @@ modules:
   symbols: config/dll/rels/mdsing7dll/symbols.txt
   splits: config/dll/rels/mdsing7dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/resultdll.rel
   hash: 71043c7ade5564c1665eafa4fa2407b294c4ff2d
   symbols: config/dll/rels/resultdll/symbols.txt
   splits: config/dll/rels/resultdll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - ObjectSetup
+  - fn_1_0
+  - fn_1_10D8
+  - fn_1_1100
+  - fn_1_1148
+  - fn_1_124
+  - fn_1_168
+  - fn_1_1738
+  - fn_1_1F8C
+  - fn_1_22AC
+  - fn_1_2348
+  - fn_1_250
+  - fn_1_320C
+  - fn_1_32C
+  - fn_1_33D4
+  - fn_1_408
+  - fn_1_500
+  - fn_1_524
+  - fn_1_67C
+  - fn_1_6860
+  - fn_1_69C
+  - fn_1_7348
+  - fn_1_971C
+  - fn_1_9720
+  - fn_1_9934
+  - fn_1_99F8
+  - fn_1_9BA4
+  - fn_1_9C
+  - fn_1_B98
+  - fn_1_F18
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
 
 - object: orig/GP7E01/files/dll/m714dll.rel
   hash: 3807621868cb5ce8aca64c32378e55ca446614b0
   symbols: config/dll/rels/m714dll/symbols.txt
   splits: config/dll/rels/m714dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m775dll.rel
   hash: eb1186cfcc9be2a49d5546c3c3b7143d72d29ab1
   symbols: config/dll/rels/m775dll/symbols.txt
   splits: config/dll/rels/m775dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
 
 - object: orig/GP7E01/files/dll/mgicedll.rel
   hash: bc4cdd89470d084ef5471b380e93f8c0f1cb8b27
   symbols: config/dll/rels/mgicedll/symbols.txt
   splits: config/dll/rels/mgicedll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m777DLL.rel
   hash: d9f16b6dbd9204410f2dc497cf9f6b6c898ab66a
   symbols: config/dll/rels/m777DLL/symbols.txt
   splits: config/dll/rels/m777DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+
 
 - object: orig/GP7E01/files/dll/m744Dll.rel
   hash: 3d490ebf233b408228b917f23937e61aa63f8a1e
   symbols: config/dll/rels/m744Dll/symbols.txt
   splits: config/dll/rels/m744Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/staffdll.rel
   hash: a6e6a7e74fdc171ee1d80b0d13cc5a32f1a16f3a
   symbols: config/dll/rels/staffdll/symbols.txt
   splits: config/dll/rels/staffdll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m746dll.rel
   hash: e34f800d0c20bda8f3a37db73f01146633d0806b
   symbols: config/dll/rels/m746dll/symbols.txt
   splits: config/dll/rels/m746dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m724dll.rel
   hash: 139f71127ab9cceda842d59d61f7f2783558cbeb
   symbols: config/dll/rels/m724dll/symbols.txt
   splits: config/dll/rels/m724dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m727DLL.rel
   hash: 09d22e54a1a69795f6dfc2509096c5d844ea2ae5
   symbols: config/dll/rels/m727DLL/symbols.txt
   splits: config/dll/rels/m727DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m742Dll.rel
   hash: a97b81b06ffa2d0fda28c97e88fa6824b8721f89
   symbols: config/dll/rels/m742Dll/symbols.txt
   splits: config/dll/rels/m742Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m762dll.rel
   hash: b0d3d2f610743d4562c1a6de22bad62ec723a65b
   symbols: config/dll/rels/m762dll/symbols.txt
   splits: config/dll/rels/m762dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m789Dll.rel
   hash: bfde9cf10346bcb46d378c538664c43fa2514741
   symbols: config/dll/rels/m789Dll/symbols.txt
   splits: config/dll/rels/m789Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m731DLL.rel
   hash: cf45231566b9f852593956436f48db4b263ac21a
   symbols: config/dll/rels/m731DLL/symbols.txt
   splits: config/dll/rels/m731DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m757dll.rel
   hash: badb5226eac1233f9bae355210ed70efc9880f6b
   symbols: config/dll/rels/m757dll/symbols.txt
   splits: config/dll/rels/m757dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - fn_1_2394
+  - fn_1_23C8
+  - fn_1_3070
+  - fn_1_3A58
+  - fn_1_3A5C
+  - fn_1_4918
+  - fn_1_4B10
+  - _half$localstatic3$sqrtf
+  - _three$localstatic4$sqrtf
 
 - object: orig/GP7E01/files/dll/m747dll.rel
   hash: 8d6a390867c3d90b3b99af1629df44e195b4f14a
   symbols: config/dll/rels/m747dll/symbols.txt
   splits: config/dll/rels/m747dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/resultsdll.rel
   hash: de4651a4de0f68d9431a7d11e73fdf9b1205d737
   symbols: config/dll/rels/resultsdll/symbols.txt
   splits: config/dll/rels/resultsdll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+  - fn_1_0
+  - fn_1_9C
+  - fn_1_124
+  - fn_1_168
+  - fn_1_250
+  - fn_1_32C
+  - fn_1_408
+  - fn_1_500
+  - fn_1_524
+  - fn_1_67C
+  - fn_1_69C
+  - fn_1_B98
+  - fn_1_F18
+  - fn_1_10D8
+  - fn_1_1100
+  - fn_1_1148
+  - fn_1_1738
+  - fn_1_1F8C
+  - fn_1_22AC
+  - fn_1_2348
+  - fn_1_3164
+  - fn_1_332C
+  - fn_1_6B08
+  - fn_1_7580
+  - fn_1_7618
+  - fn_1_9094
+  - fn_1_9098
+  - fn_1_919C
+  - fn_1_9200
+  - fn_1_93AC
+  - ObjectSetup
+  - fn_1_A574
+  - fn_1_A5EC
 
 - object: orig/GP7E01/files/dll/m782DLL.rel
   hash: 6d6a2e0b688d052226b0b588d5e209279358751d
   symbols: config/dll/rels/m782DLL/symbols.txt
   splits: config/dll/rels/m782DLL/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/mgkachidll.rel
   hash: 83be2f9483ff77fec42d8f69e8f1912461eb4934
   symbols: config/dll/rels/mgkachidll/symbols.txt
   splits: config/dll/rels/mgkachidll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
 
 - object: orig/GP7E01/files/dll/m772Dll.rel
   hash: 33435867a2fac7e416a8e2209107644c092a9b7e
   symbols: config/dll/rels/m772Dll/symbols.txt
   splits: config/dll/rels/m772Dll/splits.txt
   links: []
+  force_active:
+  - __save_fpr
+  - _savevr
+  - __restore_fpr
+  - __save_gpr
+  - __restore_gpr
+  - _restorevr
+  - __div2u
+  - __div2i
+  - __mod2u
+  - __mod2i
+  - __shl2i
+  - __shr2u
+  - __shr2i
+  - __cvt_sll_dbl
+  - __cvt_ull_dbl
+  - __cvt_sll_flt
+  - __cvt_ull_flt
+  - __cvt_dbl_usll
+  - __cvt_fp2unsigned
+  - _savefpr_14
+  - _restfpr_14
+  - _savev20
+  - _restv20
+block_relocations:
+  # fn_80156198 builds the constant 0x80008000 with lis/addi; not a reference to HuDataDirReadAsync
+  - source: .text:0x8015619C
+  - source: .text:0x801561A0

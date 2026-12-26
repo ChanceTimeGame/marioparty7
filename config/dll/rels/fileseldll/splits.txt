@@ -5,3 +5,18 @@ Sections:
 	.rodata     type:rodata align:8
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/fileseldll/main.c:
+	.text       start:0x00000000 end:0x00006A8C
+	.rodata     start:0x00000000 end:0x00000170
+	.data       start:0x00000000 end:0x00000268
+	.bss        start:0x00000000 end:0x000003E0
+
+REL/fileseldll/saveload.c:
+	.text       start:0x00006A8C end:0x0000984C
+	.rodata     start:0x00000170 end:0x00000188
+	.data       start:0x00000268 end:0x000002DC
+
+REL/fileseldll/runtime.c:
+	.text       start:0x0000984C end:0x0000A290
+	.rodata     start:0x00000188 end:0x000001A0

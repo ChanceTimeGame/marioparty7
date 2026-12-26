@@ -5,3 +5,16 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m770Dll/executor.c:
+	.text       start:0x00000000 end:0x000000A0
+
+REL/m770Dll/main.c:
+	.text       start:0x000000A0 end:0x0000FE7C
+	.rodata     start:0x00000000 end:0x00000570
+	.data       start:0x00000000 end:0x000006A8
+	.bss        start:0x00000000 end:0x000005EC
+
+REL/m770Dll/runtime.c:
+	.text       start:0x0000FE7C end:0x000108C0
+	.rodata     start:0x00000570 end:0x00000588

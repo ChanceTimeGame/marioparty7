@@ -5,3 +5,27 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m720DLL/main.c:
+	.text       start:0x00000000 end:0x0002883C
+	.ctors      start:0x00000000 end:0x00000018
+	.rodata     start:0x00000000 end:0x000011C8
+	.data       start:0x00000000 end:0x000017A8
+	.bss        start:0x00000000 end:0x00000A70
+
+REL/m720DLL/runtime.c:
+	.text       start:0x0002883C end:0x00029280
+	.rodata     start:0x000011C8 end:0x000011E0
+
+REL/m720DLL/executor.c:
+	.text       start:0x00029280 end:0x00029324
+
+REL/m720DLL/thread.c:
+	.text       start:0x00029324 end:0x000299F4
+	.rodata     start:0x000011E0 end:0x000012D8
+	.data       start:0x000017A8 end:0x00001829
+	.bss        start:0x00000A70 end:0x00000A71
+
+REL/m720DLL/timer.c:
+	.text       start:0x000299F4 end:0x00029EA8
+	.rodata     start:0x000012D8 end:0x00001314

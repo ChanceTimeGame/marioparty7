@@ -23,10 +23,10 @@ game/main.c:
 game/pad.c:
 	.text       start:0x80005C98 end:0x80006FCC
 	.data       start:0x80244B20 end:0x80244B30
-	.bss        start:0x80277980 end:0x80277A20
+	.bss        start:0x80277980 end:0x80277A18
 	.sdata      start:0x802F21F0 end:0x802F21F8
 	.sbss       start:0x802F2C40 end:0x802F2CD8
-	.sdata2     start:0x802F3DC8 end:0x802F3E18
+	.sdata2     start:0x802F3DC8 end:0x802F3E14
 
 game/dvd.c:
 	.text       start:0x80006FCC end:0x8000766C
@@ -37,7 +37,7 @@ game/dvd.c:
 game/data.c:
 	.text       start:0x8000766C end:0x8000A524
 	.data       start:0x80244C68 end:0x802468C0
-	.bss        start:0x80277A20 end:0x8027AC20
+	.bss        start:0x80277A18 end:0x8027AC20
 	.sdata      start:0x802F2200 end:0x802F2210
 	.sbss       start:0x802F2CE0 end:0x802F2CF0
 
@@ -56,7 +56,7 @@ game/init.c:
 	.bss        start:0x8027B020 end:0x8027B060
 	.sdata      start:0x802F2218 end:0x802F2230
 	.sbss       start:0x802F2CF0 end:0x802F2D20
-	.sdata2     start:0x802F3E18 end:0x802F3E28
+	.sdata2     start:0x802F3E14 end:0x802F3E28
 
 game/jmp.c:
 	.text       start:0x8000B72C end:0x8000B820
@@ -68,7 +68,7 @@ game/malloc.c:
 
 game/memory.c:
 	.text       start:0x8000BD38 end:0x8000C7C8
-	.data       start:0x80248AD8 end:0x80248C80
+	.data       start:0x80248AD8 end:0x80248C66
 
 game/printfunc.c:
 	.text       start:0x8000C7C8 end:0x8000DD7C
@@ -201,6 +201,7 @@ game/EnvelopeExec.c:
 
 game/gamemes.c:
 	.text       start:0x80045D18 end:0x80049400
+	.rodata     start:0x8023FA90 end:0x8023FAA8
 	.data       start:0x802562E0 end:0x802569F0
 	.bss        start:0x80293620 end:0x80293A20
 	.sdata      start:0x802F2290 end:0x802F2298
@@ -233,7 +234,7 @@ game/wipe.c:
 
 game/window.c:
 	.text       start:0x8004DAAC end:0x80058BC4
-	.rodata     start:0x8023FA90 end:0x8023FAF8
+	.rodata     start:0x8023FAA8 end:0x8023FAF8
 	.data       start:0x802576E0 end:0x80258148
 	.bss        start:0x80295360 end:0x8029A7C0
 	.sdata      start:0x802F2298 end:0x802F24E0
@@ -345,7 +346,7 @@ game/actman.c:
 	.text       start:0x80083480 end:0x8008C21C
 	.data       start:0x80264570 end:0x80264600
 	.bss        start:0x802B7978 end:0x802B7998
-	.sdata2     start:0x802F4968 end:0x802F4AC8
+	.sdata2     start:0x802F4968 end:0x802F4AB8
 
 game/mggamemes.c:
 	.text       start:0x8008C21C end:0x80097A80
@@ -354,7 +355,7 @@ game/mggamemes.c:
 	.bss        start:0x802B7998 end:0x802B81C8
 	.sdata      start:0x802F2560 end:0x802F2620
 	.sbss       start:0x802F3198 end:0x802F31C8
-	.sdata2     start:0x802F4AC8 end:0x802F4BF8
+	.sdata2     start:0x802F4AB8 end:0x802F4BF8
 
 game/mic.c:
 	.text       start:0x80097A80 end:0x8009D7E0
@@ -687,7 +688,7 @@ board/pauseconfig.c:
 	.bss        start:0x802F1AB8 end:0x802F1F80
 	.sdata      start:0x802F2BD0 end:0x802F2BD8
 	.sbss       start:0x802F3D70 end:0x802F3D90
-	.sdata2     start:0x802F7BF0 end:0x802F7C90
+	.sdata2     start:0x802F7BF0 end:0x802F7C88
 
 board/gate.c:
 	.text       start:0x8022EA38 end:0x8022F710
@@ -695,7 +696,7 @@ board/gate.c:
 	.bss        start:0x802F1F80 end:0x802F1FA0
 	.sdata      start:0x802F2BD8 end:0x802F2BE0
 	.sbss       start:0x802F3D90 end:0x802F3D98
-	.sdata2     start:0x802F7C90 end:0x802F7CD0
+	.sdata2     start:0x802F7C88 end:0x802F7CD0
 
 board/last5.c:
 	.text       start:0x8022F710 end:0x8023207C

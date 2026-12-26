@@ -33,7 +33,6 @@ ad616f0466621a8313c5f94456f0b8cc41aae305  build/GP7E01/w10Dll/w10Dll.rel
 fa1e81524fdef069d8414260e79cdc9693edb232  build/GP7E01/m702DLL/m702DLL.rel
 b8d1ecd5e4f240f54d68d26cd8c91435344265d0  build/GP7E01/m701DLL/m701DLL.rel
 bd894ca80be692e357412fca55f24379c650aa02  build/GP7E01/m730DLL/m730DLL.rel
-dfb6ec4a77087b8062df2c80475e7971a5e86d2b  build/GP7E01/mdmini7dll/mdmini7dll.rel
 43425ced7a3c2535c3981de0d2a4d421bfc3b270  build/GP7E01/m790dll/m790dll.rel
 1107f7d42f97340e0abfd4b8e4277175cd4c4caa  build/GP7E01/m706Dll/m706Dll.rel
 87c08ee043aa6be2e41bb430a6688bf53c291889  build/GP7E01/m726DLL/m726DLL.rel
@@ -52,7 +51,6 @@ efa5c562bf0f49cdd50541fe853a78fc03f1e01b  build/GP7E01/m722DLL/m722DLL.rel
 fefc8eb2d584e3c539865b66d528d232d4633666  build/GP7E01/test8dll/test8dll.rel
 76ee5f22b7998183508d41e849f79e4f7471926d  build/GP7E01/m787dll/m787dll.rel
 b42c9492b8de457459f726986ca9aa910478662b  build/GP7E01/m739DLL/m739DLL.rel
-0c0db8b639251606368d20b35c72e11bfc0a6a81  build/GP7E01/m759dll/m759dll.rel
 2a7aba5e32bd01c179ab67b24abbd6487cf1fe35  build/GP7E01/mdsel7dll/mdsel7dll.rel
 baf89eb90967839a2ebd883d70df67e29bebf49e  build/GP7E01/m781DLL/m781DLL.rel
 b372df85be9a66b2a0413da076b973cafaa265f7  build/GP7E01/bdresultdll/bdresultdll.rel
@@ -128,3 +126,5 @@ de4651a4de0f68d9431a7d11e73fdf9b1205d737  build/GP7E01/resultsdll/resultsdll.rel
 6d6a2e0b688d052226b0b588d5e209279358751d  build/GP7E01/m782DLL/m782DLL.rel
 83be2f9483ff77fec42d8f69e8f1912461eb4934  build/GP7E01/mgkachidll/mgkachidll.rel
 33435867a2fac7e416a8e2209107644c092a9b7e  build/GP7E01/m772Dll/m772Dll.rel
+0c0db8b639251606368d20b35c72e11bfc0a6a81  build/GP7E01/m759dll/m759dll.rel
+dfb6ec4a77087b8062df2c80475e7971a5e86d2b  build/GP7E01/mdmini7dll/mdmini7dll.rel

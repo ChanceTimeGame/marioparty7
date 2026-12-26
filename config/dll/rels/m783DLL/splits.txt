@@ -5,3 +5,32 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m783DLL/main.c:
+	.text       start:0x00000000 end:0x0002591C
+	.ctors      start:0x00000000 end:0x0000002C
+	.dtors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x00000B80
+	.data       start:0x00000000 end:0x000015F0
+	.bss        start:0x00000000 end:0x00000B68
+
+REL/m783DLL/runtime.c:
+	.text       start:0x0002591C end:0x00026360
+	.rodata     start:0x00000B80 end:0x00000B98
+
+REL/m783DLL/sphere.c:
+	.text       start:0x00026360 end:0x00026888
+	.rodata     start:0x00000B98 end:0x00000BF8
+
+REL/m783DLL/executor.c:
+	.text       start:0x00026888 end:0x0002692C
+
+REL/m783DLL/thread.c:
+	.text       start:0x0002692C end:0x00026FFC
+	.rodata     start:0x00000BF8 end:0x00000CB8
+	.data       start:0x000015F0 end:0x00001671
+	.bss        start:0x00000B68 end:0x00000B69
+
+REL/m783DLL/timer.c:
+	.text       start:0x00026FFC end:0x000274B0
+	.rodata     start:0x00000CB8 end:0x00000D2C

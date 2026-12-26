@@ -1,0 +1,14 @@
+#ifndef _GAME_WINDOW_ENUM_H
+#define _GAME_WINDOW_ENUM_H
+
+enum {
+    HUWIN_LANG_JAPAN, //0
+    HUWIN_LANG_ENGLISH, //1
+    HUWIN_LANG_GERMANY, //2
+    HUWIN_LANG_FRANCE, //3
+    HUWIN_LANG_ITALY, //4
+    HUWIN_LANG_SPAIN //5
+};
+typedef int HUWIN_LANG;
+
+#endif

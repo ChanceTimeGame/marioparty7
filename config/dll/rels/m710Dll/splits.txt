@@ -5,3 +5,16 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m710Dll/executor.c:
+	.text       start:0x00000000 end:0x000000A0
+
+REL/m710Dll/main.c:
+	.text       start:0x000000A0 end:0x00007F78
+	.rodata     start:0x00000000 end:0x00000340
+	.data       start:0x00000000 end:0x000007B2
+	.bss        start:0x00000000 end:0x00000A58
+
+REL/m710Dll/runtime.c:
+	.text       start:0x00007F78 end:0x000089BC
+	.rodata     start:0x00000340 end:0x00000358

@@ -5,3 +5,23 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m732DLL/main.c:
+	.text       start:0x00000000 end:0x000266DC
+	.ctors      start:0x00000000 end:0x00000018
+	.rodata     start:0x00000000 end:0x000009B8
+	.data       start:0x00000000 end:0x00001700
+	.bss        start:0x00000000 end:0x00000A78
+
+REL/m732DLL/runtime.c:
+	.text       start:0x000266DC end:0x00027120
+	.rodata     start:0x000009B8 end:0x000009D0
+
+REL/m732DLL/executor.c:
+	.text       start:0x00027120 end:0x000271C4
+
+REL/m732DLL/thread.c:
+	.text       start:0x000271C4 end:0x00027D48
+	.rodata     start:0x000009D0 end:0x00000B04
+	.data       start:0x00001700 end:0x00001781
+	.bss        start:0x00000A78 end:0x00000A79

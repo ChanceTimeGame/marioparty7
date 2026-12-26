@@ -89,13 +89,14 @@ OSTime OSCalendarTimeToTicks(OSCalendarTime *td);
 void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td);
 
 typedef struct OSStopwatch {
-    char *name;
-    OSTime total;
-    u32 hits;
-    OSTime min;
-    OSTime max;
-    OSTime last;
-    BOOL running;
+    /* 0x00 */ char *name;
+    /* 0x04 */ u32 hits;
+    /* 0x08 */ OSTime total;
+    /* 0x10 */ OSTime min;
+    /* 0x18 */ OSTime max;
+    /* 0x20 */ OSTime last;
+    /* 0x28 */ BOOL running;
+    /* 0x2C */ u32 _padding;
 } OSStopwatch;
 
 void OSInitStopwatch(OSStopwatch *sw, char *name);

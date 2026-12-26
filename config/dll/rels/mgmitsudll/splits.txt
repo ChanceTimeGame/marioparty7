@@ -5,3 +5,19 @@ Sections:
 	.rodata     type:rodata align:8
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/mgmitsudll/main.c:
+	.text       start:0x00000000 end:0x0000F138
+	.rodata     start:0x00000000 end:0x000001D8
+	.data       start:0x00000000 end:0x00000598
+	.bss        start:0x00000000 end:0x00000558
+
+REL/mgmitsudll/sub.c:
+	.text       start:0x0000F138 end:0x0001210C
+	.rodata     start:0x000001D8 end:0x00000240
+	.data       start:0x00000598 end:0x000005A4
+	.bss        start:0x00000558 end:0x0000063C
+
+REL/mgmitsudll/runtime.c:
+	.text       start:0x0001210C end:0x00012B50
+	.rodata     start:0x00000240 end:0x00000258

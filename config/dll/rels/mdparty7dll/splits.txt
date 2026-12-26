@@ -5,3 +5,19 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/mdparty7dll/main.c:
+	.text       start:0x00000000 end:0x00023B78
+	.rodata     start:0x00000000 end:0x00000200
+	.data       start:0x00000000 end:0x00000B60
+	.bss        start:0x00000000 end:0x00000980
+
+REL/mdparty7dll/sub.c:
+	.text       start:0x00023B78 end:0x000276B0
+	.rodata     start:0x00000200 end:0x00000280
+	.data       start:0x00000B60 end:0x00000B90
+	.bss        start:0x00000980 end:0x00000A14
+
+REL/mdparty7dll/runtime.c:
+	.text       start:0x000276B0 end:0x000280F4
+	.rodata     start:0x00000280 end:0x00000298

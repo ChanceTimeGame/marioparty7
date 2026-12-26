@@ -5,3 +5,34 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m727DLL/main.c:
+	.text       start:0x00000000 end:0x00021760
+	.ctors      start:0x00000000 end:0x00000014
+	.dtors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x000007E0
+	.data       start:0x00000000 end:0x000013E8
+	.bss        start:0x00000000 end:0x00000AC0
+
+REL/m727DLL/runtime.c:
+	.text       start:0x00021760 end:0x000221A4
+	.rodata     start:0x000007E0 end:0x000007F8
+
+REL/m727DLL/mid.c:
+	.text       start:0x000221A4 end:0x00024AEC
+	.rodata     start:0x000007F8 end:0x00000940
+	.data       start:0x000013E8 end:0x00001460
+	.bss        start:0x00000AC0 end:0x00000AD0
+
+REL/m727DLL/executor.c:
+	.text       start:0x00024AEC end:0x00024B90
+
+REL/m727DLL/thread.c:
+	.text       start:0x00024B90 end:0x00025260
+	.rodata     start:0x00000940 end:0x00000988
+	.data       start:0x00001460 end:0x000014E1
+	.bss        start:0x00000AD0 end:0x00000AD1
+
+REL/m727DLL/timer.c:
+	.text       start:0x00025260 end:0x00025714
+	.rodata     start:0x00000988 end:0x000009C4

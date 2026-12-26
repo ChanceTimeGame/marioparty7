@@ -5,3 +5,16 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/w04Dll/executor.c:
+	.text       start:0x00000000 end:0x000000A0
+
+REL/w04Dll/main.c:
+	.text       start:0x000000A0 end:0x000237B4
+	.rodata     start:0x00000000 end:0x000002F8
+	.data       start:0x00000000 end:0x00000ED4
+	.bss        start:0x00000000 end:0x000004C8
+
+REL/w04Dll/runtime.c:
+	.text       start:0x000237B4 end:0x000241F8
+	.rodata     start:0x000002F8 end:0x00000310

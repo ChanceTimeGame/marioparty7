@@ -5,3 +5,30 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m741DLL/main.c:
+	.text       start:0x00000000 end:0x000246FC
+	.ctors      start:0x00000000 end:0x00000020
+	.dtors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x000009E8
+	.data       start:0x00000000 end:0x00001230
+	.bss        start:0x00000000 end:0x00000AF0
+
+REL/m741DLL/runtime.c:
+	.text       start:0x000246FC end:0x00025140
+	.rodata     start:0x000009E8 end:0x00000A00
+
+REL/m741DLL/main2.c:
+	.text       start:0x00025140 end:0x00027A88
+	.rodata     start:0x00000A00 end:0x00000B48
+	.data       start:0x00001230 end:0x000012A8
+	.bss        start:0x00000AF0 end:0x00000B00
+
+REL/m741DLL/executor.c:
+	.text       start:0x00027A88 end:0x00027B2C
+
+REL/m741DLL/thread.c:
+	.text       start:0x00027B2C end:0x000286B0
+	.rodata     start:0x00000B48 end:0x00000BCC
+	.data       start:0x000012A8 end:0x00001329
+	.bss        start:0x00000B00 end:0x00000B01

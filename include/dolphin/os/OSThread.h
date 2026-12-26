@@ -56,6 +56,7 @@ struct OSThread {
   OSThreadLink linkActive;
   u8* stackBase;
   u32* stackEnd;
+  void* specific[2];
 };
 
 enum OS_THREAD_STATE {

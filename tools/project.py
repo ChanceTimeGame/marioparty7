@@ -170,6 +170,7 @@ class ProjectConfig:
         self.warn_missing_config: bool = False  # Warn on missing unit configuration
         self.warn_missing_source: bool = False  # Warn on missing source file
         self.rel_strip_partial: bool = True  # Generate PLFs with -strip_partial
+        self.rel_no_strip_partial: List[str] = []  # Modules linked without -strip_partial
         self.rel_empty_file: Optional[str] = (
             None  # Object name for generating empty RELs
         )
@@ -198,6 +199,7 @@ class ProjectConfig:
 
         # Progress output, progress.json and report.json config
         self.progress = True  # Enable report.json generation and CLI progress output
+        self.progress_in_default = True  # Plain `ninja` builds the report and prints progress; if False, `ninja progress` does
         self.progress_all: bool = True  # Include combined "all" category
         self.progress_modules: bool = True  # Include combined "modules" category
         self.progress_each_module: bool = (
@@ -813,7 +815,7 @@ def generate_build_ninja(
                 if self.entry:
                     plf_ldflags += f" -m {self.entry}"
                     # -strip_partial is only valid with -m
-                    if config.rel_strip_partial:
+                    if config.rel_strip_partial and self.name not in config.rel_no_strip_partial:
                         plf_ldflags += " -strip_partial"
                 if config.generate_map:
                     preplf_map = map_path(preplf_path)
@@ -1198,6 +1200,11 @@ def generate_build_ninja(
             ],
             order_only="post-build",
         )
+        n.build(
+            outputs="progress",
+            rule="phony",
+            inputs=progress_path,
+        )
 
         ###
         # Generate progress report
@@ -1309,8 +1316,11 @@ def generate_build_ninja(
     if build_config:
         if config.non_matching:
             n.default(link_outputs)
-        elif config.progress:
+        elif config.progress and config.progress_in_default:
             n.default(progress_path)
+        elif config.progress:
+            # Build check only: every source compiles, everything links and matches build.sha1
+            n.default([ok_path, "all_source"])
         else:
             n.default(ok_path)
     else:

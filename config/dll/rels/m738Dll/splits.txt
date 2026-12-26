@@ -5,3 +5,16 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m738Dll/executor.c:
+	.text       start:0x00000000 end:0x000000A0
+
+REL/m738Dll/main.c:
+	.text       start:0x000000A0 end:0x0000FC2C
+	.rodata     start:0x00000000 end:0x000006B0
+	.data       start:0x00000000 end:0x00001180
+	.bss        start:0x00000000 end:0x00000DF4
+
+REL/m738Dll/runtime.c:
+	.text       start:0x0000FC2C end:0x00010670
+	.rodata     start:0x000006B0 end:0x000006C8

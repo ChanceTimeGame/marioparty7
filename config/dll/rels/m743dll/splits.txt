@@ -5,3 +5,16 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m743dll/executor.c:
+	.text       start:0x00000000 end:0x000000A0
+
+REL/m743dll/main.c:
+	.text       start:0x000000A0 end:0x0000A640
+	.rodata     start:0x00000000 end:0x000004D0
+	.data       start:0x00000000 end:0x00000219
+	.bss        start:0x00000000 end:0x000012B8
+
+REL/m743dll/runtime.c:
+	.text       start:0x0000A640 end:0x0000B084
+	.rodata     start:0x000004D0 end:0x000004E8

@@ -5,3 +5,45 @@ Sections:
 	.rodata     type:rodata align:32
 	.data       type:data align:8
 	.bss        type:bss align:8
+
+REL/m725DLL/main.c:
+	.text       start:0x00000000 end:0x0002B2CC
+	.ctors      start:0x00000000 end:0x00000030
+	.dtors      start:0x00000000 end:0x00000004
+	.rodata     start:0x00000000 end:0x00000C70
+	.data       start:0x00000000 end:0x00000820
+	.bss        start:0x00000000 end:0x00000BE8
+
+REL/m725DLL/runtime.c:
+	.text       start:0x0002B2CC end:0x0002BD10
+	.rodata     start:0x00000C70 end:0x00000C88
+
+REL/m725DLL/unit2.c:
+	.text       start:0x0002BD10 end:0x0002FF10
+	.rodata     start:0x00000C88 end:0x00000DD8
+	.data       start:0x00000820 end:0x00000910
+	.bss        start:0x00000BE8 end:0x00000BF8
+
+REL/m725DLL/executor.c:
+	.text       start:0x0002FF10 end:0x0002FFB4
+
+REL/m725DLL/thread.c:
+	.text       start:0x0002FFB4 end:0x00030244
+	.data       start:0x00000910 end:0x00000920
+
+REL/m725DLL/sprite.c:
+	.text       start:0x00030244 end:0x000320B0
+	.ctors      start:0x00000030 end:0x00000034
+	.rodata     start:0x00000DD8 end:0x00000EA0
+	.data       start:0x00000920 end:0x00000980
+	.bss        start:0x00000BF8 end:0x00000C30
+
+REL/m725DLL/cthread.c:
+	.text       start:0x000320B0 end:0x000324F0
+	.rodata     start:0x00000EA0 end:0x00000EE8
+	.data       start:0x00000980 end:0x000009F1
+	.bss        start:0x00000C30 end:0x00000C31
+
+REL/m725DLL/timer.c:
+	.text       start:0x000324F0 end:0x000329A4
+	.rodata     start:0x00000EE8 end:0x00000F24
