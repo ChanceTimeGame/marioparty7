@@ -101,17 +101,17 @@ extern "C" void *fn_1_28350(void *arg)
 #pragma cplusplus reset
 
 /* Overlay ctor: registers the singleton, makes a sprite group whose only member is the draw callback. */
-M745OVL *fn_1_283AC(M745OVL *this)
+M745OVL *fn_1_283AC(M745OVL *thisP)
 {
-    lbl_1_bss_F04 = this;
-    fn_1_1C718(&this->base, 0x3EB);
-    *(void **)((u8 *)this + 8) = lbl_1_data_9B8;
-    this->grp = HuSprGrpCreate(1);
-    HuSprGrpMemberSet(this->grp, 0, HuSprFuncCreate((HUSPR_FUNC)fn_1_28610, 0x63));
+    lbl_1_bss_F04 = thisP;
+    fn_1_1C718(&thisP->base, 0x3EB);
+    *(void **)((u8 *)thisP + 8) = lbl_1_data_9B8;
+    thisP->grp = HuSprGrpCreate(1);
+    HuSprGrpMemberSet(thisP->grp, 0, HuSprFuncCreate((HUSPR_FUNC)fn_1_28610, 0x63));
     fn_1_122F8();
     lbl_1_bss_EF8.count = 0;
     fn_1_28F48(0.0f, 0.0f);
-    return this;
+    return thisP;
 }
 
 /* Overlay dtor: frees every queued record and the sprite group, clears the singleton. */
@@ -147,25 +147,25 @@ typedef struct M779SprQVec_s {
     /* 0x4 */ s32 count;
     /* 0x8 */ M779SPRQ **data;
 } M779SPRQVEC;
-M745OVL *fn_1_28458(M745OVL *this, s16 del)
+M745OVL *fn_1_28458(M745OVL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         M779SPRQVEC *q;
 
-        this->base.vtbl = (void **)lbl_1_data_9B8;
+        thisP->base.vtbl = (void **)lbl_1_data_9B8;
         q = &lbl_1_bss_EF8;
         fn_1_29720(q);
-        HuSprGrpKill(this->grp);
+        HuSprGrpKill(thisP->grp);
         fn_1_12378();
-        fn_1_1C7F4(&this->base, 0);
-        if (this != 0) {
+        fn_1_1C7F4(&thisP->base, 0);
+        if (thisP != 0) {
             lbl_1_bss_F04 = NULL;
         }
         if (del > 0) {
-            fn_1_13A6C(this);
+            fn_1_13A6C(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Overlay update: steps the global fade, then runs each record's update delegate (fn_1_2900C). */
@@ -252,68 +252,68 @@ class __done;
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745SPRQ *__ct__10M745SpriteFll(M745SPRQ *this, s32 dataNum, s32 arg)
+M745SPRQ *__ct__10M745SpriteFll(M745SPRQ *thisP, s32 dataNum, s32 arg)
 {
-    this->f4 = arg;
-    this->sx = 1.0f;
-    this->sy = 1.0f;
-    this->color = lbl_1_rodata_C94;
-    fn_1_295C8(&this->tween, 1.0f, 0);
-    fn_1_28A7C(this);
-    fn_1_28CFC(this, dataNum, 1);
-    return this;
+    thisP->f4 = arg;
+    thisP->sx = 1.0f;
+    thisP->sy = 1.0f;
+    thisP->color = lbl_1_rodata_C94;
+    fn_1_295C8(&thisP->tween, 1.0f, 0);
+    fn_1_28A7C(thisP);
+    fn_1_28CFC(thisP, dataNum, 1);
+    return thisP;
 }
 #pragma dont_inline reset
 
 /* Solid colour record (no texture) of size w x h. */
-M745SPRQ *fn_1_28870(M745SPRQ *this, GXColor *color, f32 w, f32 h, s32 arg)
+M745SPRQ *fn_1_28870(M745SPRQ *thisP, GXColor *color, f32 w, f32 h, s32 arg)
 {
-    this->id = -1;
-    this->f4 = arg;
-    this->bmpNum = 0;
-    this->f0C = 0;
-    this->u0 = 0.0f;
-    this->u1 = 1.0f;
-    this->v0 = 0.0f;
-    this->v1 = 1.0f;
-    this->w = w;
-    this->h = h;
-    this->sx = 1.0f;
-    this->sy = 1.0f;
-    this->color.r = color->r;
-    this->color.g = color->g;
-    this->color.b = color->b;
-    this->color.a = color->a;
-    fn_1_295C8(&this->tween, 1.0f, 0);
-    fn_1_28A7C(this);
-    return this;
+    thisP->id = -1;
+    thisP->f4 = arg;
+    thisP->bmpNum = 0;
+    thisP->f0C = 0;
+    thisP->u0 = 0.0f;
+    thisP->u1 = 1.0f;
+    thisP->v0 = 0.0f;
+    thisP->v1 = 1.0f;
+    thisP->w = w;
+    thisP->h = h;
+    thisP->sx = 1.0f;
+    thisP->sy = 1.0f;
+    thisP->color.r = color->r;
+    thisP->color.g = color->g;
+    thisP->color.b = color->b;
+    thisP->color.a = color->a;
+    fn_1_295C8(&thisP->tween, 1.0f, 0);
+    fn_1_28A7C(thisP);
+    return thisP;
 }
 
 #pragma dont_inline on
-M745SPRQ *__ct__10M745SpriteFRC10M745Sprite(M745SPRQ *this, M745SPRQ *src)
+M745SPRQ *__ct__10M745SpriteFRC10M745Sprite(M745SPRQ *thisP, M745SPRQ *src)
 {
-    this->id = src->id;
-    this->f4 = src->f4;
-    this->bmpNum = src->bmpNum;
-    this->f0C = src->f0C;
-    this->u0 = src->u0;
-    this->u1 = src->u1;
-    this->v0 = src->v0;
-    this->v1 = src->v1;
-    this->w = src->w;
-    this->h = src->h;
-    this->f28 = src->f28;
-    this->f2C = src->f2C;
-    this->sx = src->sx;
-    this->sy = src->sy;
-    this->color = src->color;
-    this->tween.total = src->tween.total;
-    this->tween.cur = src->tween.cur;
-    this->tween.value = src->tween.value;
-    this->tween.from = src->tween.from;
-    this->tween.to = src->tween.to;
-    fn_1_28A7C(this);
-    return this;
+    thisP->id = src->id;
+    thisP->f4 = src->f4;
+    thisP->bmpNum = src->bmpNum;
+    thisP->f0C = src->f0C;
+    thisP->u0 = src->u0;
+    thisP->u1 = src->u1;
+    thisP->v0 = src->v0;
+    thisP->v1 = src->v1;
+    thisP->w = src->w;
+    thisP->h = src->h;
+    thisP->f28 = src->f28;
+    thisP->f2C = src->f2C;
+    thisP->sx = src->sx;
+    thisP->sy = src->sy;
+    thisP->color = src->color;
+    thisP->tween.total = src->tween.total;
+    thisP->tween.cur = src->tween.cur;
+    thisP->tween.value = src->tween.value;
+    thisP->tween.from = src->tween.from;
+    thisP->tween.to = src->tween.to;
+    fn_1_28A7C(thisP);
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -351,9 +351,9 @@ void fn_1_28A7C(M745SPRQ *item)
 #pragma dont_inline reset
 
 /* Record dtor: unlinks it from the draw queue (std::remove + erase). */
-M745SPRQ *__dt__10M745SpriteFv(M745SPRQ *this, s16 del)
+M745SPRQ *__dt__10M745SpriteFv(M745SPRQ *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         M745SPRQ **it;
         M745SPRQ **b3;
         M745SPRQ **l3;
@@ -380,7 +380,7 @@ M745SPRQ *__dt__10M745SpriteFv(M745SPRQ *this, s16 del)
         b2 = b1;
         b3 = b2;
         it = b3;
-        for (; it != l3 && *it != this; it++) {
+        for (; it != l3 && *it != thisP; it++) {
         }
         f1 = it;
         b3 = f1;
@@ -388,112 +388,112 @@ M745SPRQ *__dt__10M745SpriteFv(M745SPRQ *this, s16 del)
         if (b3 == l3) {
             res = b3;
         } else {
-            res = fn_1_29924(++f3, l3, b3, &this);
+            res = fn_1_29924(++f3, l3, b3, &thisP);
         }
         r2 = res;
         r3 = r2;
         fn_1_2A170((M745SPRQVEC *)(&lbl_1_bss_EF8), r3, e3);
         if (del > 0) {
-            fn_1_13A6C(this);
+            fn_1_13A6C(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-f32 fn_1_28CCC(M745SPRQ *this)
+f32 fn_1_28CCC(M745SPRQ *thisP)
 {
-    return this->w * this->sx;
+    return thisP->w * thisP->sx;
 }
 
-f32 fn_1_28CDC(M745SPRQ *this)
+f32 fn_1_28CDC(M745SPRQ *thisP)
 {
-    return this->h * this->sy;
+    return thisP->h * thisP->sy;
 }
 
-f32 fn_1_28CEC(M745SPRQ *this)
+f32 fn_1_28CEC(M745SPRQ *thisP)
 {
-    return this->tween.value;
+    return thisP->tween.value;
 }
 
-s32 fn_1_28CF4(M745SPRQ *this)
+s32 fn_1_28CF4(M745SPRQ *thisP)
 {
-    return this->bmpNum;
+    return thisP->bmpNum;
 }
 
 #pragma dont_inline on
-void fn_1_28CFC(M745SPRQ *this, s32 dataNum, u8 flag)
+void fn_1_28CFC(M745SPRQ *thisP, s32 dataNum, u8 flag)
 {
-    this->id = dataNum;
-    this->bmpNum = fn_1_12504(dataNum)->bmpNum;
-    this->f0C = 0;
-    this->u0 = 0.0f;
-    this->u1 = 1.0f;
-    this->v0 = 0.0f;
-    this->v1 = 1.0f;
+    thisP->id = dataNum;
+    thisP->bmpNum = fn_1_12504(dataNum)->bmpNum;
+    thisP->f0C = 0;
+    thisP->u0 = 0.0f;
+    thisP->u1 = 1.0f;
+    thisP->v0 = 0.0f;
+    thisP->v1 = 1.0f;
     if (flag != 0) {
-        this->w = fn_1_12504(dataNum)->bmp->sizeX;
-        this->h = fn_1_12504(dataNum)->bmp->sizeY;
+        thisP->w = fn_1_12504(dataNum)->bmp->sizeX;
+        thisP->h = fn_1_12504(dataNum)->bmp->sizeY;
     }
 }
 #pragma dont_inline reset
 
-void fn_1_28E0C(M745SPRQ *this, s32 v)
+void fn_1_28E0C(M745SPRQ *thisP, s32 v)
 {
-    this->f0C = v;
+    thisP->f0C = v;
 }
 
-void fn_1_28E14(M745SPRQ *this, f32 u0, f32 u1, f32 v0, f32 v1)
+void fn_1_28E14(M745SPRQ *thisP, f32 u0, f32 u1, f32 v0, f32 v1)
 {
-    this->u0 = u0;
-    this->u1 = u1;
-    this->v0 = v0;
-    this->v1 = v1;
+    thisP->u0 = u0;
+    thisP->u1 = u1;
+    thisP->v0 = v0;
+    thisP->v1 = v1;
 }
 
-void fn_1_28E28(M745SPRQ *this, GXColor *color)
+void fn_1_28E28(M745SPRQ *thisP, GXColor *color)
 {
-    this->color.r = color->r;
-    this->color.g = color->g;
-    this->color.b = color->b;
-    this->color.a = color->a;
+    thisP->color.r = color->r;
+    thisP->color.g = color->g;
+    thisP->color.b = color->b;
+    thisP->color.a = color->a;
 }
 
-void fn_1_28E4C(M745SPRQ *this, u8 r, u8 g, u8 b, u8 a)
+void fn_1_28E4C(M745SPRQ *thisP, u8 r, u8 g, u8 b, u8 a)
 {
-    this->color.r = r;
-    this->color.g = g;
-    this->color.b = b;
-    this->color.a = a;
+    thisP->color.r = r;
+    thisP->color.g = g;
+    thisP->color.b = b;
+    thisP->color.a = a;
 }
 
-void fn_1_28E60(M745SPRQ *this, f32 x, f32 y)
+void fn_1_28E60(M745SPRQ *thisP, f32 x, f32 y)
 {
-    this->f28 = x;
-    this->f2C = y;
+    thisP->f28 = x;
+    thisP->f2C = y;
 }
 
-void fn_1_28E6C(M745SPRQ *this, f32 w, f32 h)
+void fn_1_28E6C(M745SPRQ *thisP, f32 w, f32 h)
 {
-    this->w = w;
-    this->h = h;
+    thisP->w = w;
+    thisP->h = h;
 }
 
 #pragma dont_inline on
-void fn_1_28E78(M745SPRQ *this, f32 scale)
+void fn_1_28E78(M745SPRQ *thisP, f32 scale)
 {
-    this->sx = scale;
-    this->sy = scale;
+    thisP->sx = scale;
+    thisP->sy = scale;
 }
 #pragma dont_inline reset
 
-void fn_1_28E84(M745SPRQ *this, f32 sx, f32 sy)
+void fn_1_28E84(M745SPRQ *thisP, f32 sx, f32 sy)
 {
-    this->sx = sx;
-    this->sy = sy;
+    thisP->sx = sx;
+    thisP->sy = sy;
 }
 
 #pragma dont_inline on
-void fn_1_28E90(M745SPRQ *this, f32 target, f32 sec)
+void fn_1_28E90(M745SPRQ *thisP, f32 target, f32 sec)
 {
     f32 v;
 
@@ -504,7 +504,7 @@ void fn_1_28E90(M745SPRQ *this, f32 target, f32 sec)
     } else {
         v = target;
     }
-    fn_1_295C8(&this->tween, v, (s32)SecToFramesF32(sec));
+    fn_1_295C8(&thisP->tween, v, (s32)SecToFramesF32(sec));
 }
 #pragma dont_inline reset
 
@@ -531,9 +531,9 @@ f32 fn_1_28FFC(void)
 }
 
 /* Per-record update (delegate data_1A60): step its fade. */
-void fn_1_2900C(M745SPRQ *this)
+void fn_1_2900C(M745SPRQ *thisP)
 {
-    fn_1_29640(&this->tween);
+    fn_1_29640(&thisP->tween);
 }
 
 s32 fn_1_29038(M745SPRQ *a, M745SPRQ *b)
@@ -575,7 +575,7 @@ static inline f32 TweenCur(M777TWEEN *t)
 }
 
 #pragma dont_inline off
-void fn_1_29188(M745SPRQ *this)
+void fn_1_29188(M745SPRQ *thisP)
 {
     GXColor c;
     f32 hw;
@@ -585,51 +585,51 @@ void fn_1_29188(M745SPRQ *this)
     f32 y0;
     f32 y1;
 
-    if (0.0f == this->sx || 0.0f == this->sy || TweenCur(&this->tween) <= 0.0 || this->color.a == 0) {
+    if (0.0f == thisP->sx || 0.0f == thisP->sy || TweenCur(&thisP->tween) <= 0.0 || thisP->color.a == 0) {
         return;
     }
     c = lbl_1_rodata_CF0;
-    c.r = (s32)this->color.r; // MATCH HACK
-    c.g = (s32)this->color.g;
-    c.b = (s32)this->color.b;
-    c.a = (f64)this->color.a * TweenCur(&this->tween) * TweenCur(&lbl_1_bss_ED8);
+    c.r = (s32)thisP->color.r; // MATCH HACK
+    c.g = (s32)thisP->color.g;
+    c.b = (s32)thisP->color.b;
+    c.a = (f64)thisP->color.a * TweenCur(&thisP->tween) * TweenCur(&lbl_1_bss_ED8);
     GXSetTevColor(GX_TEVREG0, c);
-    if (this->bmpNum > 0) {
-        fn_1_125E0(this->id, this->f0C, 0, 0, 0);
+    if (thisP->bmpNum > 0) {
+        fn_1_125E0(thisP->id, thisP->f0C, 0, 0, 0);
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_C0, GX_CC_ZERO);
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_A0, GX_CA_ZERO);
     } else {
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
     }
-    hw = 0.5 * (this->w * this->sx);
-    hh = 0.5 * (this->h * this->sy);
-    x0 = this->f28 - hw;
-    x1 = this->f28 + hw;
-    y0 = this->f2C - hh;
-    y1 = this->f2C + hh;
+    hw = 0.5 * (thisP->w * thisP->sx);
+    hh = 0.5 * (thisP->h * thisP->sy);
+    x0 = thisP->f28 - hw;
+    x1 = thisP->f28 + hw;
+    y0 = thisP->f2C - hh;
+    y1 = thisP->f2C + hh;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     GXPosition2f32(x0, y0);
-    GXTexCoord2f32(this->u0, this->v0);
+    GXTexCoord2f32(thisP->u0, thisP->v0);
     GXPosition2f32(x1, y0);
-    GXTexCoord2f32(this->u1, this->v0);
+    GXTexCoord2f32(thisP->u1, thisP->v0);
     GXPosition2f32(x1, y1);
-    GXTexCoord2f32(this->u1, this->v1);
+    GXTexCoord2f32(thisP->u1, thisP->v1);
     GXPosition2f32(x0, y1);
-    GXTexCoord2f32(this->u0, this->v1);
+    GXTexCoord2f32(thisP->u0, thisP->v1);
 }
 #pragma dont_inline reset
 
 /* Release of the view base: clears the singleton. */
-M784VIEW *fn_1_2956C(M784VIEW *this, s16 del)
+M784VIEW *fn_1_2956C(M784VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_F04 = NULL;
         if (del > 0) {
-            fn_1_13A6C(this);
+            fn_1_13A6C(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -959,15 +959,15 @@ void fn_1_29F58(void)
 #pragma dont_inline reset
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M784INTVEC *fn_1_2A050(M784INTVEC *this, s16 del)
+M784INTVEC *fn_1_2A050(M784INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     fn_1_13A6C(d);
@@ -975,30 +975,30 @@ M784INTVEC *fn_1_2A050(M784INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_13A6C(this);
+            fn_1_13A6C(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M784INTVEC *fn_1_2A0E4(M784INTVEC *this, s16 del)
+M784INTVEC *fn_1_2A0E4(M784INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 fn_1_13A6C(d);
             }
         }
         if (del > 0) {
-            fn_1_13A6C(this);
+            fn_1_13A6C(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* vector::erase(first, last) on the record queue; returns first. */
@@ -1166,16 +1166,16 @@ MGTIMER **fn_1_2A658(MGTIMER **t, s32 kind)
 }
 
 /* MgTimer wrapper destructor: kills the wrapped timer. */
-MGTIMER **fn_1_2A6F0(MGTIMER **this, s16 del)
+MGTIMER **fn_1_2A6F0(MGTIMER **thisP, s16 del)
 {
 
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (thisP != 0) {
+        MgTimerKill(*thisP);
         if (del > 0) {
-            fn_1_13A6C(this);
+            fn_1_13A6C(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* MgTimer wrapper (holder of one MGTIMER *) methods used by Game_Run. */

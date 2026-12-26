@@ -1625,13 +1625,13 @@ typedef struct M777Fx_s {
 extern GXColor lbl_1_rodata_5C4;
 extern f32 lbl_1_rodata_62C[3][2][3];
 void fn_1_D548(M777FX *fx, Mtx cam);
-void fn_1_6998(struct M756HookFx_s *this, Mtx *volatile mtx);
+void fn_1_6998(struct M756HookFx_s *thisP, Mtx *volatile mtx);
 
 extern M756DELEGATE lbl_1_data_224;
 void fn_1_11E0(LNODE *list, void (*volatile func)(M725SHOT2 *));
 void fn_1_12308(void *ptr);
 void *fn_1_1E2C4(void *obj, s16 del);
-u8 *fn_1_24740(u8 *this, s16 del);
+u8 *fn_1_24740(u8 *thisP, s16 del);
 extern u8 lbl_1_data_0[];
 extern u8 lbl_1_data_18C[];
 ANIMDATA *fn_1_8494(s32 idx);
@@ -1802,14 +1802,14 @@ typedef struct M756Ply_s {
     /* 0xF0 */ M756S16VEC motions;
     /* 0xFC */ u8 padFC[4];
 } M756PLY; /* size 0x100 */
-M756PLY *fn_1_87D0(M756PLY *this, s16 del);
-void fn_1_9F50(M756PLY *this);
-void fn_1_A3E8(M756PLY *this);
-s32 fn_1_AACC(M756PLY *this, f32 *stick);
-void fn_1_A118(M756PLY *this);
-f32 fn_1_B434(M756PLY *this);
-void fn_1_B4F8(M756PLY *this, f32 *out);
-void fn_1_B288(M756PLY *this);
+M756PLY *fn_1_87D0(M756PLY *thisP, s16 del);
+void fn_1_9F50(M756PLY *thisP);
+void fn_1_A3E8(M756PLY *thisP);
+s32 fn_1_AACC(M756PLY *thisP, f32 *stick);
+void fn_1_A118(M756PLY *thisP);
+f32 fn_1_B434(M756PLY *thisP);
+void fn_1_B4F8(M756PLY *thisP, f32 *out);
+void fn_1_B288(M756PLY *thisP);
 /* COM tuning tables by difficulty. */
 extern f32 lbl_1_rodata_4A0[4];
 extern f32 lbl_1_rodata_4B0[4];
@@ -1839,12 +1839,12 @@ typedef struct M756Cap_s {
 } M756CAPTEX;
 extern char lbl_1_data_438[];
 extern char lbl_1_data_43C[];
-M777FX *fn_1_CB70(M777FX *this);
-M756CAPTEX *fn_1_CEA0(M756CAPTEX *this, s16 del);
+M777FX *fn_1_CB70(M777FX *thisP);
+M756CAPTEX *fn_1_CEA0(M756CAPTEX *thisP, s16 del);
 
 /* Game helper prototypes (bodies live in the sections below / still to be written). */
-struct M756Disp_s *fn_1_C50C(struct M756Disp_s *this, s32 value, u8 wide);
-M756PLY *fn_1_82C4(M756PLY *this, s32 i);
+struct M756Disp_s *fn_1_C50C(struct M756Disp_s *thisP, s32 value, u8 wide);
+M756PLY *fn_1_82C4(M756PLY *thisP, s32 i);
 extern s32 lbl_1_bss_8;
 /* Phase-mask listener fields used by the small phase handlers. */
 typedef struct M756Phase_s {
@@ -1873,8 +1873,8 @@ typedef struct M756TiltSet_s {
     /* 0x10 */ M756MODELREC part[7]; /* part[3] is the prop model (0x860013) */
 } M756TILTSET; /* size 0x20 */
 extern u8 lbl_1_data_2B8[];
-M756TILTSET *fn_1_7114(M756TILTSET *this);
-M756TILTSET *fn_1_7464(M756TILTSET *this, s16 del);
+M756TILTSET *fn_1_7114(M756TILTSET *thisP);
+M756TILTSET *fn_1_7464(M756TILTSET *thisP, s16 del);
 /* Camera object (size 0xB8): list node, vtable, base pointer at +0x10 for the view singleton, a shadow caster and the look. */
 typedef struct M756Cam_s {
     /* 0x00 */ LNODE node;
@@ -1897,16 +1897,16 @@ typedef struct M756Cam_s {
 } M756CAM;
 extern M756DELEGATE lbl_1_data_218;
 s32 fn_1_120C0();
-void fn_1_50A0(M756CAM *this);
-void fn_1_4430(M756CAM *this, Vec *pos, u8 *out);
+void fn_1_50A0(M756CAM *thisP);
+void fn_1_4430(M756CAM *thisP, Vec *pos, u8 *out);
 extern f32 lbl_1_bss_2A8; /* bounds step per frame */
 extern s8 lbl_1_bss_2AC; /* lbl_1_bss_2A8 is set */
-void fn_1_5574(M756CAM *this);
+void fn_1_5574(M756CAM *thisP);
 void fn_1_22E78(void *s, void *src, u16 mask);
 extern Vec lbl_1_rodata_114;
 extern M756POSE lbl_1_rodata_F8;
 void *fn_1_229B4(void *s, u16 camBit, Vec *dir, f32 fovDeg);
-M756CAM *fn_1_40D4(M756CAM *this);
+M756CAM *fn_1_40D4(M756CAM *thisP);
 /* Kuribo enemy object: state delegate at +8, model at +0x18, joint index and its world position. */
 typedef struct M756Kuribo_s {
     /* 0x00 */ LNODE node;
@@ -1939,12 +1939,12 @@ typedef struct M756Stage_s {
 } M756STAGE;
 extern char *lbl_1_data_E0[14]; /* stage joint names */
 extern Vec lbl_1_bss_60[];
-M756STAGE *fn_1_18CC(M756STAGE *this);
+M756STAGE *fn_1_18CC(M756STAGE *thisP);
 static inline s16 ModelRecId(M756MODELREC *r)
 {
     return (s16)(s32)r->model;
 }
-struct M756Kuribo_s *fn_1_1F64(struct M756Kuribo_s *this, M756MODELREC *volatile src, s32 volatile joint);
+struct M756Kuribo_s *fn_1_1F64(struct M756Kuribo_s *thisP, M756MODELREC *volatile src, s32 volatile joint);
 /* Model holder with a node (models destroyed first). */
 typedef struct M756ModelObj_s {
     /* 0x00 */ LNODE node;
@@ -1975,8 +1975,8 @@ typedef struct M756PropSet_s {
     /* 0x12 */ u8 pad12[2];
 } M756PROPSET; /* size 0x14 */
 struct M756Clouds_s;
-struct M756Clouds_s *fn_1_9E0(struct M756Clouds_s *this);
-M756PROP *fn_1_CF0(M756PROP *this, M756MODELREC *volatile src, Vec *pos);
+struct M756Clouds_s *fn_1_9E0(struct M756Clouds_s *thisP);
+M756PROP *fn_1_CF0(M756PROP *thisP, M756MODELREC *volatile src, Vec *pos);
 static inline LNODE *LnLast1(LNODE *h)
 {
     return h->prev;
@@ -2077,8 +2077,8 @@ extern u8 lbl_1_data_2A0[];
 extern M756ANIMS *lbl_1_bss_1C;
 f32 fn_1_0(f64 a, f64 b);
 f32 fn_1_B8(f32 a, f32 b, f32 limit);
-void Game_Update(M756GAME *this);
-u8 Game_IsOver(M756GAME *this);
+void Game_Update(M756GAME *thisP);
+u8 Game_IsOver(M756GAME *thisP);
 void fn_1_864(void);
 void Game_Exit(void);
 void GameShell_InitTimes(void);
@@ -2094,12 +2094,12 @@ typedef struct Spawner_s {
     /* 0x14 */ s32 timer;
 } SPAWNER;
 
-SPAWNER * fn_1_BE4(SPAWNER *this, s16 del);
+SPAWNER * fn_1_BE4(SPAWNER *thisP, s16 del);
 void fn_1_CA8(void);
-void fn_1_CC8(M725FIELD *this, s32 phase);
+void fn_1_CC8(M725FIELD *thisP, s32 phase);
 void *fn_1_E9C(M756VEC *v, s16 del);
 void fn_1_FE0(void);
-M756VIEW *fn_1_1624(M756VIEW *this, s16 del);
+M756VIEW *fn_1_1624(M756VIEW *thisP, s16 del);
 void *fn_1_1680(void *obj, s16 del);
 void *fn_1_16EC(M756VEC *v, s16 del);
 void fn_1_1744(void);
@@ -2108,49 +2108,49 @@ void fn_1_175C();
 void fn_1_17BC();
 void fn_1_181C(void);
 void *fn_1_1874(M756VEC *v, s16 del);
-M756INTVEC *fn_1_1BC0(M756INTVEC *this, s16 del);
-M756INTVEC *fn_1_1C54(M756INTVEC *this, s16 del);
+M756INTVEC *fn_1_1BC0(M756INTVEC *thisP, s16 del);
+M756INTVEC *fn_1_1C54(M756INTVEC *thisP, s16 del);
 void fn_1_1EBC(void);
-void fn_1_1F3C(M725FIELD *this, s32 phase);
+void fn_1_1F3C(M725FIELD *thisP, s32 phase);
 void *fn_1_2120(M756VEC *v, s16 del);
 void fn_1_22F8(void);
 void fn_1_3550(HU3D_MODEL *model, Mtx *volatile mtx);
 void fn_1_3598(GXTexObj *obj, Mtx *mtx);
 struct M756Fan_s;
-void fn_1_35C8(struct M756Fan_s *this, Mtx *volatile mtx);
-M756INTVEC *fn_1_3854(M756INTVEC *this, s16 del);
-s16 *fn_1_38D8(M756S16VEC *this, u32 idx);
+void fn_1_35C8(struct M756Fan_s *thisP, Mtx *volatile mtx);
+M756INTVEC *fn_1_3854(M756INTVEC *thisP, s16 del);
+s16 *fn_1_38D8(M756S16VEC *thisP, u32 idx);
 void fn_1_3950(M756S16VEC *v, u16 *pos, u32 n, u16 *val);
 void fn_1_3D00(M756S16VEC *v, u32 n);
-M756VIEW *fn_1_3E28(M756VIEW *this, s16 del);
+M756VIEW *fn_1_3E28(M756VIEW *thisP, s16 del);
 void fn_1_3E84();
 void fn_1_3EE4();
 void fn_1_3F44(void);
 void *fn_1_3F9C(M756VEC *v, s16 del);
 void ObjectSetup();
 void fn_1_4054(void);
-M725CAMERA *fn_1_4298(M725CAMERA *this, s16 del);
-M756INTVEC *fn_1_4A20(M756INTVEC *this, s16 del);
-M756INTVEC *fn_1_4AB4(M756INTVEC *this, s16 del);
+M725CAMERA *fn_1_4298(M725CAMERA *thisP, s16 del);
+M756INTVEC *fn_1_4A20(M756INTVEC *thisP, s16 del);
+M756INTVEC *fn_1_4AB4(M756INTVEC *thisP, s16 del);
 void fn_1_5438(void);
-void fn_1_543C(M725CAMERA *this, s32 phase);
-void fn_1_5740(M725CAMERA *this);
-M756VIEW *fn_1_5778(M756VIEW *this, s16 del);
-M756INTVEC *fn_1_57D4(M756INTVEC *this, s16 del);
+void fn_1_543C(M725CAMERA *thisP, s32 phase);
+void fn_1_5740(M725CAMERA *thisP);
+M756VIEW *fn_1_5778(M756VIEW *thisP, s16 del);
+M756INTVEC *fn_1_57D4(M756INTVEC *thisP, s16 del);
 void VecInsert(void *vp, void *posp, s32 n, void *valp);
 void fn_1_5C6C(void);
 ANIMDATA *fn_1_5E24(s32 idx);
-void fn_1_5E5C(M725LISTENER *this, s32 phase);
+void fn_1_5E5C(M725LISTENER *thisP, s32 phase);
 void fn_1_5E74(void);
 void *fn_1_5FC4(M756VEC *v, s16 del);
-M725FX *fn_1_601C(M725FX *this, s16 del);
+M725FX *fn_1_601C(M725FX *thisP, s16 del);
 void fn_1_6084(void);
 void fn_1_6154();
 void *fn_1_6628(M756VEC *v, s16 del);
 void fn_1_6704(HU3DMODEL *model, Mtx *mtx);
 void fn_1_6834();
-void fn_1_6864(M756FADE *this);
-M756VIEW *fn_1_6DC4(M756VIEW *this, s16 del);
+void fn_1_6864(M756FADE *thisP);
+M756VIEW *fn_1_6DC4(M756VIEW *thisP, s16 del);
 void fn_1_6E20();
 void fn_1_6E80();
 void *fn_1_6F70(M756VEC *v, s16 del);
@@ -2160,7 +2160,7 @@ void fn_1_75FC(void);
 void *fn_1_7A78(M756VEC *v, s16 del);
 void fn_1_7BBC(void);
 void fn_1_7BEC(OMOBJ *obj);
-M756VIEW *fn_1_7DD8(M756VIEW *this, s16 del);
+M756VIEW *fn_1_7DD8(M756VIEW *thisP, s16 del);
 void fn_1_7E34();
 void fn_1_7E94();
 void fn_1_7EF4(void);
@@ -2169,28 +2169,28 @@ f32 fn_1_7FA4(f64 a, f64 b);
 f64 fn_1_805C(f64 a, f64 b, f64 limit);
 void fn_1_8220(void);
 void fn_1_8998(void);
-void fn_1_91F8(M756PLY *this);
-void fn_1_923C(M756PLY *this);
-void fn_1_926C(M756PLY *this);
-void fn_1_9C6C(M756CTRL *this);
+void fn_1_91F8(M756PLY *thisP);
+void fn_1_923C(M756PLY *thisP);
+void fn_1_926C(M756PLY *thisP);
+void fn_1_9C6C(M756CTRL *thisP);
 void *fn_1_BB78(M756VEC *v, s16 del);
 void fn_1_BBD0(void);
 void *fn_1_BC5C(M756VEC *v, s16 del);
 void fn_1_BCB4();
 void fn_1_BD14();
-void fn_1_C9F4(M725FIELD *this, s32 phase);
-CAM *fn_1_CA1C(CAM *this, s16 del);
-M756VIEW *fn_1_CAB8(M756VIEW *this, s16 del);
-M756VIEW *fn_1_CB14(M756VIEW *this, s16 del);
-M756INTVEC *fn_1_CD80(M756INTVEC *this, s16 del);
-M756INTVEC *fn_1_CE14(M756INTVEC *this, s16 del);
-void fn_1_CFBC(M725LISTENER *this, s32 phase);
+void fn_1_C9F4(M725FIELD *thisP, s32 phase);
+CAM *fn_1_CA1C(CAM *thisP, s16 del);
+M756VIEW *fn_1_CAB8(M756VIEW *thisP, s16 del);
+M756VIEW *fn_1_CB14(M756VIEW *thisP, s16 del);
+M756INTVEC *fn_1_CD80(M756INTVEC *thisP, s16 del);
+M756INTVEC *fn_1_CE14(M756INTVEC *thisP, s16 del);
+void fn_1_CFBC(M725LISTENER *thisP, s32 phase);
 void fn_1_CFD4(Vec *position, f32 *farPlane);
 void fn_1_D2FC(HU3D_MODEL *model, Mtx mtx);
 void fn_1_D4F8(s32 unused, GXIndTexStageID stage, GXTexMapID map, GXTexCoordID coord);
-M756INTVEC *fn_1_DB8C(M756INTVEC *this, s16 del);
+M756INTVEC *fn_1_DB8C(M756INTVEC *thisP, s16 del);
 void fn_1_DC10(M777VEC *v, u32 n, void *valp);
-M756VIEW *fn_1_DD08(M756VIEW *this, s16 del);
+M756VIEW *fn_1_DD08(M756VIEW *thisP, s16 del);
 HU3D_CAMERA *fn_1_DD64(u16 mask);
 M756SNDVIEW *fn_1_DDC8(u16 mask);
 f32 fn_1_DE2C(Vec *pos, Vec *out, HU3D_CAMERA *cam, M756SNDVIEW *view);
@@ -2235,7 +2235,7 @@ SPRNODE *fn_1_11720(SPRCACHE *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair
 void fn_1_11888(SPRNODE *x, SPRNODE *root);
 void fn_1_11CC8(SPRNODE *x, SPRNODE **root);
 void fn_1_11D90(SPRNODE *x, SPRNODE **root);
-M756VIEW *fn_1_11E58(M756VIEW *this, s16 del);
+M756VIEW *fn_1_11E58(M756VIEW *thisP, s16 del);
 void fn_1_11EB4(void *a);
 void fn_1_11EB8(void *a);
 void fn_1_11EBC(void *alloc, void *p, s32 n);
@@ -2272,8 +2272,8 @@ void fn_1_12EA8(M756CAMENT *e, u16 bit);
 void fn_1_12EE8(M756LOOK *look);
 f32 fn_1_12F20(M756LOOK *look, void *b, M756VEC *list);
 M756SOLVE *fn_1_12FEC(M756SOLVE *s, s16 del);
-M756INTVEC *fn_1_130B8(M756INTVEC *this, s16 del);
-M756INTVEC *fn_1_1314C(M756INTVEC *this, s16 del);
+M756INTVEC *fn_1_130B8(M756INTVEC *thisP, s16 del);
+M756INTVEC *fn_1_1314C(M756INTVEC *thisP, s16 del);
 f32 fn_1_131D8(M756LOOK *look, void *b, void *target);
 void fn_1_13314(M756SOLVE *s, M756LOOK *look, void *b, M756VEC *arr);
 s32 fn_1_133A4(M756SOLVE *s, M756LOOK *look, M756VEC *arr);
@@ -2314,15 +2314,15 @@ void fn_1_15448(M777FLAGS *p);
 void fn_1_1545C(M777FLAGS *p);
 void fn_1_15470(M777FLAGS *p);
 void fn_1_15484(M777FLAGS *p);
-M756CAMMOTION *fn_1_15498(M756CAMMOTION *this, s32 dataNum, u16 bit);
-M756CAMMOTION *fn_1_15530(M756CAMMOTION *this, s16 del);
-void fn_1_155C0(M756CAMMOTION *this, u16 bit);
-void fn_1_1564C(M756CAMMOTION *this, u16 bit);
-void fn_1_156A8(M756CAMMOTION *this);
-s32 fn_1_156FC(M756CAMMOTION *this);
-f32 fn_1_15730(M756CAMMOTION *this);
-void fn_1_157A8(M756CAMMOTION *this);
-M756MODELREC *fn_1_15818(M756MODELREC *this, s16 del);
+M756CAMMOTION *fn_1_15498(M756CAMMOTION *thisP, s32 dataNum, u16 bit);
+M756CAMMOTION *fn_1_15530(M756CAMMOTION *thisP, s16 del);
+void fn_1_155C0(M756CAMMOTION *thisP, u16 bit);
+void fn_1_1564C(M756CAMMOTION *thisP, u16 bit);
+void fn_1_156A8(M756CAMMOTION *thisP);
+s32 fn_1_156FC(M756CAMMOTION *thisP);
+f32 fn_1_15730(M756CAMMOTION *thisP);
+void fn_1_157A8(M756CAMMOTION *thisP);
+M756MODELREC *fn_1_15818(M756MODELREC *thisP, s16 del);
 void fn_1_15870(void);
 void fn_1_15874(void);
 void *fn_1_15878(void *p);
@@ -2377,8 +2377,8 @@ void fn_1_18C7C(FNSET *s, FNNODE **it);
 void fn_1_18DB8(FNNODE *z, FNNODE *root);
 EVPAIR *fn_1_19B98(EVPAIR *out, s32 key, FNSET *set);
 void *fn_1_19BF0(void *sv, s16 del);
-M756VIEW *fn_1_19C74(M756VIEW *this, s16 del);
-void *fn_1_19CD0(void **this, s16 del);
+M756VIEW *fn_1_19C74(M756VIEW *thisP, s16 del);
+void *fn_1_19CD0(void **thisP, s16 del);
 f32 fn_1_19D28(f32 x);
 void fn_1_19D40(void *p);
 void fn_1_19D44(void *p);
@@ -2410,7 +2410,7 @@ void fn_1_1AF78(char *msg);
 void *fn_1_1AFB4(void *obj, s32 type);
 void *fn_1_1B038(M756VEC *v, s16 del);
 void *fn_1_1B090(void *obj, s16 del);
-struct M756Reg_s *fn_1_1B0FC(struct M756Reg_s *this);
+struct M756Reg_s *fn_1_1B0FC(struct M756Reg_s *thisP);
 SPRCACHE *fn_1_1B188(SPRCACHE *m, s16 del);
 void *fn_1_1B20C(void *obj, s16 del);
 void fn_1_1B438(M756REG *reg, M756OBJ *obj);
@@ -2442,7 +2442,7 @@ void fn_1_1CEF0(REGMAP *m, u8 *a, u8 *b);
 REGNODE *fn_1_1CF30(REGMAP *m, REGNODE *parent, u8 left, u8 upd, REGPAIR *pair);
 REGNODE *fn_1_1D098(REGMAP *m, REGNODE *parent, u8 left, u8 upd, REGPAIR *pair);
 void fn_1_1D200(REGMAP *m, REGNODE **it);
-M756VIEW *fn_1_1D33C(M756VIEW *this, s16 del);
+M756VIEW *fn_1_1D33C(M756VIEW *thisP, s16 del);
 void fn_1_1D398();
 void *fn_1_1D488(M756VEC *v, s16 del);
 void fn_1_1D4E0(void *a);
@@ -2460,7 +2460,7 @@ void fn_1_1D5B8();
 void fn_1_1D5DC(LNODE *n, LNODE *pos);
 void fn_1_1D60C();
 void fn_1_1D63C();
-void fn_1_1D6C4(LNODE *this, LSNCMP cmp);
+void fn_1_1D6C4(LNODE *thisP, LSNCMP cmp);
 LSN *fn_1_1D77C(LSNCMP cmp, LSN *volatile head);
 LSN *fn_1_1DE24(LSN *a);
 LSN *fn_1_1DE78(LSNCMP cmp, LSN *a, LSN *b);
@@ -2471,8 +2471,8 @@ void fn_1_1E0B8(void);
 s32 fn_1_1E180(void);
 void fn_1_1E190(void);
 void *fn_1_1E1E8(M756VEC *v, s16 del);
-GAMESHELL *GameShell_ctor(GAMESHELL *this);
-GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del);
+GAMESHELL *GameShell_ctor(GAMESHELL *thisP);
+GAMESHELL *GameShell_dtor(GAMESHELL *thisP, s16 del);
 void GameShell_Start(GAMESHELL *shell, s16 objMax, s32 prio);
 void GameShell_StartActor(GAMESHELL *shell);
 void GameShell_SetNoFade(void);
@@ -2492,33 +2492,33 @@ void GameShell_Finish(void);
 void fn_1_1EBD8(void);
 void GameShell_FadeOutWait(void *thread);
 void GameShell_FadeInWait(void *thread);
-M756VIEW *fn_1_1EC9C(M756VIEW *this, s16 del);
+M756VIEW *fn_1_1EC9C(M756VIEW *thisP, s16 del);
 void fn_1_1ECF8(void);
 void fn_1_1ED78(void);
-void fn_1_1ED7C(M756MODELREC *this);
-M756MODELREC *fn_1_1EDF8(M756MODELREC *this, void *data);
-M756MODELREC *fn_1_1EE94(M756MODELREC *this, s32 dataNum);
-void fn_1_1EED8(M756MODELREC *this, s32 dataNum);
-M756MODELREC *fn_1_1EF78(M756MODELREC *this, void *data);
+void fn_1_1ED7C(M756MODELREC *thisP);
+M756MODELREC *fn_1_1EDF8(M756MODELREC *thisP, void *data);
+M756MODELREC *fn_1_1EE94(M756MODELREC *thisP, s32 dataNum);
+void fn_1_1EED8(M756MODELREC *thisP, s32 dataNum);
+M756MODELREC *fn_1_1EF78(M756MODELREC *thisP, void *data);
 s32 fn_1_1F014(s32 n);
-M756MODELREC *fn_1_1F080(M756MODELREC *this, s32 charNo, s32 kind);
-M756MODELREC *fn_1_1F194(M756MODELREC *this, M756MODELREC *volatile src);
-M756MODELREC *fn_1_1F244(M756MODELREC *this, M756MODELREC *src);
-s16 fn_1_1F2F8(M756MODELREC *this, s16 id);
-void fn_1_1F340(M756MODELREC *this, s32 attr);
-void fn_1_1F378(M756MODELREC *this, s32 attr);
-u32 fn_1_1F3B0(M756MODELREC *this);
-void fn_1_1F3E4(M756MODELREC *this, f32 *src);
-void fn_1_1F460(M756MODELREC *this, Vec *v);
-Vec *fn_1_1F4A8(M756MODELREC *this, Vec *v);
-void fn_1_1F4F0(M756MODELREC *this, Vec *v);
-Vec *fn_1_1F538(M756MODELREC *this, Vec *v);
-void fn_1_1F580(M756MODELREC *this, f32 y);
-f32 fn_1_1F5D0(M756MODELREC *this);
-void fn_1_1F60C(M756MODELREC *this, Vec *v);
-void fn_1_1F654(M756MODELREC *this, f32 s);
-void fn_1_1F69C(M756MODELREC *this, f32 lvl);
-void fn_1_1F6D4(M756MODELREC *this, s16 layer);
+M756MODELREC *fn_1_1F080(M756MODELREC *thisP, s32 charNo, s32 kind);
+M756MODELREC *fn_1_1F194(M756MODELREC *thisP, M756MODELREC *volatile src);
+M756MODELREC *fn_1_1F244(M756MODELREC *thisP, M756MODELREC *src);
+s16 fn_1_1F2F8(M756MODELREC *thisP, s16 id);
+void fn_1_1F340(M756MODELREC *thisP, s32 attr);
+void fn_1_1F378(M756MODELREC *thisP, s32 attr);
+u32 fn_1_1F3B0(M756MODELREC *thisP);
+void fn_1_1F3E4(M756MODELREC *thisP, f32 *src);
+void fn_1_1F460(M756MODELREC *thisP, Vec *v);
+Vec *fn_1_1F4A8(M756MODELREC *thisP, Vec *v);
+void fn_1_1F4F0(M756MODELREC *thisP, Vec *v);
+Vec *fn_1_1F538(M756MODELREC *thisP, Vec *v);
+void fn_1_1F580(M756MODELREC *thisP, f32 y);
+f32 fn_1_1F5D0(M756MODELREC *thisP);
+void fn_1_1F60C(M756MODELREC *thisP, Vec *v);
+void fn_1_1F654(M756MODELREC *thisP, f32 s);
+void fn_1_1F69C(M756MODELREC *thisP, f32 lvl);
+void fn_1_1F6D4(M756MODELREC *thisP, s16 layer);
 void fn_1_9334(M756PLY *p)
 {
     Vec rot = { 0.0f, 0.0f, 0.0f };
@@ -2580,55 +2580,55 @@ void fn_1_9334(M756PLY *p)
         }
     }
 }
-void fn_1_1F70C(M756MODELREC *this, u16 bit);
-u8 fn_1_1F744(M756MODELREC *this, u16 bit);
-void fn_1_1F790(M756MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color);
-void fn_1_1F7F8(M756MODELREC *this, u8 dynamicF);
-void fn_1_1F83C(M756MODELREC *this, Vec *v);
-void fn_1_1F880(M756MODELREC *this, void *p);
-Mtx *fn_1_1F8A0(M756MODELREC *this);
-void fn_1_1F8C0(M756MODELREC *this, Mtx src);
-void fn_1_1F928(M756MODELREC *this, char *objName, Mtx mtx);
-M756NODE *fn_1_1F96C(M756MODELREC *this, const char *name);
-void fn_1_1F9B8(M756MODELREC *this, M756VEC *out);
-void fn_1_1FA64(M756MODELREC *this, M756VEC *out, char *name);
-M756INTVEC *fn_1_1FAFC(M756INTVEC *this, s16 del);
-M756INTVEC *fn_1_1FB90(M756INTVEC *this, s16 del);
-void fn_1_1FC1C(M756MODELREC *this, M756VEC *out, M756VEC *names);
-void fn_1_1FD98(M756MODELREC *this);
-void fn_1_1FDC8(M756MODELREC *this, char *objName);
-void fn_1_1FE2C(M756MODELREC *this, char *objName);
-void fn_1_1FE90(M756MODELREC *this);
-void fn_1_1FEC0(M756MODELREC *this);
-void fn_1_1FEF0(M756MODELREC *this, char *objName);
-void fn_1_1FF28(M756MODELREC *this);
-void fn_1_1FF58(M756MODELREC *this, char *objName);
-void fn_1_1FFBC(M756MODELREC *this, char *objName);
-void fn_1_2001C(M756MODELREC *this, char *objName);
-void fn_1_2007C(M756MODELREC *this, char *objName);
-void fn_1_20110(M756MODELREC *this, char *objName);
-Vec *fn_1_201A4(M756MODELREC *this, char *objName, Vec *out);
-void fn_1_201F4(M756MODELREC *this, f32 lvl);
-void fn_1_2022C(M756MODELREC *this, f32 lvl);
-void fn_1_20264(M756MODELREC *this, f32 lvl);
-void fn_1_2029C(M756MODELREC *this, f32 start, f32 end);
-f32 fn_1_20314(M756MODELREC *this);
-u32 fn_1_20398(M756MODELREC *this);
-f32 fn_1_203CC(M756MODELREC *this);
-f32 fn_1_20400(M756MODELREC *this);
-f32 fn_1_20434(M756MODELREC *this);
-f32 fn_1_20468(M756MODELREC *this);
-void fn_1_2049C(M756MODELREC *this, f32 speed, u8 inFrames);
-void fn_1_205A4(M756MODELREC *this, f32 speed, u8 inFrames);
-u8 fn_1_20644(M756MODELREC *this);
-s32 fn_1_206AC(M756MODELREC *this);
-u8 fn_1_207D4(M756MODELREC *this);
-void fn_1_20818(M756MODELREC *this);
-void fn_1_20848(M756MODELREC *this);
-void fn_1_20878(M756MODELREC *this, char *objName, u32 attr);
-void fn_1_208B8(M756MODELREC *this, char *objName, s16 hookModel);
-void fn_1_208F8(M756MODELREC *this);
-void fn_1_20928(M756MODELREC *this, char *objName, s16 dst);
+void fn_1_1F70C(M756MODELREC *thisP, u16 bit);
+u8 fn_1_1F744(M756MODELREC *thisP, u16 bit);
+void fn_1_1F790(M756MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color);
+void fn_1_1F7F8(M756MODELREC *thisP, u8 dynamicF);
+void fn_1_1F83C(M756MODELREC *thisP, Vec *v);
+void fn_1_1F880(M756MODELREC *thisP, void *p);
+Mtx *fn_1_1F8A0(M756MODELREC *thisP);
+void fn_1_1F8C0(M756MODELREC *thisP, Mtx src);
+void fn_1_1F928(M756MODELREC *thisP, char *objName, Mtx mtx);
+M756NODE *fn_1_1F96C(M756MODELREC *thisP, const char *name);
+void fn_1_1F9B8(M756MODELREC *thisP, M756VEC *out);
+void fn_1_1FA64(M756MODELREC *thisP, M756VEC *out, char *name);
+M756INTVEC *fn_1_1FAFC(M756INTVEC *thisP, s16 del);
+M756INTVEC *fn_1_1FB90(M756INTVEC *thisP, s16 del);
+void fn_1_1FC1C(M756MODELREC *thisP, M756VEC *out, M756VEC *names);
+void fn_1_1FD98(M756MODELREC *thisP);
+void fn_1_1FDC8(M756MODELREC *thisP, char *objName);
+void fn_1_1FE2C(M756MODELREC *thisP, char *objName);
+void fn_1_1FE90(M756MODELREC *thisP);
+void fn_1_1FEC0(M756MODELREC *thisP);
+void fn_1_1FEF0(M756MODELREC *thisP, char *objName);
+void fn_1_1FF28(M756MODELREC *thisP);
+void fn_1_1FF58(M756MODELREC *thisP, char *objName);
+void fn_1_1FFBC(M756MODELREC *thisP, char *objName);
+void fn_1_2001C(M756MODELREC *thisP, char *objName);
+void fn_1_2007C(M756MODELREC *thisP, char *objName);
+void fn_1_20110(M756MODELREC *thisP, char *objName);
+Vec *fn_1_201A4(M756MODELREC *thisP, char *objName, Vec *out);
+void fn_1_201F4(M756MODELREC *thisP, f32 lvl);
+void fn_1_2022C(M756MODELREC *thisP, f32 lvl);
+void fn_1_20264(M756MODELREC *thisP, f32 lvl);
+void fn_1_2029C(M756MODELREC *thisP, f32 start, f32 end);
+f32 fn_1_20314(M756MODELREC *thisP);
+u32 fn_1_20398(M756MODELREC *thisP);
+f32 fn_1_203CC(M756MODELREC *thisP);
+f32 fn_1_20400(M756MODELREC *thisP);
+f32 fn_1_20434(M756MODELREC *thisP);
+f32 fn_1_20468(M756MODELREC *thisP);
+void fn_1_2049C(M756MODELREC *thisP, f32 speed, u8 inFrames);
+void fn_1_205A4(M756MODELREC *thisP, f32 speed, u8 inFrames);
+u8 fn_1_20644(M756MODELREC *thisP);
+s32 fn_1_206AC(M756MODELREC *thisP);
+u8 fn_1_207D4(M756MODELREC *thisP);
+void fn_1_20818(M756MODELREC *thisP);
+void fn_1_20848(M756MODELREC *thisP);
+void fn_1_20878(M756MODELREC *thisP, char *objName, u32 attr);
+void fn_1_208B8(M756MODELREC *thisP, char *objName, s16 hookModel);
+void fn_1_208F8(M756MODELREC *thisP);
+void fn_1_20928(M756MODELREC *thisP, char *objName, s16 dst);
 void fn_1_2097C(void);
 void fn_1_20990(void);
 void **fn_1_209A4(M756VEC *v, void **it);
@@ -2648,7 +2648,7 @@ f32 fn_1_21AE8(void);
 f32 fn_1_21B10(f32 scale);
 f32 fn_1_21B48(f32 a, f32 b);
 void fn_1_21B98(void);
-void fn_1_4364(M725CAMERA *this);
+void fn_1_4364(M725CAMERA *thisP);
 typedef struct M711ModelRec_s {
     /* 0x00 */ s16 model;
 } M711MODELREC;
@@ -2672,42 +2672,42 @@ typedef struct M711MotOwner_s {
     /* 0x1E */ M711MODELREC model2;
 } M756MOTOWNER;
 
-M756MOTOWNER * fn_1_1D78(M756MOTOWNER *this, s16 del);
-struct M756Splash_s *fn_1_5E98(struct M756Splash_s *this, Vec *pos, Vec *vel);
+M756MOTOWNER * fn_1_1D78(M756MOTOWNER *thisP, s16 del);
+struct M756Splash_s *fn_1_5E98(struct M756Splash_s *thisP, Vec *pos, Vec *vel);
 void fn_1_89C8(void);
 s32 Players_RunScore(void);
 void fn_1_90D4(M756PLY *p);
-void fn_1_A228(M756PLY *this);
-f32 fn_1_BAA8(M756PLY *this);
-HUD *fn_1_BD74(HUD *this);
+void fn_1_A228(M756PLY *thisP);
+f32 fn_1_BAA8(M756PLY *thisP);
+HUD *fn_1_BD74(HUD *thisP);
 void fn_1_C04C(HUD *hud, int idx, int chr);
 void fn_1_938(Vec *out);
-void fn_1_1010(M756PROP *this);
+void fn_1_1010(M756PROP *thisP);
 void fn_1_D044(M777FX *fx);
 u8 Players_AllOut(void);
-M756GAME *Game_ctor(M756GAME *this);
-M756GAME *Game_dtor(M756GAME *this, s16 del);
-void Game_Setup(M756GAME *this);
-void Game_Run(M756GAME *this);
-void Game_Result(M756GAME *this);
-u8 Game_RecordUpdate(M756GAME *this);
+M756GAME *Game_ctor(M756GAME *thisP);
+M756GAME *Game_dtor(M756GAME *thisP, s16 del);
+void Game_Setup(M756GAME *thisP);
+void Game_Run(M756GAME *thisP);
+void Game_Result(M756GAME *thisP);
+u8 Game_RecordUpdate(M756GAME *thisP);
 void fn_1_81C0(Vec *out, s32 idx);
 void fn_1_9660(M756PLY *p, s32 idx, u8 loop);
 void fn_1_90A4(M756PLY *p);
 void fn_1_92B0(M756PLY *p);
 void fn_1_9714(M756PLY *p, s32 idx, u8 unused);
-void fn_1_1EDC(u8 *volatile this, Vec *volatile out, s32 volatile idx);
+void fn_1_1EDC(u8 *volatile thisP, Vec *volatile out, s32 volatile idx);
 u8 fn_1_BB70(M756PLY *p);
 void fn_1_C390(u8 *hud, s32 idx, f32 value);
-void fn_1_C4D0(M756PHASE *this, s32 phase);
+void fn_1_C4D0(M756PHASE *thisP, s32 phase);
 void fn_1_D44C(M777FX *fx, s32 volatile map, s32 volatile id);
 void fn_1_D498(M777FX *fx, s32 volatile texMap, s32 volatile id);
 void fn_1_DB04(M777FX *fx);
-void fn_1_524C(u8 *this);
-void fn_1_4B40(struct M756Cam_s *this);
-void fn_1_51DC(M725CAMERA *this);
-void fn_1_5288(M725CAMERA *this);
-void fn_1_5358(M725CAMERA *this, void *volatile target);
+void fn_1_524C(u8 *thisP);
+void fn_1_4B40(struct M756Cam_s *thisP);
+void fn_1_51DC(M725CAMERA *thisP);
+void fn_1_5288(M725CAMERA *thisP);
+void fn_1_5358(M725CAMERA *thisP, void *volatile target);
 extern Vec lbl_1_rodata_1B4; /* stage centre */
 extern Vec lbl_1_rodata_19C; /* start eye offset */
 extern Vec lbl_1_rodata_1A8; /* start target offset */
@@ -2715,40 +2715,40 @@ extern M756DELEGATE lbl_1_data_230;
 extern Vec lbl_1_rodata_184; /* follow eye offset */
 extern Vec lbl_1_rodata_190; /* follow target offset */
 void fn_1_5C10(void);
-void fn_1_7C24(M756TILT *this);
-void fn_1_7D08(M756TILT *this);
-M756TILT *fn_1_76B8(M756TILT *this, M756MODELREC *src, Vec *p);
-M756MOBJ *fn_1_6680(M756MOBJ *this, s16 del);
-void fn_1_2328(M756KURIBO *this);
-void fn_1_2374(M756KURIBO *this);
+void fn_1_7C24(M756TILT *thisP);
+void fn_1_7D08(M756TILT *thisP);
+M756TILT *fn_1_76B8(M756TILT *thisP, M756MODELREC *src, Vec *p);
+M756MOBJ *fn_1_6680(M756MOBJ *thisP, s16 del);
+void fn_1_2328(M756KURIBO *thisP);
+void fn_1_2374(M756KURIBO *thisP);
 void fn_1_7028(void);
-void fn_1_1050(M756PROP *this);
+void fn_1_1050(M756PROP *thisP);
 void fn_1_6748(void);
 void fn_1_7AD0(void);
-M756KURIBO *fn_1_2178(M756KURIBO *this, s16 del);
+M756KURIBO *fn_1_2178(M756KURIBO *thisP, s16 del);
 void fn_1_C3B4(M756HUD *hud, M756HPANEL *p);
 void fn_1_C424(M756HUD *hud);
-void fn_1_6184(M756DROP *this);
+void fn_1_6184(M756DROP *thisP);
 void fn_1_C8D8(M756DISP *d, s32 value);
 void fn_1_C8E8(M756DISP *d);
-void fn_1_688C(M756FADE *this);
+void fn_1_688C(M756FADE *thisP);
 void fn_1_D334(M777FX *fx, s32 volatile map, s32 volatile id, Mtx mtx);
 void fn_1_8E70(void);
 u8 fn_1_9150(void);
 void fn_1_92E0(M756PLY *p);
 void fn_1_95D0(M756PLY *p);
 void fn_1_900C(Vec *pos, u8 *out);
-s16 fn_1_891C(M756PLY *this, u32 volatile dataNum);
-s16 fn_1_1CE0(M756RIG *this, u32 volatile dataNum);
-void fn_1_56CC(M756RIG *this);
+s16 fn_1_891C(M756PLY *thisP, u32 volatile dataNum);
+s16 fn_1_1CE0(M756RIG *thisP, u32 volatile dataNum);
+void fn_1_56CC(M756RIG *thisP);
 void fn_1_979C(M756PLY *p);
-void fn_1_151C(M756PROP *this);
+void fn_1_151C(M756PROP *thisP);
 void fn_1_8EF8(M756PLY *p);
-void fn_1_761C(M756WALLS *this, s32 phase);
-void fn_1_246C(M756KURIBO *this, s32 idx, u8 volatile loop);
-void fn_1_3494(M756KURIBO *this);
-M756ANIMS *fn_1_5C70(M756ANIMS *this);
-M756ANIMS *fn_1_5D54(M756ANIMS *this, s16 del);
+void fn_1_761C(M756WALLS *thisP, s32 phase);
+void fn_1_246C(M756KURIBO *thisP, s32 idx, u8 volatile loop);
+void fn_1_3494(M756KURIBO *thisP);
+M756ANIMS *fn_1_5C70(M756ANIMS *thisP);
+M756ANIMS *fn_1_5D54(M756ANIMS *thisP, s16 del);
 void fn_1_2204(void);
 void fn_1_EF4(void);
 
@@ -2789,35 +2789,35 @@ f32 fn_1_B8(f32 a, f32 b, f32 limit)
 #pragma auto_inline reset
 
 /* Game object constructor: shell, thread (0x8000 byte stack), broadcaster, best score record. */
-M756GAME *Game_ctor(M756GAME *this)
+M756GAME *Game_ctor(M756GAME *thisP)
 {
-    GameShell_ctor(&this->shell);
-    fn_1_246C4((struct ThreadObj_s *)this->thread, 0x8000);
-    this->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_0;
-    *(void **)this->thread = (u8 *)lbl_1_data_0 + 0x18;
-    fn_1_1B0FC((M756REG *)&this->broadcasterVtbl);
-    this->record = GWMgRecordGet(0xB);
-    return this;
+    GameShell_ctor(&thisP->shell);
+    fn_1_246C4((struct ThreadObj_s *)thisP->thread, 0x8000);
+    thisP->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_0;
+    *(void **)thisP->thread = (u8 *)lbl_1_data_0 + 0x18;
+    fn_1_1B0FC((M756REG *)&thisP->broadcasterVtbl);
+    thisP->record = GWMgRecordGet(0xB);
+    return thisP;
 }
 
 /* Game object destructor. */
-M756GAME *Game_dtor(M756GAME *this, s16 del)
+M756GAME *Game_dtor(M756GAME *thisP, s16 del)
 {
-    if (this != 0) {
-        this->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_0;
-        *(void **)this->thread = (u8 *)lbl_1_data_0 + 0x18;
-        fn_1_1B20C(&this->broadcasterVtbl, -1);
-        fn_1_24740((u8 *)this->thread, 0);
-        GameShell_dtor(&this->shell, 0);
+    if (thisP != 0) {
+        thisP->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_0;
+        *(void **)thisP->thread = (u8 *)lbl_1_data_0 + 0x18;
+        fn_1_1B20C(&thisP->broadcasterVtbl, -1);
+        fn_1_24740((u8 *)thisP->thread, 0);
+        GameShell_dtor(&thisP->shell, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Game vtable 0x0C: seed the RNG and create the stage objects, the record display and one player object per slot. */
-void Game_Setup(M756GAME *this)
+void Game_Setup(M756GAME *thisP)
 {
     s32 i;
     void *a;
@@ -2861,9 +2861,9 @@ void Game_Setup(M756GAME *this)
         void *h;
 
         if ((h = OpNew(0x30)) != 0) {
-            h = fn_1_C50C(h, this->record, 1);
+            h = fn_1_C50C(h, thisP->record, 1);
         }
-        this->disp = h;
+        thisP->disp = h;
     }
     for (i = 0; i < 4; i++) {
         void *p = OpNew(0x100);
@@ -2876,16 +2876,16 @@ void Game_Setup(M756GAME *this)
 }
 
 /* Game vtable 0x10: resume the game thread, then run the engine updates. */
-void Game_Update(M756GAME *this)
+void Game_Update(M756GAME *thisP)
 {
-    ThreadResume(this->thread, 0);
+    ThreadResume(thisP->thread, 0);
     fn_1_1E048();
     fn_1_8998();
     EngineUpdateB();
 }
 
 /* Game thread entry (secondary base, reached through the adjustor thunk Game_RunThunk). */
-void Game_Run(M756GAME *this)
+void Game_Run(M756GAME *thisP)
 {
     s32 sfx;
     s32 bgm;
@@ -2896,29 +2896,29 @@ void Game_Run(M756GAME *this)
     fn_1_E164(0x6A2);
     sfx = fn_1_E164(0x6A4);
     while (!fn_1_1DFBC()) {
-        ThreadYield(this->thread, 0);
+        ThreadYield(thisP->thread, 0);
     }
     bgm = HuAudBGMPlay(0x41);
     fn_1_1DF24(1);
     GameShell_MesStart();
     while (!fn_1_1E880()) {
-        ThreadYield(this->thread, 0);
+        ThreadYield(thisP->thread, 0);
     }
     fn_1_1DF24(2);
-    while (!Game_IsOver(this)) {
-        ThreadYield(this->thread, 0);
+    while (!Game_IsOver(thisP)) {
+        ThreadYield(thisP->thread, 0);
     }
     fn_1_E18C(sfx);
     HuAudSStreamFadeOut(bgm, 1000);
-    Game_Result(this);
+    Game_Result(thisP);
     GameShell_Finish();
     while (1) {
-        ThreadYield(this->thread, -1);
+        ThreadYield(thisP->thread, -1);
     }
 }
 
 /* Result phase: shows the run score, stores a new best score and plays the jingle. */
-void Game_Result(M756GAME *this)
+void Game_Result(M756GAME *thisP)
 {
     u8 saved;
     u8 anyTop;
@@ -2930,9 +2930,9 @@ void Game_Result(M756GAME *this)
     fn_1_1DF24(3);
     GameShell_MesFinish();
     while (!fn_1_1E880()) {
-        ThreadYield(this->thread, 0);
+        ThreadYield(thisP->thread, 0);
     }
-    thr = (u8 *)this;
+    thr = (u8 *)thisP;
     if (thr != 0) {
         thr += 0x30;
     }
@@ -2942,22 +2942,22 @@ void Game_Result(M756GAME *this)
         fn_1_8E70();
         fn_1_1DF24(4);
         saved = 0;
-        if (Game_RecordUpdate(this)) {
+        if (Game_RecordUpdate(thisP)) {
             if (!_CheckFlag(0x10010)) {
-                GWMgRecordSet(0xB, this->record);
+                GWMgRecordSet(0xB, thisP->record);
                 saved = 1;
             }
         }
-        thr2 = (u8 *)this;
+        thr2 = (u8 *)thisP;
         if (thr2 != 0) {
             thr2 += 0x30;
         }
         GameShell_FadeInWait(thr2);
         if (saved) {
-            fn_1_C8D8(this->disp, this->record);
-            GameShell_ShowRecord(this->record);
+            fn_1_C8D8(thisP->disp, thisP->record);
+            GameShell_ShowRecord(thisP->record);
             while (!fn_1_1E880()) {
-                ThreadYield(this->thread, 0);
+                ThreadYield(thisP->thread, 0);
             }
         }
         anyTop = fn_1_9150();
@@ -2968,26 +2968,26 @@ void Game_Result(M756GAME *this)
         }
         HuAudJinglePlay((s16)jingle);
         for (i = 0; i < lbl_1_bss_8; i++) {
-            ThreadYield(this->thread, 0);
+            ThreadYield(thisP->thread, 0);
         }
     }
 }
 
 /* Updates the stored record with the run score; returns 1 when a new best was set. */
-u8 Game_RecordUpdate(M756GAME *this)
+u8 Game_RecordUpdate(M756GAME *thisP)
 {
     u8 beaten = 0;
     f32 score = (f32)Players_RunScore();
 
-    if ((f32)this->record < score) {
-        this->record = (s32)score;
+    if ((f32)thisP->record < score) {
+        thisP->record = (s32)score;
         beaten = 1;
     }
     return beaten;
 }
 
 /* Thread wait condition: the game is over. */
-u8 Game_IsOver(M756GAME *this)
+u8 Game_IsOver(M756GAME *thisP)
 {
     return Players_AllOut();
 }
@@ -3054,9 +3054,9 @@ typedef struct M756Clouds_s {
     /* 0x00 */ M725LISTENER base;
     /* 0x10 */ M756MODELREC model;
 } M756CLOUDS;
-M756CLOUDS *fn_1_9E0(M756CLOUDS *this)
+M756CLOUDS *fn_1_9E0(M756CLOUDS *thisP)
 {
-    M756CLOUDS *self = this;
+    M756CLOUDS *self = thisP;
     s32 i;
     u8 *base2;
     M756PROP *o;
@@ -3069,14 +3069,14 @@ M756CLOUDS *fn_1_9E0(M756CLOUDS *this)
     self->base.vtbl = lbl_1_data_50;
     self->base.phase = 0;
     fn_1_1D60C(self, &lbl_1_bss_3B4);
-    base2 = (u8 *)&this->model;
+    base2 = (u8 *)&thisP->model;
     if (base2 != 0) {
         base2 = base2 - 0x10;
     }
     lbl_1_bss_10 = base2;
-    this->base.vtbl = lbl_1_data_3C;
-    fn_1_1EE94(&this->model, 0x860011);
-    id = (s16)(s32)this->model.model;
+    thisP->base.vtbl = lbl_1_data_3C;
+    fn_1_1EE94(&thisP->model, 0x860011);
+    id = (s16)(s32)thisP->model.model;
     id2 = id;
     Hu3DModelAttrSet(id2, 1);
     for (i = 0; i < 8; i++) {
@@ -3085,10 +3085,10 @@ M756CLOUDS *fn_1_9E0(M756CLOUDS *this)
         pos.y = (f32)(i * 50 + 0x44C);
         o = (M756PROP *)OpNew(0x4C);
         if (o != 0) {
-            o = fn_1_CF0(o, &this->model, &pos);
+            o = fn_1_CF0(o, &thisP->model, &pos);
         }
     }
-    return this;
+    return thisP;
 }
 
 M756MODELREC *fn_1_B84(M756MODELREC *r, s16 del)
@@ -3105,30 +3105,30 @@ M756MODELREC *fn_1_B84(M756MODELREC *r, s16 del)
 }
 
 /* DRAFT: adapted from a similar function (REL:fn_1_7CEC, 92% similar); behavior not verified. */
-SPAWNER * fn_1_BE4(SPAWNER *this, s16 del)
+SPAWNER * fn_1_BE4(SPAWNER *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_3C;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_3C;
         fn_1_EF4();
-        if (&this->model != 0) {
-            if (&this->model != 0) {
-                fn_1_1F2F8((M756MODELREC *)(&this->model), -1);
+        if (&thisP->model != 0) {
+            if (&thisP->model != 0) {
+                fn_1_1F2F8((M756MODELREC *)(&thisP->model), -1);
             }
         }
-        if (&this->model != 0) {
+        if (&thisP->model != 0) {
             lbl_1_bss_10 = 0;
         }
-        if (this != 0) {
-            this->vtbl = lbl_1_data_50;
-            if (this != 0) {
-                fn_1_1D554(&this->node, 0);
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_50;
+            if (thisP != 0) {
+                fn_1_1D554(&thisP->node, 0);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_CA8(void)
@@ -3137,9 +3137,9 @@ void fn_1_CA8(void)
 }
 
 /* Phase handler: every phase finishes at once. */
-void fn_1_CC8(M725FIELD *this, s32 phase)
+void fn_1_CC8(M725FIELD *thisP, s32 phase)
 {
-    this->base.phase &= ~(1L << phase);
+    thisP->base.phase &= ~(1L << phase);
     switch (phase) {
         case 0:
             break;
@@ -3205,38 +3205,38 @@ extern "C" void fn_1_1010(M756PROP *self)
 #pragma cplusplus reset
 
 /* Rotates the model to the yaw and moves it to the position. */
-void fn_1_1050(M756PROP *this)
+void fn_1_1050(M756PROP *thisP)
 {
-    f64 yaw = this->yaw;
+    f64 yaw = thisP->yaw;
     Vec v;
 
     v.x = 0.0f;
     v.y = yaw;
     v.z = 0.0f;
-    fn_1_1F4F0(&this->model, &v);
-    fn_1_1F460(&this->model, &this->pos);
+    fn_1_1F4F0(&thisP->model, &v);
+    fn_1_1F460(&thisP->model, &thisP->pos);
 }
 
 extern M756DELEGATE lbl_1_data_30;
-void fn_1_10CC(M756PROP *this);
+void fn_1_10CC(M756PROP *thisP);
 
 /* Prop ctor: list node in lbl_1_bss_44, state delegate, position copied from pos, model from src, scale and motion set up,
    yaw and spin randomized. */
-M756PROP *fn_1_CF0(M756PROP *this, M756MODELREC *volatile src, Vec *pos)
+M756PROP *fn_1_CF0(M756PROP *thisP, M756MODELREC *volatile src, Vec *pos)
 {
-    M756PROP *self = this;
+    M756PROP *self = thisP;
     s16 id;
     s16 id0;
     f32 s;
 
     fn_1_1D548(&self->node);
-    this->pos = *pos;
-    fn_1_1F194(&this->model, src);
-    this->speed = 1.0f;
-    this->unk40 = 0;
-    this->unk44 = 0.0f;
-    fn_1_1D60C(this, &lbl_1_bss_44);
-    id0 = (s16)(s32)this->model.model;
+    thisP->pos = *pos;
+    fn_1_1F194(&thisP->model, src);
+    thisP->speed = 1.0f;
+    thisP->unk40 = 0;
+    thisP->unk44 = 0.0f;
+    fn_1_1D60C(thisP, &lbl_1_bss_44);
+    id0 = (s16)(s32)thisP->model.model;
     id = id0;
     s = 0.15f;
     Hu3DModelScaleSet(id, s, s, s);
@@ -3247,51 +3247,51 @@ M756PROP *fn_1_CF0(M756PROP *this, M756MODELREC *volatile src, Vec *pos)
     Hu3DMotionTimeSet(id, 0.0f);
     Hu3DModelLayerSet(id, 6);
     Hu3DModelCameraSet(id, 1);
-    this->yaw = 360.0f * fn_1_21AE8() - 180.0f;
-    fn_1_10CC(this);
-    M756_SET_CB(this->state, lbl_1_data_30);
-    return this;
+    thisP->yaw = 360.0f * fn_1_21AE8() - 180.0f;
+    fn_1_10CC(thisP);
+    M756_SET_CB(thisP->state, lbl_1_data_30);
+    return thisP;
 }
 
 /* Randomizes the spin: timer from frames(1) + random * frames(2), spin in x and z, the step and a random f38. */
-void fn_1_10CC(M756PROP *this)
+void fn_1_10CC(M756PROP *thisP)
 {
     f32 base;
 
-    this->timer = (s32)((f32)SecToFrames(1) + fn_1_21AE8() * (f32)SecToFrames(2));
-    this->spin.x = 100.0f * (30.0f * (fn_1_21AE8() - 0.5f));
-    this->spin.z = 100.0f * (60.0f + 40.0f * (fn_1_21AE8() - 0.5f));
-    this->spin.y = 0.0f;
+    thisP->timer = (s32)((f32)SecToFrames(1) + fn_1_21AE8() * (f32)SecToFrames(2));
+    thisP->spin.x = 100.0f * (30.0f * (fn_1_21AE8() - 0.5f));
+    thisP->spin.z = 100.0f * (60.0f + 40.0f * (fn_1_21AE8() - 0.5f));
+    thisP->spin.y = 0.0f;
     base = (f32)(60 / SecToFrames(1));
-    this->f48 = 0.1 * base + base * fn_1_21AE8();
-    this->f38 = 1.5f + fn_1_21AE8();
+    thisP->f48 = 0.1 * base + base * fn_1_21AE8();
+    thisP->f38 = 1.5f + fn_1_21AE8();
 }
 
 /* Moves the prop forward along its yaw at speed / second. */
 #pragma push
 #pragma dont_inline on
-void fn_1_1288(M756PROP *this)
+void fn_1_1288(M756PROP *thisP)
 {
     f32 base;
     f32 ang;
 
-    if (--this->timer < 0) {
-        this->timer = (s32)((f32)SecToFrames(1) + fn_1_21AE8() * (f32)SecToFrames(2));
-        this->spin.x = 100.0f * (30.0f * (fn_1_21AE8() - 0.5f));
-        this->spin.z = 100.0f * (60.0f + 40.0f * (fn_1_21AE8() - 0.5f));
-        this->spin.y = 0.0f;
+    if (--thisP->timer < 0) {
+        thisP->timer = (s32)((f32)SecToFrames(1) + fn_1_21AE8() * (f32)SecToFrames(2));
+        thisP->spin.x = 100.0f * (30.0f * (fn_1_21AE8() - 0.5f));
+        thisP->spin.z = 100.0f * (60.0f + 40.0f * (fn_1_21AE8() - 0.5f));
+        thisP->spin.y = 0.0f;
         base = (f32)(60 / SecToFrames(1));
-        this->f48 = 0.1 * base + base * fn_1_21AE8();
-        this->f38 = 1.5f + fn_1_21AE8();
+        thisP->f48 = 0.1 * base + base * fn_1_21AE8();
+        thisP->f38 = 1.5f + fn_1_21AE8();
     }
-    this->speed = this->speed + 0.05f * (this->f38 - this->speed);
-    this->unk44 = this->unk44 + 0.05f * (this->f48 - this->unk44);
-    ang = 180.0 * (atan2(this->spin.x - this->pos.x, this->spin.z - this->pos.z) / 3.141592653589793);
-    this->yaw += fn_1_B8(ang, this->yaw, this->unk44);
-    fn_1_151C(this);
+    thisP->speed = thisP->speed + 0.05f * (thisP->f38 - thisP->speed);
+    thisP->unk44 = thisP->unk44 + 0.05f * (thisP->f48 - thisP->unk44);
+    ang = 180.0 * (atan2(thisP->spin.x - thisP->pos.x, thisP->spin.z - thisP->pos.z) / 3.141592653589793);
+    thisP->yaw += fn_1_B8(ang, thisP->yaw, thisP->unk44);
+    fn_1_151C(thisP);
 }
 #pragma pop
-void fn_1_151C(M756PROP *this)
+void fn_1_151C(M756PROP *thisP)
 {
     Mtx m;
     Vec v;
@@ -3303,23 +3303,23 @@ void fn_1_151C(M756PROP *this)
     }
     v.x = 0.0f;
     v.y = 0.0f;
-    v.z = 400.0f * this->speed / lbl_1_bss_50;
-    PSMTXRotRad(m, 'y', 0.017453292f * this->yaw);
+    v.z = 400.0f * thisP->speed / lbl_1_bss_50;
+    PSMTXRotRad(m, 'y', 0.017453292f * thisP->yaw);
     PSMTXMultVec(m, &v, &out);
-    this->pos.x = this->pos.x + out.x;
-    this->pos.z = this->pos.z + out.z;
+    thisP->pos.x = thisP->pos.x + out.x;
+    thisP->pos.z = thisP->pos.z + out.z;
 }
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_1624(M756VIEW *this, s16 del)
+M756VIEW *fn_1_1624(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_10 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -3405,7 +3405,7 @@ void *fn_1_1874(M756VEC *v, s16 del)
 
 /* Stage ctor (the bss_C singleton): kuribo and stage models, motion table, the fan rim ring, and one kuribo per stage
    joint. */
-M756STAGE *fn_1_18CC(M756STAGE *this)
+M756STAGE *fn_1_18CC(M756STAGE *thisP)
 {
     s32 i;
     M756STAGE *self;
@@ -3419,32 +3419,32 @@ M756STAGE *fn_1_18CC(M756STAGE *this)
     f32 deg;
     f32 rad;
 
-    self = this;
+    self = thisP;
     self2 = self;
     fn_1_1D548(&self2->node);
     self->vtbl = lbl_1_data_50;
     self->phase = 0;
     fn_1_1D60C(&self->node, (LNODE *)lbl_1_bss_3B4);
-    base = (u8 *)&this->motions;
+    base = (u8 *)&thisP->motions;
     if (base != 0) {
         base -= 0x10;
     }
     lbl_1_bss_C = base;
-    this->vtbl = lbl_1_data_18C;
-    vec0 = &this->motions;
+    thisP->vtbl = lbl_1_data_18C;
+    vec0 = &thisP->motions;
     vec = vec0;
     vec->unk0 = 0;
     vec->count = 0;
     vec->data = 0;
-    fn_1_1EE94(&this->kuribo, 0x86000C);
-    fn_1_1EE94(&this->stageMdl, 0x860010);
-    id = ModelRecId(&this->kuribo);
+    fn_1_1EE94(&thisP->kuribo, 0x86000C);
+    fn_1_1EE94(&thisP->stageMdl, 0x860010);
+    id = ModelRecId(&thisP->kuribo);
     Hu3DModelAttrSet(id, 1);
-    this->motions.count = 0;
-    fn_1_3D00(&this->motions, 3);
-    fn_1_1CE0((M756RIG *)this, 0x86000D);
-    fn_1_1CE0((M756RIG *)this, 0x86000E);
-    fn_1_1CE0((M756RIG *)this, 0x86000F);
+    thisP->motions.count = 0;
+    fn_1_3D00(&thisP->motions, 3);
+    fn_1_1CE0((M756RIG *)thisP, 0x86000D);
+    fn_1_1CE0((M756RIG *)thisP, 0x86000E);
+    fn_1_1CE0((M756RIG *)thisP, 0x86000F);
     for (i = 0; i < 33; i++) {
         deg = 360.0f * ((i & 31) / 32.0f) - 180.0f;
         deg += 90.0f;
@@ -3456,27 +3456,27 @@ M756STAGE *fn_1_18CC(M756STAGE *this)
         lbl_1_bss_60[i].y = 0.0f;
         lbl_1_bss_60[i].z = 50.0 * sin(rad);
     }
-    id = ModelRecId(&this->stageMdl); /* no longer used (the motion calc was dropped) */
+    id = ModelRecId(&thisP->stageMdl); /* no longer used (the motion calc was dropped) */
     for (j = 0; j < 14; j++) {
-        fn_1_1FFBC(&this->stageMdl, lbl_1_data_E0[j]);
+        fn_1_1FFBC(&thisP->stageMdl, lbl_1_data_E0[j]);
         child = OpNew(0x34);
         if (child != 0) {
-            child = fn_1_1F64(child, &this->kuribo, j);
+            child = fn_1_1F64(child, &thisP->kuribo, j);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M756INTVEC *fn_1_1BC0(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_1BC0(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -3484,67 +3484,67 @@ M756INTVEC *fn_1_1BC0(M756INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M756INTVEC *fn_1_1C54(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_1C54(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Loads a joint motion of the model and appends its id to the motion list. */
-s16 fn_1_1CE0(M756RIG *this, u32 volatile dataNum)
+s16 fn_1_1CE0(M756RIG *thisP, u32 volatile dataNum)
 {
-    s16 id = (s16)this->model;
+    s16 id = (s16)thisP->model;
     s16 mot = Hu3DJointMotion(id, HuDataSelHeapReadNum(dataNum, 0x10000000, HEAP_DATA));
-    u16 **pd = &this->motions.data;
-    u16 *pos = *pd + this->motions.count;
+    u16 **pd = &thisP->motions.data;
+    u16 *pos = *pd + thisP->motions.count;
 
-    fn_1_3950(&this->motions, pos, 1, (u16 *)&mot);
+    fn_1_3950(&thisP->motions, pos, 1, (u16 *)&mot);
     return mot;
 }
 
 /* DRAFT: adapted from a similar function (REL:fn_1_76D0, 95% similar); behavior not verified. */
-M756MOTOWNER * fn_1_1D78(M756MOTOWNER *this, s16 del)
+M756MOTOWNER * fn_1_1D78(M756MOTOWNER *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = lbl_1_data_18C;
+    if (thisP != 0) {
+        thisP->base.vtbl = lbl_1_data_18C;
         fn_1_2204();
-        if (&this->model2 != 0) {
-            if (&this->model2 != 0) {
-                fn_1_1F2F8((M756MODELREC *)(&this->model2), -1);
+        if (&thisP->model2 != 0) {
+            if (&thisP->model2 != 0) {
+                fn_1_1F2F8((M756MODELREC *)(&thisP->model2), -1);
             }
         }
-        if (&this->model != 0) {
-            if (&this->model != 0) {
-                fn_1_1F2F8((M756MODELREC *)(&this->model), -1);
+        if (&thisP->model != 0) {
+            if (&thisP->model != 0) {
+                fn_1_1F2F8((M756MODELREC *)(&thisP->model), -1);
             }
         }
-        if (&this->motions != 0) {
-            if (&this->motions != 0) {
-                if (&this->motions != 0) {
-                    u16 *const *p = &this->motions.data;
+        if (&thisP->motions != 0) {
+            if (&thisP->motions != 0) {
+                if (&thisP->motions != 0) {
+                    u16 *const *p = &thisP->motions.data;
 
                     if (*p != 0) {
-                        u16 **q = &this->motions.data;
+                        u16 **q = &thisP->motions.data;
                         u16 *d = *q;
 
                         OpDelete(d);
@@ -3552,20 +3552,20 @@ M756MOTOWNER * fn_1_1D78(M756MOTOWNER *this, s16 del)
                 }
             }
         }
-        if (&this->motions != 0) {
+        if (&thisP->motions != 0) {
             lbl_1_bss_C = NULL;
         }
-        if (this != 0) {
-            this->base.vtbl = lbl_1_data_50;
-            if (this != 0) {
-                fn_1_1D554((LNODE *)(&this->base.node), 0);
+        if (thisP != 0) {
+            thisP->base.vtbl = lbl_1_data_50;
+            if (thisP != 0) {
+                fn_1_1D554((LNODE *)(&thisP->base.node), 0);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_1EBC(void)
@@ -3574,17 +3574,17 @@ void fn_1_1EBC(void)
 }
 
 /* Position of the idx-th kuribo joint of the model at +0x1E. */
-void fn_1_1EDC(u8 *volatile this, Vec *volatile out, s32 volatile idx)
+void fn_1_1EDC(u8 *volatile thisP, Vec *volatile out, s32 volatile idx)
 {
-    s16 id = (s16)*(s16 *)(this + 0x1E);
+    s16 id = (s16)*(s16 *)(thisP + 0x1E);
 
     Hu3DModelObjPosGet(id, lbl_1_data_118[idx], out);
 }
 
 /* Phase handler: every phase finishes at once. */
-void fn_1_1F3C(M725FIELD *this, s32 phase)
+void fn_1_1F3C(M725FIELD *thisP, s32 phase)
 {
-    this->base.phase &= ~(1L << phase);
+    thisP->base.phase &= ~(1L << phase);
     switch (phase) {
         case 0:
             break;
@@ -3601,32 +3601,32 @@ void fn_1_1F3C(M725FIELD *this, s32 phase)
 
 /* Kuribo ctor: model copied from src on stage joint `joint`, draw hook, random first decision time, motion 0 and the
    decision state. */
-M756KURIBO *fn_1_1F64(M756KURIBO *this, M756MODELREC *volatile src, s32 volatile joint)
+M756KURIBO *fn_1_1F64(M756KURIBO *thisP, M756MODELREC *volatile src, s32 volatile joint)
 {
-    M756KURIBO *self = this;
+    M756KURIBO *self = thisP;
     HU3D_MODEL *hook;
     s16 id;
 
     fn_1_1D548(&self->node);
-    fn_1_1F194(&this->model, src);
-    this->joint = joint;
-    this->frame = 0;
-    fn_1_1D60C(&this->node, &lbl_1_bss_1F8);
-    this->curMot = -1;
-    id = ModelRecId(&this->model);
+    fn_1_1F194(&thisP->model, src);
+    thisP->joint = joint;
+    thisP->frame = 0;
+    fn_1_1D60C(&thisP->node, &lbl_1_bss_1F8);
+    thisP->curMot = -1;
+    id = ModelRecId(&thisP->model);
     Hu3DModelAttrReset(id, 1);
     Hu3DModelAttrSet(id, 0x4000);
     Hu3DModelLayerSet(id, 6);
     Hu3DModelCameraSet(id, 1);
     Hu3DModelScaleSet(id, 1.0f, 1.0f, 1.0f);
-    this->hook = Hu3DHookFuncCreate((void *)fn_1_3550);
-    Hu3DModelLayerSet(this->hook, 5);
-    hook = &Hu3DData[this->hook];
-    hook->hookData = this;
-    this->timer = SecToFramesF32(fn_1_21AE8()) + SecToFrames(1);
-    fn_1_246C(this, 0, 0);
-    M756_SET_CB(this->state, lbl_1_data_150);
-    return this;
+    thisP->hook = Hu3DHookFuncCreate((void *)fn_1_3550);
+    Hu3DModelLayerSet(thisP->hook, 5);
+    hook = &Hu3DData[thisP->hook];
+    hook->hookData = thisP;
+    thisP->timer = SecToFramesF32(fn_1_21AE8()) + SecToFrames(1);
+    fn_1_246C(thisP, 0, 0);
+    M756_SET_CB(thisP->state, lbl_1_data_150);
+    return thisP;
 }
 
 void *fn_1_2120(M756VEC *v, s16 del)
@@ -3641,23 +3641,23 @@ void *fn_1_2120(M756VEC *v, s16 del)
 }
 
 /* Kuribo destructor: kills the stage-side model, then the model record and the list node. */
-M756KURIBO *fn_1_2178(M756KURIBO *this, s16 del)
+M756KURIBO *fn_1_2178(M756KURIBO *thisP, s16 del)
 {
-    if (this != 0) {
-        Hu3DModelKill(*(s16 *)((u8 *)this + 0x1A));
-        if (&this->model != 0) {
-            if (&this->model != 0) {
-                fn_1_1F2F8(&this->model, -1);
+    if (thisP != 0) {
+        Hu3DModelKill(*(s16 *)((u8 *)thisP + 0x1A));
+        if (&thisP->model != 0) {
+            if (&thisP->model != 0) {
+                fn_1_1F2F8(&thisP->model, -1);
             }
         }
-        if (this != 0) {
-            fn_1_1D554(this, 0);
+        if (thisP != 0) {
+            fn_1_1D554(thisP, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Deletes every kuribo of the list. */
@@ -3703,9 +3703,9 @@ extern "C" void fn_1_2328(M756KURIBO *self)
 #pragma cplusplus reset
 
 /* Places the model on its joint of the stage and turns it to face along the joint direction. */
-void fn_1_2374(M756KURIBO *this)
+void fn_1_2374(M756KURIBO *thisP)
 {
-    s32 joint = this->joint;
+    s32 joint = thisP->joint;
     M756STAGE *t1 = (M756STAGE *)lbl_1_bss_C;
     M756STAGE *t2 = t1;
     M756STAGE *stage = t2;
@@ -3713,17 +3713,17 @@ void fn_1_2374(M756KURIBO *this)
     f64 yaw;
     Vec v;
 
-    Hu3DModelObjPosGet(id, lbl_1_data_118[joint], &this->pos);
-    yaw = (f32)(180.0 * (atan2(this->pos.x, -this->pos.z) / 3.141592653589793));
+    Hu3DModelObjPosGet(id, lbl_1_data_118[joint], &thisP->pos);
+    yaw = (f32)(180.0 * (atan2(thisP->pos.x, -thisP->pos.z) / 3.141592653589793));
     v.x = 0.0f;
     v.y = -yaw;
     v.z = 0.0f;
-    fn_1_1F4F0(&this->model, &v);
-    fn_1_1F460(&this->model, &this->pos);
+    fn_1_1F4F0(&thisP->model, &v);
+    fn_1_1F460(&thisP->model, &thisP->pos);
 }
 
 /* Switches the kuribo to stage motion idx with a blend (looping unless loop is set). */
-void fn_1_246C(M756KURIBO *this, s32 idx, u8 volatile loop)
+void fn_1_246C(M756KURIBO *thisP, s32 idx, u8 volatile loop)
 {
     s16 id;
     s16 *m;
@@ -3736,11 +3736,11 @@ void fn_1_246C(M756KURIBO *this, s32 idx, u8 volatile loop)
     t1 = (M756STAGE *)lbl_1_bss_C;
     t2 = t1;
     stage = t2;
-    id = ModelRecId(&this->model);
+    id = ModelRecId(&thisP->model);
     m = (s16 *)fn_1_38D8(&stage->motions, idx);
     motion = *m;
 
-    if (this->curMot != idx) {
+    if (thisP->curMot != idx) {
         Hu3DModelAttrReset(id, 0x40000002);
         if (loop == 0) {
             attr = 0x40000001;
@@ -3748,7 +3748,7 @@ void fn_1_246C(M756KURIBO *this, s32 idx, u8 volatile loop)
             attr = 0;
         }
         Hu3DMotionShiftSet(id, motion, 0.0f, 8.0f, attr);
-        this->curMot = idx;
+        thisP->curMot = idx;
     }
 }
 
@@ -3771,77 +3771,77 @@ static inline s16 *KuriboMotionAt(M756S16VEC *v, s32 idx)
     return (s16 *)fn_1_38D8(v, idx);
 }
 
-static inline void KuriboMotionSet(M756KURIBO *this, s32 idx, u32 attr)
+static inline void KuriboMotionSet(M756KURIBO *thisP, s32 idx, u32 attr)
 {
     M756STAGE *stage = KuriboStageGet();
-    s16 kid = KuriboModelId(&this->model);
+    s16 kid = KuriboModelId(&thisP->model);
     s16 motion = *KuriboMotionAt(&stage->motions, idx);
 
-    if (this->curMot != idx) {
+    if (thisP->curMot != idx) {
         Hu3DModelAttrReset(kid, 0x40000002);
         Hu3DMotionShiftSet(kid, motion, 0.0f, 8.0f, attr);
-        this->curMot = idx;
+        thisP->curMot = idx;
     }
 }
 
 
 /* Decision without the timer: the same choice as fn_1_28FC. */
-void fn_1_253C(M756KURIBO *this)
+void fn_1_253C(M756KURIBO *thisP)
 {
     s32 mode;
 
     mode = fn_1_1E180();
     if (mode == 3) {
-        M756_SET_CB(this->state, lbl_1_data_15C);
+        M756_SET_CB(thisP->state, lbl_1_data_15C);
         return;
     }
     switch (RandNext() & 3) {
         case 0:
-            this->timer = 10;
-            KuriboMotionSet(this, 1, 0);
-            M756_SET_CB(this->state, lbl_1_data_168);
+            thisP->timer = 10;
+            KuriboMotionSet(thisP, 1, 0);
+            M756_SET_CB(thisP->state, lbl_1_data_168);
             break;
         case 1:
         case 2:
-            this->timer = SecToFramesF32(fn_1_21AE8()) + SecToFrames(1);
-            KuriboMotionSet(this, 2, 0x40000001);
-            M756_SET_CB(this->state, lbl_1_data_174);
+            thisP->timer = SecToFramesF32(fn_1_21AE8()) + SecToFrames(1);
+            KuriboMotionSet(thisP, 2, 0x40000001);
+            M756_SET_CB(thisP->state, lbl_1_data_174);
             break;
         default:
-            this->timer = SecToFramesF32(fn_1_21AE8()) + SecToFrames(1);
-            KuriboMotionSet(this, 0, 0x40000001);
-            M756_SET_CB(this->state, lbl_1_data_180);
+            thisP->timer = SecToFramesF32(fn_1_21AE8()) + SecToFrames(1);
+            KuriboMotionSet(thisP, 0, 0x40000001);
+            M756_SET_CB(thisP->state, lbl_1_data_180);
             break;
     }
 }
 
 /* Idle state: when the timer runs out pick the next action (motion 1 for 10 frames, or walk / idle
  * (motion 2 / 0) for 1 to 2 s). In mode 3 it falls instead. */
-void fn_1_28FC(M756KURIBO *this)
+void fn_1_28FC(M756KURIBO *thisP)
 {
-    if (--this->timer < 0) {
-        fn_1_253C(this);
+    if (--thisP->timer < 0) {
+        fn_1_253C(thisP);
     }
 }
 
 /* Motion 1 state: like fn_1_28FC, but also waits for the motion to end. */
-void fn_1_2CD0(M756KURIBO *this)
+void fn_1_2CD0(M756KURIBO *thisP)
 {
-    if (--this->timer < 0 && Hu3DMotionEndCheck(KuriboModelId(&this->model))) {
-        fn_1_253C(this);
+    if (--thisP->timer < 0 && Hu3DMotionEndCheck(KuriboModelId(&thisP->model))) {
+        fn_1_253C(thisP);
     }
 }
 
 /* Walk state (motion 2): same decision as fn_1_28FC when its timer runs out. */
-void fn_1_30C0(M756KURIBO *this)
+void fn_1_30C0(M756KURIBO *thisP)
 {
-    if (--this->timer < 0) {
-        fn_1_253C(this);
+    if (--thisP->timer < 0) {
+        fn_1_253C(thisP);
     }
 }
 
 /* Kuribo falls: stage motion 2, played once. */
-void fn_1_3494(M756KURIBO *this)
+void fn_1_3494(M756KURIBO *thisP)
 {
     s16 motion;
     M756STAGE *stage;
@@ -3854,17 +3854,17 @@ void fn_1_3494(M756KURIBO *this)
     s16 *m;
 
     stage = t2;
-    k = (s16)(s32)this->model.model; // MATCH HACK
+    k = (s16)(s32)thisP->model.model; // MATCH HACK
     kid = k;
     mv = &stage->motions;
     mp = (s16 *)fn_1_38D8(mv, 2);
     m = mp;
     motion = *m;
 
-    if (this->curMot != 2) {
+    if (thisP->curMot != 2) {
         Hu3DModelAttrReset(kid, 0x40000002);
         Hu3DMotionShiftSet(kid, motion, 0.0f, 8.0f, 0x40000001);
-        this->curMot = 2;
+        thisP->curMot = 2;
     }
 }
 
@@ -3892,7 +3892,7 @@ extern Vec lbl_1_bss_60[];
 
 /* Draws a triangle fan of 34 vertices: the centre (y + 1, opaque black) and 33 rim points (table lbl_1_bss_60 around the
    centre at y + 2, transparent). The matrix is loaded first. */
-void fn_1_35C8(M756FAN *this, Mtx *volatile mtx)
+void fn_1_35C8(M756FAN *thisP, Mtx *volatile mtx)
 {
     s32 i;
 
@@ -3912,42 +3912,42 @@ void fn_1_35C8(M756FAN *this, Mtx *volatile mtx)
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
     GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
     GXBegin(GX_TRIANGLEFAN, GX_VTXFMT0, 34);
-    GXPosition3f32(this->pos.x, 1.0f + this->pos.y, this->pos.z);
+    GXPosition3f32(thisP->pos.x, 1.0f + thisP->pos.y, thisP->pos.z);
     GXColor4u8(0, 0, 0, 128);
     for (i = 0; i < 33; i++) {
-        GXPosition3f32(this->pos.x + lbl_1_bss_60[i].x, 2.0f + this->pos.y, this->pos.z + lbl_1_bss_60[i].z);
+        GXPosition3f32(thisP->pos.x + lbl_1_bss_60[i].x, 2.0f + thisP->pos.y, thisP->pos.z + lbl_1_bss_60[i].z);
         GXColor4u8(0, 0, 0, 0);
     }
 }
 
-M756INTVEC *fn_1_3854(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_3854(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        s32 *const *p = &this->data;
+    if (thisP != 0) {
+        s32 *const *p = &thisP->data;
 
         if (*p != 0) {
-            s32 **q = &this->data;
+            s32 **q = &thisP->data;
             s32 *d = *q;
 
             OpDelete(d);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
 /* vector<s16>::at(idx) (motion table of a player). */
-s16 *fn_1_38D8(M756S16VEC *this, u32 idx)
+s16 *fn_1_38D8(M756S16VEC *thisP, u32 idx)
 {
-    if (idx >= this->count) {
+    if (idx >= thisP->count) {
         fprintf(&__files[2], "vector::at index out of range");
         fn_800F6464();
     }
     {
-        s16 **dp = (s16 **)&this->data;
+        s16 **dp = (s16 **)&thisP->data;
 
         return *dp + idx;
     }
@@ -4066,15 +4066,15 @@ void fn_1_3D00(M756S16VEC *v, u32 n)
 }
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_3E28(M756VIEW *this, s16 del)
+M756VIEW *fn_1_3E28(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_C = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_3E84(LNODE *list, void (*volatile func)(M725SHOT2 *))
@@ -4139,9 +4139,9 @@ void fn_1_4054(void)
 }
 
 /* Camera ctor: list node in lbl_1_bss_3B4, the view singleton, clip bounds, a look from the start pose and a shadow caster. */
-M756CAM *fn_1_40D4(M756CAM *this)
+M756CAM *fn_1_40D4(M756CAM *thisP)
 {
-    M756CAM *base = this;
+    M756CAM *base = thisP;
     M756CAM *b2 = base;
     u8 *self;
     void *shadow;
@@ -4150,35 +4150,35 @@ M756CAM *fn_1_40D4(M756CAM *this)
     base->vtbl = lbl_1_data_50;
     base->unkC = 0;
     fn_1_1D60C(&base->node, &lbl_1_bss_3B4);
-    self = (u8 *)&this->pad10;
+    self = (u8 *)&thisP->pad10;
     if (self != 0) {
         self -= 0x10;
     }
     lbl_1_bss_20 = self;
-    this->vtbl = lbl_1_data_254;
-    this->unk34 = 0;
-    this->state = lbl_1_data_218;
-    this->unk44 = 0;
-    this->unk48 = -1;
-    this->bounds[0] = 1200.0f;
-    this->bounds[1] = -1200.0f;
-    this->bounds[2] = 1200.0f;
-    this->bounds[3] = -1200.0f;
-    this->bounds[4] = 700.0f;
-    this->bounds[5] = 700.0f;
-    this->bounds[6] = 700.0f;
-    this->bounds[7] = 700.0f;
-    fn_1_15878(&this->look);
+    thisP->vtbl = lbl_1_data_254;
+    thisP->unk34 = 0;
+    thisP->state = lbl_1_data_218;
+    thisP->unk44 = 0;
+    thisP->unk48 = -1;
+    thisP->bounds[0] = 1200.0f;
+    thisP->bounds[1] = -1200.0f;
+    thisP->bounds[2] = 1200.0f;
+    thisP->bounds[3] = -1200.0f;
+    thisP->bounds[4] = 700.0f;
+    thisP->bounds[5] = 700.0f;
+    thisP->bounds[6] = 700.0f;
+    thisP->bounds[7] = 700.0f;
+    fn_1_15878(&thisP->look);
     Hu3DCameraCreate(1);
     Hu3DBGColorSet(0, 0, 0);
-    fn_1_14BF0(&this->look, &lbl_1_rodata_F8);
+    fn_1_14BF0(&thisP->look, &lbl_1_rodata_F8);
     shadow = OpNew(0x1C4);
     if (shadow != 0) {
         shadow = fn_1_229B4(shadow, 1, &lbl_1_rodata_114, 5.0f);
     }
-    this->shadow = shadow;
+    thisP->shadow = shadow;
     Hu3DShadowTPLvlSet(0.2f);
-    return this;
+    return thisP;
 }
 
 #pragma cplusplus on
@@ -4215,24 +4215,24 @@ M725CAMERA *fn_1_4298(M725CAMERA *self, s16 del)
 #pragma cplusplus reset
 
 /* Intro state: when the camera motion ends, keeps its final view and goes idle (phase 0 done). */
-void fn_1_4364(M725CAMERA *this)
+void fn_1_4364(M725CAMERA *thisP)
 {
-    if (this->camModel != -1) {
-        if (Hu3DMotionEndCheck(this->camModel)) {
-            fn_1_5740(this);
-            fn_1_12EA8((M756CAMENT *)&this->look, 1);
-            this->look.up.x = 0.0f;
-            this->look.up.y = 1.0f;
-            this->look.up.z = 0.0f;
-            M756_SET_CB(this->state, lbl_1_data_224);
-            this->base.phase &= ~1;
+    if (thisP->camModel != -1) {
+        if (Hu3DMotionEndCheck(thisP->camModel)) {
+            fn_1_5740(thisP);
+            fn_1_12EA8((M756CAMENT *)&thisP->look, 1);
+            thisP->look.up.x = 0.0f;
+            thisP->look.up.y = 1.0f;
+            thisP->look.up.z = 0.0f;
+            M756_SET_CB(thisP->state, lbl_1_data_224);
+            thisP->base.phase &= ~1;
         }
     }
 }
 
 /* Camera x bounds: tightens bounds[2] / bounds[3] to the x range of the players still in, and moves bounds[0] /
    bounds[1] toward them by 800 units per second. */
-void fn_1_4430(M756CAM *this, Vec *pos, u8 *out)
+void fn_1_4430(M756CAM *thisP, Vec *pos, u8 *out)
 {
     f32 maxX = -1200.0f;
     f32 minX = 1200.0f;
@@ -4253,25 +4253,25 @@ void fn_1_4430(M756CAM *this, Vec *pos, u8 *out)
         }
     }
     if (any) {
-        if (maxX < this->bounds[2]) {
-            this->bounds[2] = maxX;
+        if (maxX < thisP->bounds[2]) {
+            thisP->bounds[2] = maxX;
         }
-        if (minX > this->bounds[3]) {
-            this->bounds[3] = minX;
+        if (minX > thisP->bounds[3]) {
+            thisP->bounds[3] = minX;
         }
     }
     if (lbl_1_bss_2AC == 0) {
         lbl_1_bss_2A8 = 800.0 / SecToFramesF32(1.0f);
         lbl_1_bss_2AC = 1;
     }
-    if (this->bounds[0] > this->bounds[2]) {
-        if ((this->bounds[0] -= lbl_1_bss_2A8) < this->bounds[2]) {
-            this->bounds[0] = this->bounds[2];
+    if (thisP->bounds[0] > thisP->bounds[2]) {
+        if ((thisP->bounds[0] -= lbl_1_bss_2A8) < thisP->bounds[2]) {
+            thisP->bounds[0] = thisP->bounds[2];
         }
     }
-    if (this->bounds[1] < this->bounds[3]) {
-        if ((this->bounds[1] += lbl_1_bss_2A8) > this->bounds[3]) {
-            this->bounds[1] = this->bounds[3];
+    if (thisP->bounds[1] < thisP->bounds[3]) {
+        if ((thisP->bounds[1] += lbl_1_bss_2A8) > thisP->bounds[3]) {
+            thisP->bounds[1] = thisP->bounds[3];
         }
     }
 }
@@ -4281,7 +4281,7 @@ extern s8 lbl_1_bss_2B4; /* lbl_1_bss_2B0 is set */
 
 /* Camera height bounds: sets bounds[6] / bounds[7] to the y range of the players still in, and moves bounds[4] /
    bounds[5] toward them by 100 units per second. */
-void fn_1_45F4(M756CAM *this, Vec *pos, u8 *out)
+void fn_1_45F4(M756CAM *thisP, Vec *pos, u8 *out)
 {
     f32 maxY = -700.0f;
     f32 minY = 700.0f;
@@ -4302,35 +4302,35 @@ void fn_1_45F4(M756CAM *this, Vec *pos, u8 *out)
         }
     }
     if (any) {
-        if (maxY != this->bounds[6]) {
-            this->bounds[6] = maxY;
+        if (maxY != thisP->bounds[6]) {
+            thisP->bounds[6] = maxY;
         }
-        if (minY != this->bounds[7]) {
-            this->bounds[7] = minY;
+        if (minY != thisP->bounds[7]) {
+            thisP->bounds[7] = minY;
         }
     }
     if (lbl_1_bss_2B4 == 0) {
         lbl_1_bss_2B0 = 100.0 / SecToFramesF32(1.0f);
         lbl_1_bss_2B4 = 1;
     }
-    if (this->bounds[4] > this->bounds[6]) {
-        if ((this->bounds[4] -= lbl_1_bss_2B0) < this->bounds[6]) {
-            this->bounds[4] = this->bounds[6];
+    if (thisP->bounds[4] > thisP->bounds[6]) {
+        if ((thisP->bounds[4] -= lbl_1_bss_2B0) < thisP->bounds[6]) {
+            thisP->bounds[4] = thisP->bounds[6];
         }
     }
-    if (this->bounds[4] < this->bounds[6]) {
-        if ((this->bounds[4] += lbl_1_bss_2B0) > this->bounds[6]) {
-            this->bounds[4] = this->bounds[6];
+    if (thisP->bounds[4] < thisP->bounds[6]) {
+        if ((thisP->bounds[4] += lbl_1_bss_2B0) > thisP->bounds[6]) {
+            thisP->bounds[4] = thisP->bounds[6];
         }
     }
-    if (this->bounds[5] > this->bounds[7]) {
-        if ((this->bounds[5] -= lbl_1_bss_2B0) < this->bounds[7]) {
-            this->bounds[5] = this->bounds[7];
+    if (thisP->bounds[5] > thisP->bounds[7]) {
+        if ((thisP->bounds[5] -= lbl_1_bss_2B0) < thisP->bounds[7]) {
+            thisP->bounds[5] = thisP->bounds[7];
         }
     }
-    if (this->bounds[5] < this->bounds[7]) {
-        if ((this->bounds[5] += lbl_1_bss_2B0) > this->bounds[7]) {
-            this->bounds[5] = this->bounds[7];
+    if (thisP->bounds[5] < thisP->bounds[7]) {
+        if ((thisP->bounds[5] += lbl_1_bss_2B0) > thisP->bounds[7]) {
+            thisP->bounds[5] = thisP->bounds[7];
         }
     }
 }
@@ -4342,7 +4342,7 @@ typedef struct M756SFocus_s {
 } M756SFOCUS;
 /* Fits the view: the eight corners of the box spanned by the x bounds, the height bounds and farZ..nearZ go into a
    focus list (radius 500) for fn_1_12F20; the top margin grows with the depth of the box (capped). */
-void fn_1_4834(M756CAM *this, f32 farZ, f32 nearZ)
+void fn_1_4834(M756CAM *thisP, f32 farZ, f32 nearZ)
 {
     M756SFOCUS corners[8];
     M756VPORT vp;
@@ -4365,10 +4365,10 @@ void fn_1_4834(M756CAM *this, f32 farZ, f32 nearZ)
     lp->data = 0;
     corners[0].pos.z = corners[1].pos.z = corners[2].pos.z = corners[3].pos.z = farZ;
     corners[4].pos.z = corners[5].pos.z = corners[6].pos.z = corners[7].pos.z = nearZ;
-    corners[0].pos.x = corners[1].pos.x = corners[4].pos.x = corners[5].pos.x = this->bounds[0];
-    corners[2].pos.x = corners[3].pos.x = corners[6].pos.x = corners[7].pos.x = this->bounds[1];
-    corners[0].pos.y = corners[2].pos.y = corners[4].pos.y = corners[6].pos.y = this->bounds[4];
-    corners[1].pos.y = corners[3].pos.y = corners[5].pos.y = corners[7].pos.y = this->bounds[5];
+    corners[0].pos.x = corners[1].pos.x = corners[4].pos.x = corners[5].pos.x = thisP->bounds[0];
+    corners[2].pos.x = corners[3].pos.x = corners[6].pos.x = corners[7].pos.x = thisP->bounds[1];
+    corners[0].pos.y = corners[2].pos.y = corners[4].pos.y = corners[6].pos.y = thisP->bounds[4];
+    corners[1].pos.y = corners[3].pos.y = corners[5].pos.y = corners[7].pos.y = thisP->bounds[5];
     for (i = 0; i < 8; i++) {
         f = &corners[i];
         f2 = f;
@@ -4381,7 +4381,7 @@ void fn_1_4834(M756CAM *this, f32 farZ, f32 nearZ)
         depth = 100.0f;
     }
     vp.mTop = 40.0f + (50.0f + depth);
-    fn_1_12F20((M756LOOK *)this->pad10, &vp, (M756VEC *)&list);
+    fn_1_12F20((M756LOOK *)thisP->pad10, &vp, (M756VEC *)&list);
     if (list.data != 0) {
         data = list.data;
         OpDelete(data);
@@ -4392,21 +4392,21 @@ extern s8 lbl_1_bss_2B5;
 extern s8 lbl_1_bss_2B6; /* lbl_1_bss_2B5 is set */
 extern s32 lbl_1_bss_2B8; /* focus blend time (frames) */
 extern s8 lbl_1_bss_2BC; /* lbl_1_bss_2B8 is set */
-void fn_1_4834(M756CAM *this, f32 farZ, f32 nearZ);
-void fn_1_45F4(M756CAM *this, Vec *pos, u8 *out);
+void fn_1_4834(M756CAM *thisP, f32 farZ, f32 nearZ);
+void fn_1_45F4(M756CAM *thisP, Vec *pos, u8 *out);
 
-static inline void CamFocusCopy(M756CAM *this, Vec *v)
+static inline void CamFocusCopy(M756CAM *thisP, Vec *v)
 {
     Vec *pv = v;
 
-    this->focus.x = pv->x;
-    this->focus.y = pv->y;
-    this->focus.z = pv->z;
+    thisP->focus.x = pv->x;
+    thisP->focus.y = pv->y;
+    thisP->focus.z = pv->z;
 }
 
 /* Camera step: focuses the trailing player still in (blending over one second when the focus changes), updates the
    x bounds and the shadow, then fits the view (fn_1_4834) between the leader and the focus. */
-void fn_1_4B40(M756CAM *this)
+void fn_1_4B40(M756CAM *thisP)
 {
     Vec pts[4];
     u8 out[4];
@@ -4452,52 +4452,52 @@ void fn_1_4B40(M756CAM *this)
             nIn++;
         }
     }
-    fn_1_4430(this, pts, out);
-    fn_1_45F4(this, pts, out);
+    fn_1_4430(thisP, pts, out);
+    fn_1_45F4(thisP, pts, out);
     if (lbl_1_bss_2BC == 0) {
         lbl_1_bss_2B8 = SecToFramesF32(1.0f);
         lbl_1_bss_2BC = 1;
     }
     if (nIn == 4) {
-        this->from.x = pts[minI].x;
-        this->from.y = pts[minI].y;
-        this->from.z = pts[minI].z;
-        v1 = &this->from;
+        thisP->from.x = pts[minI].x;
+        thisP->from.y = pts[minI].y;
+        thisP->from.z = pts[minI].z;
+        v1 = &thisP->from;
         v2 = v1;
-        CamFocusCopy(this, v2);
-        this->blend = lbl_1_bss_2B8;
-        this->focusIdx = minI;
+        CamFocusCopy(thisP, v2);
+        thisP->blend = lbl_1_bss_2B8;
+        thisP->focusIdx = minI;
     } else {
-        if (minI != this->focusIdx) {
-            this->from.x = this->focus.x;
-            this->from.y = this->focus.y;
-            this->from.z = this->focus.z;
-            this->focusIdx = minI;
-            this->blend = lbl_1_bss_2B8;
+        if (minI != thisP->focusIdx) {
+            thisP->from.x = thisP->focus.x;
+            thisP->from.y = thisP->focus.y;
+            thisP->from.z = thisP->focus.z;
+            thisP->focusIdx = minI;
+            thisP->blend = lbl_1_bss_2B8;
         }
-        if (--this->blend < 0) {
-            this->blend = 0;
+        if (--thisP->blend < 0) {
+            thisP->blend = 0;
         }
-        t = this->blend;
-        s = lbl_1_bss_2B8 - this->blend;
+        t = thisP->blend;
+        s = lbl_1_bss_2B8 - thisP->blend;
         n = lbl_1_bss_2B8;
-        this->focus.x = (s * pts[minI].x + this->from.x * t) / n;
-        this->focus.y = (s * pts[minI].y + this->from.y * t) / n;
-        this->focus.z = (s * pts[minI].z + this->from.z * t) / n;
+        thisP->focus.x = (s * pts[minI].x + thisP->from.x * t) / n;
+        thisP->focus.y = (s * pts[minI].y + thisP->from.y * t) / n;
+        thisP->focus.z = (s * pts[minI].z + thisP->from.z * t) / n;
     }
-    fn_1_4834(this, maxZ, this->focus.z);
+    fn_1_4834(thisP, maxZ, thisP->focus.z);
 }
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M756INTVEC *fn_1_4A20(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_4A20(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -4505,36 +4505,36 @@ M756INTVEC *fn_1_4A20(M756INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M756INTVEC *fn_1_4AB4(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_4AB4(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 
 /* Unused variant of the camera update: refits the shadow to the four player positions. */
 #pragma dont_inline off
-void fn_1_50A0(M756CAM *this)
+void fn_1_50A0(M756CAM *thisP)
 {
     M756VPORT vp;
     M756INTVEC list;
@@ -4572,7 +4572,7 @@ void fn_1_50A0(M756CAM *this)
         at = list.data + list.count;
         VecInsert(&list, at, 1, (s32 *)&f);
     }
-    fn_1_22E78(this->shadow, (void *)&list, 1);
+    fn_1_22E78(thisP->shadow, (void *)&list, 1);
     if (list.data != 0) {
         data = list.data;
         OpDelete(data);
@@ -4638,29 +4638,29 @@ extern "C" void fn_1_5574(M756CAM *self)
 
 /* Camera update with a short blend: steps the camera (fn_1_4B40), then moves only 5% of the way from the old view to
    the new one. */
-void fn_1_51DC(M725CAMERA *this)
+void fn_1_51DC(M725CAMERA *thisP)
 {
     M756POSE from;
     M756POSE to;
 
-    fn_1_14C90(&this->look, &from);
-    fn_1_4B40((M756CAM *)this);
-    fn_1_14C90(&this->look, &to);
-    fn_1_14CF4(&this->look, &from, &to, 0.05f);
-    fn_1_12E68((M756CAMENT *)&this->look, 1);
+    fn_1_14C90(&thisP->look, &from);
+    fn_1_4B40((M756CAM *)thisP);
+    fn_1_14C90(&thisP->look, &to);
+    fn_1_14CF4(&thisP->look, &from, &to, 0.05f);
+    fn_1_12E68((M756CAMENT *)&thisP->look, 1);
 }
 
-void fn_1_524C(u8 *this)
+void fn_1_524C(u8 *thisP)
 {
-    fn_1_4B40((M756CAM *)this);
-    fn_1_12E68((M756CAMENT *)(this + 0x10), 1);
+    fn_1_4B40((M756CAM *)thisP);
+    fn_1_12E68((M756CAMENT *)(thisP + 0x10), 1);
 }
 
 /* Follow camera: eases 5% of the way toward a view 700 up and 3000 back from the followed object, looking 200 above
    it. */
-void fn_1_5288(M725CAMERA *this)
+void fn_1_5288(M725CAMERA *thisP)
 {
-    Vec *pos = (Vec *)((u8 *)this->unk44 + 0x20);
+    Vec *pos = (Vec *)((u8 *)thisP->unk44 + 0x20);
     M756LOOK goal;
     M756POSE from;
     M756POSE to;
@@ -4670,25 +4670,25 @@ void fn_1_5288(M725CAMERA *this)
     goal.up.x = 0.0f;
     goal.up.y = 1.0f;
     goal.up.z = 0.0f;
-    fn_1_14C90(&this->look, &from);
+    fn_1_14C90(&thisP->look, &from);
     fn_1_14C90(&goal, &to);
-    fn_1_14CF4(&this->look, &from, &to, 0.05f);
-    fn_1_12E68((M756CAMENT *)&this->look, 1);
+    fn_1_14CF4(&thisP->look, &from, &to, 0.05f);
+    fn_1_12E68((M756CAMENT *)&thisP->look, 1);
 }
 
 #pragma dont_inline on
 /* Switches the camera to follow `target`: fixed start view, then the follow state. */
-void fn_1_5358(M725CAMERA *this, void *volatile target)
+void fn_1_5358(M725CAMERA *thisP, void *volatile target)
 {
-    PSVECAdd(&lbl_1_rodata_1B4, &lbl_1_rodata_19C, &this->look.pos);
-    PSVECAdd(&lbl_1_rodata_1B4, &lbl_1_rodata_1A8, &this->look.target);
-    this->look.up.x = 0.0f;
-    this->look.up.y = 1.0f;
-    this->look.up.z = 0.0f;
-    fn_1_12E68((M756CAMENT *)&this->look, 1);
-    this->time = 0;
-    this->unk44 = (s32)target;
-    M756_SET_CB(this->state, lbl_1_data_230);
+    PSVECAdd(&lbl_1_rodata_1B4, &lbl_1_rodata_19C, &thisP->look.pos);
+    PSVECAdd(&lbl_1_rodata_1B4, &lbl_1_rodata_1A8, &thisP->look.target);
+    thisP->look.up.x = 0.0f;
+    thisP->look.up.y = 1.0f;
+    thisP->look.up.z = 0.0f;
+    fn_1_12E68((M756CAMENT *)&thisP->look, 1);
+    thisP->time = 0;
+    thisP->unk44 = (s32)target;
+    M756_SET_CB(thisP->state, lbl_1_data_230);
 }
 #pragma dont_inline reset
 
@@ -4698,74 +4698,74 @@ void fn_1_5438(void)
 
 /* DRAFT: adapted from a similar function (REL:fn_1_308C, 92% similar); behavior not verified. */
 /* Phase handler: 0 plays the intro camera motion, 2 holds, 4 pans to the overview. */
-void fn_1_543C(M725CAMERA *this, s32 phase)
+void fn_1_543C(M725CAMERA *thisP, s32 phase)
 {
     switch (phase) {
         case 0:
-            fn_1_56CC((M756RIG *)this);
-            M756_SET_CB(this->state, lbl_1_data_23C);
+            fn_1_56CC((M756RIG *)thisP);
+            M756_SET_CB(thisP->state, lbl_1_data_23C);
             break;
         case 1:
-            this->base.phase &= ~(1L << phase);
+            thisP->base.phase &= ~(1L << phase);
             break;
         case 2:
-            M756_SET_CB(this->state, lbl_1_data_248);
-            this->base.phase &= ~(1L << phase);
+            M756_SET_CB(thisP->state, lbl_1_data_248);
+            thisP->base.phase &= ~(1L << phase);
             break;
         case 3:
-            this->base.phase &= ~(1L << phase);
+            thisP->base.phase &= ~(1L << phase);
             break;
         case 4:
-            this->base.phase &= ~(1L << phase);
+            thisP->base.phase &= ~(1L << phase);
             break;
     }
 }
 
 /* Creates the camera motion model and starts its camera motion. */
-void fn_1_56CC(M756RIG *this)
+void fn_1_56CC(M756RIG *thisP)
 {
     s16 mot;
 
     mot = Hu3DMotionCreate(HuDataSelHeapReadNum(0x860006, 0x10000000, 2));
-    this->cam = Hu3DModelCameraCreate(mot, 1);
-    Hu3DModelLayerSet(this->cam, 0);
-    Hu3DCameraMotionStart(this->cam, 1);
+    thisP->cam = Hu3DModelCameraCreate(mot, 1);
+    Hu3DModelLayerSet(thisP->cam, 0);
+    Hu3DCameraMotionStart(thisP->cam, 1);
 }
 
-void fn_1_5740(M725CAMERA *this)
+void fn_1_5740(M725CAMERA *thisP)
 {
-    Hu3DModelKill(this->camModel);
-    this->camModel = -1;
+    Hu3DModelKill(thisP->camModel);
+    thisP->camModel = -1;
 }
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_5778(M756VIEW *this, s16 del)
+M756VIEW *fn_1_5778(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_20 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M756INTVEC *fn_1_57D4(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_57D4(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        s32 *const *p = &this->data;
+    if (thisP != 0) {
+        s32 *const *p = &thisP->data;
 
         if (*p != 0) {
-            s32 **q = &this->data;
+            s32 **q = &thisP->data;
             s32 *d = *q;
 
             OpDelete(d);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* vector<4-byte>::insert(pos, n, value) on {cap, count, data}: the value is copied n times at pos; a value that sits in
@@ -4835,10 +4835,10 @@ void fn_1_5C6C(void)
 }
 
 /* Sprite holder constructor: registers in the object list and loads the three locked animations. */
-M756ANIMS *fn_1_5C70(M756ANIMS *this)
+M756ANIMS *fn_1_5C70(M756ANIMS *thisP)
 {
     s32 i;
-    M756ANIMS *self = this;
+    M756ANIMS *self = thisP;
     M756ANIMS *self2 = self;
     ANIMDATA **base2;
 
@@ -4846,45 +4846,45 @@ M756ANIMS *fn_1_5C70(M756ANIMS *this)
     self->vtbl = lbl_1_data_50;
     self->unkC = 0;
     fn_1_1D60C(self, &lbl_1_bss_3B4);
-    base2 = this->anim;
+    base2 = thisP->anim;
     if (base2 != 0) {
         base2 = (ANIMDATA **)((u8 *)base2 - 0x10);
     }
     lbl_1_bss_1C = (M756ANIMS *)base2;
-    this->vtbl = lbl_1_data_2A0;
+    thisP->vtbl = lbl_1_data_2A0;
     for (i = 0; i < 3; i++) {
-        this->anim[i] = HuSprAnimRead(HuDataSelHeapReadNum(lbl_1_rodata_1C8[i], 0x10000000, HEAP_DATA));
-        HuSprAnimLock(this->anim[i]);
+        thisP->anim[i] = HuSprAnimRead(HuDataSelHeapReadNum(lbl_1_rodata_1C8[i], 0x10000000, HEAP_DATA));
+        HuSprAnimLock(thisP->anim[i]);
     }
-    return this;
+    return thisP;
 }
 
 /* Sprite holder destructor. */
-M756ANIMS *fn_1_5D54(M756ANIMS *this, s16 del)
+M756ANIMS *fn_1_5D54(M756ANIMS *thisP, s16 del)
 {
     s32 i;
 
-    if (this != 0) {
-        this->vtbl = lbl_1_data_2A0;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_2A0;
         fn_1_6084();
         fn_1_6748();
         for (i = 0; i < 3; i++) {
-            HuSprAnimKill(this->anim[i]);
+            HuSprAnimKill(thisP->anim[i]);
         }
-        if (this->anim != 0) {
+        if (thisP->anim != 0) {
             lbl_1_bss_1C = 0;
         }
-        if (this != 0) {
-            this->vtbl = lbl_1_data_50;
-            if (this != 0) {
-                fn_1_1D554(this, 0);
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_50;
+            if (thisP != 0) {
+                fn_1_1D554(thisP, 0);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 static inline M725FXRES *FxRes(void)
@@ -4904,9 +4904,9 @@ ANIMDATA *fn_1_5E24(s32 idx)
 }
 
 /* Listener: marks the phase as finished. */
-void fn_1_5E5C(M725LISTENER *this, s32 phase)
+void fn_1_5E5C(M725LISTENER *thisP, s32 phase)
 {
-    this->phase &= ~(1L << phase);
+    thisP->phase &= ~(1L << phase);
 }
 
 /* Registers the two static callback lists. */
@@ -4925,9 +4925,9 @@ typedef struct M756Splash_s {
     /* 0x24 */ s32 time;
 } M756SPLASH; /* size 0x28 */
 
-static inline void SplashModelNew(M756SPLASH *this, ANIMDATA *anim)
+static inline void SplashModelNew(M756SPLASH *thisP, ANIMDATA *anim)
 {
-    this->model = Hu3DParticleCreate(anim, 10);
+    thisP->model = Hu3DParticleCreate(anim, 10);
 }
 static inline void FxNodeInit(LNODE *node)
 {
@@ -4935,29 +4935,29 @@ static inline void FxNodeInit(LNODE *node)
 
     fn_1_1D548(n);
 }
-static inline void SplashBaseInit(M756SPLASH *this)
+static inline void SplashBaseInit(M756SPLASH *thisP)
 {
-    FxNodeInit(&this->node);
+    FxNodeInit(&thisP->node);
 }
 /* Spawns a splash particle at pos moving with vel. */
-M756SPLASH *fn_1_5E98(M756SPLASH *this, Vec *pos, Vec *vel)
+M756SPLASH *fn_1_5E98(M756SPLASH *thisP, Vec *pos, Vec *vel)
 {
     M725FXRES *res;
 
-    SplashBaseInit(this);
-    this->pos = *pos;
-    this->vel = *vel;
-    fn_1_1D60C(this, &lbl_1_bss_30C);
+    SplashBaseInit(thisP);
+    thisP->pos = *pos;
+    thisP->vel = *vel;
+    fn_1_1D60C(thisP, &lbl_1_bss_30C);
     res = FxRes();
-    SplashModelNew(this, FxResAnim(res, 2));
-    Hu3DModelPosSetV(this->model, &this->pos);
-    Hu3DModelLayerSet(this->model, 7);
-    Hu3DParticleScaleSet(this->model, 30.0f + 50.0f * fn_1_21AE8());
-    Hu3DParticleHookSet(this->model, fn_1_6260);
-    Hu3DParticleTPLvlSet(this->model, 0.0f);
-    Hu3DParticleBlendModeSet(this->model, 0);
-    this->time = 0;
-    return this;
+    SplashModelNew(thisP, FxResAnim(res, 2));
+    Hu3DModelPosSetV(thisP->model, &thisP->pos);
+    Hu3DModelLayerSet(thisP->model, 7);
+    Hu3DParticleScaleSet(thisP->model, 30.0f + 50.0f * fn_1_21AE8());
+    Hu3DParticleHookSet(thisP->model, fn_1_6260);
+    Hu3DParticleTPLvlSet(thisP->model, 0.0f);
+    Hu3DParticleBlendModeSet(thisP->model, 0);
+    thisP->time = 0;
+    return thisP;
 }
 
 void *fn_1_5FC4(M756VEC *v, s16 del)
@@ -4971,18 +4971,18 @@ void *fn_1_5FC4(M756VEC *v, s16 del)
     return v;
 }
 
-M725FX *fn_1_601C(M725FX *this, s16 del)
+M725FX *fn_1_601C(M725FX *thisP, s16 del)
 {
-    if (this != 0) {
-        Hu3DModelKill(this->model);
-        if (this != 0) {
-            fn_1_1D554(&this->node, 0);
+    if (thisP != 0) {
+        Hu3DModelKill(thisP->model);
+        if (thisP != 0) {
+            fn_1_1D554(&thisP->node, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_6084(void)
@@ -5001,20 +5001,20 @@ void fn_1_6154(void)
 }
 
 /* Falling prop update: gravity, move, kill when below the floor. */
-void fn_1_6184(M756DROP *this)
+void fn_1_6184(M756DROP *thisP)
 {
-    void *hook = Hu3DData[this->model].hookData;
+    void *hook = Hu3DData[thisP->model].hookData;
 
-    this->vel.y = this->vel.y - 0.27240694444444447;
-    PSVECAdd(&this->vel, &this->pos, &this->pos);
-    Hu3DModelPosSetV(this->model, &this->pos);
-    if (this->pos.y < -100.0f && this->vel.y < 0.0f) {
-        if (this != 0) {
-            Hu3DModelKill(this->model);
-            if (this != 0) {
-                fn_1_1D554(this, 0);
+    thisP->vel.y = thisP->vel.y - 0.27240694444444447;
+    PSVECAdd(&thisP->vel, &thisP->pos, &thisP->pos);
+    Hu3DModelPosSetV(thisP->model, &thisP->pos);
+    if (thisP->pos.y < -100.0f && thisP->vel.y < 0.0f) {
+        if (thisP != 0) {
+            Hu3DModelKill(thisP->model);
+            if (thisP != 0) {
+                fn_1_1D554(thisP, 0);
             }
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
 }
@@ -5085,21 +5085,21 @@ void fn_1_6260(HU3D_MODEL *model, HU3D_PARTICLE *part, Mtx mtx)
 }
 
 /* Hooked effect ctor: hook model with this as its data, layer 3, at pos. */
-M756HOOKFX *fn_1_655C(M756HOOKFX *this, Vec *pos)
+M756HOOKFX *fn_1_655C(M756HOOKFX *thisP, Vec *pos)
 {
-    M756HOOKFX *self = this;
+    M756HOOKFX *self = thisP;
 
     fn_1_1D548(&self->node);
-    fn_1_1EF78(&this->model, (void *)fn_1_6704);
-    this->pos = *pos;
-    fn_1_1D60C(&this->node, &lbl_1_bss_330);
-    fn_1_1F880(&this->model, this);
-    fn_1_1F6D4(&this->model, 3);
-    this->unk24 = 0;
-    this->unk20 = 0;
-    this->f18 = 0.0f;
-    this->f1C = 500.0f;
-    return this;
+    fn_1_1EF78(&thisP->model, (void *)fn_1_6704);
+    thisP->pos = *pos;
+    fn_1_1D60C(&thisP->node, &lbl_1_bss_330);
+    fn_1_1F880(&thisP->model, thisP);
+    fn_1_1F6D4(&thisP->model, 3);
+    thisP->unk24 = 0;
+    thisP->unk20 = 0;
+    thisP->f18 = 0.0f;
+    thisP->f1C = 500.0f;
+    return thisP;
 }
 
 void *fn_1_6628(M756VEC *v, s16 del)
@@ -5114,22 +5114,22 @@ void *fn_1_6628(M756VEC *v, s16 del)
 }
 
 /* Destructor of a listed object that owns a model record. */
-M756MOBJ *fn_1_6680(M756MOBJ *this, s16 del)
+M756MOBJ *fn_1_6680(M756MOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        if (&this->model != 0) {
-            if (&this->model != 0) {
-                fn_1_1F2F8(&this->model, -1);
+    if (thisP != 0) {
+        if (&thisP->model != 0) {
+            if (&thisP->model != 0) {
+                fn_1_1F2F8(&thisP->model, -1);
             }
         }
-        if (this != 0) {
-            fn_1_1D554(this, 0);
+        if (thisP != 0) {
+            fn_1_1D554(thisP, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Hu3D hook callbacks: the hook data is the class at model + 0x120. */
@@ -5168,30 +5168,30 @@ void fn_1_6834(void)
 }
 
 /* Fade-out state. */
-void fn_1_6864(M756FADE *this)
+void fn_1_6864(M756FADE *thisP)
 {
-    fn_1_688C(this);
+    fn_1_688C(thisP);
 }
 
 /* Fade-out prop update: alpha goes from 255 to 0 over the lifetime, then the prop is deleted. */
-void fn_1_688C(M756FADE *this)
+void fn_1_688C(M756FADE *thisP)
 {
-    this->cur = this->total * ((f32)this->frame / SecToFramesF32(1.0f));
-    this->alpha = (s32)(255.0 * (1.0 - this->cur / this->total));
-    if (this->alpha < 0) {
-        if (this != 0) {
-            if (&this->model != 0) {
-                if (&this->model != 0) {
-                    fn_1_1F2F8(&this->model, -1);
+    thisP->cur = thisP->total * ((f32)thisP->frame / SecToFramesF32(1.0f));
+    thisP->alpha = (s32)(255.0 * (1.0 - thisP->cur / thisP->total));
+    if (thisP->alpha < 0) {
+        if (thisP != 0) {
+            if (&thisP->model != 0) {
+                if (&thisP->model != 0) {
+                    fn_1_1F2F8(&thisP->model, -1);
                 }
             }
-            if (this != 0) {
-                fn_1_1D554(this, 0);
+            if (thisP != 0) {
+                fn_1_1D554(thisP, 0);
             }
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    this->frame++;
+    thisP->frame++;
 }
 
 /* Release of the view base: clears the singleton. */
@@ -5212,14 +5212,14 @@ extern GXVtxDescList lbl_1_rodata_22C[];
 extern GXVtxAttrFmtList lbl_1_rodata_244[];
 
 /* Draws the hooked effect. */
-void fn_1_6998(M756HOOKFX *this, Mtx *volatile mtx)
+void fn_1_6998(M756HOOKFX *thisP, Mtx *volatile mtx)
 {
     Mtx m;
     GXColor color;
     M725FXRES *res;
 
-    PSMTXScale(m, this->f18, 1.0f, this->f18);
-    PSMTXTransApply(m, m, this->pos.x, 0.0f, this->pos.z);
+    PSMTXScale(m, thisP->f18, 1.0f, thisP->f18);
+    PSMTXTransApply(m, m, thisP->pos.x, 0.0f, thisP->pos.z);
     PSMTXConcat(*mtx, m, m);
     GXLoadPosMtxImm(m, 0);
     GXSetNumChans(0);
@@ -5229,7 +5229,7 @@ void fn_1_6998(M756HOOKFX *this, Mtx *volatile mtx)
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, 0x1E, 0, 0x7D);
     color = lbl_1_rodata_228;
-    color.a = this->unk24;
+    color.a = thisP->unk24;
     GXSetTevColor(GX_TEVREG0, color);
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
@@ -5270,15 +5270,15 @@ void fn_1_6998(M756HOOKFX *this, Mtx *volatile mtx)
     GXWGFifo.f32 = 1.0f;
 }
 
-M756VIEW *fn_1_6DC4(M756VIEW *this, s16 del)
+M756VIEW *fn_1_6DC4(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_1C = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_6E20(LNODE *list, void (*volatile func)(M725SHOT2 *))
@@ -5378,59 +5378,59 @@ void *fn_1_70BC(M756VEC *v, s16 del)
 }
 
 /* Spinning prop set destructor: releases the seven models (last first), the view singleton and the list node. */
-M756TILTSET *fn_1_7464(M756TILTSET *this, s16 del)
+M756TILTSET *fn_1_7464(M756TILTSET *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_2B8;
-        if (&this->part[6] != 0) {
-            if (&this->part[6] != 0) {
-                fn_1_1F2F8(&this->part[6], -1);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_2B8;
+        if (&thisP->part[6] != 0) {
+            if (&thisP->part[6] != 0) {
+                fn_1_1F2F8(&thisP->part[6], -1);
             }
         }
-        if (&this->part[5] != 0) {
-            if (&this->part[5] != 0) {
-                fn_1_1F2F8(&this->part[5], -1);
+        if (&thisP->part[5] != 0) {
+            if (&thisP->part[5] != 0) {
+                fn_1_1F2F8(&thisP->part[5], -1);
             }
         }
-        if (&this->part[4] != 0) {
-            if (&this->part[4] != 0) {
-                fn_1_1F2F8(&this->part[4], -1);
+        if (&thisP->part[4] != 0) {
+            if (&thisP->part[4] != 0) {
+                fn_1_1F2F8(&thisP->part[4], -1);
             }
         }
-        if (&this->part[3] != 0) {
-            if (&this->part[3] != 0) {
-                fn_1_1F2F8(&this->part[3], -1);
+        if (&thisP->part[3] != 0) {
+            if (&thisP->part[3] != 0) {
+                fn_1_1F2F8(&thisP->part[3], -1);
             }
         }
-        if (&this->part[2] != 0) {
-            if (&this->part[2] != 0) {
-                fn_1_1F2F8(&this->part[2], -1);
+        if (&thisP->part[2] != 0) {
+            if (&thisP->part[2] != 0) {
+                fn_1_1F2F8(&thisP->part[2], -1);
             }
         }
-        if (&this->part[1] != 0) {
-            if (&this->part[1] != 0) {
-                fn_1_1F2F8(&this->part[1], -1);
+        if (&thisP->part[1] != 0) {
+            if (&thisP->part[1] != 0) {
+                fn_1_1F2F8(&thisP->part[1], -1);
             }
         }
-        if (&this->part[0] != 0) {
-            if (&this->part[0] != 0) {
-                fn_1_1F2F8(&this->part[0], -1);
+        if (&thisP->part[0] != 0) {
+            if (&thisP->part[0] != 0) {
+                fn_1_1F2F8(&thisP->part[0], -1);
             }
         }
-        if (&this->part[0] != 0) {
+        if (&thisP->part[0] != 0) {
             lbl_1_bss_18 = 0;
         }
-        if (this != 0) {
-            this->vtbl = lbl_1_data_50;
-            if (this != 0) {
-                fn_1_1D554(&this->node, 0);
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_50;
+            if (thisP != 0) {
+                fn_1_1D554(&thisP->node, 0);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_75FC(void)
@@ -5439,9 +5439,9 @@ void fn_1_75FC(void)
 }
 
 /* Phase handler: phase 4 deletes the props and hides the wall models. */
-void fn_1_761C(M756WALLS *this, s32 phase)
+void fn_1_761C(M756WALLS *thisP, s32 phase)
 {
-    this->phase &= ~(1L << phase);
+    thisP->phase &= ~(1L << phase);
     switch (phase) {
         case 0:
             break;
@@ -5453,11 +5453,11 @@ void fn_1_761C(M756WALLS *this, s32 phase)
             break;
         case 4:
             fn_1_7AD0();
-            fn_1_1F340(&this->m12, 1);
-            fn_1_1F340(&this->m14, 1);
-            fn_1_1F340(&this->m1C, 1);
-            fn_1_1F340(&this->m1A, 1);
-            fn_1_1F340(&this->m18, 1);
+            fn_1_1F340(&thisP->m12, 1);
+            fn_1_1F340(&thisP->m14, 1);
+            fn_1_1F340(&thisP->m1C, 1);
+            fn_1_1F340(&thisP->m1A, 1);
+            fn_1_1F340(&thisP->m18, 1);
             break;
     }
 }
@@ -5474,9 +5474,9 @@ void *fn_1_7A78(M756VEC *v, s16 del)
 }
 
 /* Spinning prop set constructor: list node in lbl_1_bss_3B4, seven models, then 30 spinning props on a ring (+-2000 x, z = 1000 steps). */
-M756TILTSET *fn_1_7114(M756TILTSET *this)
+M756TILTSET *fn_1_7114(M756TILTSET *thisP)
 {
-    M756TILTSET *self = this;
+    M756TILTSET *self = thisP;
     s32 i;
     u8 *p;
     M756TILT *a;
@@ -5491,70 +5491,70 @@ M756TILTSET *fn_1_7114(M756TILTSET *this)
     self->vtbl = lbl_1_data_50;
     self->unkC = 0;
     fn_1_1D60C(self, &lbl_1_bss_3B4);
-    p = (u8 *)&this->part[0];
+    p = (u8 *)&thisP->part[0];
     if (p != 0) {
         p -= 0x10;
     }
     lbl_1_bss_18 = p;
-    this->vtbl = lbl_1_data_2B8;
-    fn_1_1EE94(&this->part[0], 0x860000);
-    fn_1_1EE94(&this->part[1], 0x860001);
-    fn_1_1EE94(&this->part[2], 0x860002);
-    fn_1_1EE94(&this->part[3], 0x860013);
-    fn_1_1EE94(&this->part[4], 0x860003);
-    fn_1_1EE94(&this->part[5], 0x860004);
-    fn_1_1EE94(&this->part[6], 0x860005);
-    mdl0 = (s16)(s32)this->part[0].model;
+    thisP->vtbl = lbl_1_data_2B8;
+    fn_1_1EE94(&thisP->part[0], 0x860000);
+    fn_1_1EE94(&thisP->part[1], 0x860001);
+    fn_1_1EE94(&thisP->part[2], 0x860002);
+    fn_1_1EE94(&thisP->part[3], 0x860013);
+    fn_1_1EE94(&thisP->part[4], 0x860003);
+    fn_1_1EE94(&thisP->part[5], 0x860004);
+    fn_1_1EE94(&thisP->part[6], 0x860005);
+    mdl0 = (s16)(s32)thisP->part[0].model;
     mdl = mdl0;
     Hu3DModelLightInfoSet(mdl, 1);
-    fn_1_1F6D4(&this->part[0], 5);
-    fn_1_1F340(&this->part[0], 0x40000001);
-    fn_1_1F340(&this->part[0], 0x40000040);
-    fn_1_1FEC0(&this->part[0]);
-    fn_1_1F340(&this->part[0], 0x4000);
-    fn_1_1F6D4(&this->part[1], 0);
-    fn_1_1F340(&this->part[1], 0x40000001);
-    fn_1_1F340(&this->part[1], 0x40000040);
-    fn_1_1F340(&this->part[1], 0x4000);
-    fn_1_1F6D4(&this->part[2], 1);
-    fn_1_1F340(&this->part[2], 0x40000001);
-    fn_1_1F340(&this->part[2], 0x40000040);
-    fn_1_1F340(&this->part[2], 0x4000);
-    fn_1_1F340(&this->part[3], 0x40000040);
-    fn_1_1F340(&this->part[3], 1);
-    fn_1_1F6D4(&this->part[4], 0);
-    fn_1_1F340(&this->part[4], 0x40000001);
-    fn_1_1F340(&this->part[4], 0x40000040);
-    fn_1_1F340(&this->part[4], 0x4000);
-    fn_1_1F6D4(&this->part[5], 0);
-    fn_1_1F340(&this->part[5], 0x40000001);
-    fn_1_1F340(&this->part[5], 0x40000040);
-    fn_1_1F340(&this->part[5], 0x4000);
-    fn_1_1F6D4(&this->part[6], 0);
-    fn_1_1F340(&this->part[6], 0x40000001);
-    fn_1_1F340(&this->part[6], 0x40000040);
-    fn_1_1F340(&this->part[6], 0x4000);
+    fn_1_1F6D4(&thisP->part[0], 5);
+    fn_1_1F340(&thisP->part[0], 0x40000001);
+    fn_1_1F340(&thisP->part[0], 0x40000040);
+    fn_1_1FEC0(&thisP->part[0]);
+    fn_1_1F340(&thisP->part[0], 0x4000);
+    fn_1_1F6D4(&thisP->part[1], 0);
+    fn_1_1F340(&thisP->part[1], 0x40000001);
+    fn_1_1F340(&thisP->part[1], 0x40000040);
+    fn_1_1F340(&thisP->part[1], 0x4000);
+    fn_1_1F6D4(&thisP->part[2], 1);
+    fn_1_1F340(&thisP->part[2], 0x40000001);
+    fn_1_1F340(&thisP->part[2], 0x40000040);
+    fn_1_1F340(&thisP->part[2], 0x4000);
+    fn_1_1F340(&thisP->part[3], 0x40000040);
+    fn_1_1F340(&thisP->part[3], 1);
+    fn_1_1F6D4(&thisP->part[4], 0);
+    fn_1_1F340(&thisP->part[4], 0x40000001);
+    fn_1_1F340(&thisP->part[4], 0x40000040);
+    fn_1_1F340(&thisP->part[4], 0x4000);
+    fn_1_1F6D4(&thisP->part[5], 0);
+    fn_1_1F340(&thisP->part[5], 0x40000001);
+    fn_1_1F340(&thisP->part[5], 0x40000040);
+    fn_1_1F340(&thisP->part[5], 0x4000);
+    fn_1_1F6D4(&thisP->part[6], 0);
+    fn_1_1F340(&thisP->part[6], 0x40000001);
+    fn_1_1F340(&thisP->part[6], 0x40000040);
+    fn_1_1F340(&thisP->part[6], 0x4000);
     for (i = 0; i < 15; i++) {
         v.y = 0.0f;
         v.z = (f32)((i + 1) * 10 * 100);
         v.x = 2000.0f;
         a = OpNew(sizeof(M756TILT));
         if (a != 0) {
-            a = fn_1_76B8(a, &this->part[3], &v);
+            a = fn_1_76B8(a, &thisP->part[3], &v);
         }
         v.x = -2000.0f;
         b = OpNew(sizeof(M756TILT));
         if (b != 0) {
-            b = fn_1_76B8(b, &this->part[3], &v);
+            b = fn_1_76B8(b, &thisP->part[3], &v);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Spinning prop setup: model from src, position copied, linked into lbl_1_bss_344; the spin and the start rotation are random phases. */
-M756TILT *fn_1_76B8(M756TILT *this, M756MODELREC *src, Vec *p)
+M756TILT *fn_1_76B8(M756TILT *thisP, M756MODELREC *src, Vec *p)
 {
-    M756TILT *self = this;
+    M756TILT *self = thisP;
     s16 id;
     s16 id2;
     f32 spinX;
@@ -5563,10 +5563,10 @@ M756TILT *fn_1_76B8(M756TILT *this, M756MODELREC *src, Vec *p)
     f64 rotZ;
 
     fn_1_1D548((LNODE *)self);
-    this->pos = *p;
-    fn_1_1F194(&this->model, src);
-    fn_1_1D60C(this, &lbl_1_bss_344);
-    id = (s16)(s32)this->model.model;
+    thisP->pos = *p;
+    fn_1_1F194(&thisP->model, src);
+    fn_1_1D60C(thisP, &lbl_1_bss_344);
+    id = (s16)(s32)thisP->model.model;
     id2 = id;
     Hu3DModelScaleSet(id2, 1.0f, 1.0f, 1.0f);
     Hu3DModelAttrReset(id2, 1);
@@ -5586,17 +5586,17 @@ M756TILT *fn_1_76B8(M756TILT *this, M756MODELREC *src, Vec *p)
     if (spinZ > 0.0f) {
         spinZ += 50.0 / SecToFrames(1);
     }
-    this->spin.x = (f64)spinX;
-    this->spin.y = 0.0f;
-    this->spin.z = (f64)spinZ;
+    thisP->spin.x = (f64)spinX;
+    thisP->spin.y = 0.0f;
+    thisP->spin.z = (f64)spinZ;
     rotZ = fn_1_21B10(360.0f) - 180.0f;
     rotX = fn_1_21B10(360.0f) - 180.0f;
-    this->rot.x = rotX;
-    this->rot.y = 0.0f;
-    this->rot.z = rotZ;
-    fn_1_1F460(&this->model, &this->pos);
-    fn_1_1F460(&this->model, &this->rot);
-    return this;
+    thisP->rot.x = rotX;
+    thisP->rot.y = 0.0f;
+    thisP->rot.z = rotZ;
+    fn_1_1F460(&thisP->model, &thisP->pos);
+    fn_1_1F460(&thisP->model, &thisP->rot);
+    return thisP;
 }
 
 /* Deletes every spinning prop of the list. */
@@ -5633,46 +5633,46 @@ void fn_1_7BEC(OMOBJ *obj)
 }
 
 /* Integrates the x and z rotation and wraps both into +-180 degrees. */
-void fn_1_7C24(M756TILT *this)
+void fn_1_7C24(M756TILT *thisP)
 {
-    this->rot.x = this->rot.x + this->spin.x;
-    this->rot.z = this->rot.z + this->spin.z;
-    if (this->rot.x < -180.0f) {
-        this->rot.x += 360.0f;
+    thisP->rot.x = thisP->rot.x + thisP->spin.x;
+    thisP->rot.z = thisP->rot.z + thisP->spin.z;
+    if (thisP->rot.x < -180.0f) {
+        thisP->rot.x += 360.0f;
     }
-    if (this->rot.x > 180.0f) {
-        this->rot.x -= 360.0f;
+    if (thisP->rot.x > 180.0f) {
+        thisP->rot.x -= 360.0f;
     }
-    if (this->rot.z < -180.0f) {
-        this->rot.z += 360.0f;
+    if (thisP->rot.z < -180.0f) {
+        thisP->rot.z += 360.0f;
     }
-    if (this->rot.z > 180.0f) {
-        this->rot.z -= 360.0f;
+    if (thisP->rot.z > 180.0f) {
+        thisP->rot.z -= 360.0f;
     }
 }
 
 /* Wobbles the model: rotation follows 10 * sin of the x and z angles, position follows the object. */
-void fn_1_7D08(M756TILT *this)
+void fn_1_7D08(M756TILT *thisP)
 {
     Vec v;
 
-    v.x = 10.0 * sin(3.141592653589793 * this->rot.x / 180.0);
+    v.x = 10.0 * sin(3.141592653589793 * thisP->rot.x / 180.0);
     v.y = 0.0f;
-    v.z = 10.0 * sin(3.141592653589793 * this->rot.z / 180.0);
-    fn_1_1F4F0(&this->model, &v);
-    fn_1_1F460(&this->model, &this->pos);
+    v.z = 10.0 * sin(3.141592653589793 * thisP->rot.z / 180.0);
+    fn_1_1F4F0(&thisP->model, &v);
+    fn_1_1F460(&thisP->model, &thisP->pos);
 }
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_7DD8(M756VIEW *this, s16 del)
+M756VIEW *fn_1_7DD8(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_18 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_7E34(LNODE *list, void (*volatile func)(M725SHOT2 *))
@@ -5772,13 +5772,13 @@ void fn_1_8220(void)
 }
 
 /* Loads a character motion and appends its id to the motion list. */
-s16 fn_1_891C(M756PLY *this, u32 volatile dataNum)
+s16 fn_1_891C(M756PLY *thisP, u32 volatile dataNum)
 {
-    s16 mot = CharMotionCreate(this->charNo, dataNum);
-    u16 **pd = &this->motions.data;
-    u16 *pos = *pd + this->motions.count;
+    s16 mot = CharMotionCreate(thisP->charNo, dataNum);
+    u16 **pd = &thisP->motions.data;
+    u16 *pos = *pd + thisP->motions.count;
 
-    fn_1_3950(&this->motions, pos, 1, (u16 *)&mot);
+    fn_1_3950(&thisP->motions, pos, 1, (u16 *)&mot);
     return mot;
 }
 
@@ -5791,7 +5791,7 @@ extern f64 lbl_1_rodata_348;
 extern char lbl_1_data_2DC[];
 #pragma push
 #pragma dont_inline on
-M756PLY *fn_1_82C4(M756PLY *this, s32 i)
+M756PLY *fn_1_82C4(M756PLY *thisP, s32 i)
 {
     Vec *pv;
     M756S16VEC *vb;
@@ -5811,110 +5811,110 @@ M756PLY *fn_1_82C4(M756PLY *this, s32 i)
     void *h3;
     void *h4;
 
-    self2 = this;
+    self2 = thisP;
     fn_1_1D548((LNODE *)self2);
-    this->out = 0;
-    this->top = 0;
-    fn_1_1F080(&this->model, GwPlayerConf[i].charNo, 2);
-    fn_1_1EE94(&this->face, lbl_1_rodata_2F8[i]);
-    fn_1_1EE94(&this->rec68, 0x86000B);
-    fn_1_1EE94(&this->rec6A, 0x860012);
-    this->unk74 = 0;
-    this->unk78 = 0;
-    this->unk7C = 0;
-    this->unk80 = 0;
-    this->unk98 = lbl_1_rodata_340;
-    this->unkCD = 0;
-    this->unkEC = lbl_1_rodata_340;
-    va = &this->motions;
+    thisP->out = 0;
+    thisP->top = 0;
+    fn_1_1F080(&thisP->model, GwPlayerConf[i].charNo, 2);
+    fn_1_1EE94(&thisP->face, lbl_1_rodata_2F8[i]);
+    fn_1_1EE94(&thisP->rec68, 0x86000B);
+    fn_1_1EE94(&thisP->rec6A, 0x860012);
+    thisP->unk74 = 0;
+    thisP->unk78 = 0;
+    thisP->unk7C = 0;
+    thisP->unk80 = 0;
+    thisP->unk98 = lbl_1_rodata_340;
+    thisP->unkCD = 0;
+    thisP->unkEC = lbl_1_rodata_340;
+    va = &thisP->motions;
     vb = va;
     vb->unk0 = 0;
     vb->count = 0;
     vb->data = 0;
-    fn_1_1D60C(this, &lbl_1_bss_36C);
-    this->idx = i;
-    this->charNo = GwPlayerConf[i].charNo;
-    this->teamVal = GwPlayerConf[i].dif;
+    fn_1_1D60C(thisP, &lbl_1_bss_36C);
+    thisP->idx = i;
+    thisP->charNo = GwPlayerConf[i].charNo;
+    thisP->teamVal = GwPlayerConf[i].dif;
     if (GwPlayerConf[i].iscom != 0) {
         rank = -1;
     } else {
         rank = GwPlayerConf[i].padNo;
     }
-    this->rank = rank;
-    this->curMot = -1;
-    this->motions.count = 0;
-    fn_1_3D00(&this->motions, 7);
-    fn_1_891C(this, 0xAA0074);
-    fn_1_891C(this, 0xAA0075);
-    fn_1_891C(this, 0xAA0076);
-    fn_1_891C(this, 0xAA0020);
-    fn_1_891C(this, 0xB00000);
-    fn_1_891C(this, 0xB00006);
-    fn_1_891C(this, 0xAA0031);
-    CharMotionDataClose(this->charNo);
-    this->pos.x = (f64)(i * 800 - 1200);
-    this->pos.y = lbl_1_rodata_2F0;
-    this->pos.z = lbl_1_rodata_2F4;
-    fn_1_1F6D4(&this->model, 6);
-    fn_1_1F70C(&this->model, 1);
-    fn_1_1F460(&this->model, &this->pos);
-    fn_1_1FD98(&this->model);
-    fn_1_1F6D4(&this->face, 6);
-    fn_1_1F70C(&this->face, 1);
-    fn_1_1F340(&this->face, 0x40000002);
-    fn_1_1FD98(&this->face);
-    data = HuDataSelHeapReadNum(lbl_1_rodata_308[this->charNo], 0x10000000, HEAP_DATA);
-    id = (s32)this->face.model;
+    thisP->rank = rank;
+    thisP->curMot = -1;
+    thisP->motions.count = 0;
+    fn_1_3D00(&thisP->motions, 7);
+    fn_1_891C(thisP, 0xAA0074);
+    fn_1_891C(thisP, 0xAA0075);
+    fn_1_891C(thisP, 0xAA0076);
+    fn_1_891C(thisP, 0xAA0020);
+    fn_1_891C(thisP, 0xB00000);
+    fn_1_891C(thisP, 0xB00006);
+    fn_1_891C(thisP, 0xAA0031);
+    CharMotionDataClose(thisP->charNo);
+    thisP->pos.x = (f64)(i * 800 - 1200);
+    thisP->pos.y = lbl_1_rodata_2F0;
+    thisP->pos.z = lbl_1_rodata_2F4;
+    fn_1_1F6D4(&thisP->model, 6);
+    fn_1_1F70C(&thisP->model, 1);
+    fn_1_1F460(&thisP->model, &thisP->pos);
+    fn_1_1FD98(&thisP->model);
+    fn_1_1F6D4(&thisP->face, 6);
+    fn_1_1F70C(&thisP->face, 1);
+    fn_1_1F340(&thisP->face, 0x40000002);
+    fn_1_1FD98(&thisP->face);
+    data = HuDataSelHeapReadNum(lbl_1_rodata_308[thisP->charNo], 0x10000000, HEAP_DATA);
+    id = (s32)thisP->face.model;
     aid = (s32)Hu3DAnimCreate(data, id, lbl_1_data_2DC);
     Hu3DAnimAttrSet(aid, 1);
-    fn_1_1F6D4(&this->rec68, 3);
-    fn_1_1F70C(&this->rec68, 1);
-    fn_1_1F340(&this->rec68, 0x40000002);
-    fn_1_1F6D4(&this->rec6A, 7);
-    fn_1_1F70C(&this->rec6A, 1);
-    fn_1_1F340(&this->rec6A, 0x40000002);
-    fn_1_1F340(&this->rec6A, 1);
-    this->unk84 = lbl_1_rodata_340;
-    this->unk8C = lbl_1_rodata_340;
-    this->score = lbl_1_rodata_340;
-    M756_SET_CB(this->state, lbl_1_data_2D0);
-    this->unkA0 = this->unkA8 = lbl_1_rodata_348;
-    this->move.x = this->move.y = this->move.z = lbl_1_rodata_340;
-    this->home.x = this->pos.x;
-    this->home.y = this->pos.y;
-    this->home.z = this->pos.z;
-    v1 = &this->home;
+    fn_1_1F6D4(&thisP->rec68, 3);
+    fn_1_1F70C(&thisP->rec68, 1);
+    fn_1_1F340(&thisP->rec68, 0x40000002);
+    fn_1_1F6D4(&thisP->rec6A, 7);
+    fn_1_1F70C(&thisP->rec6A, 1);
+    fn_1_1F340(&thisP->rec6A, 0x40000002);
+    fn_1_1F340(&thisP->rec6A, 1);
+    thisP->unk84 = lbl_1_rodata_340;
+    thisP->unk8C = lbl_1_rodata_340;
+    thisP->score = lbl_1_rodata_340;
+    M756_SET_CB(thisP->state, lbl_1_data_2D0);
+    thisP->unkA0 = thisP->unkA8 = lbl_1_rodata_348;
+    thisP->move.x = thisP->move.y = thisP->move.z = lbl_1_rodata_340;
+    thisP->home.x = thisP->pos.x;
+    thisP->home.y = thisP->pos.y;
+    thisP->home.z = thisP->pos.z;
+    v1 = &thisP->home;
     v2 = v1;
     pv = v2;
-    this->prev.x = pv->x;
-    this->prev.y = pv->y;
-    this->prev.z = pv->z;
-    hook = CharModelItemHookGet(this->charNo, 4, 4);
-    hid = (s32)this->face.model;
-    mid = (s32)this->model.model;
+    thisP->prev.x = pv->x;
+    thisP->prev.y = pv->y;
+    thisP->prev.z = pv->z;
+    hook = CharModelItemHookGet(thisP->charNo, 4, 4);
+    hid = (s32)thisP->face.model;
+    mid = (s32)thisP->model.model;
     Hu3DModelHookSet(mid, hook, hid);
-    this->flag6C = 1;
+    thisP->flag6C = 1;
     h1 = lbl_1_bss_28;
     h2 = h1;
-    fn_1_C04C(h2, this->idx, this->charNo);
+    fn_1_C04C(h2, thisP->idx, thisP->charNo);
     h3 = lbl_1_bss_28;
     h4 = h3;
-    fn_1_C390(h4, this->idx, lbl_1_rodata_340);
-    fn_1_B288(this);
-    fn_1_9714(this, 0, 0);
-    return this;
+    fn_1_C390(h4, thisP->idx, lbl_1_rodata_340);
+    fn_1_B288(thisP);
+    fn_1_9714(thisP, 0, 0);
+    return thisP;
 }
 #pragma pop
-M756PLY *fn_1_87D0(M756PLY *this, s16 del)
+M756PLY *fn_1_87D0(M756PLY *thisP, s16 del)
 {
-    if (this != 0) {
-        if (&this->motions != 0) {
-            if (&this->motions != 0) {
-                if (&this->motions != 0) {
-                    u16 **q = &this->motions.data;
+    if (thisP != 0) {
+        if (&thisP->motions != 0) {
+            if (&thisP->motions != 0) {
+                if (&thisP->motions != 0) {
+                    u16 **q = &thisP->motions.data;
 
                     if (*q != 0) {
-                        u16 **q2 = &this->motions.data;
+                        u16 **q2 = &thisP->motions.data;
                         u16 *d = *q2;
 
                         OpDelete(d);
@@ -5922,34 +5922,34 @@ M756PLY *fn_1_87D0(M756PLY *this, s16 del)
                 }
             }
         }
-        if (&this->rec6A != 0) {
-            if (&this->rec6A != 0) {
-                fn_1_1F2F8(&this->rec6A, -1);
+        if (&thisP->rec6A != 0) {
+            if (&thisP->rec6A != 0) {
+                fn_1_1F2F8(&thisP->rec6A, -1);
             }
         }
-        if (&this->rec68 != 0) {
-            if (&this->rec68 != 0) {
-                fn_1_1F2F8(&this->rec68, -1);
+        if (&thisP->rec68 != 0) {
+            if (&thisP->rec68 != 0) {
+                fn_1_1F2F8(&thisP->rec68, -1);
             }
         }
-        if (&this->face != 0) {
-            if (&this->face != 0) {
-                fn_1_1F2F8(&this->face, -1);
+        if (&thisP->face != 0) {
+            if (&thisP->face != 0) {
+                fn_1_1F2F8(&thisP->face, -1);
             }
         }
-        if (&this->model != 0) {
-            if (&this->model != 0) {
-                fn_1_1F2F8(&this->model, -1);
+        if (&thisP->model != 0) {
+            if (&thisP->model != 0) {
+                fn_1_1F2F8(&thisP->model, -1);
             }
         }
-        if (this != 0) {
-            fn_1_1D554(&this->node, 0);
+        if (thisP != 0) {
+            fn_1_1D554(&thisP->node, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_8998(void)
@@ -6189,19 +6189,19 @@ u8 fn_1_9150(void)
     return none;
 }
 
-void fn_1_91F8(M756PLY *this)
+void fn_1_91F8(M756PLY *thisP)
 {
-    M756_SET_CB(this->state, lbl_1_data_324);
+    M756_SET_CB(thisP->state, lbl_1_data_324);
 }
 
-void fn_1_923C(M756PLY *this)
+void fn_1_923C(M756PLY *thisP)
 {
-    fn_1_9660(this, 5, 1);
+    fn_1_9660(thisP, 5, 1);
 }
 
-void fn_1_926C(M756PLY *this)
+void fn_1_926C(M756PLY *thisP)
 {
-    M756_SET_CB(this->state, lbl_1_data_330);
+    M756_SET_CB(thisP->state, lbl_1_data_330);
 }
 
 void fn_1_92B0(M756PLY *p)
@@ -6287,7 +6287,7 @@ void fn_1_979C(M756PLY *p)
 
 extern f32 lbl_1_bss_374; /* flight motion frame step per game frame */
 extern s8 lbl_1_bss_378; /* lbl_1_bss_374 is set */
-void fn_1_B72C(M756PLY *this, Vec *stick);
+void fn_1_B72C(M756PLY *thisP, Vec *stick);
 
 static inline void PlyMotionShift(M756PLY *p, s32 idx, u32 attr)
 {
@@ -6304,30 +6304,30 @@ static inline void PlyMotionShift(M756PLY *p, s32 idx, u32 attr)
 /* Flying state: reads the stick, runs the flight step, then picks the motion: 3 once released from the hook, 1
    before the start line, else the flight motion (2) whose shown frame follows the stick (1 up, 10 level, 20 down)
    at 60 frames per second. */
-void fn_1_9880(M756PLY *this)
+void fn_1_9880(M756PLY *thisP)
 {
     Vec stick;
     u8 unused = 0;
 
-    fn_1_B72C(this, &stick);
-    fn_1_AACC(this, &stick.x);
-    this->prev.x = this->pos.x;
-    this->prev.y = this->pos.y;
-    this->prev.z = this->pos.z;
-    if (this->flag6C == 0) {
-        PlyMotionShift(this, 3, 0x40000001);
+    fn_1_B72C(thisP, &stick);
+    fn_1_AACC(thisP, &stick.x);
+    thisP->prev.x = thisP->pos.x;
+    thisP->prev.y = thisP->pos.y;
+    thisP->prev.z = thisP->pos.z;
+    if (thisP->flag6C == 0) {
+        PlyMotionShift(thisP, 3, 0x40000001);
         return;
     }
-    if (this->pos.z < 0.0f) {
-        PlyMotionShift(this, 1, 0x40000001);
-        this->padCC = 0;
-        this->motTime = 10.0f;
+    if (thisP->pos.z < 0.0f) {
+        PlyMotionShift(thisP, 1, 0x40000001);
+        thisP->padCC = 0;
+        thisP->motTime = 10.0f;
     } else {
         f32 target = 10.0f;
         f32 x;
         f32 ax;
 
-        PlyMotionShift(this, 2, 0x40000001);
+        PlyMotionShift(thisP, 2, 0x40000001);
         x = stick.x;
         if (x < 0.0f) {
             ax = -x;
@@ -6345,19 +6345,19 @@ void fn_1_9880(M756PLY *this)
             lbl_1_bss_374 = 60.0 / SecToFramesF(1.0);
             lbl_1_bss_378 = 1;
         }
-        if (this->motTime > target) {
-            this->motTime -= lbl_1_bss_374;
-            if (this->motTime < target) {
-                this->motTime = target;
+        if (thisP->motTime > target) {
+            thisP->motTime -= lbl_1_bss_374;
+            if (thisP->motTime < target) {
+                thisP->motTime = target;
             }
         } else {
-            this->motTime += lbl_1_bss_374;
-            if (this->motTime > target) {
-                this->motTime = target;
+            thisP->motTime += lbl_1_bss_374;
+            if (thisP->motTime > target) {
+                thisP->motTime = target;
             }
         }
-        CharMotionStartEndSet(this->charNo, this->motTime, this->motTime);
-        CharMotionTimeSet(this->charNo, this->motTime);
+        CharMotionStartEndSet(thisP->charNo, thisP->motTime, thisP->motTime);
+        CharMotionTimeSet(thisP->charNo, thisP->motTime);
     }
 }
 
@@ -6390,88 +6390,88 @@ u8 Players_AllOut(void)
     return 0;
 }
 
-void fn_1_9C6C(M756CTRL *this)
+void fn_1_9C6C(M756CTRL *thisP)
 {
-    M756_SET_CB(this->cb, lbl_1_data_348);
+    M756_SET_CB(thisP->cb, lbl_1_data_348);
 }
 
 /* Unused early version of the flight step (fn_1_AACC): pitch from the input, gravity on the speeds only. */
-void fn_1_9CB0(M756PLY *this, f32 input)
+void fn_1_9CB0(M756PLY *thisP, f32 input)
 {
     f64 s;
 
-    if (this->pos.z < 0.0f) {
-        this->unkA0 += 1.0 / 900.0;
-        this->unk8C = 0.0f;
+    if (thisP->pos.z < 0.0f) {
+        thisP->unkA0 += 1.0 / 900.0;
+        thisP->unk8C = 0.0f;
     } else {
-        if (input < 0.0f && this->unk8C < 0.0f) {
-            input *= (10.0f + this->unk8C) / 10.0f;
+        if (input < 0.0f && thisP->unk8C < 0.0f) {
+            input *= (10.0f + thisP->unk8C) / 10.0f;
         }
-        if (input > 0.0f && this->unk8C > 0.0f) {
-            input *= (75.0f + -this->unk8C) / 75.0f;
+        if (input > 0.0f && thisP->unk8C > 0.0f) {
+            input *= (75.0f + -thisP->unk8C) / 75.0f;
         }
-        this->unk8C += (1.0 / 60.0) * (50.0f * input);
+        thisP->unk8C += (1.0 / 60.0) * (50.0f * input);
     }
-    if (this->unk8C > 75.0f) {
-        this->unk8C = 75.0f;
+    if (thisP->unk8C > 75.0f) {
+        thisP->unk8C = 75.0f;
     }
-    if (this->unk8C < -10.0f) {
-        this->unk8C = -10.0f;
+    if (thisP->unk8C < -10.0f) {
+        thisP->unk8C = -10.0f;
     }
-    s = sin(M_PI * this->unk8C / 180.0);
-    this->unkA0 += (9.80665 / 3600.0) * s;
-    this->unkA8 -= (9.80665 / 3600.0) * (1.0 - s);
-    if (this->pos.z < 0.0f && this->unkA8 < 0.0) {
-        this->unkA8 = 0.0;
+    s = sin(M_PI * thisP->unk8C / 180.0);
+    thisP->unkA0 += (9.80665 / 3600.0) * s;
+    thisP->unkA8 -= (9.80665 / 3600.0) * (1.0 - s);
+    if (thisP->pos.z < 0.0f && thisP->unkA8 < 0.0) {
+        thisP->unkA8 = 0.0;
     }
-    this->unkB0 = 60.0 * this->unkA0;
-    this->unkB8 = 60.0 * this->unkA8;
+    thisP->unkB0 = 60.0 * thisP->unkA0;
+    thisP->unkB8 = 60.0 * thisP->unkA8;
 }
 
 /* Angle difference a - b clamped to +-limit. */
 /* Integrates unkA0 / unkA8 from the squared rates unkB0 / unkB8: tilt (unkEC) drag, stronger below the floor. */
-void fn_1_9F50(M756PLY *this)
+void fn_1_9F50(M756PLY *thisP)
 {
-    f64 vx = this->unkB0;
+    f64 vx = thisP->unkB0;
     f64 vx2 = vx * vx;
-    f64 vy = this->unkB8;
+    f64 vy = thisP->unkB8;
     f64 vy2 = vy * vy;
     f64 drag;
     f64 k;
     f64 c;
 
-    drag = 0.002 * fabs(this->unkEC);
+    drag = 0.002 * fabs(thisP->unkEC);
     k = 1.0;
-    if (this->pos.y < 0.0f) {
-        k = 1.0 + -this->pos.y;
+    if (thisP->pos.y < 0.0f) {
+        k = 1.0 + -thisP->pos.y;
     }
-    if (this->unkA0 > 0.0) {
+    if (thisP->unkA0 > 0.0) {
         c = -0.01 - drag;
     } else {
         c = 0.02;
     }
-    this->unkA0 = this->unkA0 + 0.0002777777777777778 * (vx2 * (c * k));
-    if (this->unkA8 > 0.0) {
+    thisP->unkA0 = thisP->unkA0 + 0.0002777777777777778 * (vx2 * (c * k));
+    if (thisP->unkA8 > 0.0) {
         c = -0.02;
     } else {
         c = 0.02;
     }
-    this->unkA8 = this->unkA8 + 0.0002777777777777778 * (vy2 * (c * k));
+    thisP->unkA8 = thisP->unkA8 + 0.0002777777777777778 * (vy2 * (c * k));
 }
 
 /* Adds the per-frame drag term to unkA8: grows below height 250 and with unkB0 squared. */
-void fn_1_A118(M756PLY *this)
+void fn_1_A118(M756PLY *thisP)
 {
     f64 k = 1.0;
     f64 v;
     f64 a;
 
-    if (this->pos.y < 250.0 && this->pos.y > 0.0f) {
-        k = 1.0 + 0.5 * (250.0 - this->pos.y) / 250.0;
+    if (thisP->pos.y < 250.0 && thisP->pos.y > 0.0f) {
+        k = 1.0 + 0.5 * (250.0 - thisP->pos.y) / 250.0;
     }
-    v = this->unkB0;
-    a = 0.01 * -this->unkEC + 0.11 * k;
-    this->unkA8 = this->unkA8 + 0.0002777777777777778 * (a * (v * v));
+    v = thisP->unkB0;
+    a = 0.01 * -thisP->unkEC + 0.11 * k;
+    thisP->unkA8 = thisP->unkA8 + 0.0002777777777777778 * (a * (v * v));
 }
 
 /* Signed angle difference a - b (through 16 bit units). */
@@ -6486,15 +6486,15 @@ static inline f32 AngDiffDeg(f32 a, f32 b)
 
 /* Flight step, angle of attack: unkEC = pitch (unk8C) minus the heading of the velocity in the YZ plane (0 while
    nearly at rest). */
-void fn_1_A228(M756PLY *this)
+void fn_1_A228(M756PLY *thisP)
 {
     f32 heading = 0.0f;
-    f32 lenSq = this->move.y * this->move.y + this->move.z * this->move.z;
+    f32 lenSq = thisP->move.y * thisP->move.y + thisP->move.z * thisP->move.z;
 
     if (lenSq > 1.0) {
-        heading = 180.0 * (atan2(-this->move.y, this->move.z) / M_PI);
+        heading = 180.0 * (atan2(-thisP->move.y, thisP->move.z) / M_PI);
     }
-    this->unkEC = AngDiffDeg(this->unk8C, heading);
+    thisP->unkEC = AngDiffDeg(thisP->unk8C, heading);
 }
 
 /* Heading (degrees) from a toward b in the XZ plane, in [0, 360). */
@@ -6505,7 +6505,7 @@ extern const Vec lbl_1_rodata_440;
 /* Move step: velocity from speed and pitch, height and distance, then the fall into the water (score, hook release,
    sinking) and the splash on the surface. */
 #pragma dont_inline on
-void fn_1_A3E8(M756PLY *this)
+void fn_1_A3E8(M756PLY *thisP)
 {
     Mtx rot;
     Vec in;
@@ -6528,252 +6528,252 @@ void fn_1_A3E8(M756PLY *this)
     u8 *h4;
 
     in.x = 0.0f;
-    in.z = 100.0 * this->unkA0;
-    in.y = 100.0 * this->unkA8;
-    PSMTXRotAxisRad(rot, &lbl_1_data_354, 0.017453292f * this->unk8C);
+    in.z = 100.0 * thisP->unkA0;
+    in.y = 100.0 * thisP->unkA8;
+    PSMTXRotAxisRad(rot, &lbl_1_data_354, 0.017453292f * thisP->unk8C);
     PSMTXMultVecSR(rot, &in, &out);
-    this->move.y = 0.5 * (this->move.y + out.y);
-    this->move.z = 0.5 * (this->move.z + out.z);
-    if (this->pos.z > 0.0f) {
-        this->pos.y += this->move.y;
-    } else if (this->move.y < 0.0f) {
-        this->move.y = 0.0f;
+    thisP->move.y = 0.5 * (thisP->move.y + out.y);
+    thisP->move.z = 0.5 * (thisP->move.z + out.z);
+    if (thisP->pos.z > 0.0f) {
+        thisP->pos.y += thisP->move.y;
+    } else if (thisP->move.y < 0.0f) {
+        thisP->move.y = 0.0f;
     }
-    if (this->pos.y < -200.0f) {
-        if (this->out == 0) {
-            this->out = 1;
-            if (this->pos.z > this->unk98) {
-                this->unk98 = this->pos.z;
+    if (thisP->pos.y < -200.0f) {
+        if (thisP->out == 0) {
+            thisP->out = 1;
+            if (thisP->pos.z > thisP->unk98) {
+                thisP->unk98 = thisP->pos.z;
             }
-            this->score = this->unk98;
-            score = this->unk98;
+            thisP->score = thisP->unk98;
+            score = thisP->unk98;
             if (score < 0.0f) {
                 score = 0.0f;
             }
             h1 = lbl_1_bss_28;
             h2 = h1;
-            fn_1_C390(h2, this->idx, score);
+            fn_1_C390(h2, thisP->idx, score);
         }
-        this->pos.y = -200.0f;
-        this->move.y = 0.0f;
-        this->move.z = 0.0f;
-        if (this->flag6C != 0) {
-            this->flag6C = 0;
-            this->goal.x = this->pos.x;
-            this->goal.y = this->pos.y;
-            this->goal.z = this->pos.z;
-            this->unk88 = this->unk84;
-            this->unk90 = this->unk8C;
-            mid = (s32)this->model.model;
+        thisP->pos.y = -200.0f;
+        thisP->move.y = 0.0f;
+        thisP->move.z = 0.0f;
+        if (thisP->flag6C != 0) {
+            thisP->flag6C = 0;
+            thisP->goal.x = thisP->pos.x;
+            thisP->goal.y = thisP->pos.y;
+            thisP->goal.z = thisP->pos.z;
+            thisP->unk88 = thisP->unk84;
+            thisP->unk90 = thisP->unk8C;
+            mid = (s32)thisP->model.model;
             Hu3DModelHookReset(mid);
         } else {
-            this->unk88 -= 180.0f / SecToFramesF32(1.0f);
-            if (this->unk88 < -90.0f) {
-                this->unk88 = -90.0f;
+            thisP->unk88 -= 180.0f / SecToFramesF32(1.0f);
+            if (thisP->unk88 < -90.0f) {
+                thisP->unk88 = -90.0f;
             }
-            this->unk90 *= 0.9;
-            if ((this->goal.y += 3.0f) < 0.0f) {
-                this->goal.z += 2.0f;
-                this->goal.x -= 4.0f;
+            thisP->unk90 *= 0.9;
+            if ((thisP->goal.y += 3.0f) < 0.0f) {
+                thisP->goal.z += 2.0f;
+                thisP->goal.x -= 4.0f;
             } else {
-                this->goal.y = 0.0f;
+                thisP->goal.y = 0.0f;
             }
-            if (this->goal.y > -30.0f && (this->unk78 & 0x1F) == 0) {
+            if (thisP->goal.y > -30.0f && (thisP->unk78 & 0x1F) == 0) {
                 fx = (M756HOOKFX *)OpNew(sizeof(M756HOOKFX));
                 if (fx != 0) {
-                    fx = fn_1_655C(fx, &this->goal);
+                    fx = fn_1_655C(fx, &thisP->goal);
                 }
                 (void)fx; // MATCH HACK
             }
         }
-    } else if (this->out == 0) {
-        this->pos.z += this->move.z;
-        if (this->pos.z > this->unk98) {
-            this->unk98 = this->pos.z;
+    } else if (thisP->out == 0) {
+        thisP->pos.z += thisP->move.z;
+        if (thisP->pos.z > thisP->unk98) {
+            thisP->unk98 = thisP->pos.z;
         }
-        score2 = this->unk98;
+        score2 = thisP->unk98;
         if (score2 < 0.0f) {
             score2 = 0.0f;
         }
         h3 = lbl_1_bss_28;
         h4 = h3;
-        fn_1_C390(h4, this->idx, score2);
+        fn_1_C390(h4, thisP->idx, score2);
     }
-    if (this->pos.y > 0.0f) {
-        this->unk80 = 0;
-    } else if (this->unk80 == 0) {
-        fn_1_EE68(1, 0x6A3, &this->pos);
-        fn_1_1F378(&this->rec6A, 1);
-        fn_1_1F378(&this->rec6A, 0x40000002);
+    if (thisP->pos.y > 0.0f) {
+        thisP->unk80 = 0;
+    } else if (thisP->unk80 == 0) {
+        fn_1_EE68(1, 0x6A3, &thisP->pos);
+        fn_1_1F378(&thisP->rec6A, 1);
+        fn_1_1F378(&thisP->rec6A, 0x40000002);
         scale = lbl_1_rodata_440;
-        pitch = this->unk8C;
+        pitch = thisP->unk8C;
         if (pitch < 0.0f) {
             absPitch = -pitch;
         } else {
             absPitch = pitch;
         }
         scale.y = 0.5f + absPitch / 30.0f;
-        scale.z = cos(M_PI * this->unk8C / 180.0);
-        fn_1_1F60C(&this->rec6A, &scale);
-        this->unk80 = 1;
-        this->unk7C = SecToFramesF(0.5);
-        vel = this->move;
+        scale.z = cos(M_PI * thisP->unk8C / 180.0);
+        fn_1_1F60C(&thisP->rec6A, &scale);
+        thisP->unk80 = 1;
+        thisP->unk7C = SecToFramesF(0.5);
+        vel = thisP->move;
         vel.z *= 0.5f;
         vel.y *= -1.0f;
         vel.y += 100.0f / SecToFramesF32(1.0f);
         for (i = 0; i < 5; i++) {
-            spos = this->pos;
+            spos = thisP->pos;
             spos.x += lbl_1_data_360[i].x;
             spos.y = 0.0f;
-            spos.z += lbl_1_data_360[i].z * cos(M_PI * this->unk8C / 180.0);
+            spos.z += lbl_1_data_360[i].z * cos(M_PI * thisP->unk8C / 180.0);
             splash = (M756SPLASH *)OpNew(sizeof(M756SPLASH));
             if (splash != 0) {
                 splash = fn_1_5E98(splash, &spos, &vel);
             }
         }
     }
-    pos = this->pos;
+    pos = thisP->pos;
     pos.y = 0.0f;
-    fn_1_1F460(&this->rec6A, &pos);
+    fn_1_1F460(&thisP->rec6A, &pos);
 }
 #pragma dont_inline reset
 
 /* Flight physics step: pitch (unk8C) from the stick, speeds unkA0 (forward) / unkA8 (vertical) from gravity, lift
    and drag, then the move (fn_1_A3E8). */
-s32 fn_1_AACC(M756PLY *this, f32 *stick)
+s32 fn_1_AACC(M756PLY *thisP, f32 *stick)
 {
     f32 input;
     f64 s;
 
-    if (this->pos.z > 500.0f) {
-        fn_1_1FE90(&this->model);
+    if (thisP->pos.z > 500.0f) {
+        fn_1_1FE90(&thisP->model);
     }
-    if (this->pos.y < -100.0f) {
+    if (thisP->pos.y < -100.0f) {
         *stick = 0.0f;
     }
     input = *stick;
-    if (this->pos.z < 0.0f) {
-        this->unkA0 += 1.0 / 900.0;
-        this->unk8C = 0.0f;
+    if (thisP->pos.z < 0.0f) {
+        thisP->unkA0 += 1.0 / 900.0;
+        thisP->unk8C = 0.0f;
     } else {
-        if (input < 0.0f && this->unk8C < 0.0f) {
-            input *= (10.0f + this->unk8C) / 10.0f;
+        if (input < 0.0f && thisP->unk8C < 0.0f) {
+            input *= (10.0f + thisP->unk8C) / 10.0f;
         }
-        if (input > 0.0f && this->unk8C > 0.0f) {
-            input *= (75.0f + -this->unk8C) / 75.0f;
+        if (input > 0.0f && thisP->unk8C > 0.0f) {
+            input *= (75.0f + -thisP->unk8C) / 75.0f;
         }
-        this->unk8C += (1.0 / 60.0) * (50.0f * input);
+        thisP->unk8C += (1.0 / 60.0) * (50.0f * input);
     }
-    if (this->unk8C > 75.0f) {
-        this->unk8C = 75.0f;
+    if (thisP->unk8C > 75.0f) {
+        thisP->unk8C = 75.0f;
     }
-    if (this->unk8C < -10.0f) {
-        this->unk8C = -10.0f;
+    if (thisP->unk8C < -10.0f) {
+        thisP->unk8C = -10.0f;
     }
-    s = sin(M_PI * this->unk8C / 180.0);
-    this->unkA0 += (9.80665 / 3600.0) * s;
-    this->unkA8 -= (9.80665 / 3600.0) * (1.0 - s);
-    if (this->pos.z < 0.0f && this->unkA8 < 0.0) {
-        this->unkA8 = 0.0;
+    s = sin(M_PI * thisP->unk8C / 180.0);
+    thisP->unkA0 += (9.80665 / 3600.0) * s;
+    thisP->unkA8 -= (9.80665 / 3600.0) * (1.0 - s);
+    if (thisP->pos.z < 0.0f && thisP->unkA8 < 0.0) {
+        thisP->unkA8 = 0.0;
     }
-    this->unkB0 = 60.0 * this->unkA0;
-    this->unkB8 = 60.0 * this->unkA8;
-    fn_1_A228(this);
-    fn_1_A118(this);
-    fn_1_9F50(this);
-    if (this->pos.y < -100.0f) {
-        this->unk8C -= (1.0 / 60.0) * this->unk8C;
-    } else if (this->unkA0 < 0.0) {
-        this->unk8C -= (1.0 / 60.0) * (3000.0 * this->unkA0);
-        if (this->unk8C > 75.0f) {
-            this->unk8C = 75.0f;
+    thisP->unkB0 = 60.0 * thisP->unkA0;
+    thisP->unkB8 = 60.0 * thisP->unkA8;
+    fn_1_A228(thisP);
+    fn_1_A118(thisP);
+    fn_1_9F50(thisP);
+    if (thisP->pos.y < -100.0f) {
+        thisP->unk8C -= (1.0 / 60.0) * thisP->unk8C;
+    } else if (thisP->unkA0 < 0.0) {
+        thisP->unk8C -= (1.0 / 60.0) * (3000.0 * thisP->unkA0);
+        if (thisP->unk8C > 75.0f) {
+            thisP->unk8C = 75.0f;
         }
     }
-    fn_1_A3E8(this);
+    fn_1_A3E8(thisP);
     return 1;
 }
 
 /* COM tuning by difficulty (teamVal): random thresholds, decay and gains for the player AI. */
-void fn_1_B288(M756PLY *this)
+void fn_1_B288(M756PLY *thisP)
 {
     f32 gain;
 
-    this->unkE8 = 0.0f;
-    this->unkD8 = 100.0 * (lbl_1_rodata_4B0[this->teamVal] + (3.5 + fn_1_21B10(lbl_1_rodata_4A0[this->teamVal])));
-    this->unkD4 = lbl_1_rodata_4D0[this->teamVal] + fn_1_21B10(lbl_1_rodata_4C0[this->teamVal]);
-    this->unkDC = 0.15 + fn_1_21B10(0.1f);
-    this->unkE0 = 4.0 + fn_1_21B10(4.0f);
-    this->unkE4 = 0.05 + fn_1_21B10(0.15f);
-    gain = 100.0f * lbl_1_rodata_4E0[this->teamVal];
-    this->unkD0 = 8.0f + gain * fn_1_21B10(2.0f);
+    thisP->unkE8 = 0.0f;
+    thisP->unkD8 = 100.0 * (lbl_1_rodata_4B0[thisP->teamVal] + (3.5 + fn_1_21B10(lbl_1_rodata_4A0[thisP->teamVal])));
+    thisP->unkD4 = lbl_1_rodata_4D0[thisP->teamVal] + fn_1_21B10(lbl_1_rodata_4C0[thisP->teamVal]);
+    thisP->unkDC = 0.15 + fn_1_21B10(0.1f);
+    thisP->unkE0 = 4.0 + fn_1_21B10(4.0f);
+    thisP->unkE4 = 0.05 + fn_1_21B10(0.15f);
+    gain = 100.0f * lbl_1_rodata_4E0[thisP->teamVal];
+    thisP->unkD0 = 8.0f + gain * fn_1_21B10(2.0f);
 }
 
 /* Updates unkE8: set from the shortfall of unk8C below unkD4, otherwise decays by unkDC; capped at 1. Also flags
    unkCD when the player is below unkD8. */
-f32 fn_1_B434(M756PLY *this)
+f32 fn_1_B434(M756PLY *thisP)
 {
     f32 unused = 0.0f;
 
-    if (this->pos.y < this->unkD8) {
-        this->unkCD = 1;
+    if (thisP->pos.y < thisP->unkD8) {
+        thisP->unkCD = 1;
     }
-    if (this->unk8C < this->unkD4) {
-        this->unkE8 = 0.016666666666666666 * (40.0f * (this->unkD4 - this->unk8C));
+    if (thisP->unk8C < thisP->unkD4) {
+        thisP->unkE8 = 0.016666666666666666 * (40.0f * (thisP->unkD4 - thisP->unk8C));
     } else {
-        this->unkE8 = this->unkE8 - (f64)(this->unkE8 * this->unkDC);
+        thisP->unkE8 = thisP->unkE8 - (f64)(thisP->unkE8 * thisP->unkDC);
     }
-    if (this->unkE8 > 1.0f) {
-        this->unkE8 = 1.0f;
+    if (thisP->unkE8 > 1.0f) {
+        thisP->unkE8 = 1.0f;
     }
-    return this->unkE8;
+    return thisP->unkE8;
 }
 
 /* COM steering input into *out: none past unkD0; before the trigger (unkCD) the fn_1_B434 ramp; afterwards a
    difficulty dependent correction, clamped to +-1. */
-void fn_1_B4F8(M756PLY *this, f32 *out)
+void fn_1_B4F8(M756PLY *thisP, f32 *out)
 {
     f32 limit;
 
-    if (this->unkD0 > this->pos.z) {
+    if (thisP->unkD0 > thisP->pos.z) {
         *out = 0.0f;
         return;
     }
-    if (!this->unkCD) {
-        *out = fn_1_B434(this);
+    if (!thisP->unkCD) {
+        *out = fn_1_B434(thisP);
         return;
     }
-    switch (this->teamVal) {
+    switch (thisP->teamVal) {
         case 0:
-            this->unkE8 = this->unkE4 * -(this->unk8C + this->unkE0);
+            thisP->unkE8 = thisP->unkE4 * -(thisP->unk8C + thisP->unkE0);
             break;
         case 1:
-            this->unkE8 = -this->unk8C * this->unkE4;
+            thisP->unkE8 = -thisP->unk8C * thisP->unkE4;
             break;
         case 2:
         case 3:
             limit = 5.5f;
-            if (this->teamVal == 2) {
+            if (thisP->teamVal == 2) {
                 limit = 6.5f;
             }
-            if (this->unk8C > limit) {
-                this->unkE8 = -0.1 * this->unk8C;
+            if (thisP->unk8C > limit) {
+                thisP->unkE8 = -0.1 * thisP->unk8C;
             } else {
-                this->unkE8 = 0.0f;
+                thisP->unkE8 = 0.0f;
             }
             break;
     }
-    if (this->unkE8 > 1.0f) {
-        this->unkE8 = 1.0f;
+    if (thisP->unkE8 > 1.0f) {
+        thisP->unkE8 = 1.0f;
     }
-    if (this->unkE8 < -1.0f) {
-        this->unkE8 = -1.0f;
+    if (thisP->unkE8 < -1.0f) {
+        thisP->unkE8 = -1.0f;
     }
-    *out = this->unkE8;
+    *out = thisP->unkE8;
 }
 
 /* Stick input while the game runs (mode 2): COM players (rank < 0) steer with fn_1_B4F8, humans use the stick y
    (pushed up = negative) when it dominates x. */
-void fn_1_B72C(M756PLY *this, Vec *stick)
+void fn_1_B72C(M756PLY *thisP, Vec *stick)
 {
     f32 sx;
     f32 sy;
@@ -6786,11 +6786,11 @@ void fn_1_B72C(M756PLY *this, Vec *stick)
         sx = 0.0f;
         unused = 0.0f;
         sy = 0.0f;
-        if (this->rank < 0) {
-            fn_1_B4F8(this, &stick->x);
+        if (thisP->rank < 0) {
+            fn_1_B4F8(thisP, &stick->x);
         } else {
-            sx = HuPadStkXf[this->rank];
-            sy = HuPadStkYf[this->rank];
+            sx = HuPadStkXf[thisP->rank];
+            sy = HuPadStkYf[thisP->rank];
             if (fabs(sy) > fabs(sx)) {
                 sx = -sy;
             }
@@ -6802,10 +6802,10 @@ void fn_1_B72C(M756PLY *this, Vec *stick)
 }
 
 /* Heading (degrees) of the player's XZ position, in (-180, 180]. */
-f32 fn_1_BAA8(M756PLY *this)
+f32 fn_1_BAA8(M756PLY *thisP)
 {
-    f32 x = this->pos.x;
-    f32 z = this->pos.z;
+    f32 x = thisP->pos.x;
+    f32 z = thisP->pos.z;
     f32 ang = 90.0 + 180.0 * (atan2(x, z) / M_PI);
 
     if (ang > 180.0f) {
@@ -6877,9 +6877,9 @@ void fn_1_BD14(LNODE *it, LNODE *end, void (*volatile func)(M725SHOT *))
 }
 
 /* HUD constructor. */
-HUD *fn_1_BD74(HUD *this)
+HUD *fn_1_BD74(HUD *thisP)
 {
-    HUD *self = this;
+    HUD *self = thisP;
     HUD *self2 = self;
     s32 i;
     u8 *p;
@@ -6888,19 +6888,19 @@ HUD *fn_1_BD74(HUD *this)
     self->vtbl = lbl_1_data_50;
     self->flags = 0;
     fn_1_1D60C(&self->node, &lbl_1_bss_3B4);
-    p = (u8 *)&this->on;
+    p = (u8 *)&thisP->on;
     if (p != 0) {
         p -= 0x10;
     }
     lbl_1_bss_28 = p;
-    this->vtbl = lbl_1_data_424;
-    this->on = 0;
+    thisP->vtbl = lbl_1_data_424;
+    thisP->on = 0;
     for (i = 0; i < 4; i++) {
-        M756HPANEL *panel = &this->panel[i];
+        M756HPANEL *panel = &thisP->panel[i];
 
         panel->val = 0.0f;
     }
-    return this;
+    return thisP;
 }
 
 /* Lays out panel `idx` around (x, y) with the given text width and height, clamped to the screen. */
@@ -7006,16 +7006,16 @@ void fn_1_C424(M756HUD *hud)
 }
 
 /* Phase handler: clears the phase bit; phase 2 sets the done flag. */
-void fn_1_C4D0(M756PHASE *this, s32 phase)
+void fn_1_C4D0(M756PHASE *thisP, s32 phase)
 {
-    this->phase &= ~(1L << phase);
+    thisP->phase &= ~(1L << phase);
     switch (phase) {
         case 0:
             break;
         case 1:
             break;
         case 2:
-            this->flag = 1;
+            thisP->flag = 1;
             break;
         case 3:
             break;
@@ -7053,9 +7053,9 @@ void fn_1_C8E8(M756DISP *d)
 }
 
 /* Phase handler: every phase finishes at once. */
-void fn_1_C9F4(M725FIELD *this, s32 phase)
+void fn_1_C9F4(M725FIELD *thisP, s32 phase)
 {
-    this->base.phase &= ~(1L << phase);
+    thisP->base.phase &= ~(1L << phase);
     switch (phase) {
         case 0:
             break;
@@ -7071,24 +7071,24 @@ void fn_1_C9F4(M725FIELD *this, s32 phase)
 }
 
 /* Camera destructor. */
-CAM *fn_1_CA1C(CAM *this, s16 del)
+CAM *fn_1_CA1C(CAM *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_424;
-        if (&this->viewW != 0) {
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_424;
+        if (&thisP->viewW != 0) {
             lbl_1_bss_28 = 0;
         }
-        if (this != 0) {
-            this->vtbl = lbl_1_data_50;
-            if (this != 0) {
-                fn_1_1D554(&this->node, 0);
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_50;
+            if (thisP != 0) {
+                fn_1_1D554(&thisP->node, 0);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 extern u8 lbl_1_data_410[];
@@ -7107,7 +7107,7 @@ static inline void DispBaseInit(M756DISP *l)
     base->unkC = 0;
     fn_1_1D60C(&base->node, &lbl_1_bss_3B4);
 }
-M756DISP *fn_1_C50C(M756DISP *this, s32 value, u8 wide)
+M756DISP *fn_1_C50C(M756DISP *thisP, s32 value, u8 wide)
 {
     u8 *self;
     f32 w;
@@ -7115,44 +7115,44 @@ M756DISP *fn_1_C50C(M756DISP *this, s32 value, u8 wide)
     s16 grp2;
     MGSCORE *score;
 
-    DispBaseInit(this);
-    self = &this->on;
+    DispBaseInit(thisP);
+    self = &thisP->on;
     if (self != 0) {
         self -= 0x10;
     }
     lbl_1_bss_24 = self;
-    this->vtbl = lbl_1_data_410;
-    this->on = 0;
-    this->wide = wide;
-    this->value = value;
-    this->grow = 1;
-    this->scale = 1.0f;
+    thisP->vtbl = lbl_1_data_410;
+    thisP->on = 0;
+    thisP->wide = wide;
+    thisP->value = value;
+    thisP->grow = 1;
+    thisP->scale = 1.0f;
     if (wide) {
         w = 116.0f;
-        this->anim[0] = HuSprAnimRead(HuDataSelHeapReadNum(0x860026, 0x10000000, 2));
+        thisP->anim[0] = HuSprAnimRead(HuDataSelHeapReadNum(0x860026, 0x10000000, 2));
     } else {
         w = 96.0f;
-        this->anim[0] = HuSprAnimRead(HuDataSelHeapReadNum(0x860025, 0x10000000, 2));
+        thisP->anim[0] = HuSprAnimRead(HuDataSelHeapReadNum(0x860025, 0x10000000, 2));
     }
-    HuSprAnimLock(this->anim[0]);
-    grp = this->grp = HuSprGrpCreate(1);
-    HuSprGrpMemberSet(grp, 0, HuSprCreate(this->anim[0], 100, 0));
+    HuSprAnimLock(thisP->anim[0]);
+    grp = thisP->grp = HuSprGrpCreate(1);
+    HuSprGrpMemberSet(grp, 0, HuSprCreate(thisP->anim[0], 100, 0));
     HuSprGrpPosSet(grp, 288.0f, 55.0f);
     HuSprPosSet(grp, 0, 0.0f, 0.0f);
-    this->anim[1] = HuSprAnimRead(HuDataSelHeapReadNum(0xBA0017, 0x10000000, 2));
-    HuSprAnimLock(this->anim[1]);
-    grp2 = this->spr = HuSprGrpCreate(1);
-    HuSprGrpMemberSet(grp2, 0, HuSprCreate(this->anim[1], 0, 0));
+    thisP->anim[1] = HuSprAnimRead(HuDataSelHeapReadNum(0xBA0017, 0x10000000, 2));
+    HuSprAnimLock(thisP->anim[1]);
+    grp2 = thisP->spr = HuSprGrpCreate(1);
+    HuSprGrpMemberSet(grp2, 0, HuSprCreate(thisP->anim[1], 0, 0));
     HuSprPosSet(grp2, 0, 4.0f + (288.0f - w / 2.0f - 8.0f), 55.0f);
-    score = this->score = MgScoreCreate(0xBA0019, 0xBA001E, 0);
+    score = thisP->score = MgScoreCreate(0xBA0019, 0xBA001E, 0);
     MgScoreDigitNumSet(score, 5);
     MgScoreSpeedSet(score, 2);
     MgScoreDispOn(score);
-    MgScoreValueNowSet(score, this->value);
+    MgScoreValueNowSet(score, thisP->value);
     MgScorePosSet(score, 8.0f + (8.0f + (288.0f - w / 2.0f)), 55.0f);
     MgScoreColorSet(score, 0x42, 0xFF, 0x7A);
-    MgScoreDigitScaleSet(this->score, this->scale, this->scale);
-    return this;
+    MgScoreDigitScaleSet(thisP->score, thisP->scale, thisP->scale);
+    return thisP;
 }
 
 /* Object holding two sprite animations, with its view base (bss_24 singleton) at +0x10. */
@@ -7165,57 +7165,57 @@ typedef struct M756AnimPair_s {
 } M756ANIMPAIR;
 
 /* Destructor: kills both animations, clears the view singleton, unlinks the node. */
-M756ANIMPAIR *fn_1_C82C(M756ANIMPAIR *this, s16 del)
+M756ANIMPAIR *fn_1_C82C(M756ANIMPAIR *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_410;
-        HuSprAnimKill(this->anim[0]);
-        HuSprAnimKill(this->anim[1]);
-        if (&this->view != 0) {
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_410;
+        HuSprAnimKill(thisP->anim[0]);
+        HuSprAnimKill(thisP->anim[1]);
+        if (&thisP->view != 0) {
             lbl_1_bss_24 = 0;
         }
-        if (this != 0) {
-            this->vtbl = lbl_1_data_50;
-            if (this != 0) {
-                fn_1_1D554(&this->node, 0);
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_50;
+            if (thisP != 0) {
+                fn_1_1D554(&thisP->node, 0);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_CAB8(M756VIEW *this, s16 del)
+M756VIEW *fn_1_CAB8(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_28 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_CB14(M756VIEW *this, s16 del)
+M756VIEW *fn_1_CB14(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_24 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Screen capture ctor: list node in lbl_1_bss_3B4, the view singleton, the capture buffer and its textures, identity matrices. */
-M777FX *fn_1_CB70(M777FX *this)
+M777FX *fn_1_CB70(M777FX *thisP)
 {
     M777VEC *vb;
-    M777FX *self = this;
+    M777FX *self = thisP;
     u8 *p;
     void ***pd;
     M777VEC *va;
@@ -7229,49 +7229,49 @@ M777FX *fn_1_CB70(M777FX *this)
     self->vt = lbl_1_data_50;
     self->type = 0;
     fn_1_1D60C(self, &lbl_1_bss_3B4);
-    p = (u8 *)&this->model;
+    p = (u8 *)&thisP->model;
     if (p != 0) {
         p -= 0x10;
     }
     lbl_1_bss_14 = p;
-    fn_1_1EF78((M756MODELREC *)&this->model, fn_1_D2FC);
-    this->vt = lbl_1_data_43C;
+    fn_1_1EF78((M756MODELREC *)&thisP->model, fn_1_D2FC);
+    thisP->vt = lbl_1_data_43C;
     size = GXGetTexBufferSize(0x140, 0xF0, 4, 0, 0);
-    va = &this->bufA;
+    va = &thisP->bufA;
     vb = va;
     vb->unk0 = 0;
     vb->count = 0;
     vb->data = 0;
     fn_1_DC10(vb, size, lbl_1_data_438);
-    this->unk60 = HuDataSelHeapReadNum(0x860017, 0x10000000, 2);
-    this->anim = HuSprAnimRead(HuDataSelHeapReadNum(0x860018, 0x10000000, 2));
-    this->sizeA = 0.0f;
-    this->sizeB = 0.0f;
-    fn_1_1F880((M756MODELREC *)&this->model, this);
-    fn_1_1F6D4((M756MODELREC *)&this->model, 4);
-    PSMTXIdentity(this->mtx[0]);
-    PSMTXIdentity(this->mtx[1]);
-    PSMTXIdentity(this->mtx[2]);
-    PSMTXIdentity(this->mtx[3]);
-    pd = &this->bufA.data;
+    thisP->unk60 = HuDataSelHeapReadNum(0x860017, 0x10000000, 2);
+    thisP->anim = HuSprAnimRead(HuDataSelHeapReadNum(0x860018, 0x10000000, 2));
+    thisP->sizeA = 0.0f;
+    thisP->sizeB = 0.0f;
+    fn_1_1F880((M756MODELREC *)&thisP->model, thisP);
+    fn_1_1F6D4((M756MODELREC *)&thisP->model, 4);
+    PSMTXIdentity(thisP->mtx[0]);
+    PSMTXIdentity(thisP->mtx[1]);
+    PSMTXIdentity(thisP->mtx[2]);
+    PSMTXIdentity(thisP->mtx[3]);
+    pd = &thisP->bufA.data;
     buf = *pd;
     buf2 = buf;
-    GXInitTexObj((GXTexObj *)this->cap, buf2, 0x140, 0xF0, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
-    GXInitTexObj((GXTexObj *)this->blur, this->unk60, 0x80, 0x80, GX_TF_IA8, GX_REPEAT, GX_REPEAT, GX_TRUE);
-    GXInitTexObjLOD((GXTexObj *)this->blur, GX_LIN_MIP_LIN, GX_LINEAR, 0.0f, 7.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
-    return this;
+    GXInitTexObj((GXTexObj *)thisP->cap, buf2, 0x140, 0xF0, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObj((GXTexObj *)thisP->blur, thisP->unk60, 0x80, 0x80, GX_TF_IA8, GX_REPEAT, GX_REPEAT, GX_TRUE);
+    GXInitTexObjLOD((GXTexObj *)thisP->blur, GX_LIN_MIP_LIN, GX_LINEAR, 0.0f, 7.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    return thisP;
 }
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M756INTVEC *fn_1_CD80(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_CD80(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -7279,44 +7279,44 @@ M756INTVEC *fn_1_CD80(M756INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M756INTVEC *fn_1_CE14(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_CE14(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Screen capture dtor: frees the capture buffer, releases the model and the view singleton, unlinks the node. */
-M756CAPTEX *fn_1_CEA0(M756CAPTEX *this, s16 del)
+M756CAPTEX *fn_1_CEA0(M756CAPTEX *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_43C;
-        if (&this->buf != 0) {
-            if (&this->buf != 0) {
-                if (&this->buf != 0) {
-                    void **q = &this->buf.data;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_43C;
+        if (&thisP->buf != 0) {
+            if (&thisP->buf != 0) {
+                if (&thisP->buf != 0) {
+                    void **q = &thisP->buf.data;
 
                     if (*q != 0) {
-                        void **q2 = &this->buf.data;
+                        void **q2 = &thisP->buf.data;
                         void *d = *q2;
 
                         OpDelete(d);
@@ -7324,31 +7324,31 @@ M756CAPTEX *fn_1_CEA0(M756CAPTEX *this, s16 del)
                 }
             }
         }
-        if (&this->hook != 0) {
-            if (&this->hook != 0) {
-                fn_1_1F2F8(&this->hook, -1);
+        if (&thisP->hook != 0) {
+            if (&thisP->hook != 0) {
+                fn_1_1F2F8(&thisP->hook, -1);
             }
         }
-        if (&this->hook != 0) {
+        if (&thisP->hook != 0) {
             lbl_1_bss_14 = 0;
         }
-        if (this != 0) {
-            this->vtbl = lbl_1_data_50;
-            if (this != 0) {
-                fn_1_1D554(&this->node, 0);
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_50;
+            if (thisP != 0) {
+                fn_1_1D554(&thisP->node, 0);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Listener: marks the phase as finished. */
-void fn_1_CFBC(M725LISTENER *this, s32 phase)
+void fn_1_CFBC(M725LISTENER *thisP, s32 phase)
 {
-    this->phase &= ~(1L << phase);
+    thisP->phase &= ~(1L << phase);
 }
 
 #pragma dont_inline on
@@ -7527,22 +7527,22 @@ void fn_1_DB04(M777FX *fx)
     GXCallDisplayList(lbl_1_rodata_820, 0x60);
 }
 
-M756INTVEC *fn_1_DB8C(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_DB8C(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        s32 *const *p = &this->data;
+    if (thisP != 0) {
+        s32 *const *p = &thisP->data;
 
         if (*p != 0) {
-            s32 **q = &this->data;
+            s32 **q = &thisP->data;
             s32 *d = *q;
 
             OpDelete(d);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -7577,15 +7577,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma dont_inline reset
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_DD08(M756VIEW *this, s16 del)
+M756VIEW *fn_1_DD08(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_14 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* First camera whose bit is set in mask. */
@@ -8796,15 +8796,15 @@ void fn_1_11D90(SPRNODE *x, SPRNODE **root)
 }
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_11E58(M756VIEW *this, s16 del)
+M756VIEW *fn_1_11E58(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_380 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -9459,15 +9459,15 @@ M756SOLVE *fn_1_12FEC(M756SOLVE *s, s16 del)
 #pragma dont_inline reset
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M756INTVEC *fn_1_130B8(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_130B8(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -9475,30 +9475,30 @@ M756INTVEC *fn_1_130B8(M756INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M756INTVEC *fn_1_1314C(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_1314C(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -10378,56 +10378,56 @@ void fn_1_15484(M777FLAGS *p)
 
 #pragma dont_inline on
 /* Camera motion ctor: loads motion data `dataNum`, binds it to camera `bit`. */
-M756CAMMOTION *fn_1_15498(M756CAMMOTION *this, s32 dataNum, u16 bit)
+M756CAMMOTION *fn_1_15498(M756CAMMOTION *thisP, s32 dataNum, u16 bit)
 {
-    this->model = -1;
-    fn_1_1AFB4(this->base, 0x3EA);
-    this->vtbl2 = lbl_1_data_658;
-    this->vtbl = lbl_1_data_658 + 8;
-    this->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
-    fn_1_155C0(this, bit);
-    fn_1_1F340((M756MODELREC *)this, 0x40000002);
-    return this;
+    thisP->model = -1;
+    fn_1_1AFB4(thisP->base, 0x3EA);
+    thisP->vtbl2 = lbl_1_data_658;
+    thisP->vtbl = lbl_1_data_658 + 8;
+    thisP->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
+    fn_1_155C0(thisP, bit);
+    fn_1_1F340((M756MODELREC *)thisP, 0x40000002);
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M756CAMMOTION *fn_1_15530(M756CAMMOTION *this, s16 del)
+M756CAMMOTION *fn_1_15530(M756CAMMOTION *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl2 = lbl_1_data_658;
-        this->vtbl = lbl_1_data_658 + 8;
-        Hu3DMotionKill(this->motion);
-        fn_1_1B090(this->base, 0);
-        if (this != 0) {
-            fn_1_1F2F8((M756MODELREC *)this, -1);
+    if (thisP != 0) {
+        thisP->vtbl2 = lbl_1_data_658;
+        thisP->vtbl = lbl_1_data_658 + 8;
+        Hu3DMotionKill(thisP->motion);
+        fn_1_1B090(thisP->base, 0);
+        if (thisP != 0) {
+            fn_1_1F2F8((M756MODELREC *)thisP, -1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_155C0(M756CAMMOTION *this, u16 bit)
+void fn_1_155C0(M756CAMMOTION *thisP, u16 bit)
 {
     s16 m;
 
-    fn_1_1F2F8((M756MODELREC *)this, Hu3DModelCameraCreate(this->motion, bit));
-    m = (s16)(s32)this->model;
+    fn_1_1F2F8((M756MODELREC *)thisP, Hu3DModelCameraCreate(thisP->motion, bit));
+    m = (s16)(s32)thisP->model;
     Hu3DCameraMotionStart(m, bit);
-    fn_1_1F6D4((M756MODELREC *)this, 0);
-    fn_1_2049C((M756MODELREC *)this, lbl_1_rodata_A68, 1);
+    fn_1_1F6D4((M756MODELREC *)thisP, 0);
+    fn_1_2049C((M756MODELREC *)thisP, lbl_1_rodata_A68, 1);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_1564C(M756CAMMOTION *this, u16 bit)
+void fn_1_1564C(M756CAMMOTION *thisP, u16 bit)
 {
-    if ((u8)fn_1_156FC(this)) {
-        s16 m = (s16)(s32)((M756MODELREC *)this)->model;
+    if ((u8)fn_1_156FC(thisP)) {
+        s16 m = (s16)(s32)((M756MODELREC *)thisP)->model;
 
         Hu3DCameraMotionOn(m, bit);
     }
@@ -10435,10 +10435,10 @@ void fn_1_1564C(M756CAMMOTION *this, u16 bit)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_156A8(M756CAMMOTION *this)
+void fn_1_156A8(M756CAMMOTION *thisP)
 {
-    if ((u8)fn_1_156FC(this)) {
-        s16 m = (s16)(s32)((M756MODELREC *)this)->model;
+    if ((u8)fn_1_156FC(thisP)) {
+        s16 m = (s16)(s32)((M756MODELREC *)thisP)->model;
 
         Hu3DCameraMotionOff(m);
     }
@@ -10446,9 +10446,9 @@ void fn_1_156A8(M756CAMMOTION *this)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_1_156FC(M756CAMMOTION *this)
+s32 fn_1_156FC(M756CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     return m != (s16)-1;
 }
@@ -10456,25 +10456,25 @@ s32 fn_1_156FC(M756CAMMOTION *this)
 
 #pragma dont_inline on
 /* Progress of the camera motion (time / length), 0 when there is none. */
-f32 fn_1_15730(M756CAMMOTION *this)
+f32 fn_1_15730(M756CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     if (m == -1) {
         return lbl_1_rodata_A6C;
     }
-    return fn_1_20314((M756MODELREC *)this) / fn_1_20400((M756MODELREC *)this);
+    return fn_1_20314((M756MODELREC *)thisP) / fn_1_20400((M756MODELREC *)thisP);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 /* Releases the model once the motion is done. */
-void fn_1_157A8(M756CAMMOTION *this)
+void fn_1_157A8(M756CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
-    if (m != -1 && fn_1_20644((M756MODELREC *)this)) {
-        fn_1_1F2F8((M756MODELREC *)this, -1);
+    if (m != -1 && fn_1_20644((M756MODELREC *)thisP)) {
+        fn_1_1F2F8((M756MODELREC *)thisP, -1);
     }
 }
 #pragma dont_inline reset
@@ -10494,15 +10494,15 @@ asm void fn_1_15810(void)
 }
 
 #pragma dont_inline on
-M756MODELREC *fn_1_15818(M756MODELREC *this, s16 del)
+M756MODELREC *fn_1_15818(M756MODELREC *thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_1F2F8((M756MODELREC *)this, -1);
+    if (thisP != 0) {
+        fn_1_1F2F8((M756MODELREC *)thisP, -1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -12438,28 +12438,28 @@ void *fn_1_19BF0(void *sv, s16 del)
 }
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_19C74(M756VIEW *this, s16 del)
+M756VIEW *fn_1_19C74(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_3A4 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
 /* Functor base dtor: restores the base vtable. */
-void *fn_1_19CD0(void **this, s16 del)
+void *fn_1_19CD0(void **thisP, s16 del)
 {
-    if (this != 0) {
-        *this = &lbl_1_data_6C0;
+    if (thisP != 0) {
+        *thisP = &lbl_1_data_6C0;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -13089,7 +13089,7 @@ void *fn_1_1B090(void *obj, s16 del)
 
 #pragma dont_inline on
 /* Registry ctor: becomes the singleton, builds the three maps. */
-M756REG *fn_1_1B0FC(M756REG *this)
+M756REG *fn_1_1B0FC(M756REG *thisP)
 {
     M756REG *self;
     REGMAP *pre;
@@ -13098,14 +13098,14 @@ M756REG *fn_1_1B0FC(M756REG *this)
     u8 preCmp[2];
     u8 postCmp[2];
 
-    lbl_1_bss_2C = this;
-    self = this;
+    lbl_1_bss_2C = thisP;
+    self = thisP;
     fn_1_1C8F0(&self->types, &types[0], &types[1]);
-    pre = &this->pre;
+    pre = &thisP->pre;
     fn_1_1CEF0(pre, &preCmp[0], &preCmp[1]);
-    post = &this->post;
+    post = &thisP->post;
     fn_1_1CEF0(post, &postCmp[0], &postCmp[1]);
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -14428,15 +14428,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_1D33C(M756VIEW *this, s16 del)
+M756VIEW *fn_1_1D33C(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_2C = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* for_each over a live list: moves each node to a temp list and back, calling fn(node) in between. */
@@ -14593,20 +14593,20 @@ void fn_1_1D60C(LNODE *n, LNODE *pos)
 }
 
 /* Moves every node of `this` before `other`. */
-void fn_1_1D63C(LNODE *this, LNODE *other)
+void fn_1_1D63C(LNODE *thisP, LNODE *other)
 {
     u8 empty = 0;
 
-    if (this->next == this && this->next == this->prev) {
+    if (thisP->next == thisP && thisP->next == thisP->prev) {
         empty = 1;
     }
     if (empty == 0) {
         LNODE *o = other;
-        LNODE *first = this->next;
-        LNODE *last = this->prev;
+        LNODE *first = thisP->next;
+        LNODE *last = thisP->prev;
 
-        this->next = this;
-        this->prev = this;
+        thisP->next = thisP;
+        thisP->prev = thisP;
         first->prev = o->prev;
         last->next = o;
         o->prev->next = first;
@@ -14615,28 +14615,28 @@ void fn_1_1D63C(LNODE *this, LNODE *other)
 }
 
 /* list::sort(cmp): sort the next chain, then rebuild the prev links. */
-void fn_1_1D6C4(LNODE *this, LSNCMP cmp)
+void fn_1_1D6C4(LNODE *thisP, LSNCMP cmp)
 {
     u8 empty = 0;
 
-    if (this->next == this && this->next == this->prev) {
+    if (thisP->next == thisP && thisP->next == thisP->prev) {
         empty = 1;
     }
     if (empty == 0) {
         LSN *n;
         LNODE *p;
 
-        this->prev->next = NULL;
-        n = fn_1_1D77C(cmp, (LSN *)this->next);
-        this->next = (LNODE *)n;
-        p = this;
+        thisP->prev->next = NULL;
+        n = fn_1_1D77C(cmp, (LSN *)thisP->next);
+        thisP->next = (LNODE *)n;
+        p = thisP;
         while (n != 0) {
             ((LNODE *)n)->prev = p;
             p = (LNODE *)n;
             n = n->next;
         }
-        this->prev = p;
-        p->next = this;
+        thisP->prev = p;
+        p->next = thisP;
     }
 }
 
@@ -14864,25 +14864,25 @@ void *fn_1_1E1E8(M756VEC *v, s16 del)
 }
 #pragma dont_inline reset
 
-GAMESHELL *GameShell_ctor(GAMESHELL *this)
+GAMESHELL *GameShell_ctor(GAMESHELL *thisP)
 {
     s32 i;
 
-    ShellInst = this;
-    this->vtbl = &ShellBaseVtbl;
-    this->mode = 0;
-    this->retHis = 1;
+    ShellInst = thisP;
+    thisP->vtbl = &ShellBaseVtbl;
+    thisP->mode = 0;
+    thisP->retHis = 1;
     ThreadBaseNop();
     for (i = 0; i < 8; i++) {
-        this->winner[i] = -1;
+        thisP->winner[i] = -1;
     }
-    return this;
+    return thisP;
 }
 
-GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del)
+GAMESHELL *GameShell_dtor(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = &ShellBaseVtbl;
+    if (thisP != 0) {
+        thisP->vtbl = &ShellBaseVtbl;
         if (MgDataTbl[GwSystem.mgNo].type != MG_TYPE_BATTLE) {
             GAMESHELL *a = ShellInst;
             GAMESHELL *b = a;
@@ -14897,14 +14897,14 @@ GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del)
                 }
             }
         }
-        if (this != 0) {
+        if (thisP != 0) {
             ShellInst = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -15191,15 +15191,15 @@ void GameShell_FadeInWait(void *thread)
 }
 
 /* Release of the view base: clears the singleton. */
-M756VIEW *fn_1_1EC9C(M756VIEW *this, s16 del)
+M756VIEW *fn_1_1EC9C(M756VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         ShellInst = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_1ECF8(void)
@@ -15214,47 +15214,47 @@ void fn_1_1ED78(void)
 }
 
 /* Default attributes applied to every new model (set by the two flag setters at the end of this slice). */
-void fn_1_1ED7C(M756MODELREC *this)
+void fn_1_1ED7C(M756MODELREC *thisP)
 {
     if (lbl_1_bss_3D0 != 0) {
-        fn_1_1F340(this, 0x4000);
+        fn_1_1F340(thisP, 0x4000);
     }
     if (lbl_1_bss_3D1 != 0) {
-        fn_1_1F340(this, 0x40000040);
-        fn_1_1F340(this, 0x40000001);
+        fn_1_1F340(thisP, 0x40000040);
+        fn_1_1F340(thisP, 0x40000001);
     }
 }
 
-M756MODELREC *fn_1_1EDF8(M756MODELREC *this, void *data)
+M756MODELREC *fn_1_1EDF8(M756MODELREC *thisP, void *data)
 {
     s16 id = Hu3DModelCreate(data);
 
-    this->model = id;
-    fn_1_1ED7C(this);
-    return this;
+    thisP->model = id;
+    fn_1_1ED7C(thisP);
+    return thisP;
 }
 
-M756MODELREC *fn_1_1EE94(M756MODELREC *this, s32 dataNum)
+M756MODELREC *fn_1_1EE94(M756MODELREC *thisP, s32 dataNum)
 {
 
-    this->model = -1;
-    fn_1_1EED8(this, dataNum);
-    return this;
+    thisP->model = -1;
+    fn_1_1EED8(thisP, dataNum);
+    return thisP;
 }
 
-void fn_1_1EED8(M756MODELREC *this, s32 dataNum)
+void fn_1_1EED8(M756MODELREC *thisP, s32 dataNum)
 {
-    fn_1_1F2F8(this, Hu3DModelCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2)));
-    fn_1_1ED7C(this);
+    fn_1_1F2F8(thisP, Hu3DModelCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2)));
+    fn_1_1ED7C(thisP);
 }
 
-M756MODELREC *fn_1_1EF78(M756MODELREC *this, void *data)
+M756MODELREC *fn_1_1EF78(M756MODELREC *thisP, void *data)
 {
     s16 id = Hu3DHookFuncCreate(data);
 
-    this->model = id;
-    fn_1_1ED7C(this);
-    return this;
+    thisP->model = id;
+    fn_1_1ED7C(thisP);
+    return thisP;
 }
 
 /* Maps a character slot (0..4) to its CharModel flag bit. */
@@ -15282,208 +15282,208 @@ s32 fn_1_1F014(s32 n)
     return flag;
 }
 
-M756MODELREC *fn_1_1F080(M756MODELREC *this, s32 charNo, s32 kind)
+M756MODELREC *fn_1_1F080(M756MODELREC *thisP, s32 charNo, s32 kind)
 {
     s16 id = CharModelCreate(charNo, fn_1_1F014(kind));
 
-    this->model = id;
-    fn_1_1ED7C(this);
-    return this;
+    thisP->model = id;
+    fn_1_1ED7C(thisP);
+    return thisP;
 }
 
 /* Copy constructor: link to the source model. */
-M756MODELREC *fn_1_1F194(M756MODELREC *this, M756MODELREC *volatile src)
+M756MODELREC *fn_1_1F194(M756MODELREC *thisP, M756MODELREC *volatile src)
 {
     s16 link;
     s16 id = (s16)src->model;
 
     link = Hu3DModelLink(id);
 
-    this->model = link;
-    fn_1_1ED7C(this);
-    return this;
+    thisP->model = link;
+    fn_1_1ED7C(thisP);
+    return thisP;
 }
 
-M756MODELREC *fn_1_1F244(M756MODELREC *this, M756MODELREC *src)
+M756MODELREC *fn_1_1F244(M756MODELREC *thisP, M756MODELREC *src)
 {
     s16 link;
     s16 id = (s16)src->model;
     link = Hu3DModelLink(id);
 
-    this->model = link;
-    fn_1_1ED7C(this);
-    return this;
+    thisP->model = link;
+    fn_1_1ED7C(thisP);
+    return thisP;
 }
 
 /* Kills the current model (if any) and takes ownership of id. */
-s16 fn_1_1F2F8(M756MODELREC *this, s16 id)
+s16 fn_1_1F2F8(M756MODELREC *thisP, s16 id)
 {
 
-    if (this->model >= 0) {
-        Hu3DModelKill(this->model);
+    if (thisP->model >= 0) {
+        Hu3DModelKill(thisP->model);
     }
-    return this->model = id;
+    return thisP->model = id;
 }
 
-void fn_1_1F340(M756MODELREC *this, s32 attr)
+void fn_1_1F340(M756MODELREC *thisP, s32 attr)
 {
 
-    Hu3DModelAttrSet(this->model, attr);
+    Hu3DModelAttrSet(thisP->model, attr);
 }
 
-void fn_1_1F378(M756MODELREC *this, s32 attr)
+void fn_1_1F378(M756MODELREC *thisP, s32 attr)
 {
 
-    Hu3DModelAttrReset(this->model, attr);
+    Hu3DModelAttrReset(thisP->model, attr);
 }
 
-u32 fn_1_1F3B0(M756MODELREC *this)
+u32 fn_1_1F3B0(M756MODELREC *thisP)
 {
-    return Hu3DModelAttrGet((s16)this->model);
+    return Hu3DModelAttrGet((s16)thisP->model);
 }
 
 /* Pos, rot, scale from a 0x18-offset block of three Vecs. */
-void fn_1_1F3E4(M756MODELREC *this, f32 *src)
+void fn_1_1F3E4(M756MODELREC *thisP, f32 *src)
 {
-    s16 id = this->model;
+    s16 id = thisP->model;
 
     Hu3DModelPosSet(id, src[6], src[7], src[8]);
     Hu3DModelRotSet(id, src[9], src[10], src[11]);
     Hu3DModelScaleSet(id, src[12], src[13], src[14]);
 }
 
-void fn_1_1F460(M756MODELREC *this, Vec *v)
+void fn_1_1F460(M756MODELREC *thisP, Vec *v)
 {
 
-    Hu3DModelPosSet(this->model, v->x, v->y, v->z);
+    Hu3DModelPosSet(thisP->model, v->x, v->y, v->z);
 }
 
-Vec *fn_1_1F4A8(M756MODELREC *this, Vec *v)
+Vec *fn_1_1F4A8(M756MODELREC *thisP, Vec *v)
 {
-    Hu3DModelPosGet((s16)this->model, v);
+    Hu3DModelPosGet((s16)thisP->model, v);
     return v;
 }
 
-void fn_1_1F4F0(M756MODELREC *this, Vec *v)
+void fn_1_1F4F0(M756MODELREC *thisP, Vec *v)
 {
 
-    Hu3DModelRotSet(this->model, v->x, v->y, v->z);
+    Hu3DModelRotSet(thisP->model, v->x, v->y, v->z);
 }
 
-Vec *fn_1_1F538(M756MODELREC *this, Vec *v)
+Vec *fn_1_1F538(M756MODELREC *thisP, Vec *v)
 {
-    Hu3DModelRotGet((s16)this->model, v);
+    Hu3DModelRotGet((s16)thisP->model, v);
     return v;
 }
 
 /* Y rotation only. */
-void fn_1_1F580(M756MODELREC *this, f32 y)
+void fn_1_1F580(M756MODELREC *thisP, f32 y)
 {
-    Hu3DModelRotSet(this->model, 0.0f, y, 0.0f);
+    Hu3DModelRotSet(thisP->model, 0.0f, y, 0.0f);
 }
 
-f32 fn_1_1F5D0(M756MODELREC *this)
+f32 fn_1_1F5D0(M756MODELREC *thisP)
 {
     Vec rot;
 
-    Hu3DModelRotGet((s16)this->model, &rot);
+    Hu3DModelRotGet((s16)thisP->model, &rot);
     return rot.y;
 }
 
-void fn_1_1F60C(M756MODELREC *this, Vec *v)
+void fn_1_1F60C(M756MODELREC *thisP, Vec *v)
 {
 
-    Hu3DModelScaleSet(this->model, v->x, v->y, v->z);
+    Hu3DModelScaleSet(thisP->model, v->x, v->y, v->z);
 }
 
-void fn_1_1F654(M756MODELREC *this, f32 s)
+void fn_1_1F654(M756MODELREC *thisP, f32 s)
 {
-    Hu3DModelScaleSet(this->model, s, s, s);
+    Hu3DModelScaleSet(thisP->model, s, s, s);
 }
 
-void fn_1_1F69C(M756MODELREC *this, f32 lvl)
+void fn_1_1F69C(M756MODELREC *thisP, f32 lvl)
 {
-    Hu3DModelTPLvlSet(this->model, lvl);
+    Hu3DModelTPLvlSet(thisP->model, lvl);
 }
 
-void fn_1_1F6D4(M756MODELREC *this, s16 layer)
+void fn_1_1F6D4(M756MODELREC *thisP, s16 layer)
 {
 
-    Hu3DModelLayerSet(this->model, layer);
+    Hu3DModelLayerSet(thisP->model, layer);
 }
 
-void fn_1_1F70C(M756MODELREC *this, u16 bit)
+void fn_1_1F70C(M756MODELREC *thisP, u16 bit)
 {
 
-    Hu3DModelCameraSet(this->model, bit);
+    Hu3DModelCameraSet(thisP->model, bit);
 }
 
-u8 fn_1_1F744(M756MODELREC *this, u16 bit)
+u8 fn_1_1F744(M756MODELREC *thisP, u16 bit)
 {
-    return Hu3DModelCameraInfoSet((s16)this->model, bit) != 0;
+    return Hu3DModelCameraInfoSet((s16)thisP->model, bit) != 0;
 }
 
-void fn_1_1F790(M756MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color)
+void fn_1_1F790(M756MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color)
 {
-    s16 light = Hu3DModelLightIdGet((s16)this->model, objName);
+    s16 light = Hu3DModelLightIdGet((s16)thisP->model, objName);
 
     Hu3DGLightParamGet((s16)light, pos, dir, color);
 }
 
-void fn_1_1F7F8(M756MODELREC *this, u8 dynamicF)
+void fn_1_1F7F8(M756MODELREC *thisP, u8 dynamicF)
 {
-    Hu3DModelLightInfoSet(this->model, (u8)!dynamicF);
+    Hu3DModelLightInfoSet(thisP->model, (u8)!dynamicF);
 }
 
 /* Ambient colour (R, B, G order as stored). */
-void fn_1_1F83C(M756MODELREC *this, Vec *v)
+void fn_1_1F83C(M756MODELREC *thisP, Vec *v)
 {
-    HU3D_MODEL *d = &Hu3DData[this->model];
+    HU3D_MODEL *d = &Hu3DData[thisP->model];
 
     d->ambR = v->x;
     d->ambG = v->y;
     d->ambB = v->z;
 }
 
-void fn_1_1F880(M756MODELREC *this, void *p)
+void fn_1_1F880(M756MODELREC *thisP, void *p)
 {
 
-    Hu3DData[this->model].hookData = p;
+    Hu3DData[thisP->model].hookData = p;
 }
 
-Mtx *fn_1_1F8A0(M756MODELREC *this)
+Mtx *fn_1_1F8A0(M756MODELREC *thisP)
 {
-    return &Hu3DData[this->model].mtx;
+    return &Hu3DData[thisP->model].mtx;
 }
 
-void fn_1_1F8C0(M756MODELREC *this, Mtx src)
+void fn_1_1F8C0(M756MODELREC *thisP, Mtx src)
 {
     Mtx *dst;
-    Mtx *d0 = &Hu3DData[this->model].mtx;
+    Mtx *d0 = &Hu3DData[thisP->model].mtx;
 
     dst = d0;
     PSMTXCopy(src, *dst);
 
 }
 
-void fn_1_1F928(M756MODELREC *this, char *objName, Mtx mtx)
+void fn_1_1F928(M756MODELREC *thisP, char *objName, Mtx mtx)
 {
-    Hu3DModelObjMtxGet((s16)this->model, objName, mtx);
+    Hu3DModelObjMtxGet((s16)thisP->model, objName, mtx);
 }
 
-M756NODE *fn_1_1F96C(M756MODELREC *this, const char *name)
+M756NODE *fn_1_1F96C(M756MODELREC *thisP, const char *name)
 {
-    M756NODE *obj = (M756NODE *)Hu3DModelObjPtrGet((s16)this->model, (char *)name);
+    M756NODE *obj = (M756NODE *)Hu3DModelObjPtrGet((s16)thisP->model, (char *)name);
 
     return obj;
 }
 
 /* Collects the name of every HSF object of the model into out (vector of char *). */
-void fn_1_1F9B8(M756MODELREC *this, M756VEC *out)
+void fn_1_1F9B8(M756MODELREC *thisP, M756VEC *out)
 {
     out->count = 0;
-    if (this->model >= 0) {
-        HSF_DATA *hsf = Hu3DData[this->model].hsf;
+    if (thisP->model >= 0) {
+        HSF_DATA *hsf = Hu3DData[thisP->model].hsf;
         HSF_OBJECT *obj = hsf->object;
         s32 i;
 
@@ -15496,7 +15496,7 @@ void fn_1_1F9B8(M756MODELREC *this, M756VEC *out)
     }
 }
 
-void fn_1_1FA64(M756MODELREC *this, M756VEC *out, char *name)
+void fn_1_1FA64(M756MODELREC *thisP, M756VEC *out, char *name)
 {
     M756VEC tmp;
     M756VEC *a = &tmp;
@@ -15506,7 +15506,7 @@ void fn_1_1FA64(M756MODELREC *this, M756VEC *out, char *name)
     b->count = 0;
     b->data = NULL;
     fn_1_140AC(b, 1, (s32 *)&name);
-    fn_1_1FC1C(this, out, &tmp);
+    fn_1_1FC1C(thisP, out, &tmp);
     if (tmp.data != 0) {
         void *d = tmp.data;
 
@@ -15515,15 +15515,15 @@ void fn_1_1FA64(M756MODELREC *this, M756VEC *out, char *name)
 }
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M756INTVEC *fn_1_1FAFC(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_1FAFC(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -15531,30 +15531,30 @@ M756INTVEC *fn_1_1FAFC(M756INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M756INTVEC *fn_1_1FB90(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_1FB90(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma cplusplus on
@@ -15640,16 +15640,16 @@ class __done; /* instantiates the templates above, while C++ is on */
 }
 #pragma cplusplus reset
 
-void fn_1_1FD98(M756MODELREC *this)
+void fn_1_1FD98(M756MODELREC *thisP)
 {
 
-    Hu3DModelShadowSet(this->model);
+    Hu3DModelShadowSet(thisP->model);
 }
 
 /* Object visibility bits live in the const data (+8) flags. */
-void fn_1_1FDC8(M756MODELREC *this, char *objName)
+void fn_1_1FDC8(M756MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -15658,9 +15658,9 @@ void fn_1_1FDC8(M756MODELREC *this, char *objName)
     *flags |= 0x400;
 }
 
-void fn_1_1FE2C(M756MODELREC *this, char *objName)
+void fn_1_1FE2C(M756MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -15669,32 +15669,32 @@ void fn_1_1FE2C(M756MODELREC *this, char *objName)
     *flags &= ~0x400;
 }
 
-void fn_1_1FE90(M756MODELREC *this)
+void fn_1_1FE90(M756MODELREC *thisP)
 {
 
-    Hu3DModelShadowReset(this->model);
+    Hu3DModelShadowReset(thisP->model);
 }
 
-void fn_1_1FEC0(M756MODELREC *this)
+void fn_1_1FEC0(M756MODELREC *thisP)
 {
 
-    Hu3DModelShadowMapSet(this->model);
+    Hu3DModelShadowMapSet(thisP->model);
 }
 
-void fn_1_1FEF0(M756MODELREC *this, char *objName)
+void fn_1_1FEF0(M756MODELREC *thisP, char *objName)
 {
-    Hu3DModelShadowMapObjSet(this->model, objName);
+    Hu3DModelShadowMapObjSet(thisP->model, objName);
 }
 
-void fn_1_1FF28(M756MODELREC *this)
+void fn_1_1FF28(M756MODELREC *thisP)
 {
 
-    Hu3DModelShadowMapReset(this->model);
+    Hu3DModelShadowMapReset(thisP->model);
 }
 
-void fn_1_1FF58(M756MODELREC *this, char *objName)
+void fn_1_1FF58(M756MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -15704,9 +15704,9 @@ void fn_1_1FF58(M756MODELREC *this, char *objName)
 }
 
 /* Hide / show an object (flag bit 0x400 in the object flags; hide also zeroes its scale). */
-void fn_1_1FFBC(M756MODELREC *this, char *objName)
+void fn_1_1FFBC(M756MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -15714,9 +15714,9 @@ void fn_1_1FFBC(M756MODELREC *this, char *objName)
     obj->flags |= 0x400;
 }
 
-void fn_1_2001C(M756MODELREC *this, char *objName)
+void fn_1_2001C(M756MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -15724,9 +15724,9 @@ void fn_1_2001C(M756MODELREC *this, char *objName)
     obj->flags &= ~0x400;
 }
 
-void fn_1_2007C(M756MODELREC *this, char *objName)
+void fn_1_2007C(M756MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -15739,9 +15739,9 @@ void fn_1_2007C(M756MODELREC *this, char *objName)
     t->scale.z = 0.0f;
 }
 
-void fn_1_20110(M756MODELREC *this, char *objName)
+void fn_1_20110(M756MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -15754,80 +15754,80 @@ void fn_1_20110(M756MODELREC *this, char *objName)
     t->scale.z = 1.0f;
 }
 
-Vec *fn_1_201A4(M756MODELREC *this, char *objName, Vec *out)
+Vec *fn_1_201A4(M756MODELREC *thisP, char *objName, Vec *out)
 {
 
-    Hu3DModelObjPosGet((s16)this->model, objName, out);
+    Hu3DModelObjPosGet((s16)thisP->model, objName, out);
     return out;
 }
 
-void fn_1_201F4(M756MODELREC *this, f32 lvl)
+void fn_1_201F4(M756MODELREC *thisP, f32 lvl)
 {
-    Hu3DMotionTimeSet(this->model, lvl);
+    Hu3DMotionTimeSet(thisP->model, lvl);
 }
 
-void fn_1_2022C(M756MODELREC *this, f32 lvl)
+void fn_1_2022C(M756MODELREC *thisP, f32 lvl)
 {
-    Hu3DMotionOverlayTimeSet(this->model, lvl);
+    Hu3DMotionOverlayTimeSet(thisP->model, lvl);
 }
 
-void fn_1_20264(M756MODELREC *this, f32 lvl)
+void fn_1_20264(M756MODELREC *thisP, f32 lvl)
 {
-    Hu3DMotionShapeTimeSet(this->model, lvl);
+    Hu3DMotionShapeTimeSet(thisP->model, lvl);
 }
 
 /* Sets the motion range on the shift motion when one is playing, else on the main motion. */
-void fn_1_2029C(M756MODELREC *this, f32 start, f32 end)
+void fn_1_2029C(M756MODELREC *thisP, f32 start, f32 end)
 {
-    if (Hu3DMotionShiftIDGet(this->model) < 0) {
-        Hu3DMotionStartEndSet(this->model, start, end);
+    if (Hu3DMotionShiftIDGet(thisP->model) < 0) {
+        Hu3DMotionStartEndSet(thisP->model, start, end);
     } else {
-        Hu3DMotionShiftStartEndSet(this->model, start, end);
+        Hu3DMotionShiftStartEndSet(thisP->model, start, end);
     }
 }
 
-f32 fn_1_20314(M756MODELREC *this)
+f32 fn_1_20314(M756MODELREC *thisP)
 {
     f32 t;
 
-    if (Hu3DMotionShiftIDGet((s16)this->model) < 0) {
-        t = Hu3DMotionTimeGet((s16)this->model);
+    if (Hu3DMotionShiftIDGet((s16)thisP->model) < 0) {
+        t = Hu3DMotionTimeGet((s16)thisP->model);
     } else {
-        t = Hu3DMotionShiftTimeGet((s16)this->model) - 1.0f;
+        t = Hu3DMotionShiftTimeGet((s16)thisP->model) - 1.0f;
     }
     return t;
 }
 
-u32 fn_1_20398(M756MODELREC *this)
+u32 fn_1_20398(M756MODELREC *thisP)
 {
     extern s32 Hu3DMotionOverlayTimeGet(s16 id);
 
-    return Hu3DMotionOverlayTimeGet((s16)this->model);
+    return Hu3DMotionOverlayTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_203CC(M756MODELREC *this)
+f32 fn_1_203CC(M756MODELREC *thisP)
 {
-    return Hu3DMotionShapeTimeGet((s16)this->model);
+    return Hu3DMotionShapeTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_20400(M756MODELREC *this)
+f32 fn_1_20400(M756MODELREC *thisP)
 {
 
-    return Hu3DMotionMaxTimeGet((s16)this->model);
+    return Hu3DMotionMaxTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_20434(M756MODELREC *this)
+f32 fn_1_20434(M756MODELREC *thisP)
 {
-    return Hu3DMotionOverlayMaxTimeGet((s16)this->model);
+    return Hu3DMotionOverlayMaxTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_20468(M756MODELREC *this)
+f32 fn_1_20468(M756MODELREC *thisP)
 {
-    return Hu3DMotionShapeMaxTimeGet((s16)this->model);
+    return Hu3DMotionShapeMaxTimeGet((s16)thisP->model);
 }
 
 /* Motion speed (flag: value is in frames, convert to the engine unit) for main, shift and cluster motions. */
-void fn_1_2049C(M756MODELREC *this, f32 speed, u8 inFrames)
+void fn_1_2049C(M756MODELREC *thisP, f32 speed, u8 inFrames)
 {
     f64 s;
     f32 sf;
@@ -15839,16 +15839,16 @@ void fn_1_2049C(M756MODELREC *this, f32 speed, u8 inFrames)
         s = speed;
     }
     sf = s;
-    Hu3DMotionSpeedSet(this->model, sf);
-    Hu3DMotionShiftSpeedSet(this->model, sf);
+    Hu3DMotionSpeedSet(thisP->model, sf);
+    Hu3DMotionShiftSpeedSet(thisP->model, sf);
     for (i = 0; i < 4; i++) {
-        if (Hu3DData[this->model].motIdCluster[i] >= 0) {
-            Hu3DMotionClusterSpeedSet(this->model, i, sf);
+        if (Hu3DData[thisP->model].motIdCluster[i] >= 0) {
+            Hu3DMotionClusterSpeedSet(thisP->model, i, sf);
         }
     }
 }
 
-void fn_1_205A4(M756MODELREC *this, f32 speed, u8 inFrames)
+void fn_1_205A4(M756MODELREC *thisP, f32 speed, u8 inFrames)
 {
     f64 s;
 
@@ -15858,24 +15858,24 @@ void fn_1_205A4(M756MODELREC *this, f32 speed, u8 inFrames)
         s = speed;
     }
     {
-        s16 id = (s16)this->model;
+        s16 id = (s16)thisP->model;
 
         Hu3DMotionShapeSpeedSet(id, s);
     }
 }
 
-u8 fn_1_20644(M756MODELREC *this)
+u8 fn_1_20644(M756MODELREC *thisP)
 {
     u8 r = 0;
 
-    if (Hu3DMotionShiftIDGet((s16)this->model) < 0 && Hu3DMotionEndCheck((s16)this->model) != 0) {
+    if (Hu3DMotionShiftIDGet((s16)thisP->model) < 0 && Hu3DMotionEndCheck((s16)thisP->model) != 0) {
         r = 1;
     }
     return r;
 }
 
 /* Shape motion finished? (1 when there is none) */
-s32 fn_1_206AC(M756MODELREC *this)
+s32 fn_1_206AC(M756MODELREC *thisP)
 {
     u32 attr;
     f32 mx;
@@ -15883,62 +15883,62 @@ s32 fn_1_206AC(M756MODELREC *this)
     f32 t;
     f32 mx0;
 
-    if (Hu3DMotionShapeIDGet((s16)this->model) < 0) {
+    if (Hu3DMotionShapeIDGet((s16)thisP->model) < 0) {
         return 1;
     }
-    attr = Hu3DModelMotionAttrGet((s16)this->model) & ~0x40000000;
+    attr = Hu3DModelMotionAttrGet((s16)thisP->model) & ~0x40000000;
     if (attr & 0x40000040) {
         return 0;
     }
-    t0 = Hu3DMotionShapeTimeGet((s16)this->model);
+    t0 = Hu3DMotionShapeTimeGet((s16)thisP->model);
     t = t0;
     if (attr & 0x40000100) {
         return t <= 0.0f;
     }
-    mx0 = Hu3DMotionShapeMaxTimeGet((s16)this->model);
+    mx0 = Hu3DMotionShapeMaxTimeGet((s16)thisP->model);
     mx = mx0;
     return t >= mx;
 }
 
-u8 fn_1_207D4(M756MODELREC *this)
+u8 fn_1_207D4(M756MODELREC *thisP)
 {
-    return Hu3DMotionOverlayEndCheck((s16)this->model) != 0;
+    return Hu3DMotionOverlayEndCheck((s16)thisP->model) != 0;
 }
 
-void fn_1_20818(M756MODELREC *this)
+void fn_1_20818(M756MODELREC *thisP)
 {
 
-    Hu3DMotionCalc(this->model);
+    Hu3DMotionCalc(thisP->model);
 }
 
-void fn_1_20848(M756MODELREC *this)
+void fn_1_20848(M756MODELREC *thisP)
 {
 
-    Hu3DMotionOverlayReset(this->model);
+    Hu3DMotionOverlayReset(thisP->model);
 }
 
-void fn_1_20878(M756MODELREC *this, char *objName, u32 attr)
+void fn_1_20878(M756MODELREC *thisP, char *objName, u32 attr)
 {
-    Hu3DMotionNoMotSet(this->model, objName, attr);
+    Hu3DMotionNoMotSet(thisP->model, objName, attr);
 }
 
-void fn_1_208B8(M756MODELREC *this, char *objName, s16 hookModel)
+void fn_1_208B8(M756MODELREC *thisP, char *objName, s16 hookModel)
 {
-    Hu3DModelHookSet(this->model, objName, hookModel);
+    Hu3DModelHookSet(thisP->model, objName, hookModel);
 }
 
-void fn_1_208F8(M756MODELREC *this)
+void fn_1_208F8(M756MODELREC *thisP)
 {
 
-    Hu3DModelHookReset(this->model);
+    Hu3DModelHookReset(thisP->model);
 }
 
 /* Moves model `dst` to the position of an object of this model. */
-void fn_1_20928(M756MODELREC *this, char *objName, s16 dst)
+void fn_1_20928(M756MODELREC *thisP, char *objName, s16 dst)
 {
     Vec pos;
 
-    Hu3DModelObjPosGet(this->model, objName, &pos);
+    Hu3DModelObjPosGet(thisP->model, objName, &pos);
     Hu3DModelPosSet(dst, pos.x, pos.y, pos.z);
 }
 

@@ -402,7 +402,7 @@ void fn_1_244(s32 a0, f32 f1);
 void fn_1_2A0(void *a0, f32 f1);
 s32 fn_1_444(); /* void *a0 */
 void fn_1_464(void *a0, f32 f1);
-GAMESHELL *fn_1_51C(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_51C(GAMESHELL *thisP, s16 del);
 f32 fn_1_578(); /* void *a0 */
 f32 fn_1_658(s32 a0, s32 a1, f32 f1);
 void fn_1_69C(void *a0, s32 a1, f32 f2, f32 f1);
@@ -416,13 +416,13 @@ s32 fn_1_8DC(); /* s32 a0, s32 a1 */
 void fn_1_948(); /* void *a0 */
 s32 fn_1_A20(); /* s32 a0 */
 void fn_1_A68(); /* void *a0 */
-M702INTVEC *fn_1_C30(M702INTVEC *this, s16 del);
-M702INTVEC *fn_1_CC4(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_C30(M702INTVEC *thisP, s16 del);
+M702INTVEC *fn_1_CC4(M702INTVEC *thisP, s16 del);
 void fn_1_D50(); /* void *a0 */
 void fn_1_FB8(void *a0, f32 f1);
-void *fn_1_1190(void **this, s16 del);
+void *fn_1_1190(void **thisP, s16 del);
 void fn_1_11E8(void);
-M702INTVEC *fn_1_11EC(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_11EC(M702INTVEC *thisP, s16 del);
 void fn_1_1270(M702VEC *v, u32 n, s32 *valp);
 void VecInsert(M702INTVEC *vec, s32 *pos, s32 n, s32 *val);
 void fn_1_1720(void);
@@ -443,8 +443,8 @@ void fn_1_2574(); /* void *a0, s32 a1, s32 a2 */
 s32 fn_1_25FC(); /* void *a0, s32 a1, s32 a2, s32 a3 */
 void fn_1_27B8(); /* void *a0 */
 void fn_1_27EC(void);
-M702MARK *fn_1_2864(M702MARK *this, s16 del);
-GAMESHELL *fn_1_28E4(GAMESHELL *this, s16 del);
+M702MARK *fn_1_2864(M702MARK *thisP, s16 del);
+GAMESHELL *fn_1_28E4(GAMESHELL *thisP, s16 del);
 f32 fn_1_2940(f32 f1);
 asm void fn_1_2980(void);
 asm void fn_1_2988(void);
@@ -457,8 +457,8 @@ void fn_1_2AE8(void);
 void fn_1_2B2C(void);
 void fn_1_2B4C(void);
 void fn_1_2B90(void);
-GAMESHELL *fn_1_2BD4(GAMESHELL *this, s16 del);
-M702GAMEOBJ *Game_ctor(M702GAMEOBJ *this);
+GAMESHELL *fn_1_2BD4(GAMESHELL *thisP, s16 del);
+M702GAMEOBJ *Game_ctor(M702GAMEOBJ *thisP);
 s32 Game_dtor(); /* s32 a0, s32 a1 */
 void Game_Setup(); /* s32 a0 */
 void Game_Update(); /* s32 a0 */
@@ -478,7 +478,7 @@ void fn_1_3680(void);
 s32 fn_1_3684(); /* s32 a0, s32 a1 */
 void fn_1_3700(); /* s32 a0 */
 void fn_1_372C(M702CHROBJ *o, s32 slot);
-GAMESHELL *fn_1_3734(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_3734(GAMESHELL *thisP, s16 del);
 void fn_1_3790(void);
 void fn_1_37EC(void);
 void fn_1_38CC(void);
@@ -494,8 +494,8 @@ s32 fn_1_3DE0(void *a0, void *a1, s32 a2, f32 f1);
 s32 fn_1_40D0(); /* void *a0, s32 a1 */
 void fn_1_418C(); /* s32 a0 */
 s32 fn_1_41CC(void);
-M702INTVEC *fn_1_428C(M702INTVEC *this, s16 del);
-M702INTVEC *fn_1_4320(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_428C(M702INTVEC *thisP, s16 del);
+M702INTVEC *fn_1_4320(M702INTVEC *thisP, s16 del);
 void fn_1_43AC(); /* s32 a0, s32 a1 */
 void fn_1_445C(); /* void *a0, s32 a1 */
 void fn_1_4684(void);
@@ -518,7 +518,7 @@ s32 fn_1_5FC8(); /* s32 a0 */
 void fn_1_6020(); /* void *a0 */
 void fn_1_6104(); /* void *a0 */
 void fn_1_61E8(); /* s32 a0 */
-M702CTRLHOLDER *fn_1_628C(M702CTRLHOLDER *this, s16 del);
+M702CTRLHOLDER *fn_1_628C(M702CTRLHOLDER *thisP, s16 del);
 s32 fn_1_6308(); /* void *a0, void *a1, s32 a2, s32 a3 */
 void fn_1_69B0(M702VEC *vp);
 s32 fn_1_6A0C(); /* s32 a0, s32 a1 */
@@ -526,8 +526,8 @@ s32 fn_1_6AB0(void);
 f64 fn_1_6F2C(f64 sec);
 s32 fn_1_6F40(f32 f1);
 void fn_1_6F74(); /* s32 a0 */
-M702INTVEC *fn_1_6FCC(M702INTVEC *this, s16 del);
-M702INTVEC *fn_1_7060(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_6FCC(M702INTVEC *thisP, s16 del);
+M702INTVEC *fn_1_7060(M702INTVEC *thisP, s16 del);
 asm void fn_1_70EC(void);
 asm void fn_1_70F4(void);
 void fn_1_70FC(); /* s32 a0, s32 a1 */
@@ -538,8 +538,8 @@ void fn_1_758C(); /* void *a0, s32 a1, s32 a2 */
 void fn_1_7648(); /* void *a0, s32 a1, s32 a2, s32 a3, s32 a4 */
 void fn_1_79E8(); /* void *a0 */
 s32 fn_1_7FAC(); /* s32 a0, s32 a1 */
-M702INTVEC *fn_1_8048(M702INTVEC *this, s16 del);
-M702INTVEC *fn_1_80DC(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_8048(M702INTVEC *thisP, s16 del);
+M702INTVEC *fn_1_80DC(M702INTVEC *thisP, s16 del);
 void fn_1_8168(); /* s32 a0 */
 void fn_1_8410(); /* void *a0 */
 void fn_1_8818(); /* s32 a0 */
@@ -562,7 +562,7 @@ s32 fn_1_9EFC(void);
 s32 fn_1_9F38(void);
 s32 fn_1_9FA8(void);
 s32 fn_1_A200(); /* s32 a0, s32 a1 */
-M702INTVEC *fn_1_A3F0(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_A3F0(M702INTVEC *thisP, s16 del);
 void fn_1_A474(); /* s32 a0, s32 a1, s32 a2 */
 void fn_1_A56C(M702VEC *v, u32 n);
 s32 fn_1_A6A0(void);
@@ -571,8 +571,8 @@ asm void fn_1_A744(void);
 asm void fn_1_A74C(void);
 asm void fn_1_A754(void);
 s32 fn_1_A75C(); /* s32 a0, s32 a1 */
-M702INTVEC *fn_1_A830(M702INTVEC *this, s16 del);
-M702INTVEC *fn_1_A8C4(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_A830(M702INTVEC *thisP, s16 del);
+M702INTVEC *fn_1_A8C4(M702INTVEC *thisP, s16 del);
 void fn_1_A950(); /* void *a0, s32 a1, s32 a2 */
 void fn_1_AD30(); /* s32 a0, s32 a1, s32 a2, s32 a3 */
 void fn_1_AE50(); /* s32 a0, s32 a1, s32 a2 */
@@ -620,7 +620,7 @@ SPRNODE *fn_1_E8C8(SPRCACHE *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair)
 void fn_1_EA30(SPRNODE *x, SPRNODE *root);
 void fn_1_EE70(SPRNODE *x, SPRNODE **root);
 void fn_1_EF38(SPRNODE *x, SPRNODE **root);
-GAMESHELL *fn_1_F000(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_F000(GAMESHELL *thisP, s16 del);
 void fn_1_F05C(void);
 void fn_1_F060(void);
 void fn_1_F064(void *alloc, void *p, s32 n);
@@ -663,11 +663,11 @@ void fn_1_10050(M702CAMENT *e, u16 bit);
 void fn_1_10090(M702LOOK *look);
 f32 fn_1_100C8(M702LOOK *look, void *b, M702VEC *list);
 M702SOLVE *fn_1_10194(M702SOLVE *s, s16 del);
-M702INTVEC *fn_1_10260(M702INTVEC *this, s16 del);
-M702INTVEC *fn_1_102F4(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_10260(M702INTVEC *thisP, s16 del);
+M702INTVEC *fn_1_102F4(M702INTVEC *thisP, s16 del);
 f32 fn_1_10380(M702LOOK *look, void *b, void *target);
-M702INTVEC *fn_1_104BC(M702INTVEC *this, s16 del);
-M702INTVEC *fn_1_10550(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_104BC(M702INTVEC *thisP, s16 del);
+M702INTVEC *fn_1_10550(M702INTVEC *thisP, s16 del);
 void fn_1_105DC(M702SOLVE *s, M702LOOK *look, void *b, M702VEC *arr);
 s32 fn_1_1066C(M702SOLVE *s, M702LOOK *look, M702VEC *arr);
 void fn_1_10834(M702SOLVE *s, void *b);
@@ -688,17 +688,17 @@ void fn_1_11C8C(M702LOOK *look, M702POSE *pose);
 void fn_1_11D2C(M702LOOK *look, M702POSE *pose);
 void fn_1_11D90(M702LOOK *out, M702POSE *a, M702POSE *b, f32 t);
 void fn_1_11EA0(M702LOOK *out, M702LOOK *a, M702LOOK *b, f32 t);
-M702CAMMOTION *fn_1_12010(M702CAMMOTION *this, s32 dataNum, u16 bit);
-M702CAMMOTION *fn_1_120A8(M702CAMMOTION *this, s16 del);
-void fn_1_12138(M702CAMMOTION *this, u16 bit);
-void fn_1_121C4(M702CAMMOTION *this, u16 bit);
-void fn_1_12220(M702CAMMOTION *this);
-s32 fn_1_12274(M702CAMMOTION *this);
-f32 fn_1_122A8(M702CAMMOTION *this);
-void fn_1_12320(M702CAMMOTION *this);
+M702CAMMOTION *fn_1_12010(M702CAMMOTION *thisP, s32 dataNum, u16 bit);
+M702CAMMOTION *fn_1_120A8(M702CAMMOTION *thisP, s16 del);
+void fn_1_12138(M702CAMMOTION *thisP, u16 bit);
+void fn_1_121C4(M702CAMMOTION *thisP, u16 bit);
+void fn_1_12220(M702CAMMOTION *thisP);
+s32 fn_1_12274(M702CAMMOTION *thisP);
+f32 fn_1_122A8(M702CAMMOTION *thisP);
+void fn_1_12320(M702CAMMOTION *thisP);
 asm void fn_1_12380(void);
 asm void fn_1_12388(void);
-M702MODELREC *fn_1_12390(M702MODELREC *this, s16 del);
+M702MODELREC *fn_1_12390(M702MODELREC *thisP, s16 del);
 M702CHAR *fn_1_123E8(M702CHAR *c, s32 id, s32 arg);
 void *fn_1_12474(M702VEC *v, s16 del);
 void *fn_1_124D4(M702VEC *v, s16 del);
@@ -779,8 +779,8 @@ void fn_1_16A0C(FNSET *s, FNNODE **it);
 void fn_1_16B48(FNNODE *z, FNNODE *root);
 EVPAIR *fn_1_17928(EVPAIR *out, s32 key, FNSET *set);
 SPRCACHE *fn_1_17980(SPRCACHE *m, s16 del);
-GAMESHELL *fn_1_17A04(GAMESHELL *this, s16 del);
-void *fn_1_17A60(void **this, s16 del);
+GAMESHELL *fn_1_17A04(GAMESHELL *thisP, s16 del);
+void *fn_1_17A60(void **thisP, s16 del);
 f32 fn_1_17AB8(f32 x);
 void fn_1_17AD0(void);
 void fn_1_17AD4(void);
@@ -844,7 +844,7 @@ void fn_1_1AC80(SPRCACHE *m, u8 *cmp, u8 *cmp2);
 SPRNODE *fn_1_1ACC0(SPRCACHE *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair);
 SPRNODE *fn_1_1AE28(SPRCACHE *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair);
 void fn_1_1AF90(REGMAP *m, REGNODE **it);
-GAMESHELL *fn_1_1B0CC(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_1B0CC(GAMESHELL *thisP, s16 del);
 void fn_1_1B128(LNODE *list, void (*fn)(void *obj));
 void *fn_1_1B218(M702VEC *v, s16 del);
 void fn_1_1B270(void);
@@ -855,21 +855,21 @@ void fn_1_1B280(void *alloc, void *p, s32 n);
 void fn_1_1B2A8(void);
 void fn_1_1B2AC(void *alloc, void *p, s32 n);
 void fn_1_1B2D4(void);
-void *fn_1_1B2D8(M702HOOK *this);
-void *fn_1_1B32C(M702HOOK *this, s16 del);
+void *fn_1_1B2D8(M702HOOK *thisP);
+void *fn_1_1B32C(M702HOOK *thisP, s16 del);
 void fn_1_1B3A0(HU3D_MODEL *model, Mtx *mtx);
 void fn_1_1B3E4(LNODE *n);
 void *fn_1_1B3F0(LNODE *n, s16 del);
 void fn_1_1B454(LNODE *n);
 void fn_1_1B478(LNODE *n, LNODE *pos);
 void fn_1_1B4A8(LNODE *n, LNODE *pos);
-void fn_1_1B4D8(LNODE *this, LNODE *other);
-void fn_1_1B560(LNODE *this, LSNCMP cmp);
+void fn_1_1B4D8(LNODE *thisP, LNODE *other);
+void fn_1_1B560(LNODE *thisP, LSNCMP cmp);
 LSN *fn_1_1B618(LSNCMP cmp, LSN *volatile head);
 LSN *fn_1_1BCC0(LSN *a);
 LSN *fn_1_1BD14(LSNCMP cmp, LSN *a, LSN *b);
-GAMESHELL *GameShell_ctor(GAMESHELL *this);
-GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del);
+GAMESHELL *GameShell_ctor(GAMESHELL *thisP);
+GAMESHELL *GameShell_dtor(GAMESHELL *thisP, s16 del);
 void GameShell_Start(GAMESHELL *shell, s32 objMax, s32 prio);
 void GameShell_StartActor(GAMESHELL *shell);
 void fn_1_1C038(void);
@@ -889,82 +889,82 @@ void GameShell_Finish(void);
 void fn_1_1C758(void);
 void GameShell_FadeOutWait(void *thread);
 void GameShell_FadeInWait(void *thread);
-GAMESHELL *fn_1_1C81C(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_1C81C(GAMESHELL *thisP, s16 del);
 void fn_1_1C878(void);
 void fn_1_1C8F8(void);
-void fn_1_1C8FC(M702MODELREC *this);
-M702MODELREC *fn_1_1C978(M702MODELREC *this, void *data);
-M702MODELREC *fn_1_1CA14(M702MODELREC *this, s32 dataNum);
-void fn_1_1CA58(M702MODELREC *this, s32 dataNum);
-void *fn_1_1CAF8(M702MODELREC *this, void *fn);
+void fn_1_1C8FC(M702MODELREC *thisP);
+M702MODELREC *fn_1_1C978(M702MODELREC *thisP, void *data);
+M702MODELREC *fn_1_1CA14(M702MODELREC *thisP, s32 dataNum);
+void fn_1_1CA58(M702MODELREC *thisP, s32 dataNum);
+void *fn_1_1CAF8(M702MODELREC *thisP, void *fn);
 s32 fn_1_1CB94(s32 n);
-M702MODELREC *fn_1_1CC00(M702MODELREC *this, s32 charNo, s32 kind);
-M702MODELREC *fn_1_1CD14(M702MODELREC *this, M702MODELREC *volatile src);
-M702MODELREC *fn_1_1CDC4(M702MODELREC *this, M702MODELREC *src);
-void fn_1_1CE78(M702MODELREC *this, s16 id);
-void fn_1_1CEC0(M702MODELREC *this, s32 attr);
-void fn_1_1CEF8(M702MODELREC *this, s32 attr);
-u32 fn_1_1CF30(M702MODELREC *this);
-void fn_1_1CF64(M702MODELREC *this, f32 *src);
-void fn_1_1CFE0(M702MODELREC *this, Vec *v);
-Vec *fn_1_1D028(M702MODELREC *this, Vec *v);
-void fn_1_1D070(M702MODELREC *this, Vec *v);
-Vec *fn_1_1D0B8(M702MODELREC *this, Vec *v);
-void fn_1_1D100(M702MODELREC *this, f32 y);
-f32 fn_1_1D150(M702MODELREC *this);
-void fn_1_1D18C(M702MODELREC *this, Vec *v);
-void fn_1_1D1D4(M702MODELREC *this, f32 s);
-void fn_1_1D21C(M702MODELREC *this, f32 lvl);
-void fn_1_1D254(M702MODELREC *this, s16 layer);
-void fn_1_1D28C(M702MODELREC *this, u16 bit);
-u8 fn_1_1D2C4(M702MODELREC *this, u16 bit);
-void fn_1_1D310(M702MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color);
-s32 fn_1_1D378(M702MODELREC *this, u8 dynamicF);
-void fn_1_1D3BC(M702MODELREC *this, Vec *v);
-void fn_1_1D400(M702MODELREC *this, void *p);
-Mtx *fn_1_1D420(M702MODELREC *this);
-void fn_1_1D440(M702MODELREC *this, Mtx src);
-void fn_1_1D4A8(M702MODELREC *this, char *objName, Mtx mtx);
-M702NODE *fn_1_1D4EC(M702MODELREC *this, const char *name);
-void fn_1_1D538(M702MODELREC *this, M702VEC *out);
-void fn_1_1D5E4(M702MODELREC *this, M702VEC *out, char *name);
-M702INTVEC *fn_1_1D67C(M702INTVEC *this, s16 del);
-M702INTVEC *fn_1_1D710(M702INTVEC *this, s16 del);
-void fn_1_1D79C(M702MODELREC *this, M702VEC *out, M702VEC *names);
-void fn_1_1D918(M702MODELREC *this);
-void fn_1_1D948(M702MODELREC *this, char *objName);
-void fn_1_1D9AC(M702MODELREC *this, char *objName);
-void fn_1_1DA10(M702MODELREC *this);
-void fn_1_1DA40(M702MODELREC *this);
-void fn_1_1DA70(M702MODELREC *this, char *objName);
-void fn_1_1DAA8(M702MODELREC *this);
-void fn_1_1DAD8(M702MODELREC *this, char *objName);
-void fn_1_1DB3C(M702MODELREC *this, char *objName);
-void fn_1_1DB9C(M702MODELREC *this, char *objName);
-void fn_1_1DBFC(M702MODELREC *this, char *objName);
-void fn_1_1DC90(M702MODELREC *this, char *objName);
-Vec *fn_1_1DD24(M702MODELREC *this, char *objName, Vec *out);
-void fn_1_1DD74(M702MODELREC *this, f32 t);
-void fn_1_1DDAC(M702MODELREC *this, f32 t);
-void fn_1_1DDE4(M702MODELREC *this, f32 t);
-void fn_1_1DE1C(M702MODELREC *this, f32 start, f32 end);
-f32 fn_1_1DE94(M702MODELREC *this);
-f32 fn_1_1DF18(M702MODELREC *this);
-f32 fn_1_1DF4C(M702MODELREC *this);
-f32 fn_1_1DF80(M702MODELREC *this);
-f32 fn_1_1DFB4(M702MODELREC *this);
-f32 fn_1_1DFE8(M702MODELREC *this);
-void fn_1_1E01C(M702MODELREC *this, f32 speed, u8 inFrames);
-void fn_1_1E124(M702MODELREC *this, f32 speed, u8 inFrames);
-u8 fn_1_1E1C4(M702MODELREC *this);
-s32 fn_1_1E22C(M702MODELREC *this);
-u8 fn_1_1E354(M702MODELREC *this);
-void fn_1_1E398(M702MODELREC *this);
-void fn_1_1E3C8(M702MODELREC *this);
-void fn_1_1E3F8(M702MODELREC *this, char *objName, u32 attr);
-void fn_1_1E438(M702MODELREC *this, char *objName, s16 hookModel);
-void fn_1_1E478(M702MODELREC *this);
-void fn_1_1E4A8(M702MODELREC *this, char *objName, s16 dst);
+M702MODELREC *fn_1_1CC00(M702MODELREC *thisP, s32 charNo, s32 kind);
+M702MODELREC *fn_1_1CD14(M702MODELREC *thisP, M702MODELREC *volatile src);
+M702MODELREC *fn_1_1CDC4(M702MODELREC *thisP, M702MODELREC *src);
+void fn_1_1CE78(M702MODELREC *thisP, s16 id);
+void fn_1_1CEC0(M702MODELREC *thisP, s32 attr);
+void fn_1_1CEF8(M702MODELREC *thisP, s32 attr);
+u32 fn_1_1CF30(M702MODELREC *thisP);
+void fn_1_1CF64(M702MODELREC *thisP, f32 *src);
+void fn_1_1CFE0(M702MODELREC *thisP, Vec *v);
+Vec *fn_1_1D028(M702MODELREC *thisP, Vec *v);
+void fn_1_1D070(M702MODELREC *thisP, Vec *v);
+Vec *fn_1_1D0B8(M702MODELREC *thisP, Vec *v);
+void fn_1_1D100(M702MODELREC *thisP, f32 y);
+f32 fn_1_1D150(M702MODELREC *thisP);
+void fn_1_1D18C(M702MODELREC *thisP, Vec *v);
+void fn_1_1D1D4(M702MODELREC *thisP, f32 s);
+void fn_1_1D21C(M702MODELREC *thisP, f32 lvl);
+void fn_1_1D254(M702MODELREC *thisP, s16 layer);
+void fn_1_1D28C(M702MODELREC *thisP, u16 bit);
+u8 fn_1_1D2C4(M702MODELREC *thisP, u16 bit);
+void fn_1_1D310(M702MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color);
+s32 fn_1_1D378(M702MODELREC *thisP, u8 dynamicF);
+void fn_1_1D3BC(M702MODELREC *thisP, Vec *v);
+void fn_1_1D400(M702MODELREC *thisP, void *p);
+Mtx *fn_1_1D420(M702MODELREC *thisP);
+void fn_1_1D440(M702MODELREC *thisP, Mtx src);
+void fn_1_1D4A8(M702MODELREC *thisP, char *objName, Mtx mtx);
+M702NODE *fn_1_1D4EC(M702MODELREC *thisP, const char *name);
+void fn_1_1D538(M702MODELREC *thisP, M702VEC *out);
+void fn_1_1D5E4(M702MODELREC *thisP, M702VEC *out, char *name);
+M702INTVEC *fn_1_1D67C(M702INTVEC *thisP, s16 del);
+M702INTVEC *fn_1_1D710(M702INTVEC *thisP, s16 del);
+void fn_1_1D79C(M702MODELREC *thisP, M702VEC *out, M702VEC *names);
+void fn_1_1D918(M702MODELREC *thisP);
+void fn_1_1D948(M702MODELREC *thisP, char *objName);
+void fn_1_1D9AC(M702MODELREC *thisP, char *objName);
+void fn_1_1DA10(M702MODELREC *thisP);
+void fn_1_1DA40(M702MODELREC *thisP);
+void fn_1_1DA70(M702MODELREC *thisP, char *objName);
+void fn_1_1DAA8(M702MODELREC *thisP);
+void fn_1_1DAD8(M702MODELREC *thisP, char *objName);
+void fn_1_1DB3C(M702MODELREC *thisP, char *objName);
+void fn_1_1DB9C(M702MODELREC *thisP, char *objName);
+void fn_1_1DBFC(M702MODELREC *thisP, char *objName);
+void fn_1_1DC90(M702MODELREC *thisP, char *objName);
+Vec *fn_1_1DD24(M702MODELREC *thisP, char *objName, Vec *out);
+void fn_1_1DD74(M702MODELREC *thisP, f32 t);
+void fn_1_1DDAC(M702MODELREC *thisP, f32 t);
+void fn_1_1DDE4(M702MODELREC *thisP, f32 t);
+void fn_1_1DE1C(M702MODELREC *thisP, f32 start, f32 end);
+f32 fn_1_1DE94(M702MODELREC *thisP);
+f32 fn_1_1DF18(M702MODELREC *thisP);
+f32 fn_1_1DF4C(M702MODELREC *thisP);
+f32 fn_1_1DF80(M702MODELREC *thisP);
+f32 fn_1_1DFB4(M702MODELREC *thisP);
+f32 fn_1_1DFE8(M702MODELREC *thisP);
+void fn_1_1E01C(M702MODELREC *thisP, f32 speed, u8 inFrames);
+void fn_1_1E124(M702MODELREC *thisP, f32 speed, u8 inFrames);
+u8 fn_1_1E1C4(M702MODELREC *thisP);
+s32 fn_1_1E22C(M702MODELREC *thisP);
+u8 fn_1_1E354(M702MODELREC *thisP);
+void fn_1_1E398(M702MODELREC *thisP);
+void fn_1_1E3C8(M702MODELREC *thisP);
+void fn_1_1E3F8(M702MODELREC *thisP, char *objName, u32 attr);
+void fn_1_1E438(M702MODELREC *thisP, char *objName, s16 hookModel);
+void fn_1_1E478(M702MODELREC *thisP);
+void fn_1_1E4A8(M702MODELREC *thisP, char *objName, s16 dst);
 void fn_1_1E4FC(void);
 void fn_1_1E510(void);
 void **fn_1_1E524(M702VEC *v, void **it);
@@ -987,8 +987,8 @@ s32 fn_1_1F71C(void *p);
 s16 fn_1_1F748(void *p);
 void fn_1_1F764(s32 *self, s32 type, s32 time);
 s32 fn_1_1F834(void);
-M702INTVEC *fn_1_1F9EC(M702INTVEC *this, s16 del);
-M702INTVEC *fn_1_1FA80(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_1F9EC(M702INTVEC *thisP, s16 del);
+M702INTVEC *fn_1_1FA80(M702INTVEC *thisP, s16 del);
 u16 fn_1_1FB0C(void *p);
 u16 fn_1_1FBBC(void *p);
 u16 fn_1_1FC6C(void *p);
@@ -1005,7 +1005,7 @@ u16 fn_1_203D0(void *p);
 u16 fn_1_2047C(void *p);
 f32 fn_1_20528(M702CHROBJ *o);
 void fn_1_20578(u8 v);
-M702INTVEC *fn_1_20588(M702INTVEC *this, s16 del);
+M702INTVEC *fn_1_20588(M702INTVEC *thisP, s16 del);
 void fn_1_2060C(M702S16VEC *v, u32 n, u16 *valp);
 void fn_1_20708(M702S16VEC *v, u16 *pos, u32 n, u16 *val);
 void RandSeed(u32 seed);
@@ -1035,7 +1035,7 @@ s32 fn_1_221C8(M702OSTHREAD *os);
 s32 fn_1_22268(u32 *stack, s32 mode);
 void fn_1_222DC(u32 *stack, s32 words);
 MGTIMER **fn_1_22328(MGTIMER **t, s32 kind);
-MGTIMER **fn_1_223C0(MGTIMER **this, s16 del);
+MGTIMER **fn_1_223C0(MGTIMER **thisP, s16 del);
 void fn_1_22414(MGTIMER **t, s32 maxTime, s32 endTime, s32 recordTime);
 s32 fn_1_2245C(MGTIMER **t);
 void fn_1_2248C(MGTIMER **t, f32 x, f32 y);
@@ -1323,16 +1323,16 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 /* MgTimer wrapper destructor: kills the wrapped timer. */
-MGTIMER **fn_1_223C0(MGTIMER **this, s16 del)
+MGTIMER **fn_1_223C0(MGTIMER **thisP, s16 del)
 {
 
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (thisP != 0) {
+        MgTimerKill(*thisP);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* MgTimer wrapper (holder of one MGTIMER *) methods used by Game_Run. */

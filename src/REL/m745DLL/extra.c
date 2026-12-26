@@ -104,92 +104,92 @@ extern void OpDelete(void *ptr);
 extern void *fn_1_261A4(void *obj, s32 type);
 extern void *fn_1_26280(void *obj, s16 del);
 
-extern M745SPRQ *fn_1_32630(M745SPRQ *this, s32 dataNum, s32 prio);
-extern M745SPRQ *fn_1_327F8(M745SPRQ *this, M745SPRQ *src);
-extern M745SPRQ *fn_1_32A0C(M745SPRQ *this, s16 del);
-extern f32 fn_1_32B60(M745SPRQ *this);
-extern void fn_1_32CD4(M745SPRQ *this, f32 x, f32 y);
-extern void fn_1_32CE0(M745SPRQ *this, f32 w, f32 h);
-extern void fn_1_32CEC(M745SPRQ *this, f32 scale);
-extern void fn_1_32D04(M745SPRQ *this, f32 target, f32 sec);
+extern M745SPRQ *fn_1_32630(M745SPRQ *self, s32 dataNum, s32 prio);
+extern M745SPRQ *fn_1_327F8(M745SPRQ *self, M745SPRQ *src);
+extern M745SPRQ *fn_1_32A0C(M745SPRQ *self, s16 del);
+extern f32 fn_1_32B60(M745SPRQ *self);
+extern void fn_1_32CD4(M745SPRQ *self, f32 x, f32 y);
+extern void fn_1_32CE0(M745SPRQ *self, f32 w, f32 h);
+extern void fn_1_32CEC(M745SPRQ *self, f32 scale);
+extern void fn_1_32D04(M745SPRQ *self, f32 target, f32 sec);
 extern void fn_1_32DBC(f32 target, f32 sec);
 extern f32 fn_1_32E70(void);
 
-M745SCOREBOX *fn_1_2FCDC(M745SCOREBOX *this, s32 w, s32 h);
-M745SCOREBOX *fn_1_2FD98(M745SCOREBOX *this, s32 w, s32 h, s32 charNo);
-M745SCOREBOX *fn_1_2FE4C(M745SCOREBOX *this, s32 w, s32 h, u8 *volatile chrs, s32 chrNum);
-void fn_1_2FF30(M745SCOREBOX *this);
-M745SCOREBOX *fn_1_2FFC8(M745SCOREBOX *this, s16 del);
-f32 fn_1_3002C(M745SCOREBOX *this);
-f32 fn_1_30034(M745SCOREBOX *this);
-f32 fn_1_30100(M745SCOREBOX *this);
-s32 fn_1_30158(M745SCOREBOX *this);
-void fn_1_301C8(M745SCOREBOX *this, f32 x, f32 y);
-void fn_1_3041C(M745SCOREBOX *this, s32 a, s32 b, s32 c, s32 d);
-void fn_1_30484(M745SCOREBOX *this, s32 x);
-void fn_1_304C0(M745SCOREBOX *this, s32 x);
-void fn_1_30500(M745SCOREBOX *this, s32 x);
-void fn_1_30540(M745SCOREBOX *this, s32 x);
-void fn_1_30580(M745SCOREBOX *this, s32 color);
-void fn_1_305C0(M745SCOREBOX *this, f32 level);
-M745METER *fn_1_30634(M745METER *this, s32 num, s32 *ids);
-M745ICONVEC *fn_1_306EC(M745ICONVEC *this, s16 del);
-M745ICONVEC *fn_1_3074C(M745ICONVEC *this, s16 del);
-M745METER *fn_1_307A4(M745METER *this, s32 num, s32 charNo, s32 *ids);
-M745METER *fn_1_30864(M745METER *this, s32 num, u8 *chrs, s32 chrNum, s32 *ids);
-void fn_1_3092C(M745METER *this, s32 num, s32 *ids);
-M745ICON *fn_1_30A5C(M745ICON *this, s16 del);
-M745METER *fn_1_30AC0(M745METER *this, s16 del);
-s32 fn_1_30B64(M745METER *this);
-s32 fn_1_30B6C(M745METER *this, s32 filled);
-s32 fn_1_30C98(M745METER *this);
-s32 fn_1_30DC8(M745METER *this);
-void fn_1_30EF8(M745METER *this, f32 volatile x, f32 volatile y);
-BOOL fn_1_31088(M745METER *this);
-BOOL fn_1_310A4(M745METER *this);
+M745SCOREBOX *fn_1_2FCDC(M745SCOREBOX *self, s32 w, s32 h);
+M745SCOREBOX *fn_1_2FD98(M745SCOREBOX *self, s32 w, s32 h, s32 charNo);
+M745SCOREBOX *fn_1_2FE4C(M745SCOREBOX *self, s32 w, s32 h, u8 *volatile chrs, s32 chrNum);
+void fn_1_2FF30(M745SCOREBOX *self);
+M745SCOREBOX *fn_1_2FFC8(M745SCOREBOX *self, s16 del);
+f32 fn_1_3002C(M745SCOREBOX *self);
+f32 fn_1_30034(M745SCOREBOX *self);
+f32 fn_1_30100(M745SCOREBOX *self);
+s32 fn_1_30158(M745SCOREBOX *self);
+void fn_1_301C8(M745SCOREBOX *self, f32 x, f32 y);
+void fn_1_3041C(M745SCOREBOX *self, s32 a, s32 b, s32 c, s32 d);
+void fn_1_30484(M745SCOREBOX *self, s32 x);
+void fn_1_304C0(M745SCOREBOX *self, s32 x);
+void fn_1_30500(M745SCOREBOX *self, s32 x);
+void fn_1_30540(M745SCOREBOX *self, s32 x);
+void fn_1_30580(M745SCOREBOX *self, s32 color);
+void fn_1_305C0(M745SCOREBOX *self, f32 level);
+M745METER *fn_1_30634(M745METER *self, s32 num, s32 *ids);
+M745ICONVEC *fn_1_306EC(M745ICONVEC *self, s16 del);
+M745ICONVEC *fn_1_3074C(M745ICONVEC *self, s16 del);
+M745METER *fn_1_307A4(M745METER *self, s32 num, s32 charNo, s32 *ids);
+M745METER *fn_1_30864(M745METER *self, s32 num, u8 *chrs, s32 chrNum, s32 *ids);
+void fn_1_3092C(M745METER *self, s32 num, s32 *ids);
+M745ICON *fn_1_30A5C(M745ICON *self, s16 del);
+M745METER *fn_1_30AC0(M745METER *self, s16 del);
+s32 fn_1_30B64(M745METER *self);
+s32 fn_1_30B6C(M745METER *self, s32 filled);
+s32 fn_1_30C98(M745METER *self);
+s32 fn_1_30DC8(M745METER *self);
+void fn_1_30EF8(M745METER *self, f32 volatile x, f32 volatile y);
+BOOL fn_1_31088(M745METER *self);
+BOOL fn_1_310A4(M745METER *self);
 void fn_1_310B8(void);
-void fn_1_310F0(M745METER *this);
-void fn_1_31128(M745METER *this);
+void fn_1_310F0(M745METER *self);
+void fn_1_31128(M745METER *self);
 void fn_1_31214(M745ICONVEC *v, M745ICON *pos, u32 n, M745ICON *volatile value);
 void fn_1_31B54(M745ICONVEC *vec, u32 n);
 void fn_1_31DA0(M745ICONVEC *vec);
-M745ICONVEC *fn_1_31E20(M745ICONVEC *this, s16 del);
+M745ICONVEC *fn_1_31E20(M745ICONVEC *self, s16 del);
 void fn_1_31EE4(void);
 
 /* Plain score box of w x h. */
-M745SCOREBOX *fn_1_2FCDC(M745SCOREBOX *this, s32 w, s32 h)
+M745SCOREBOX *fn_1_2FCDC(M745SCOREBOX *self, s32 w, s32 h)
 {
     u32 w3;
     u32 h3;
 
-    this->vtbl = lbl_1_data_19C8;
-    this->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
-    this->chrNum = 0;
+    self->vtbl = lbl_1_data_19C8;
+    self->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
+    self->chrNum = 0;
     w3 = ((u32)((w + 0x1F) & ~0xF) < 0x30) ? 0x30 : ((w + 0x1F) & ~0xF);
-    this->w = w3;
+    self->w = w3;
     h3 = ((u32)((h + 0xF) & ~0xF) < 0x30) ? 0x30 : ((h + 0xF) & ~0xF);
-    this->h = h3;
-    fn_1_2FF30(this);
-    return this;
+    self->h = h3;
+    fn_1_2FF30(self);
+    return self;
 }
 
 /* Score box with one character face. */
-M745SCOREBOX *fn_1_2FD98(M745SCOREBOX *this, s32 w, s32 h, s32 charNo)
+M745SCOREBOX *fn_1_2FD98(M745SCOREBOX *self, s32 w, s32 h, s32 charNo)
 {
     u32 w3;
 
-    this->vtbl = lbl_1_data_19C8;
-    this->box = MgScoreBoxCreateChar(w + 0x2F, 0x30, charNo);
-    this->chrNum = 1;
+    self->vtbl = lbl_1_data_19C8;
+    self->box = MgScoreBoxCreateChar(w + 0x2F, 0x30, charNo);
+    self->chrNum = 1;
     w3 = ((u32)((w + 0x3E) & ~0xF) < 0x30) ? 0x30 : ((w + 0x3E) & ~0xF);
-    this->w = w3;
-    this->h = 0x30;
-    fn_1_2FF30(this);
-    return this;
+    self->w = w3;
+    self->h = 0x30;
+    fn_1_2FF30(self);
+    return self;
 }
 
 /* Score box with chrNum character faces. */
-M745SCOREBOX *fn_1_2FE4C(M745SCOREBOX *this, s32 w, s32 h, u8 *volatile chrs, s32 chrNum) // MATCH HACK
+M745SCOREBOX *fn_1_2FE4C(M745SCOREBOX *self, s32 w, s32 h, u8 *volatile chrs, s32 chrNum) // MATCH HACK
 {
     s32 f2;
     s32 f3;
@@ -197,45 +197,45 @@ M745SCOREBOX *fn_1_2FE4C(M745SCOREBOX *this, s32 w, s32 h, u8 *volatile chrs, s3
     u32 bw3;
     u32 bw4;
 
-    this->vtbl = lbl_1_data_19C8;
+    self->vtbl = lbl_1_data_19C8;
     f2 = M745_CHRW(chrNum);
-    this->box = MgScoreBoxCreateCharMulti(w + f2 + 8, 0x30, (s16)chrNum, chrs);
-    this->chrNum = chrNum;
+    self->box = MgScoreBoxCreateCharMulti(w + f2 + 8, 0x30, (s16)chrNum, chrs);
+    self->chrNum = chrNum;
     f3 = M745_CHRW(chrNum);
     bw = (w + f3 + 0x17) & ~0xF;
     bw3 = (bw < 0x30) ? 0x30 : bw;
     bw4 = bw3;
-    this->w = bw4;
-    this->h = 0x30;
-    fn_1_2FF30(this);
-    return this;
+    self->w = bw4;
+    self->h = 0x30;
+    fn_1_2FF30(self);
+    return self;
 }
 
 extern f32 lbl_1_rodata_11B8;
-void fn_1_2FF30(M745SCOREBOX *this)
+void fn_1_2FF30(M745SCOREBOX *self)
 {
-    fn_1_305C0(this, lbl_1_rodata_11B8);
-    fn_1_3041C(this, 0x10, 0x230, 0x28, 0x1B8);
-    this->x = lbl_1_rodata_11B8;
-    this->y = lbl_1_rodata_11B8;
-    MgScoreBoxPosSet((s16)this->box, lbl_1_rodata_11B8, lbl_1_rodata_11B8);
+    fn_1_305C0(self, lbl_1_rodata_11B8);
+    fn_1_3041C(self, 0x10, 0x230, 0x28, 0x1B8);
+    self->x = lbl_1_rodata_11B8;
+    self->y = lbl_1_rodata_11B8;
+    MgScoreBoxPosSet((s16)self->box, lbl_1_rodata_11B8, lbl_1_rodata_11B8);
 }
 
-M745SCOREBOX *fn_1_2FFC8(M745SCOREBOX *this, s16 del)
+M745SCOREBOX *fn_1_2FFC8(M745SCOREBOX *self, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_19C8;
-        MgScoreBoxKill((s16)this->box);
+    if (self != 0) {
+        self->vtbl = lbl_1_data_19C8;
+        MgScoreBoxKill((s16)self->box);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
-f32 fn_1_3002C(M745SCOREBOX *this)
+f32 fn_1_3002C(M745SCOREBOX *self)
 {
-    return this->y;
+    return self->y;
 }
 
 #pragma dont_inline off
@@ -246,20 +246,20 @@ static inline s32 M745ChrW(s32 n)
 }
 
 /* Left edge of the content area (after the face strip). */
-f32 fn_1_30034(M745SCOREBOX *this)
+f32 fn_1_30034(M745SCOREBOX *self)
 {
-    return (this->x - (f32)(this->w / 2)) + (f32)((this->chrNum <= 0) ? 8 : M745ChrW(this->chrNum));
+    return (self->x - (f32)(self->w / 2)) + (f32)((self->chrNum <= 0) ? 8 : M745ChrW(self->chrNum));
 }
 #pragma dont_inline reset
 
 /* Right edge of the content area. */
-f32 fn_1_30100(M745SCOREBOX *this)
+f32 fn_1_30100(M745SCOREBOX *self)
 {
-    return this->x + (f32)(this->w / 2) - 8.0f;
+    return self->x + (f32)(self->w / 2) - 8.0f;
 }
 
 /* Content width. */
-s32 fn_1_30158(M745SCOREBOX *this)
+s32 fn_1_30158(M745SCOREBOX *self)
 {
     s32 n;
     s32 left;
@@ -267,10 +267,10 @@ s32 fn_1_30158(M745SCOREBOX *this)
     s32 t2;
     s32 t3;
 
-    if (this->chrNum <= 0) {
+    if (self->chrNum <= 0) {
         left = 0x10;
     } else {
-        n = this->chrNum;
+        n = self->chrNum;
         if (n <= 0) {
             t = 0;
         } else {
@@ -280,11 +280,11 @@ s32 fn_1_30158(M745SCOREBOX *this)
         t3 = t2;
         left = t3 + 8;
     }
-    return this->w - left;
+    return self->w - left;
 }
 
 /* Moves the box center, clamped to the bounds. */
-void fn_1_301C8(M745SCOREBOX *this, f32 x, f32 y)
+void fn_1_301C8(M745SCOREBOX *self, f32 x, f32 y)
 {
     f32 minX;
     f32 maxX;
@@ -297,28 +297,28 @@ void fn_1_301C8(M745SCOREBOX *this, f32 x, f32 y)
     f32 nx;
     f32 ny;
 
-    if (this->lim[0] < 0) {
+    if (self->lim[0] < 0) {
         a = x;
     } else {
-        a = (f32)this->lim[0];
+        a = (f32)self->lim[0];
     }
     minX = a;
-    if (this->lim[1] < 0) {
+    if (self->lim[1] < 0) {
         b = x;
     } else {
-        b = (f32)this->lim[1];
+        b = (f32)self->lim[1];
     }
     maxX = b;
-    if (this->lim[2] < 0) {
+    if (self->lim[2] < 0) {
         c = y;
     } else {
-        c = (f32)this->lim[2];
+        c = (f32)self->lim[2];
     }
     minY = c;
-    if (this->lim[3] < 0) {
+    if (self->lim[3] < 0) {
         d = y;
     } else {
-        d = (f32)this->lim[3];
+        d = (f32)self->lim[3];
     }
     maxY = d;
     if (x < minX) {
@@ -328,7 +328,7 @@ void fn_1_301C8(M745SCOREBOX *this, f32 x, f32 y)
     } else {
         nx = x;
     }
-    this->x = nx;
+    self->x = nx;
     if (y < minY) {
         ny = minY;
     } else if (y > maxY) {
@@ -336,78 +336,78 @@ void fn_1_301C8(M745SCOREBOX *this, f32 x, f32 y)
     } else {
         ny = y;
     }
-    this->y = ny;
-    MgScoreBoxPosSet((s16)this->box, this->x, this->y);
+    self->y = ny;
+    MgScoreBoxPosSet((s16)self->box, self->x, self->y);
 }
 
 /* Sets the screen rectangle the box must stay inside. */
-void fn_1_3041C(M745SCOREBOX *this, s32 a, s32 b, s32 c, s32 d)
+void fn_1_3041C(M745SCOREBOX *self, s32 a, s32 b, s32 c, s32 d)
 {
-    fn_1_30484(this, *(s32 volatile *)&a);
-    fn_1_304C0(this, *(s32 volatile *)&b);
-    fn_1_30500(this, *(s32 volatile *)&c);
-    fn_1_30540(this, *(s32 volatile *)&d);
+    fn_1_30484(self, *(s32 volatile *)&a);
+    fn_1_304C0(self, *(s32 volatile *)&b);
+    fn_1_30500(self, *(s32 volatile *)&c);
+    fn_1_30540(self, *(s32 volatile *)&d);
 }
 
-void fn_1_30484(M745SCOREBOX *this, s32 x)
+void fn_1_30484(M745SCOREBOX *self, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = x + this->w / 2;
+        r = x + self->w / 2;
     }
-    this->lim[0] = r;
+    self->lim[0] = r;
 }
 
-void fn_1_304C0(M745SCOREBOX *this, s32 x)
+void fn_1_304C0(M745SCOREBOX *self, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = (x - this->w / 2) + 2;
+        r = (x - self->w / 2) + 2;
     }
-    this->lim[1] = r;
+    self->lim[1] = r;
 }
 
-void fn_1_30500(M745SCOREBOX *this, s32 x)
+void fn_1_30500(M745SCOREBOX *self, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = this->h / 2 - 4;
+        r = self->h / 2 - 4;
         r = x + r;
     }
-    this->lim[2] = r;
+    self->lim[2] = r;
 }
 
-void fn_1_30540(M745SCOREBOX *this, s32 x)
+void fn_1_30540(M745SCOREBOX *self, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = (x - this->h / 2) + 5;
+        r = (x - self->h / 2) + 5;
     }
-    this->lim[3] = r;
+    self->lim[3] = r;
 }
 
-void fn_1_30580(M745SCOREBOX *this, s32 color)
+void fn_1_30580(M745SCOREBOX *self, s32 color)
 {
-    MgScoreBoxCharColorSet((s16)this->box, (s16)*(s32 volatile *)&color);
+    MgScoreBoxCharColorSet((s16)self->box, (s16)*(s32 volatile *)&color);
 }
 
 /* Transparency; the box is hidden at 0. */
-void fn_1_305C0(M745SCOREBOX *this, f32 level)
+void fn_1_305C0(M745SCOREBOX *self, f32 level)
 {
-    MgScoreBoxTPLvlSet((s16)this->box, level);
-    MgScoreBoxDispSet((s16)this->box, (u8)(level > lbl_1_rodata_11B8));
+    MgScoreBoxTPLvlSet((s16)self->box, level);
+    MgScoreBoxDispSet((s16)self->box, (u8)(level > lbl_1_rodata_11B8));
 }
 
 /* ---- icon meter ---- */
@@ -420,79 +420,79 @@ static inline M745ICON *IconVec_At(M745ICONVEC *v, s32 i)
 }
 
 /* Meter fields after both bases are built. */
-#define M745Meter_InitBase(this, n)               \
+#define M745Meter_InitBase(self, n)               \
     {                                             \
         M745ICONVEC *vA;                          \
         M745ICONVEC *vB;                          \
                                                   \
-        (this)->base.vtbl = lbl_1_data_19D8;       \
-        (this)->sbox.vtbl = lbl_1_data_19D8 + 4;   \
-        vA = &(this)->icons;                      \
+        (self)->base.vtbl = lbl_1_data_19D8;       \
+        (self)->sbox.vtbl = lbl_1_data_19D8 + 4;   \
+        vA = &(self)->icons;                      \
         vB = vA;                                  \
         vB->cap = 0;                              \
         vB->count = 0;                            \
         vB->data = 0;                          \
-        (this)->num = (n);                        \
+        (self)->num = (n);                        \
     }
 
 
 /* Meter in a plain box: num slots of 24 px, icon sprites ids[0] (mark) / ids[1] (slot). */
-M745METER *fn_1_30634(M745METER *this, s32 num, s32 *ids)
+M745METER *fn_1_30634(M745METER *self, s32 num, s32 *ids)
 {
-    fn_1_261A4(this, 0x3EC);
-    fn_1_2FCDC(&this->sbox, num * 0x18, 0x30);
-    M745Meter_InitBase(this, num);
-    fn_1_3092C(this, num, ids);
-    return this;
+    fn_1_261A4(self, 0x3EC);
+    fn_1_2FCDC(&self->sbox, num * 0x18, 0x30);
+    M745Meter_InitBase(self, num);
+    fn_1_3092C(self, num, ids);
+    return self;
 }
 
-M745ICONVEC *fn_1_306EC(M745ICONVEC *this, s16 del)
+M745ICONVEC *fn_1_306EC(M745ICONVEC *self, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            fn_1_31E20(this, 0);
+    if (self != 0) {
+        if (self != 0) {
+            fn_1_31E20(self, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
-M745ICONVEC *fn_1_3074C(M745ICONVEC *this, s16 del)
+M745ICONVEC *fn_1_3074C(M745ICONVEC *self, s16 del)
 {
-    if (this != 0) {
-        fn_1_31E20(this, 0);
+    if (self != 0) {
+        fn_1_31E20(self, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 /* Meter in a box with one character face. */
-M745METER *fn_1_307A4(M745METER *this, s32 num, s32 charNo, s32 *ids)
+M745METER *fn_1_307A4(M745METER *self, s32 num, s32 charNo, s32 *ids)
 {
-    fn_1_261A4(this, 0x3EC);
-    fn_1_2FD98(&this->sbox, num * 0x18, 0x30, charNo);
-    M745Meter_InitBase(this, num);
-    fn_1_3092C(this, num, ids);
-    return this;
+    fn_1_261A4(self, 0x3EC);
+    fn_1_2FD98(&self->sbox, num * 0x18, 0x30, charNo);
+    M745Meter_InitBase(self, num);
+    fn_1_3092C(self, num, ids);
+    return self;
 }
 
 /* Meter in a box with several character faces. */
-M745METER *fn_1_30864(M745METER *this, s32 num, u8 *chrs, s32 chrNum, s32 *ids)
+M745METER *fn_1_30864(M745METER *self, s32 num, u8 *chrs, s32 chrNum, s32 *ids)
 {
-    fn_1_261A4(this, 0x3EC);
-    fn_1_2FE4C(&this->sbox, num * 0x18, 0x30, chrs, chrNum);
-    M745Meter_InitBase(this, num);
-    fn_1_3092C(this, num, ids);
-    return this;
+    fn_1_261A4(self, 0x3EC);
+    fn_1_2FE4C(&self->sbox, num * 0x18, 0x30, chrs, chrNum);
+    M745Meter_InitBase(self, num);
+    fn_1_3092C(self, num, ids);
+    return self;
 }
 
 /* Builds num icon pairs from ids[0] (mark) and ids[1] (slot), default icons when ids is 0: the mark starts
    invisible at 4x scale. */
-void fn_1_3092C(M745METER *this, s32 num, s32 *ids)
+void fn_1_3092C(M745METER *self, s32 num, s32 *ids)
 {
     M745ICON proto;
     M745ICON *p;
@@ -500,7 +500,7 @@ void fn_1_3092C(M745METER *this, s32 num, s32 *ids)
     s32 idB;
     s32 i;
 
-    this->filled = 0;
+    self->filled = 0;
     p = &proto;
     if (ids == 0) {
         idA = 0xBA000E;
@@ -516,57 +516,57 @@ void fn_1_3092C(M745METER *this, s32 num, s32 *ids)
     fn_1_32630(&p->slot, idB, 1);
     fn_1_32CEC(&proto.mark, 4.0f);
     fn_1_32D04(&proto.mark, 0.0f, 0.0f);
-    fn_1_31B54(&this->icons, num);
-    fn_1_31DA0(&this->icons);
+    fn_1_31B54(&self->icons, num);
+    fn_1_31DA0(&self->icons);
     for (i = 0; i < num; i++) {
-        M745ICON **pd = &this->icons.data;
-        M745ICON *pos = *pd + this->icons.count;
+        M745ICON **pd = &self->icons.data;
+        M745ICON *pos = *pd + self->icons.count;
 
-        fn_1_31214(&this->icons, pos, 1, &proto);
+        fn_1_31214(&self->icons, pos, 1, &proto);
     }
     fn_1_32A0C(&proto.slot, -1);
     fn_1_32A0C(&proto.mark, -1);
 }
 
-M745ICON *fn_1_30A5C(M745ICON *this, s16 del)
+M745ICON *fn_1_30A5C(M745ICON *self, s16 del)
 {
-    if (this != 0) {
-        fn_1_32A0C(&this->slot, -1);
-        fn_1_32A0C(&this->mark, -1);
+    if (self != 0) {
+        fn_1_32A0C(&self->slot, -1);
+        fn_1_32A0C(&self->mark, -1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
-M745METER *fn_1_30AC0(M745METER *this, s16 del)
+M745METER *fn_1_30AC0(M745METER *self, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = lbl_1_data_19D8;
-        this->sbox.vtbl = lbl_1_data_19D8 + 4;
-        if (&this->icons != 0 && &this->icons != 0) {
-            fn_1_31E20(&this->icons, 0);
+    if (self != 0) {
+        self->base.vtbl = lbl_1_data_19D8;
+        self->sbox.vtbl = lbl_1_data_19D8 + 4;
+        if (&self->icons != 0 && &self->icons != 0) {
+            fn_1_31E20(&self->icons, 0);
         }
-        fn_1_2FFC8(&this->sbox, 0);
-        fn_1_26280(this, 0);
+        fn_1_2FFC8(&self->sbox, 0);
+        fn_1_26280(self, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
-s32 fn_1_30B64(M745METER *this)
+s32 fn_1_30B64(M745METER *self)
 {
-    return this->filled;
+    return self->filled;
 }
 
 #pragma dont_inline off
 /* Sets the number of filled slots (clamped to 0..num), fading marks in or out. Returns the new count. */
-s32 fn_1_30B6C(M745METER *this, s32 want)
+s32 fn_1_30B6C(M745METER *self, s32 want)
 {
-    s32 max = this->num;
+    s32 max = self->num;
     s32 v;
     s32 d;
     s32 i;
@@ -579,25 +579,25 @@ s32 fn_1_30B6C(M745METER *this, s32 want)
     } else {
         v = want;
     }
-    d = v - this->filled;
+    d = v - self->filled;
     if (d > 0) {
         for (i = 0; i < d; i++) {
-            fn_1_32D04(&IconVec_At(&this->icons, this->filled + i)->mark, 1.0f, 0.5f);
+            fn_1_32D04(&IconVec_At(&self->icons, self->filled + i)->mark, 1.0f, 0.5f);
         }
     } else if (d < 0) {
         for (j = 1; j <= -d; j++) {
-            fn_1_32D04(&IconVec_At(&this->icons, this->filled - j)->mark, 0.0f, 0.5f);
+            fn_1_32D04(&IconVec_At(&self->icons, self->filled - j)->mark, 0.0f, 0.5f);
         }
     }
-    this->filled += d;
-    return this->filled;
+    self->filled += d;
+    return self->filled;
 }
 
 /* One slot more filled (fn_1_30B6C with filled + 1, spelled out). */
-s32 fn_1_30C98(M745METER *this)
+s32 fn_1_30C98(M745METER *self)
 {
-    s32 want = this->filled + 1;
-    s32 max = this->num;
+    s32 want = self->filled + 1;
+    s32 max = self->num;
     s32 v;
     s32 d;
     s32 j;
@@ -610,25 +610,25 @@ s32 fn_1_30C98(M745METER *this)
     } else {
         v = want;
     }
-    d = v - this->filled;
+    d = v - self->filled;
     if (d > 0) {
         for (i = 0; i < d; i++) {
-            fn_1_32D04(&IconVec_At(&this->icons, this->filled + i)->mark, 1.0f, 0.5f);
+            fn_1_32D04(&IconVec_At(&self->icons, self->filled + i)->mark, 1.0f, 0.5f);
         }
     } else if (d < 0) {
         for (j = 1; j <= -d; j++) {
-            fn_1_32D04(&IconVec_At(&this->icons, this->filled - j)->mark, 0.0f, 0.5f);
+            fn_1_32D04(&IconVec_At(&self->icons, self->filled - j)->mark, 0.0f, 0.5f);
         }
     }
-    this->filled += d;
-    return this->filled;
+    self->filled += d;
+    return self->filled;
 }
 
 /* One slot less filled. */
-s32 fn_1_30DC8(M745METER *this)
+s32 fn_1_30DC8(M745METER *self)
 {
-    s32 want = this->filled - 1;
-    s32 max = this->num;
+    s32 want = self->filled - 1;
+    s32 max = self->num;
     s32 v;
     s32 d;
     s32 j;
@@ -641,25 +641,25 @@ s32 fn_1_30DC8(M745METER *this)
     } else {
         v = want;
     }
-    d = v - this->filled;
+    d = v - self->filled;
     if (d > 0) {
         for (i = 0; i < d; i++) {
-            fn_1_32D04(&IconVec_At(&this->icons, this->filled + i)->mark, 1.0f, 0.5f);
+            fn_1_32D04(&IconVec_At(&self->icons, self->filled + i)->mark, 1.0f, 0.5f);
         }
     } else if (d < 0) {
         for (j = 1; j <= -d; j++) {
-            fn_1_32D04(&IconVec_At(&this->icons, this->filled - j)->mark, 0.0f, 0.5f);
+            fn_1_32D04(&IconVec_At(&self->icons, self->filled - j)->mark, 0.0f, 0.5f);
         }
     }
-    this->filled += d;
-    return this->filled;
+    self->filled += d;
+    return self->filled;
 }
 #pragma dont_inline reset
 
 #pragma auto_inline off
 
 /* Moves the box and lays the icons out left to right, centered in the content area. */
-void fn_1_30EF8(M745METER *this, f32 volatile x, f32 volatile y) // MATCH HACK
+void fn_1_30EF8(M745METER *self, f32 volatile x, f32 volatile y) // MATCH HACK
 {
     f32 top;
     f32 half;
@@ -671,16 +671,16 @@ void fn_1_30EF8(M745METER *this, f32 volatile x, f32 volatile y) // MATCH HACK
     M745ICON **pd;
     M745ICON **pd2;
 
-    fn_1_301C8(&this->sbox, x, y);
-    top = fn_1_3002C(&this->sbox);
-    half = (f32)((fn_1_30158(&this->sbox) - this->num * 0x18) / 2.0);
-    pd = &this->icons.data;
+    fn_1_301C8(&self->sbox, x, y);
+    top = fn_1_3002C(&self->sbox);
+    half = (f32)((fn_1_30158(&self->sbox) - self->num * 0x18) / 2.0);
+    pd = &self->icons.data;
     begin = *pd;
     it = begin;
-    pd2 = &this->icons.data;
-    end2 = *pd2 + this->icons.count;
+    pd2 = &self->icons.data;
+    end2 = *pd2 + self->icons.count;
     end = end2;
-    cur = 12.0f + (half + fn_1_30034(&this->sbox));
+    cur = 12.0f + (half + fn_1_30034(&self->sbox));
     while (it != end) {
         fn_1_32CD4(&it->mark, cur, top);
         fn_1_32CD4(&it->slot, cur, top);
@@ -691,14 +691,14 @@ void fn_1_30EF8(M745METER *this, f32 volatile x, f32 volatile y) // MATCH HACK
     }
 }
 
-BOOL fn_1_31088(M745METER *this)
+BOOL fn_1_31088(M745METER *self)
 {
-    return this->filled >= this->num;
+    return self->filled >= self->num;
 }
 
-BOOL fn_1_310A4(M745METER *this)
+BOOL fn_1_310A4(M745METER *self)
 {
-    return this->filled <= 0;
+    return self->filled <= 0;
 }
 
 /* Fades the whole sprite queue in. */
@@ -709,7 +709,7 @@ void fn_1_310B8(void)
 }
 
 /* Fades the whole sprite queue out. */
-void fn_1_310F0(M745METER *this)
+void fn_1_310F0(M745METER *self)
 {
     fn_1_32DBC(0.0f, 0.2f);
 }
@@ -717,12 +717,12 @@ void fn_1_310F0(M745METER *this)
 /* Per-frame update: box follows the queue fade, marks shrink from 4x to 1x while fading in. */
 extern f64 lbl_1_rodata_1200; /* 1.0 */
 extern f64 lbl_1_rodata_1208; /* 4.0 */
-void fn_1_31128(M745METER *this)
+void fn_1_31128(M745METER *self)
 {
     s32 i;
 
-    fn_1_305C0(&this->sbox, fn_1_32E70());
-    for (i = 0; i < this->num; i++) {
+    fn_1_305C0(&self->sbox, fn_1_32E70());
+    for (i = 0; i < self->num; i++) {
         M745ICON *ic;
         M745SPRQ *rec;
         M745ICON **pd;
@@ -730,7 +730,7 @@ void fn_1_31128(M745METER *this)
         f32 sc;
         f32 sc2;
 
-        pd = &this->icons.data;
+        pd = &self->icons.data;
         ic = *pd + i;
         rec = &ic->mark;
         t = fn_1_32B60(rec);
@@ -1107,16 +1107,16 @@ void fn_1_31B54(M745ICONVEC *v, u32 n) // MATCH HACK
 }
 #pragma dont_inline off
 /* Icon pair destructor. */
-static inline M745ICON *M745Icon_dtor(M745ICON *this, s16 del)
+static inline M745ICON *M745Icon_dtor(M745ICON *self, s16 del)
 {
-    if (this != 0) {
-        fn_1_32A0C(&this->slot, -1);
-        fn_1_32A0C(&this->mark, -1);
+    if (self != 0) {
+        fn_1_32A0C(&self->slot, -1);
+        fn_1_32A0C(&self->mark, -1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 /* std::vector<M745ICON>::clear(): destroys the elements back to front. */

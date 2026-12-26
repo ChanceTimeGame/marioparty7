@@ -841,90 +841,90 @@ extern u8 lbl_1_bss_A78;
 
 /* ---- function prototypes, address order (signatures are mechanical guesses unless noted) ---- */
 void *fn_1_0(CTRLOWNER *owner, s32 idx);
-PLAYEROBJ *fn_1_C8(PLAYEROBJ *this, s32 idx, s32 order);
-INTVEC *fn_1_6F0(INTVEC *this, s16 del);
-INTVEC *fn_1_784(INTVEC *this, s16 del);
-void *fn_1_810(PLAYEROBJ *this, s16 del);
-s32 fn_1_90C(void *this, EVMSG *msg);
+PLAYEROBJ *fn_1_C8(PLAYEROBJ *thisP, s32 idx, s32 order);
+INTVEC *fn_1_6F0(INTVEC *thisP, s16 del);
+INTVEC *fn_1_784(INTVEC *thisP, s16 del);
+void *fn_1_810(PLAYEROBJ *thisP, s16 del);
+s32 fn_1_90C(void *thisP, EVMSG *msg);
 void fn_1_994(struct PlayRec_s *rec);
-void fn_1_9AC(PLAYEROBJ *this, u32 idx, u8 loop, f32 time);
-void fn_1_A58(PLAYEROBJ *this, u32 dataNum);
-void fn_1_ACC(struct PlayerObj_s *this);
-void fn_1_C34(PLAYEROBJ *this);
+void fn_1_9AC(PLAYEROBJ *thisP, u32 idx, u8 loop, f32 time);
+void fn_1_A58(PLAYEROBJ *thisP, u32 dataNum);
+void fn_1_ACC(struct PlayerObj_s *thisP);
+void fn_1_C34(PLAYEROBJ *thisP);
 void fn_1_CB4(void);
-void fn_1_CB8(PLAYEROBJ *this);
-void fn_1_F24(PLAYEROBJ *this);
-void fn_1_1358(PLAYEROBJ *this);
-void fn_1_14C4(PLAYEROBJ *this);
-void fn_1_16C8(PLAYEROBJ *this);
-void fn_1_1838(PLAYEROBJ *this);
-void fn_1_187C(PLAYEROBJ *this);
-void fn_1_18E8(PLAYEROBJ *this);
-void fn_1_1960(PLAYEROBJ *this, STATEMSG *msg);
-s32 fn_1_1A18(PLAYEROBJ *this, Vec *pos);
-INTVEC *fn_1_1C1C(INTVEC *this, s16 del);
+void fn_1_CB8(PLAYEROBJ *thisP);
+void fn_1_F24(PLAYEROBJ *thisP);
+void fn_1_1358(PLAYEROBJ *thisP);
+void fn_1_14C4(PLAYEROBJ *thisP);
+void fn_1_16C8(PLAYEROBJ *thisP);
+void fn_1_1838(PLAYEROBJ *thisP);
+void fn_1_187C(PLAYEROBJ *thisP);
+void fn_1_18E8(PLAYEROBJ *thisP);
+void fn_1_1960(PLAYEROBJ *thisP, STATEMSG *msg);
+s32 fn_1_1A18(PLAYEROBJ *thisP, Vec *pos);
+INTVEC *fn_1_1C1C(INTVEC *thisP, s16 del);
 s16 *fn_1_1CA0(S16VEC *v, u32 idx);
 void fn_1_1D18(S16VEC *v, s16 *pos, u32 n, s16 *val);
-void *fn_1_20C8(void **this, s16 del);
-CTRLHOLDER *fn_1_2134(CTRLHOLDER *this, s16 del);
-void fn_1_21B0(LISTENER *this, BOUND *b, s32 key);
-void *fn_1_2260(void **this, s16 del);
-void fn_1_22B8(BOUNDOBJ *this, void *arg);
+void *fn_1_20C8(void **thisP, s16 del);
+CTRLHOLDER *fn_1_2134(CTRLHOLDER *thisP, s16 del);
+void fn_1_21B0(LISTENER *thisP, BOUND *b, s32 key);
+void *fn_1_2260(void **thisP, s16 del);
+void fn_1_22B8(BOUNDOBJ *thisP, void *arg);
 void fn_1_2304(void);
-void fn_1_23A0(FUNCTOR1C *this, s32 val);
-void *fn_1_23B4(void **this, s16 del);
-void fn_1_240C(struct CtrlIn_s *this);
-CTRLBASE *fn_1_2484(CTRLBASE *this, CTRLOWNER *owner);
-CTRLBASE *fn_1_24E0(CTRLBASE *this, s16 del);
-void fn_1_2544(CTRLIN *this);
-FUNCTOR1C *fn_1_25BC(FUNCTOR1C *this, s32 val);
-void fn_1_25DC(PADCTRL *this, PADIN *out); /* 0x25DC size 0x298: samples the owner pad */
-PADCTRL *fn_1_2874(PADCTRL *this, CTRLOWNER *owner);
-void fn_1_2910(PADCTRL *this, PADIN *out); /* 0x2910 size 0x264: samples the controller pad */
-COMCTRL *fn_1_2B74(COMCTRL *this, CTRLOWNER *owner, s32 dif);
-COMCTRL *fn_1_2DD4(COMCTRL *this, s16 del);
-void fn_1_2E58(COMCTRL *this, void *arg); /* 0x2E58 size 0x80 guess */
+void fn_1_23A0(FUNCTOR1C *thisP, s32 val);
+void *fn_1_23B4(void **thisP, s16 del);
+void fn_1_240C(struct CtrlIn_s *thisP);
+CTRLBASE *fn_1_2484(CTRLBASE *thisP, CTRLOWNER *owner);
+CTRLBASE *fn_1_24E0(CTRLBASE *thisP, s16 del);
+void fn_1_2544(CTRLIN *thisP);
+FUNCTOR1C *fn_1_25BC(FUNCTOR1C *thisP, s32 val);
+void fn_1_25DC(PADCTRL *thisP, PADIN *out); /* 0x25DC size 0x298: samples the owner pad */
+PADCTRL *fn_1_2874(PADCTRL *thisP, CTRLOWNER *owner);
+void fn_1_2910(PADCTRL *thisP, PADIN *out); /* 0x2910 size 0x264: samples the controller pad */
+COMCTRL *fn_1_2B74(COMCTRL *thisP, CTRLOWNER *owner, s32 dif);
+COMCTRL *fn_1_2DD4(COMCTRL *thisP, s16 del);
+void fn_1_2E58(COMCTRL *thisP, void *arg); /* 0x2E58 size 0x80 guess */
 void fn_1_2ED8(void);
-void fn_1_2EDC(COMCTRL *this);
+void fn_1_2EDC(COMCTRL *thisP);
 s32 fn_1_3B2C(void);
-void fn_1_3B34(COMCTRL *this); /* 0x3B34 size 0x44 guess */
-void fn_1_3B78(COMCTRL *this); /* 0x3B78 size 0x44 guess */
-struct FsmObj_s *fn_1_3BBC(struct FsmObj_s *this, s32 val, s32 kind);
-FSMOBJ *fn_1_3D8C(FSMOBJ *this, s16 del); /* 0x3D8C size 0x78 guess */
-void fn_1_3E04(FSMOBJ *this, void *arg); /* 0x3E04 size 0x50 guess */
+void fn_1_3B34(COMCTRL *thisP); /* 0x3B34 size 0x44 guess */
+void fn_1_3B78(COMCTRL *thisP); /* 0x3B78 size 0x44 guess */
+struct FsmObj_s *fn_1_3BBC(struct FsmObj_s *thisP, s32 val, s32 kind);
+FSMOBJ *fn_1_3D8C(FSMOBJ *thisP, s16 del); /* 0x3D8C size 0x78 guess */
+void fn_1_3E04(FSMOBJ *thisP, void *arg); /* 0x3E04 size 0x50 guess */
 void fn_1_3E54(void);
-void fn_1_3E58(FSMOBJ *this); /* 0x3E58 size 0x16C guess */
-void fn_1_3FC4(FSMOBJ *this); /* 0x3FC4 size 0xE8 guess */
-void fn_1_40AC(FSMOBJ *this); /* 0x40AC size 0x44 guess */
+void fn_1_3E58(FSMOBJ *thisP); /* 0x3E58 size 0x16C guess */
+void fn_1_3FC4(FSMOBJ *thisP); /* 0x3FC4 size 0xE8 guess */
+void fn_1_40AC(FSMOBJ *thisP); /* 0x40AC size 0x44 guess */
 void fn_1_40F0(void);
-PADCTRL *fn_1_40F4(PADCTRL *this, s16 del); /* 0x40F4 size 0x78 guess */
-void *fn_1_416C(void **this, s16 del); /* 0x416C size 0x6C guess */
-void fn_1_41D8(LISTENER *this, BOUND *b, s32 key);
-void fn_1_4288(LISTENER *this, BOUND *b, s32 key);
-void *fn_1_4338(void **this, s16 del); /* 0x4338 size 0x6C guess */
-void *fn_1_43A4(void **this, s16 del); /* 0x43A4 size 0x6C guess */
-void fn_1_4410(BOUNDOBJ *this, void *arg); /* 0x4410 size 0x4C guess */
-void fn_1_445C(BOUNDOBJ *this, void *arg); /* 0x445C size 0x4C guess */
+PADCTRL *fn_1_40F4(PADCTRL *thisP, s16 del); /* 0x40F4 size 0x78 guess */
+void *fn_1_416C(void **thisP, s16 del); /* 0x416C size 0x6C guess */
+void fn_1_41D8(LISTENER *thisP, BOUND *b, s32 key);
+void fn_1_4288(LISTENER *thisP, BOUND *b, s32 key);
+void *fn_1_4338(void **thisP, s16 del); /* 0x4338 size 0x6C guess */
+void *fn_1_43A4(void **thisP, s16 del); /* 0x43A4 size 0x6C guess */
+void fn_1_4410(BOUNDOBJ *thisP, void *arg); /* 0x4410 size 0x4C guess */
+void fn_1_445C(BOUNDOBJ *thisP, void *arg); /* 0x445C size 0x4C guess */
 ANIMDATA *fn_1_44A8(s32 dataNum); /* 0x44A8 size 0x4C guess */
-MODELMGR *fn_1_44F4(MODELMGR *this); /* 0x44F4 size 0xC8 guess */
-INTVEC *fn_1_45BC(INTVEC *this, s16 del); /* 0x45BC size 0x94 guess */
-INTVEC *fn_1_4650(INTVEC *this, s16 del); /* 0x4650 size 0x8C guess */
-MODELMGR *fn_1_46DC(MODELMGR *this, s16 del); /* 0x46DC size 0xE0 guess */
+MODELMGR *fn_1_44F4(MODELMGR *thisP); /* 0x44F4 size 0xC8 guess */
+INTVEC *fn_1_45BC(INTVEC *thisP, s16 del); /* 0x45BC size 0x94 guess */
+INTVEC *fn_1_4650(INTVEC *thisP, s16 del); /* 0x4650 size 0x8C guess */
+MODELMGR *fn_1_46DC(MODELMGR *thisP, s16 del); /* 0x46DC size 0xE0 guess */
 void fn_1_47BC(s16 layer);
-void fn_1_47DC(MODELMGR *this);
+void fn_1_47DC(MODELMGR *thisP);
 s32 fn_1_4A00(s32 slot); /* 0x4A00 size 0x7C guess */
 void fn_1_4A7C(MODELMGR *mgr);
 void fn_1_4B38(MODELMGR *mgr);
 void fn_1_4BB4(MODELMGR *mgr);
 void fn_1_4BB8(MODELMGR *mgr);
-void fn_1_4BBC(void *this, s32 *msg); /* 0x4BBC size 0x78 guess */
-void fn_1_4C34(void *this, s32 *msg);
-void fn_1_4C38(void *this, s32 *msg);
-INTVEC *fn_1_4C3C(INTVEC *this, s16 del); /* 0x4C3C size 0x84 guess */
+void fn_1_4BBC(void *thisP, s32 *msg); /* 0x4BBC size 0x78 guess */
+void fn_1_4C34(void *thisP, s32 *msg);
+void fn_1_4C38(void *thisP, s32 *msg);
+INTVEC *fn_1_4C3C(INTVEC *thisP, s16 del); /* 0x4C3C size 0x84 guess */
 void fn_1_4CC0(INTVEC *vec, s32 *pos, u32 n, s32 *val);
-void *fn_1_5078(void *this, s16 del); /* 0x5078 size 0x5C guess */
+void *fn_1_5078(void *thisP, s16 del); /* 0x5078 size 0x5C guess */
 void fn_1_50D4(PTRVEC *v); /* 0x50D4 size 0x9C guess */
-GAMEOBJ *fn_1_5170(GAMEOBJ *this); /* 0x5170 size 0x118 override */
+GAMEOBJ *fn_1_5170(GAMEOBJ *thisP); /* 0x5170 size 0x118 override */
 struct GameObj_s *fn_1_5288(struct GameObj_s *game, s16 del);
 void fn_1_536C(struct GameObj_s *game, OMOBJMAN *objMan);
 void fn_1_5474(struct GameObj_s *game);
@@ -936,115 +936,115 @@ void fn_1_58C4(void);
 void fn_1_59AC(void);
 void fn_1_5A2C(void);
 void fn_1_5A34(void);
-struct PlayMgr_s *fn_1_5A3C(struct PlayMgr_s *this);
-void fn_1_5E7C(struct PlayMgr_s *this);
-void fn_1_610C(struct PlayMgr_s *this);
-struct PlayRec_s *fn_1_63EC(struct PlayMgr_s *this, s32 n);
-void **fn_1_6450(struct PtrVec_s *this, u32 idx);
+struct PlayMgr_s *fn_1_5A3C(struct PlayMgr_s *thisP);
+void fn_1_5E7C(struct PlayMgr_s *thisP);
+void fn_1_610C(struct PlayMgr_s *thisP);
+struct PlayRec_s *fn_1_63EC(struct PlayMgr_s *thisP, s32 n);
+void **fn_1_6450(struct PtrVec_s *thisP, u32 idx);
 void **fn_1_91E4(struct PtrVec_s *v, void **it); /* 0x91E4 */
-void fn_1_22298(struct ModelRec_s *this, f32 lvl); /* 0x22298 */
+void fn_1_22298(struct ModelRec_s *thisP, f32 lvl); /* 0x22298 */
 void fn_1_7384(void);
-struct ActorMgr_s *fn_1_7994(struct ActorMgr_s *this);
-void fn_1_82B0(ACTORMGR *this);
-s32 fn_1_8AAC(ACTORMGR *this, Vec *out, s32 idx);
-s32 fn_1_8B64(ACTORMGR *this, Vec *out, s32 idx);
-s32 fn_1_8C1C(ACTORMGR *this, u8 *out, s32 idx);
-s32 fn_1_8CAC(ACTORMGR *this, s32 idx);
+struct ActorMgr_s *fn_1_7994(struct ActorMgr_s *thisP);
+void fn_1_82B0(ACTORMGR *thisP);
+s32 fn_1_8AAC(ACTORMGR *thisP, Vec *out, s32 idx);
+s32 fn_1_8B64(ACTORMGR *thisP, Vec *out, s32 idx);
+s32 fn_1_8C1C(ACTORMGR *thisP, u8 *out, s32 idx);
+s32 fn_1_8CAC(ACTORMGR *thisP, s32 idx);
 void fn_1_8FCC(struct ActorMgr_s *p);
-struct NodeHolder_s *fn_1_9074(struct NodeHolder_s *this, s16 del);
+struct NodeHolder_s *fn_1_9074(struct NodeHolder_s *thisP, s16 del);
 void fn_1_90F0(s32 *p);
-struct SlotHolder_s *fn_1_911C(struct SlotHolder_s *this, s16 del);
+struct SlotHolder_s *fn_1_911C(struct SlotHolder_s *thisP, s16 del);
 void fn_1_91A8(s32 *p);
 void fn_1_91D4(s32 *p, s32 v);
 void fn_1_91DC(s32 *p, s32 v);
-void fn_1_933C(LISTENER *this, BOUND *b, s32 key);
+void fn_1_933C(LISTENER *thisP, BOUND *b, s32 key);
 void fn_1_9438(void);
 void fn_1_9440(void);
 struct SprFx_s;
-struct SprFx_s *fn_1_66B8(struct SprFx_s *this, s16 del);
-struct SprFx_s *fn_1_8FF4(struct SprFx_s *this, s16 del);
-void fn_1_684C(struct SprFx_s *this, Mtx mtx);
+struct SprFx_s *fn_1_66B8(struct SprFx_s *thisP, s16 del);
+struct SprFx_s *fn_1_8FF4(struct SprFx_s *thisP, s16 del);
+void fn_1_684C(struct SprFx_s *thisP, Mtx mtx);
 void fn_1_9448(void);
 void ObjectSetup(void);
 void fn_1_94A8(void);
-struct CamObj_s *fn_1_9528(struct CamObj_s *this);
+struct CamObj_s *fn_1_9528(struct CamObj_s *thisP);
 void fn_1_989C(void);
 void fn_1_98A0(void);
 struct CamObj_s;
-void fn_1_98CC(struct CamObj_s *this, STATEMSG *msg);
-void fn_1_9BD4(struct CamObj_s *this, f32 t);
+void fn_1_98CC(struct CamObj_s *thisP, STATEMSG *msg);
+void fn_1_9BD4(struct CamObj_s *thisP, f32 t);
 void fn_1_9CAC(Vec *dst, void *src); /* 0x9CAC size 0x1C: copies the Vec at src+0x14 */
-struct CamObj_s *fn_1_9CC8(struct CamObj_s *this, s16 del);
-void *fn_1_9D50(void *this, s16 del);
-void fn_1_9DAC(LISTENER *this, BOUND *b, s32 key);
+struct CamObj_s *fn_1_9CC8(struct CamObj_s *thisP, s16 del);
+void *fn_1_9D50(void *thisP, s16 del);
+void fn_1_9DAC(LISTENER *thisP, BOUND *b, s32 key);
 void fn_1_9E5C(BOUNDOBJ *f, s32 arg);
-void *fn_1_9EA8(void *this, s16 del);
-struct McObj_s *fn_1_9F14(struct McObj_s *this);
-struct McObj_s *fn_1_A308(struct McObj_s *this, s16 del);
+void *fn_1_9EA8(void *thisP, s16 del);
+struct McObj_s *fn_1_9F14(struct McObj_s *thisP);
+struct McObj_s *fn_1_A308(struct McObj_s *thisP, s16 del);
 struct McCtx_s;
 void fn_1_A3FC(struct McCtx_s *ctx);
-void fn_1_A4CC(register struct McObj_s *this);
+void fn_1_A4CC(register struct McObj_s *thisP);
 void fn_1_A538(void);
 void fn_1_A53C(void);
-void fn_1_A540(struct McObj_s *this);
+void fn_1_A540(struct McObj_s *thisP);
 void fn_1_A5E0(void); /* 0xA5E0 size 0x28 guess */
-void fn_1_A608(struct McObj_s *this);
-void *fn_1_A628(void *this, s16 del);
-void *fn_1_A694(void *this, s16 del);
-void fn_1_A6F0(LISTENER *this, BOUND *b, s32 key);
+void fn_1_A608(struct McObj_s *thisP);
+void *fn_1_A628(void *thisP, s16 del);
+void *fn_1_A694(void *thisP, s16 del);
+void fn_1_A6F0(LISTENER *thisP, BOUND *b, s32 key);
 void fn_1_A7A0(BOUNDOBJ *f, s32 arg);
-struct StageObj_s *fn_1_A7EC(struct StageObj_s *this);
-struct StageObj_s *fn_1_ACD4(struct StageObj_s *this, s16 del);
-void fn_1_ADE0(struct StageObj_s *this);
+struct StageObj_s *fn_1_A7EC(struct StageObj_s *thisP);
+struct StageObj_s *fn_1_ACD4(struct StageObj_s *thisP, s16 del);
+void fn_1_ADE0(struct StageObj_s *thisP);
 void fn_1_AE78(void);
-void fn_1_AE7C(struct StageObj_s *this);
-void fn_1_AF9C(struct StageObj_s *this);
-void fn_1_B0F4(struct StageObj_s *this);
-void fn_1_B294(struct StageObj_s *this);
-void fn_1_B308(struct StageObj_s *this);
-void fn_1_B34C(struct StageObj_s *this);
-void fn_1_B560(struct StageObj_s *this, STATEMSG *msg);
-void *fn_1_B68C(MODELREC **this, s16 del);
-void *fn_1_B708(void *this, s16 del);
-void fn_1_B764(LISTENER *this, BOUND *b, s32 key);
-void *fn_1_B814(void *this, s16 del);
+void fn_1_AE7C(struct StageObj_s *thisP);
+void fn_1_AF9C(struct StageObj_s *thisP);
+void fn_1_B0F4(struct StageObj_s *thisP);
+void fn_1_B294(struct StageObj_s *thisP);
+void fn_1_B308(struct StageObj_s *thisP);
+void fn_1_B34C(struct StageObj_s *thisP);
+void fn_1_B560(struct StageObj_s *thisP, STATEMSG *msg);
+void *fn_1_B68C(MODELREC **thisP, s16 del);
+void *fn_1_B708(void *thisP, s16 del);
+void fn_1_B764(LISTENER *thisP, BOUND *b, s32 key);
+void *fn_1_B814(void *thisP, s16 del);
 void fn_1_B880(BOUNDOBJ *f, s32 arg);
 void *fn_1_B8CC(s32 *owner, s32 idx);
-struct ChrSlot_s *fn_1_B99C(struct ChrSlot_s *this, s32 idx, s32 order);
-struct ChrSlot_s *fn_1_C1E0(struct ChrSlot_s *this, s16 del);
-void fn_1_C2D4(struct CharAct_s *this, u32 mot, u8 loop, f32 time);
-void fn_1_C364(struct ChrSlot_s *this);
+struct ChrSlot_s *fn_1_B99C(struct ChrSlot_s *thisP, s32 idx, s32 order);
+struct ChrSlot_s *fn_1_C1E0(struct ChrSlot_s *thisP, s16 del);
+void fn_1_C2D4(struct CharAct_s *thisP, u32 mot, u8 loop, f32 time);
+void fn_1_C364(struct ChrSlot_s *thisP);
 void fn_1_C5A8(void);
-void fn_1_C5AC(struct ChrSlot_s *this);
-void fn_1_C638(struct ChrSlot_s *this);
-void fn_1_C6E8(struct ChrSlot_s *this);
-void fn_1_C830(struct ChrSlot_s *this);
-void fn_1_C8DC(struct ChrSlot_s *this);
-void fn_1_CA14(struct ChrSlot_s *this);
-void fn_1_CA58(struct ChrSlot_s *this);
+void fn_1_C5AC(struct ChrSlot_s *thisP);
+void fn_1_C638(struct ChrSlot_s *thisP);
+void fn_1_C6E8(struct ChrSlot_s *thisP);
+void fn_1_C830(struct ChrSlot_s *thisP);
+void fn_1_C8DC(struct ChrSlot_s *thisP);
+void fn_1_CA14(struct ChrSlot_s *thisP);
+void fn_1_CA58(struct ChrSlot_s *thisP);
 void fn_1_CA9C(u8 *p);
-void fn_1_CAA8(struct ChrSlot_s *this, STATEMSG *msg);
-void fn_1_CB40(struct ChrSlot_s *this, STATEMSG *msg);
-void fn_1_CC28(struct ChrSlot_s *this, STATEMSG *msg);
+void fn_1_CAA8(struct ChrSlot_s *thisP, STATEMSG *msg);
+void fn_1_CB40(struct ChrSlot_s *thisP, STATEMSG *msg);
+void fn_1_CC28(struct ChrSlot_s *thisP, STATEMSG *msg);
 f32 fn_1_CCF8(Vec *v);
 s32 fn_1_CD50(f32 *cur, f32 *tgt, f32 *rate);
-CTRLHOLDER *fn_1_D09C(CTRLHOLDER *this, s16 del);
+CTRLHOLDER *fn_1_D09C(CTRLHOLDER *thisP, s16 del);
 void *fn_1_D118(struct Model2_s **p, s16 del);
-void fn_1_D170(LISTENER *this, BOUND *b, s32 key);
-void *fn_1_D220(void *this, s16 del);
+void fn_1_D170(LISTENER *thisP, BOUND *b, s32 key);
+void *fn_1_D220(void *thisP, s16 del);
 void fn_1_D28C(BOUNDOBJ *f, s32 arg);
 void fn_1_D2D8(void);
-struct Scenery_s *fn_1_D358(struct Scenery_s *this, s32 dataNum);
+struct Scenery_s *fn_1_D358(struct Scenery_s *thisP, s32 dataNum);
 MODELREC *fn_1_D51C(MODELREC *r, s16 del);
-struct Scenery_s *fn_1_D57C(struct Scenery_s *this, s16 del);
-void fn_1_D60C(struct Scenery_s *this);
+struct Scenery_s *fn_1_D57C(struct Scenery_s *thisP, s16 del);
+void fn_1_D60C(struct Scenery_s *thisP);
 void fn_1_D654(void);
-void fn_1_D658(struct Scenery_s *this);
-struct Scenery_s *fn_1_D738(struct Scenery_s *this, s32 dataNum);
-struct Scenery_s *fn_1_D944(struct Scenery_s *this, s16 del);
-void fn_1_D9D4(struct Scenery_s *this);
+void fn_1_D658(struct Scenery_s *thisP);
+struct Scenery_s *fn_1_D738(struct Scenery_s *thisP, s32 dataNum);
+struct Scenery_s *fn_1_D944(struct Scenery_s *thisP, s16 del);
+void fn_1_D9D4(struct Scenery_s *thisP);
 void fn_1_DA1C(void);
-void fn_1_DA20(struct Scenery_s *this);
+void fn_1_DA20(struct Scenery_s *thisP);
 void fn_1_DB68(void);
 void fn_1_DB70(void);
 void fn_1_DB78(void);
@@ -1103,7 +1103,7 @@ SPRNODE *fn_1_12450(SPRMAP *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair);
 void fn_1_125B8(FNNODE *x, FNNODE *root);
 void fn_1_129F8(FNNODE *x, FNNODE **root);
 void fn_1_12AC0(FNNODE *x, FNNODE **root);
-void *fn_1_12B88(void *this, s16 del);
+void *fn_1_12B88(void *thisP, s16 del);
 void fn_1_12BE4(void *a); /* 0x12BE4 */
 void fn_1_12BE8(void *a); /* 0x12BE8 */
 void fn_1_12BEC(void *alloc, void *p, s32 n); /* 0x12BEC */
@@ -1127,7 +1127,7 @@ void fn_1_13284(OPHEAP *h, void *base, s32 size);
 void *fn_1_132FC(OPHEAP *h, s32 n);
 HEAPBLK *fn_1_13364(OPHEAP *h, s32 size);
 ANGLEOBJ *fn_1_133BC(ANGLEOBJ *o, u16 id, f32 v);
-void *fn_1_13450(void *this, s16 del);
+void *fn_1_13450(void *thisP, s16 del);
 void fn_1_1349C(ANGLEOBJ *o, f32 v);
 void fn_1_13504(ANGLEOBJ *o, u32 bits);
 void fn_1_13514(ANGLEOBJ *o, u32 bits);
@@ -1152,18 +1152,18 @@ void fn_1_1425C(LOOK *look, Vec *x, Vec *y, Vec *z);
 void fn_1_14304(LOOK *look, Mtx m);
 void fn_1_14358(LOOK *look, Vec *v);
 void fn_1_143C0(LOOK *look, Vec *d);
-void fn_1_14414(struct Look_s *this);
+void fn_1_14414(struct Look_s *thisP);
 void fn_1_144A8(LOOK *look, Vec *pos);
 void fn_1_14514(LOOK *look, Vec *a, Vec *b, f32 t);
 void fn_1_1460C(CAMENT *e, u16 bit);
 void fn_1_1464C(LOOK *look);
 f32 fn_1_14684(LOOK *look, void *b, CAMVEC *list);
 CAMSOLVE *fn_1_14750(CAMSOLVE *s, s16 del);
-INTVEC *fn_1_1481C(INTVEC *this, s16 del);
-INTVEC *fn_1_148B0(INTVEC *this, s16 del);
+INTVEC *fn_1_1481C(INTVEC *thisP, s16 del);
+INTVEC *fn_1_148B0(INTVEC *thisP, s16 del);
 f32 fn_1_1493C(LOOK *look, void *b, void *target);
-INTVEC *fn_1_14A78(INTVEC *this, s16 del);
-INTVEC *fn_1_14B0C(INTVEC *this, s16 del);
+INTVEC *fn_1_14A78(INTVEC *thisP, s16 del);
+INTVEC *fn_1_14B0C(INTVEC *thisP, s16 del);
 void fn_1_14B98(CAMSOLVE *s, LOOK *look, void *b, CAMVEC *arr);
 s32 fn_1_14C28(CAMSOLVE *s, LOOK *look, CAMVEC *arr);
 void fn_1_14DF0(CAMSOLVE *s, void *b);
@@ -1182,17 +1182,17 @@ void fn_1_15B5C(CAMVEC *v, Vec *pos, u32 n, Vec *val);
 void fn_1_16150(CAMVEC *v, u32 n);
 void fn_1_16374(CAMVEC *v);
 CAMVEC *fn_1_163D0(CAMVEC *v, s16 del);
-CAMMOTION *fn_1_16474(CAMMOTION *this, s32 dataNum, u16 bit); /* 0x16474 size 0x98 guess */
-CAMMOTION *fn_1_1650C(CAMMOTION *this, s16 del); /* 0x1650C size 0x90 guess */
-void fn_1_1659C(CAMMOTION *this, u16 bit);
-void fn_1_16628(CAMMOTION *this, u16 bit); /* 0x16628 size 0x5C guess */
-void fn_1_16684(CAMMOTION *this); /* 0x16684 size 0x54 guess */
-s32 fn_1_166D8(CAMMOTION *this); /* 0x166D8 size 0x34 guess */
-f32 fn_1_1670C(CAMMOTION *this); /* 0x1670C size 0x78 guess */
-void fn_1_16784(CAMMOTION *this); /* 0x16784 size 0x60 guess */
+CAMMOTION *fn_1_16474(CAMMOTION *thisP, s32 dataNum, u16 bit); /* 0x16474 size 0x98 guess */
+CAMMOTION *fn_1_1650C(CAMMOTION *thisP, s16 del); /* 0x1650C size 0x90 guess */
+void fn_1_1659C(CAMMOTION *thisP, u16 bit);
+void fn_1_16628(CAMMOTION *thisP, u16 bit); /* 0x16628 size 0x5C guess */
+void fn_1_16684(CAMMOTION *thisP); /* 0x16684 size 0x54 guess */
+s32 fn_1_166D8(CAMMOTION *thisP); /* 0x166D8 size 0x34 guess */
+f32 fn_1_1670C(CAMMOTION *thisP); /* 0x1670C size 0x78 guess */
+void fn_1_16784(CAMMOTION *thisP); /* 0x16784 size 0x60 guess */
 void fn_1_167E4(void);
 void fn_1_167EC(void);
-MODELREC *fn_1_167F4(MODELREC *this, s16 del); /* 0x167F4 size 0x58 guess */
+MODELREC *fn_1_167F4(MODELREC *thisP, s16 del); /* 0x167F4 size 0x58 guess */
 struct CharMod_s *fn_1_1684C(struct CharMod_s *c, s32 id, s32 arg);
 void *fn_1_168D8(MOTVEC *v, s16 del); /* 0x168D8 size 0x60 guess */
 void *fn_1_16938(MOTVEC *v, s16 del); /* 0x16938 size 0x58 guess */
@@ -1222,7 +1222,7 @@ struct MotVec_s *fn_1_1791C(struct MotVec_s *v, s16 del);
 void fn_1_179A8(struct MotVec_s *v);
 void fn_1_17A04(void);
 void fn_1_17A08(void);
-struct LookEx_s *fn_1_17A0C(struct LookEx_s *this);
+struct LookEx_s *fn_1_17A0C(struct LookEx_s *thisP);
 void fn_1_17A70(void);
 void fn_1_17A74(LOOK *dst, LOOK *src); /* 0x17A74 size 0x60 guess */
 EVHUB *fn_1_17AD4(EVHUB *p); /* 0x17AD4 size 0xB8 guess */
@@ -1236,13 +1236,13 @@ EVPAIR *fn_1_17FA8(EVPAIR *p, s16 del); /* 0x17FA8 size 0x94 guess */
 EVPAIR *fn_1_1803C(EVPAIR *p, s16 del); /* 0x1803C size 0x94 guess */
 void fn_1_180D0(EVMAP *m, FUNCTOR *f); /* 0x180D0 size 0x90 guess */
 void *fn_1_18160(void *self); /* 0x18160 size 0xD4 guess */
-void *fn_1_18234(void *this, s16 del); /* 0x18234 size 0x104 guess */
+void *fn_1_18234(void *thisP, s16 del); /* 0x18234 size 0x104 guess */
 void fn_1_18338(void);
 void fn_1_18408(EVHUB *hub, EVMSG *msg);
 s32 fn_1_185D0(FUNCTOR *f, void *arg); /* 0x185D0 size 0x40 guess */
 void fn_1_18610(EVMSG *msg, f32 delay); /* 0x18610 size 0x27C guess */
-void fn_1_1888C(void *this);
-void *fn_1_188A8(LISTENER *this, s16 del);
+void fn_1_1888C(void *thisP);
+void *fn_1_188A8(LISTENER *thisP, s16 del);
 void fn_1_18994(void *f, s32 key);
 void fn_1_189E8(volatile s32 key, volatile s32 b, s32 *volatile c, f32 delay); /* 0x189E8 size 0x2C4 guess */
 void fn_1_18CAC(s32 a, s32 b, f32 delay);
@@ -1252,9 +1252,9 @@ u8 fn_1_1905C(FNSET *s, FUNCTOR **key);
 EVNODE *fn_1_190F8(EVNODE **out, EVMAP *m, s32 *key);
 void fn_1_19204(void *itp);
 void fn_1_192BC(EVMAP *m, EVNODE *n); /* 0x192BC size 0x7C8 guess */
-void * fn_1_19A84(void *this);
+void * fn_1_19A84(void *thisP);
 void *fn_1_19A8C(void *a);
-void * fn_1_19A90(void *this);
+void * fn_1_19A90(void *thisP);
 void fn_1_19A98(void *a);
 EVINS *fn_1_19A9C(EVINS *out, EVMAP *m, EVPAIR *pair);
 void fn_1_19BF0(EVMAP *m, u8 *cmp, u8 *cmp2); /* 0x19BF0 size 0x40 guess */
@@ -1273,8 +1273,8 @@ void fn_1_1ADFC(u32 *p, u32 v);
 void fn_1_1AE10(FNSET *s, FNNODE **it);
 void fn_1_1AF4C(FNNODE *z, FNNODE *root); /* 0x1AF4C */
 EVPAIR *fn_1_1BD2C(EVPAIR *out, s32 key, FNSET *set);
-FNSET *fn_1_1BD84(FNSET *this, s16 del); /* 0x1BD84 size 0x84 guess */
-void *fn_1_1BE08(void *this, s16 del); /* 0x1BE08 size 0x5C guess */
+FNSET *fn_1_1BD84(FNSET *thisP, s16 del); /* 0x1BD84 size 0x84 guess */
+void *fn_1_1BE08(void *thisP, s16 del); /* 0x1BE08 size 0x5C guess */
 f32 fn_1_1BE64(f32 x);
 void fn_1_1BE7C(void *a);
 void fn_1_1BE80(void *a);
@@ -1303,11 +1303,11 @@ void fn_1_1CE38(QENT *first, QENT *last, u8 *cmp); /* 0x1CE38 size 0x188 guess *
 void fn_1_1CFC0(QENT *first, s32 len, s32 hole, QENT *val);
 s32 fn_1_1D0AC(s32 a, s32 b);
 void fn_1_1D0B4(char *msg);
-LISTENER *fn_1_1D0F0(LISTENER *this, s32 key);
-void *fn_1_1D184(LISTENER *this, s16 del);
-void fn_1_1D2C4(LISTENER *this, void *obj, s32 key);
-void fn_1_1D32C(LISTENER *this, EVMSG *msg);
-SPRMAP **fn_1_1D3D4(SPRMAP **this, s16 del);
+LISTENER *fn_1_1D0F0(LISTENER *thisP, s32 key);
+void *fn_1_1D184(LISTENER *thisP, s16 del);
+void fn_1_1D2C4(LISTENER *thisP, void *obj, s32 key);
+void fn_1_1D32C(LISTENER *thisP, EVMSG *msg);
+SPRMAP **fn_1_1D3D4(SPRMAP **thisP, s16 del);
 SPRMAP *fn_1_1D474(SPRMAP *m, s16 del); /* 0x1D474 size 0x84 guess */
 void fn_1_1D4F8(void *alloc, void *p, s32 n);
 void fn_1_1D520(void *a, void *b);
@@ -1315,7 +1315,7 @@ SPRMAP *fn_1_1D524(SPRMAP *m, s16 del); /* 0x1D524 size 0x7C guess */
 void fn_1_1D5A0(SPRNODE **out, SPRMAP *m, s32 *key);
 void fn_1_1D638(SPRNODE **out, SPRMAP *m, s32 *key);
 void fn_1_1D6D0(SPRMAP *m, SPRNODE *n);
-void * fn_1_1DB30(void *this);
+void * fn_1_1DB30(void *thisP);
 void *fn_1_1DB38(void *a);
 SPRNODE *fn_1_1DB3C(SPRNODE **out, SPRMAP *m, SPRPAIR *pair);
 void fn_1_1DC10(EVMAP *m, u8 *cmp, u8 *cmp2);
@@ -1324,11 +1324,11 @@ void fn_1_1DDB8(void *a);
 void fn_1_1DDBC(void *a);
 struct ObjBase_s *fn_1_1DDC0(struct ObjBase_s *obj, s32 type);
 void *fn_1_1DE44(LNODE *v, s16 del); /* 0x1DE44 size 0x58 guess */
-void *fn_1_1DE9C(LNODE *this, s16 del);
-REGISTRY *fn_1_1DF08(REGISTRY *this); /* 0x1DF08 size 0x8C guess */
+void *fn_1_1DE9C(LNODE *thisP, s16 del);
+REGISTRY *fn_1_1DF08(REGISTRY *thisP); /* 0x1DF08 size 0x8C guess */
 SPRMAP *fn_1_1DF94(SPRMAP *m, s16 del); /* 0x1DF94 size 0x84 guess */
 struct Registry_s;
-void *fn_1_1E018(struct Registry_s *this, s16 del); /* 0x1E018 size 0x22C guess */
+void *fn_1_1E018(struct Registry_s *thisP, s16 del); /* 0x1E018 size 0x22C guess */
 void fn_1_1E244(struct Registry_s *reg, struct ObjBase_s *obj);
 void fn_1_1E32C(void *obj); /* 0x1E32C size 0x34 guess */
 void fn_1_1E360(REGISTRY *reg, SPRPAIR *pair); /* 0x1E360 size 0x16C guess */
@@ -1346,19 +1346,19 @@ SPRPAIR *fn_1_1EDC4(SPRMAP *m, s32 *key); /* 0x1EDC4 size 0x128 guess */
 u8 fn_1_1EEEC(SPRMAP *m, s32 *key); /* 0x1EEEC size 0x144 guess */
 SPRNODE *fn_1_1F030(SPRNODE **out, SPRMAP *m, s32 *key); /* 0x1F030 size 0x10C guess */
 void fn_1_1F13C(SPRMAP *m, SPRNODE *n); /* 0x1F13C size 0x460 guess */
-void * fn_1_1F59C(void *this);
+void * fn_1_1F59C(void *thisP);
 void *fn_1_1F5A4(void *a);
 struct SprIns_s *fn_1_1F5A8(struct SprIns_s *out, struct SprMap_s *m, struct SprPair_s *pair);
 void fn_1_1F6FC(SPRMAP *m, u8 *cmp, u8 *cmp2); /* 0x1F6FC size 0x40 guess */
 void fn_1_1F73C(SPRMAP *m, SPRNODE *n); /* 0x1F73C size 0x460 guess */
-void * fn_1_1FB9C(void *this);
+void * fn_1_1FB9C(void *thisP);
 void *fn_1_1FBA4(void *a);
 SPRINS *fn_1_1FBA8(SPRINS *out, SPRMAP *m, SPRPAIR *pair); /* 0x1FBA8 size 0x154 guess */
 void fn_1_1FCFC(SPRMAP *m, u8 *cmp, u8 *cmp2); /* 0x1FCFC size 0x40 guess */
 struct SprNode_s *fn_1_1FD3C(struct SprMap_s *m, struct SprNode_s *parent, u8 left, u8 upd, struct SprPair_s *pair);
 SPRNODE *fn_1_1FEA4(SPRMAP *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair); /* 0x1FEA4 size 0x168 guess */
 void fn_1_2000C(SPRMAP *m, SPRNODE **it); /* 0x2000C size 0x13C guess */
-void *fn_1_20148(void *this, s16 del); /* 0x20148 size 0x5C guess */
+void *fn_1_20148(void *thisP, s16 del); /* 0x20148 size 0x5C guess */
 void fn_1_201A4(LNODE *list, void (*fn)(void *obj)); /* 0x201A4 size 0xF0 guess */
 void *fn_1_20294(LNODE *v, s16 del); /* 0x20294 size 0x58 guess */
 void fn_1_202EC(void *a);
@@ -1369,20 +1369,20 @@ void fn_1_202FC(void *alloc, void *p, s32 n); /* 0x202FC size 0x28 guess */
 void fn_1_20324(void *alloc, void *p);
 void fn_1_20328(void *alloc, void *p, s32 n); /* 0x20328 size 0x28 guess */
 void fn_1_20350(void *alloc, void *p);
-struct Hook_s *fn_1_20354(struct Hook_s *this);
+struct Hook_s *fn_1_20354(struct Hook_s *thisP);
 void fn_1_2041C(HU3D_MODEL *model, Mtx *mtx);
 void fn_1_20460(s32 *p);
-void *fn_1_2046C(LNODE *this, s16 del);
+void *fn_1_2046C(LNODE *thisP, s16 del);
 void fn_1_204D0(LNODE *n); /* 0x204D0 size 0x24 guess */
 void fn_1_204F4(LNODE *n, LNODE *pos); /* 0x204F4 size 0x30 guess */
 void fn_1_20524(struct LNode_s *n, struct LNode_s *pos);
-void fn_1_20554(LNODE *this, LNODE *other); /* 0x20554 size 0x88 guess */
-void fn_1_205DC(LNODE *this, LSNCMP cmp); /* 0x205DC size 0xB8 guess */
+void fn_1_20554(LNODE *thisP, LNODE *other); /* 0x20554 size 0x88 guess */
+void fn_1_205DC(LNODE *thisP, LSNCMP cmp); /* 0x205DC size 0xB8 guess */
 LSN *fn_1_20694(LSNCMP cmp, LSN *head); /* 0x20694 size 0x6A8 guess */
 LSN *fn_1_20D3C(LSN *a); /* 0x20D3C size 0x54 guess */
 LSN *fn_1_20D90(LSNCMP cmp, LSN *a, LSN *b); /* 0x20D90 size 0xAC guess */
-GAMESHELL * GameShell_ctor(GAMESHELL *this);
-GAMESHELL * GameShell_dtor(GAMESHELL *this, s16 del);
+GAMESHELL * GameShell_ctor(GAMESHELL *thisP);
+GAMESHELL * GameShell_dtor(GAMESHELL *thisP, s16 del);
 void GameShell_Start(GAMESHELL *shell, s16 objMax, s32 prio);
 void GameShell_StartActor(GAMESHELL *shell);
 void GameShell_SetNoFade(void);
@@ -1402,87 +1402,87 @@ void GameShell_Finish(void);
 void fn_1_217D4(void);
 void GameShell_FadeOutWait(void *thread);
 void GameShell_FadeInWait(void *thread);
-GAMESHELL * GameShell_Release(GAMESHELL *this, s16 del);
+GAMESHELL * GameShell_Release(GAMESHELL *thisP, s16 del);
 void GameShell_InitTimes(void);
 void fn_1_21974(void);
-void fn_1_21978(MODELREC *this);
-MODELREC *fn_1_219F4(MODELREC *this, void *data);
-MODELREC *fn_1_21A90(MODELREC *this, s32 dataNum);
-void fn_1_21AD4(MODELREC *this, s32 dataNum);
-MODELREC *fn_1_21B74(MODELREC *this, HU3D_MODEL_HOOK hook);
+void fn_1_21978(MODELREC *thisP);
+MODELREC *fn_1_219F4(MODELREC *thisP, void *data);
+MODELREC *fn_1_21A90(MODELREC *thisP, s32 dataNum);
+void fn_1_21AD4(MODELREC *thisP, s32 dataNum);
+MODELREC *fn_1_21B74(MODELREC *thisP, HU3D_MODEL_HOOK hook);
 s32 fn_1_21C10(s32 n);
-MODELREC *fn_1_21C7C(MODELREC *this, s32 charNo, s32 kind);
-MODELREC *fn_1_21D90(MODELREC *this, MODELREC *volatile src);
-MODELREC *fn_1_21E40(MODELREC *this, MODELREC *src);
-void fn_1_21EF4(MODELREC *this, s16 id); /* 0x21EF4 size 0x48 guess */
-void fn_1_21F3C(MODELREC *this, s32 attr);
-void fn_1_21F74(MODELREC *this, s32 attr);
-u32 fn_1_21FAC(MODELREC *this);
-void fn_1_21FE0(MODELREC *this, f32 *src);
-void fn_1_2205C(MODELREC *this, Vec *v);
-Vec *fn_1_220A4(MODELREC *this, Vec *v);
-void fn_1_220EC(MODELREC *this, Vec *v);
-Vec *fn_1_22134(MODELREC *this, Vec *v);
-void fn_1_2217C(MODELREC *this, f32 y);
-f32 fn_1_221CC(MODELREC *this);
-void fn_1_22208(MODELREC *this, Vec *v);
-void fn_1_22250(MODELREC *this, f32 s);
-void fn_1_222D0(MODELREC *this, s16 layer);
-void fn_1_22308(MODELREC *this, u16 bit);
-u8 fn_1_22340(MODELREC *this, u16 bit);
-void fn_1_2238C(MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color);
-void fn_1_223F4(MODELREC *this, u8 dynamicF);
-void fn_1_22438(MODELREC *this, Vec *v);
-void fn_1_2247C(MODELREC *this, void *p);
-Mtx *fn_1_2249C(MODELREC *this);
-void fn_1_224BC(MODELREC *this, Mtx src);
-void fn_1_22524(MODELREC *this, char *objName, Mtx mtx);
-HSF_OBJECT *fn_1_22568(MODELREC *this, const char *name);
-void fn_1_225B4(MODELREC *this, INTVEC *out);
-void fn_1_22660(MODELREC *this, INTVEC *out, char *name);
-INTVEC *fn_1_226F8(INTVEC *this, s16 del);
-INTVEC *fn_1_2278C(INTVEC *this, s16 del);
-void fn_1_22818(MODELREC *this, INTVEC *out, INTVEC *names);
-void fn_1_22994(MODELREC *this);
-void fn_1_229C4(MODELREC *this, char *objName);
-void fn_1_22A28(MODELREC *this, char *objName);
-void fn_1_22A8C(MODELREC *this);
-void fn_1_22ABC(MODELREC *this);
-void fn_1_22AEC(MODELREC *this, char *objName);
-void fn_1_22B24(MODELREC *this);
-void fn_1_22B54(MODELREC *this, char *objName);
-void fn_1_22BB8(MODELREC *this, char *objName);
-void fn_1_22C18(MODELREC *this, char *objName);
-void fn_1_22C78(MODELREC *this, char *objName);
-void fn_1_22D0C(MODELREC *this, char *objName);
-Vec *fn_1_22DA0(MODELREC *this, char *objName, Vec *out);
-void fn_1_22DF0(MODELREC *this, f32 t);
-void fn_1_22E28(MODELREC *this, f32 t);
-void fn_1_22E60(MODELREC *this, f32 t);
-void fn_1_22E98(MODELREC *this, f32 start, f32 end);
-f32 fn_1_22F10(MODELREC *this); /* 0x22F10 size 0x84 guess */
-f32 fn_1_22F94(MODELREC *this);
-f32 fn_1_22FC8(MODELREC *this);
-f32 fn_1_22FFC(MODELREC *this); /* 0x22FFC size 0x34 guess */
-f32 fn_1_23030(MODELREC *this);
-f32 fn_1_23064(MODELREC *this);
-void fn_1_23098(MODELREC *this, f32 speed, u8 inFrames);
-void fn_1_231A0(MODELREC *this, f32 speed, u8 inFrames);
-u8 fn_1_23240(MODELREC *this); /* 0x23240 size 0x68 guess */
-s32 fn_1_232A8(MODELREC *this);
-u8 fn_1_233D0(MODELREC *this);
-void fn_1_23414(MODELREC *this);
-void fn_1_23444(MODELREC *this);
-void fn_1_23474(MODELREC *this, char *objName, u32 attr);
-void fn_1_234B4(MODELREC *this, char *objName, s16 hookModel);
-void fn_1_234F4(MODELREC *this);
-void fn_1_23524(MODELREC *this, char *objName, s16 dst);
+MODELREC *fn_1_21C7C(MODELREC *thisP, s32 charNo, s32 kind);
+MODELREC *fn_1_21D90(MODELREC *thisP, MODELREC *volatile src);
+MODELREC *fn_1_21E40(MODELREC *thisP, MODELREC *src);
+void fn_1_21EF4(MODELREC *thisP, s16 id); /* 0x21EF4 size 0x48 guess */
+void fn_1_21F3C(MODELREC *thisP, s32 attr);
+void fn_1_21F74(MODELREC *thisP, s32 attr);
+u32 fn_1_21FAC(MODELREC *thisP);
+void fn_1_21FE0(MODELREC *thisP, f32 *src);
+void fn_1_2205C(MODELREC *thisP, Vec *v);
+Vec *fn_1_220A4(MODELREC *thisP, Vec *v);
+void fn_1_220EC(MODELREC *thisP, Vec *v);
+Vec *fn_1_22134(MODELREC *thisP, Vec *v);
+void fn_1_2217C(MODELREC *thisP, f32 y);
+f32 fn_1_221CC(MODELREC *thisP);
+void fn_1_22208(MODELREC *thisP, Vec *v);
+void fn_1_22250(MODELREC *thisP, f32 s);
+void fn_1_222D0(MODELREC *thisP, s16 layer);
+void fn_1_22308(MODELREC *thisP, u16 bit);
+u8 fn_1_22340(MODELREC *thisP, u16 bit);
+void fn_1_2238C(MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color);
+void fn_1_223F4(MODELREC *thisP, u8 dynamicF);
+void fn_1_22438(MODELREC *thisP, Vec *v);
+void fn_1_2247C(MODELREC *thisP, void *p);
+Mtx *fn_1_2249C(MODELREC *thisP);
+void fn_1_224BC(MODELREC *thisP, Mtx src);
+void fn_1_22524(MODELREC *thisP, char *objName, Mtx mtx);
+HSF_OBJECT *fn_1_22568(MODELREC *thisP, const char *name);
+void fn_1_225B4(MODELREC *thisP, INTVEC *out);
+void fn_1_22660(MODELREC *thisP, INTVEC *out, char *name);
+INTVEC *fn_1_226F8(INTVEC *thisP, s16 del);
+INTVEC *fn_1_2278C(INTVEC *thisP, s16 del);
+void fn_1_22818(MODELREC *thisP, INTVEC *out, INTVEC *names);
+void fn_1_22994(MODELREC *thisP);
+void fn_1_229C4(MODELREC *thisP, char *objName);
+void fn_1_22A28(MODELREC *thisP, char *objName);
+void fn_1_22A8C(MODELREC *thisP);
+void fn_1_22ABC(MODELREC *thisP);
+void fn_1_22AEC(MODELREC *thisP, char *objName);
+void fn_1_22B24(MODELREC *thisP);
+void fn_1_22B54(MODELREC *thisP, char *objName);
+void fn_1_22BB8(MODELREC *thisP, char *objName);
+void fn_1_22C18(MODELREC *thisP, char *objName);
+void fn_1_22C78(MODELREC *thisP, char *objName);
+void fn_1_22D0C(MODELREC *thisP, char *objName);
+Vec *fn_1_22DA0(MODELREC *thisP, char *objName, Vec *out);
+void fn_1_22DF0(MODELREC *thisP, f32 t);
+void fn_1_22E28(MODELREC *thisP, f32 t);
+void fn_1_22E60(MODELREC *thisP, f32 t);
+void fn_1_22E98(MODELREC *thisP, f32 start, f32 end);
+f32 fn_1_22F10(MODELREC *thisP); /* 0x22F10 size 0x84 guess */
+f32 fn_1_22F94(MODELREC *thisP);
+f32 fn_1_22FC8(MODELREC *thisP);
+f32 fn_1_22FFC(MODELREC *thisP); /* 0x22FFC size 0x34 guess */
+f32 fn_1_23030(MODELREC *thisP);
+f32 fn_1_23064(MODELREC *thisP);
+void fn_1_23098(MODELREC *thisP, f32 speed, u8 inFrames);
+void fn_1_231A0(MODELREC *thisP, f32 speed, u8 inFrames);
+u8 fn_1_23240(MODELREC *thisP); /* 0x23240 size 0x68 guess */
+s32 fn_1_232A8(MODELREC *thisP);
+u8 fn_1_233D0(MODELREC *thisP);
+void fn_1_23414(MODELREC *thisP);
+void fn_1_23444(MODELREC *thisP);
+void fn_1_23474(MODELREC *thisP, char *objName, u32 attr);
+void fn_1_234B4(MODELREC *thisP, char *objName, s16 hookModel);
+void fn_1_234F4(MODELREC *thisP);
+void fn_1_23524(MODELREC *thisP, char *objName, s16 dst);
 void fn_1_23578(void);
 void fn_1_2358C(void);
-struct Model2_s *fn_1_235A0(struct Model2_s *this, s32 dataNum);
-MOTVEC *fn_1_2360C(MOTVEC *this, s16 del);
-MOTVEC *fn_1_2366C(MOTVEC *this, s16 del);
-struct Model2_s *fn_1_236C4(struct Model2_s *this, struct Model2_s *volatile src);
+struct Model2_s *fn_1_235A0(struct Model2_s *thisP, s32 dataNum);
+MOTVEC *fn_1_2360C(MOTVEC *thisP, s16 del);
+MOTVEC *fn_1_2366C(MOTVEC *thisP, s16 del);
+struct Model2_s *fn_1_236C4(struct Model2_s *thisP, struct Model2_s *volatile src);
 struct Model2_s *fn_1_23730(struct Model2_s *m, s16 del);
 void fn_1_237BC(struct Model2_s *c, u32 key);
 void fn_1_23858(struct Model2_s *c, u32 *keys, s32 n);
@@ -1491,7 +1491,7 @@ void fn_1_23A10(struct Model2_s *c, u32 key, f32 a, f32 b, u32 flags);
 void fn_1_23B24(struct Model2_s *c, u32 volatile key);
 void fn_1_23B9C(struct Model2_s *c, u32 volatile key, u32 attr);
 void fn_1_23C6C(struct Model2_s *c, u32 key, u16 attr);
-s32 fn_1_23CA8(MODELREC *volatile this);
+s32 fn_1_23CA8(MODELREC *volatile thisP);
 s32 fn_1_23CEC(s32 *p, s32 v);
 s16 fn_1_23D00(struct Model2_s *c, u32 key);
 void fn_1_23E7C(struct MotVec_s *vec, struct MotEnt_s *pos, s32 n, struct MotEnt_s *val);
@@ -1542,7 +1542,7 @@ f32 fn_1_26660(f32 af1, f32 af2); /* 0x26660 size 0x50 guess */
 void fn_1_266B0(void);
 OSPriority ThreadCurrentPriority(void); /* 0x271C8 size 0x24 guess */
 void *fn_1_271EC(void *thread, u32 stackSize); /* 0x271EC size 0x7C guess */
-void *fn_1_27268(void **this, s16 del); /* 0x27268 size 0x64 guess */
+void *fn_1_27268(void **thisP, s16 del); /* 0x27268 size 0x64 guess */
 u8 ThreadIsTerminated(void *thread); /* 0x272CC size 0x48 guess */
 s32 ThreadResume(void *thread, s32 arg);
 void *ThreadEntry(void *obj); /* 0x273F8 size 0x5C guess */
@@ -1554,7 +1554,7 @@ u32 fn_1_27734(OSThread *t); /* 0x27734 size 0xA0 guess */
 s32 fn_1_277D4(u32 *buf, s32 mode); /* 0x277D4 size 0x74 guess */
 void fn_1_27848(u32 *stack, s32 words); /* 0x27848 size 0x4C guess */
 void *fn_1_27894(void *t, s32 kind); /* 0x27894 size 0x98 guess */
-void *fn_1_2792C(MGTIMER **this, s16 del); /* 0x2792C size 0x54 guess */
+void *fn_1_2792C(MGTIMER **thisP, s16 del); /* 0x2792C size 0x54 guess */
 void fn_1_27980(MGTIMER **t, s32 maxTime, s32 endTime, s32 recordTime);
 s32 fn_1_279C8(void *t); /* 0x279C8 size 0x30 guess */
 void fn_1_279F8(void *t, f32 x, f32 y); /* 0x279F8 size 0x40 guess */

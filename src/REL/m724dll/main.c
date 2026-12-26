@@ -880,7 +880,7 @@ void fn_1_7678(M724COURSE *self);
 void fn_1_7F04(M724SOLO *self, u32 mot, u8 force, u8 loop, f32 speed);
 asm s32 fn_1_10ED0(M724PMF *m);
 asm u8 __ptmf_scall(void);
-void fn_1_8204(register M724SOLO *this);
+void fn_1_8204(register M724SOLO *thisP);
 void fn_1_87E4(void);
 s32 fn_1_A0B8(M724SOLO *self, M724FOE *foe, M724FOE *other);
 extern f32 lbl_1_rodata_738[4];
@@ -903,7 +903,7 @@ void fn_1_B314(M724PLAYER *self);
 void *fn_1_A38C(void *self, s16 del);
 void *fn_1_A3F0(void *self, s16 del);
 void fn_1_AB1C(M724PLAYER *self, u32 mot, u8 force, u8 once, f32 shift);
-void fn_1_B320(register M724PLAYER *this);
+void fn_1_B320(register M724PLAYER *thisP);
 void fn_1_BA7C(void);
 s32 fn_1_C61C(void *self, Vec *v);
 extern f32 lbl_1_rodata_8EC[4];
@@ -2745,12 +2745,12 @@ void fn_1_807C(M724SOLO *self, s32 cur, s32 max)
 #pragma dont_inline reset
 
 /* Solo vtbl update: run the current state function. */
-void fn_1_8204(register M724SOLO *this)
+void fn_1_8204(register M724SOLO *thisP)
 {
-    if (fn_1_10ED0(&this->stateFn)) {
+    if (fn_1_10ED0(&thisP->stateFn)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x10
+            mr r3, thisP
+            addi r12, thisP, 0x10
             bl __ptmf_scall
             nop
         }
@@ -3486,12 +3486,12 @@ void fn_1_AB1C(M724PLAYER *self, u32 mot, u8 force, u8 once, f32 shift)
 }
 
 /* Team player vtbl update: run the current state function. */
-void fn_1_B320(register M724PLAYER *this)
+void fn_1_B320(register M724PLAYER *thisP)
 {
-    if (fn_1_10ED0(&this->stateFn)) {
+    if (fn_1_10ED0(&thisP->stateFn)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x10
+            mr r3, thisP
+            addi r12, thisP, 0x10
             bl __ptmf_scall
             nop
         }

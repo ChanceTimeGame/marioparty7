@@ -10,7 +10,7 @@ void * fn_1_1B13C(void *obj, s16 del);
 /* Callees in main.c. */
 extern void *fn_1_1B060(M741OBJ *obj, s32 type);
 extern void fn_1_129E4(M741VPORT *v);
-extern M741INTVEC *fn_1_21D8(M741INTVEC *this, s16 del);
+extern M741INTVEC *fn_1_21D8(M741INTVEC *thisP, s16 del);
 extern void *OpNew(u32 size);
 extern s16 MgScoreBoxCreateChar(s16 sizeX, s16 sizeY, s16 charNo);
 extern void VecInsert(M741INTVEC *vec, s32 *pos, s32 n, s32 *val);
@@ -48,31 +48,31 @@ void fn_1_25FC8(M741SHADOW *s);
 extern void fn_1_14228(M741INTVEC *vec, s32 id);
 extern f32 fn_1_11A74(M741LOOK *look, void *b, M741VEC *list);
 void fn_1_263A4(s32 unused);
-void fn_1_263A8(M741INTVEC *this);
-M741INTVEC *fn_1_263D8(M741INTVEC *this, s16 del);
-void fn_1_2646C(M741INTVEC *this);
-M741INTVEC *fn_1_2649C(M741INTVEC *this, s16 del);
+void fn_1_263A8(M741INTVEC *thisP);
+M741INTVEC *fn_1_263D8(M741INTVEC *thisP, s16 del);
+void fn_1_2646C(M741INTVEC *thisP);
+M741INTVEC *fn_1_2649C(M741INTVEC *thisP, s16 del);
 void fn_1_26528(M741INTVEC *v, s32 *pos, M741IT *first, M741IT *last, u8 *tag);
 void fn_1_26A20(M741INTVEC *v, s32 *pos, M741IT *first, M741IT *last, u8 *tag);
 M741INTVEC *fn_1_26F18(M741INTVEC *v, M741INTVEC *src);
 void fn_1_26F94(M741INTVEC *v, s32 *volatile first, s32 *volatile last, u8 *tag);
-M741SCOREBOX *fn_1_27130(M741SCOREBOX *this, s32 w, s32 h);
-M741SCOREBOX *fn_1_271EC(M741SCOREBOX *this, s32 n, s32 unused, s32 charNo);
-M741SCOREBOX *fn_1_272A0(M741SCOREBOX *this, s32 w, s32 unused, u8 *volatile chars, s32 n);
-void fn_1_27384(M741SCOREBOX *this);
-M741SCOREBOX *fn_1_2741C(M741SCOREBOX *this, s16 del);
-f32 fn_1_27480(M741SCOREBOX *this);
-f32 fn_1_27488(M741SCOREBOX *this);
-f32 fn_1_27554(M741SCOREBOX *this);
-s32 fn_1_275AC(M741SCOREBOX *this);
-void fn_1_2761C(M741SCOREBOX *this, f32 x, f32 y);
-void fn_1_27870(M741SCOREBOX *this, s32 a, s32 b, s32 c, s32 d);
-void fn_1_278D8(M741SCOREBOX *this, s32 x);
-void fn_1_27914(M741SCOREBOX *this, s32 x);
-void fn_1_27954(M741SCOREBOX *this, s32 x);
-void fn_1_27994(M741SCOREBOX *this, s32 x);
-void fn_1_279D4(M741SCOREBOX *this, s32 color);
-void fn_1_27A14(M741SCOREBOX *this, f32 level);
+M741SCOREBOX *fn_1_27130(M741SCOREBOX *thisP, s32 w, s32 h);
+M741SCOREBOX *fn_1_271EC(M741SCOREBOX *thisP, s32 n, s32 unused, s32 charNo);
+M741SCOREBOX *fn_1_272A0(M741SCOREBOX *thisP, s32 w, s32 unused, u8 *volatile chars, s32 n);
+void fn_1_27384(M741SCOREBOX *thisP);
+M741SCOREBOX *fn_1_2741C(M741SCOREBOX *thisP, s16 del);
+f32 fn_1_27480(M741SCOREBOX *thisP);
+f32 fn_1_27488(M741SCOREBOX *thisP);
+f32 fn_1_27554(M741SCOREBOX *thisP);
+s32 fn_1_275AC(M741SCOREBOX *thisP);
+void fn_1_2761C(M741SCOREBOX *thisP, f32 x, f32 y);
+void fn_1_27870(M741SCOREBOX *thisP, s32 a, s32 b, s32 c, s32 d);
+void fn_1_278D8(M741SCOREBOX *thisP, s32 x);
+void fn_1_27914(M741SCOREBOX *thisP, s32 x);
+void fn_1_27954(M741SCOREBOX *thisP, s32 x);
+void fn_1_27994(M741SCOREBOX *thisP, s32 x);
+void fn_1_279D4(M741SCOREBOX *thisP, s32 color);
+void fn_1_27A14(M741SCOREBOX *thisP, f32 level);
 
 Vec *fn_1_25140(const Vec *dir, Vec *up)
 {
@@ -628,13 +628,13 @@ void fn_1_25FC8(M741SHADOW *s)
             M741INTVEC *a = &s->slotA[i];
             M741INTVEC *b = &s->slotB[i];
             s32 cnt;
-            M741INTVEC *this;
+            M741INTVEC *thisP;
             M741INTVEC *self;
             HU3D_SHADOW *buf;
             f32 far;
 
-            this = &list;
-            self = this;
+            thisP = &list;
+            self = thisP;
             self->unk0 = 0;
             self->count = 0;
             self->data = 0;
@@ -738,24 +738,24 @@ void fn_1_263A4(s32 unused)
 {
 }
 
-void fn_1_263A8(M741INTVEC *this)
+void fn_1_263A8(M741INTVEC *thisP)
 {
-    M741INTVEC *self = this;
+    M741INTVEC *self = thisP;
 
     self->unk0 = 0;
     self->count = 0;
     self->data = NULL;
 }
 
-M741INTVEC *fn_1_263D8(M741INTVEC *this, s16 del)
+M741INTVEC *fn_1_263D8(M741INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -763,39 +763,39 @@ M741INTVEC *fn_1_263D8(M741INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_2646C(M741INTVEC *this)
+void fn_1_2646C(M741INTVEC *thisP)
 {
-    M741INTVEC *self = this;
+    M741INTVEC *self = thisP;
 
     self->unk0 = 0;
     self->count = 0;
     self->data = NULL;
 }
 
-M741INTVEC *fn_1_2649C(M741INTVEC *this, s16 del)
+M741INTVEC *fn_1_2649C(M741INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* vector<s32>::insert(pos, first, last) with iterator objects (pointer first). */
@@ -958,20 +958,20 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 /* Score box ctor: the box is 0x10 wider than asked; size is rounded up to 16 with a 0x30 minimum. */
-M741SCOREBOX *fn_1_27130(M741SCOREBOX *this, s32 w, s32 h)
+M741SCOREBOX *fn_1_27130(M741SCOREBOX *thisP, s32 w, s32 h)
 {
     u32 w3;
     u32 h3;
 
-    this->vtbl = lbl_1_data_1298;
-    this->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
-    this->f8 = 0;
+    thisP->vtbl = lbl_1_data_1298;
+    thisP->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
+    thisP->f8 = 0;
     w3 = ((u32)((w + 0x1F) & ~0xF) < 0x30) ? 0x30 : ((w + 0x1F) & ~0xF);
-    this->w = w3;
+    thisP->w = w3;
     h3 = ((u32)((h + 0xF) & ~0xF) < 0x30) ? 0x30 : ((h + 0xF) & ~0xF);
-    this->h = h3;
-    fn_1_27384(this);
-    return this;
+    thisP->h = h3;
+    fn_1_27384(thisP);
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -988,15 +988,15 @@ static u32 M741Box_Clamp(u32 v)
 }
 
 /* Score box ctor with one character face. */
-M741SCOREBOX *fn_1_271EC(M741SCOREBOX *this, s32 n, s32 unused, s32 charNo)
+M741SCOREBOX *fn_1_271EC(M741SCOREBOX *thisP, s32 n, s32 unused, s32 charNo)
 {
-    this->vtbl = lbl_1_data_1298;
-    this->box = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
-    this->f8 = 1;
-    this->w = M741Box_Clamp((n + 0x3E) & ~0xF);
-    this->h = 0x30;
-    fn_1_27384(this);
-    return this;
+    thisP->vtbl = lbl_1_data_1298;
+    thisP->box = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
+    thisP->f8 = 1;
+    thisP->w = M741Box_Clamp((n + 0x3E) & ~0xF);
+    thisP->h = 0x30;
+    fn_1_27384(thisP);
+    return thisP;
 }
 
 /* Score box ctor with several character faces (n faces of 0x22 pixels plus a 5 pixel margin). */
@@ -1023,31 +1023,31 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma dont_inline reset
 
 /* Reset to the default layout: hidden, margins 0x10/0x230/0x28/0x1B8, at the origin. */
-void fn_1_27384(M741SCOREBOX *this)
+void fn_1_27384(M741SCOREBOX *thisP)
 {
-    fn_1_27A14(this, lbl_1_rodata_A80);
-    fn_1_27870(this, 0x10, 0x230, 0x28, 0x1B8);
-    this->x = lbl_1_rodata_A80;
-    this->y = lbl_1_rodata_A80;
-    MgScoreBoxPosSet((s16)this->box, lbl_1_rodata_A80, lbl_1_rodata_A80);
+    fn_1_27A14(thisP, lbl_1_rodata_A80);
+    fn_1_27870(thisP, 0x10, 0x230, 0x28, 0x1B8);
+    thisP->x = lbl_1_rodata_A80;
+    thisP->y = lbl_1_rodata_A80;
+    MgScoreBoxPosSet((s16)thisP->box, lbl_1_rodata_A80, lbl_1_rodata_A80);
 }
 
 /* Score box dtor. */
-M741SCOREBOX *fn_1_2741C(M741SCOREBOX *this, s16 del)
+M741SCOREBOX *fn_1_2741C(M741SCOREBOX *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_1298;
-        MgScoreBoxKill((s16)this->box);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_1298;
+        MgScoreBoxKill((s16)thisP->box);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-f32 fn_1_27480(M741SCOREBOX *this)
+f32 fn_1_27480(M741SCOREBOX *thisP)
 {
-    return this->y;
+    return thisP->y;
 }
 
 /* Y of the first row: box y minus half the height plus the header/row offset. */
@@ -1075,9 +1075,9 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 /* Right end of the content: box x plus half the width minus 8. */
-f32 fn_1_27554(M741SCOREBOX *this)
+f32 fn_1_27554(M741SCOREBOX *thisP)
 {
-    return this->x + (this->w / 2) - 8.0f;
+    return thisP->x + (thisP->w / 2) - 8.0f;
 }
 
 /* Content width: the box width minus the face column (or a 16 pixel margin without faces). */
@@ -1105,7 +1105,7 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 /* Move the box, clamped to the margins. */
-void fn_1_2761C(M741SCOREBOX *this, f32 x, f32 y)
+void fn_1_2761C(M741SCOREBOX *thisP, f32 x, f32 y)
 {
     f32 minX;
     f32 maxX;
@@ -1118,28 +1118,28 @@ void fn_1_2761C(M741SCOREBOX *this, f32 x, f32 y)
     f32 nx;
     f32 ny;
 
-    if (this->lim[0] < 0) {
+    if (thisP->lim[0] < 0) {
         a = x;
     } else {
-        a = (f32)this->lim[0];
+        a = (f32)thisP->lim[0];
     }
     minX = a;
-    if (this->lim[1] < 0) {
+    if (thisP->lim[1] < 0) {
         b = x;
     } else {
-        b = (f32)this->lim[1];
+        b = (f32)thisP->lim[1];
     }
     maxX = b;
-    if (this->lim[2] < 0) {
+    if (thisP->lim[2] < 0) {
         c = y;
     } else {
-        c = (f32)this->lim[2];
+        c = (f32)thisP->lim[2];
     }
     minY = c;
-    if (this->lim[3] < 0) {
+    if (thisP->lim[3] < 0) {
         d = y;
     } else {
-        d = (f32)this->lim[3];
+        d = (f32)thisP->lim[3];
     }
     maxY = d;
     if (x < minX) {
@@ -1149,7 +1149,7 @@ void fn_1_2761C(M741SCOREBOX *this, f32 x, f32 y)
     } else {
         nx = x;
     }
-    this->x = nx;
+    thisP->x = nx;
     if (y < minY) {
         ny = minY;
     } else if (y > maxY) {
@@ -1157,75 +1157,75 @@ void fn_1_2761C(M741SCOREBOX *this, f32 x, f32 y)
     } else {
         ny = y;
     }
-    this->y = ny;
-    MgScoreBoxPosSet((s16)this->box, this->x, this->y);
+    thisP->y = ny;
+    MgScoreBoxPosSet((s16)thisP->box, thisP->x, thisP->y);
 }
 
 /* Margins: left/right/top/bottom screen limits for the box centre. */
-void fn_1_27870(M741SCOREBOX *this, s32 a, s32 b, s32 c, s32 d)
+void fn_1_27870(M741SCOREBOX *thisP, s32 a, s32 b, s32 c, s32 d)
 {
-    fn_1_278D8(this, *(s32 volatile *)&a);
-    fn_1_27914(this, *(s32 volatile *)&b);
-    fn_1_27954(this, *(s32 volatile *)&c);
-    fn_1_27994(this, *(s32 volatile *)&d);
+    fn_1_278D8(thisP, *(s32 volatile *)&a);
+    fn_1_27914(thisP, *(s32 volatile *)&b);
+    fn_1_27954(thisP, *(s32 volatile *)&c);
+    fn_1_27994(thisP, *(s32 volatile *)&d);
 }
 
-void fn_1_278D8(M741SCOREBOX *this, s32 x)
+void fn_1_278D8(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = x + this->w / 2;
+        r = x + thisP->w / 2;
     }
-    this->lim[0] = r;
+    thisP->lim[0] = r;
 }
 
-void fn_1_27914(M741SCOREBOX *this, s32 x)
+void fn_1_27914(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = (x - this->w / 2) + 2;
+        r = (x - thisP->w / 2) + 2;
     }
-    this->lim[1] = r;
+    thisP->lim[1] = r;
 }
 
-void fn_1_27954(M741SCOREBOX *this, s32 x)
+void fn_1_27954(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = this->h / 2 - 4;
+        r = thisP->h / 2 - 4;
         r = x + r;
     }
-    this->lim[2] = r;
+    thisP->lim[2] = r;
 }
 
-void fn_1_27994(M741SCOREBOX *this, s32 x)
+void fn_1_27994(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = (x - this->h / 2) + 5;
+        r = (x - thisP->h / 2) + 5;
     }
-    this->lim[3] = r;
+    thisP->lim[3] = r;
 }
 
-void fn_1_279D4(M741SCOREBOX *this, s32 color)
+void fn_1_279D4(M741SCOREBOX *thisP, s32 color)
 {
-    MgScoreBoxCharColorSet((s16)this->box, (s16)*(s32 volatile *)&color);
+    MgScoreBoxCharColorSet((s16)thisP->box, (s16)*(s32 volatile *)&color);
 }
 
-void fn_1_27A14(M741SCOREBOX *this, f32 level)
+void fn_1_27A14(M741SCOREBOX *thisP, f32 level)
 {
-    MgScoreBoxTPLvlSet((s16)this->box, level);
-    MgScoreBoxDispSet((s16)this->box, (u8)(level > lbl_1_rodata_A80));
+    MgScoreBoxTPLvlSet((s16)thisP->box, level);
+    MgScoreBoxDispSet((s16)thisP->box, (u8)(level > lbl_1_rodata_A80));
 }

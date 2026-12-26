@@ -146,25 +146,25 @@ typedef struct M713Big_s {
 } M713BIG;
 
 void fn_1_304A8(void);
-M708SPRQ *fn_1_30654(M708SPRQ *this, s32 dataNum, s32 arg);
-M708SPRQ *fn_1_3081C(M708SPRQ *this, M708SPRQ *src);
+M708SPRQ *fn_1_30654(M708SPRQ *thisP, s32 dataNum, s32 arg);
+M708SPRQ *fn_1_3081C(M708SPRQ *thisP, M708SPRQ *src);
 void fn_1_30914(M708SPRQ *item);
-f32 fn_1_30B84(M708SPRQ *this);
-s32 fn_1_30B8C(M708SPRQ *this);
-void fn_1_30B94(M708SPRQ *this, s32 dataNum, u8 flag);
-void fn_1_30CA4(M708SPRQ *this, s32 bmp);
-void fn_1_30CC0(M708SPRQ *this, GXColor *color);
-void fn_1_30CF8(M708SPRQ *this, f32 x, f32 y);
-void fn_1_30D04(M708SPRQ *this, f32 w, f32 h);
-void fn_1_30D10(M708SPRQ *this, f32 scale);
-void fn_1_30D1C(M708SPRQ *this, f32 sx, f32 sy);
-void fn_1_30D28(M708SPRQ *this, f32 target, f32 sec);
+f32 fn_1_30B84(M708SPRQ *thisP);
+s32 fn_1_30B8C(M708SPRQ *thisP);
+void fn_1_30B94(M708SPRQ *thisP, s32 dataNum, u8 flag);
+void fn_1_30CA4(M708SPRQ *thisP, s32 bmp);
+void fn_1_30CC0(M708SPRQ *thisP, GXColor *color);
+void fn_1_30CF8(M708SPRQ *thisP, f32 x, f32 y);
+void fn_1_30D04(M708SPRQ *thisP, f32 w, f32 h);
+void fn_1_30D10(M708SPRQ *thisP, f32 scale);
+void fn_1_30D1C(M708SPRQ *thisP, f32 sx, f32 sy);
+void fn_1_30D28(M708SPRQ *thisP, f32 target, f32 sec);
 void fn_1_30DE0(f32 target, f32 sec);
 f32 fn_1_30E94(void);
-void fn_1_30EA4(M708SPRQ *volatile this);
+void fn_1_30EA4(M708SPRQ *volatile thisP);
 s32 fn_1_30ED0(M708SPRQ *a, M708SPRQ *b);
 void fn_1_30EF0(void);
-M784TIMER *fn_1_31404(M784TIMER *this, s16 del);
+M784TIMER *fn_1_31404(M784TIMER *thisP, s16 del);
 void fn_1_31460(M708TWEEN *t, f32 end, s32 total);
 void fn_1_314A4(M708TWEEN *t, f32 start, f32 end, s32 total);
 f32 fn_1_314D8(M783RAMP *r);
@@ -172,8 +172,8 @@ M708SPRQ **fn_1_317BC(M708SPRQ **first, M708SPRQ **last, M708SPRQ **out, M708SPR
 void fn_1_31834(M708SPRQ **first, M708SPRQ **last, M708SPRCMP cmp);
 void fn_1_31C14(M708SPRQ **a, M708SPRQ **b, M708SPRQ **c, M708SPRCMP cmp);
 void fn_1_31D34(M708SPRQ **first, M708SPRQ **last, M708SPRCMP cmp);
-M784INTVEC *fn_1_31EE8(M784INTVEC *this, s16 del);
-M784INTVEC *fn_1_31F7C(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_31EE8(M784INTVEC *thisP, s16 del);
+M784INTVEC *fn_1_31F7C(M784INTVEC *thisP, s16 del);
 s32 *fn_1_32008(M783INTVEC *v, s32 *first, s32 *last);
 /* unknown prototype: GXClearVtxDesc <- m708DLL:GXClearVtxDesc */
 /* unknown prototype: GXLoadPosMtxImm <- m708DLL:GXLoadPosMtxImm */
@@ -202,7 +202,7 @@ ANIMDATA *fn_1_1A4A8(s32 id);
 void __ptmf_scall(void);
 void *fn_1_1B910(u32 size);
 void fn_1_1BA10(void *ptr);
-void *fn_1_246BC(M708OBJ *this, s32 type);
+void *fn_1_246BC(M708OBJ *thisP, s32 type);
 void fn_1_353C(M708INTVEC *vec, s32 *pos, u32 n, s32 *val);
 extern M708TWEEN lbl_1_bss_BF8;
 extern M708SPRQVEC lbl_1_bss_C18;
@@ -224,17 +224,17 @@ void HuSprGrpKill(s16 group);
 void fn_1_1A31C(void);
 void fn_1_1A584(s32 id, s32 bmp, s32 texMap, s32 wrapS, s32 wrapT);
 void fn_1_1B740(void *object, void *dtor, void *regmem);
-void *fn_1_24798(M708OBJ *this, s16 del);
-M708OVL *fn_1_30244(M708OVL *this);
-M708OVL *fn_1_302F0(M708OVL *this, s16 del);
-void fn_1_30390(M708OVL *this);
-M708SPRQ *fn_1_30708(M708SPRQ *this, GXColor *color, f32 w, f32 volatile h, s32 volatile layer);
-M708SPRQ *fn_1_30A30(M708SPRQ *this, s16 del);
-f32 fn_1_30B64(M708SPRQ *this);
-f32 fn_1_30B74(M708SPRQ *this);
-void fn_1_30CAC(M708SPRQ *this, f32 u0, f32 u1, f32 v0, f32 v1);
-void fn_1_30CE4(M708SPRQ *this, u8 r, u8 g, u8 b, u8 a);
-void fn_1_31020(M708SPRQ *this);
+void *fn_1_24798(M708OBJ *thisP, s16 del);
+M708OVL *fn_1_30244(M708OVL *thisP);
+M708OVL *fn_1_302F0(M708OVL *thisP, s16 del);
+void fn_1_30390(M708OVL *thisP);
+M708SPRQ *fn_1_30708(M708SPRQ *thisP, GXColor *color, f32 w, f32 volatile h, s32 volatile layer);
+M708SPRQ *fn_1_30A30(M708SPRQ *thisP, s16 del);
+f32 fn_1_30B64(M708SPRQ *thisP);
+f32 fn_1_30B74(M708SPRQ *thisP);
+void fn_1_30CAC(M708SPRQ *thisP, f32 u0, f32 u1, f32 v0, f32 v1);
+void fn_1_30CE4(M708SPRQ *thisP, u8 r, u8 g, u8 b, u8 a);
+void fn_1_31020(M708SPRQ *thisP);
 void fn_1_315B8(M708SPRQVEC *v);
 M708SPRQ **fn_1_317F0(M708SPRQ **first, M708SPRQ **last, M708SPRQ **out);
 void fn_1_31DF0(void);
@@ -265,39 +265,39 @@ static M708SPRQ **SprqEnd(M708SPRQVEC *v)
 
 
 /* Overlay ctor: the singleton sprite group whose draw func (fn_1_304A8) draws every queued record. */
-M708OVL *fn_1_30244(M708OVL *this)
+M708OVL *fn_1_30244(M708OVL *thisP)
 {
-    lbl_1_bss_C24 = this;
-    fn_1_246BC(&this->base, 0x3EB);
-    this->base.vtbl = (void **)lbl_1_data_938;
-    this->grp = HuSprGrpCreate(1);
-    HuSprGrpMemberSet(this->grp, 0, HuSprFuncCreate((HUSPR_FUNC)fn_1_304A8, 0x63));
+    lbl_1_bss_C24 = thisP;
+    fn_1_246BC(&thisP->base, 0x3EB);
+    thisP->base.vtbl = (void **)lbl_1_data_938;
+    thisP->grp = HuSprGrpCreate(1);
+    HuSprGrpMemberSet(thisP->grp, 0, HuSprFuncCreate((HUSPR_FUNC)fn_1_304A8, 0x63));
     fn_1_1A29C();
     lbl_1_bss_C18.count = 0;
     fn_1_30DE0(0.0f, 0.0f);
-    return this;
+    return thisP;
 }
 
 /* Overlay dtor: deletes the queued records, kills the sprite group, clears the singleton. */
-M708OVL *fn_1_302F0(M708OVL *this, s16 del)
+M708OVL *fn_1_302F0(M708OVL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         M708SPRQVEC *q;
 
-        this->base.vtbl = (void **)lbl_1_data_938;
+        thisP->base.vtbl = (void **)lbl_1_data_938;
         q = &lbl_1_bss_C18;
         fn_1_315B8(q);
-        HuSprGrpKill(this->grp);
+        HuSprGrpKill(thisP->grp);
         fn_1_1A31C();
-        fn_1_24798(&this->base, 0);
-        if (this != 0) {
+        fn_1_24798(&thisP->base, 0);
+        if (thisP != 0) {
             lbl_1_bss_C24 = NULL;
         }
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Overlay update: advances the global fade and every queued record's fade (delegate lbl_1_data_920). */
@@ -399,67 +399,67 @@ extern "C" void fn_1_304A8(void)
 
 #pragma dont_inline on
 /* fn_1_30654 <- m708DLL:fn_1_24168 (100%) */
-M708SPRQ *fn_1_30654(M708SPRQ *this, s32 dataNum, s32 arg)
+M708SPRQ *fn_1_30654(M708SPRQ *thisP, s32 dataNum, s32 arg)
 {
-    this->f4 = arg;
-    this->sx = lbl_1_rodata_DE0;
-    this->sy = lbl_1_rodata_DE0;
-    this->color = lbl_1_rodata_DDC;
-    fn_1_31460(&this->tween, lbl_1_rodata_DE0, 0);
-    fn_1_30914(this);
-    fn_1_30B94(this, dataNum, 1);
-    return this;
+    thisP->f4 = arg;
+    thisP->sx = lbl_1_rodata_DE0;
+    thisP->sy = lbl_1_rodata_DE0;
+    thisP->color = lbl_1_rodata_DDC;
+    fn_1_31460(&thisP->tween, lbl_1_rodata_DE0, 0);
+    fn_1_30914(thisP);
+    fn_1_30B94(thisP, dataNum, 1);
+    return thisP;
 }
 
 /* Record ctor for a plain colored w x h quad (no sprite data, id -1) on the given layer. */
-M708SPRQ *fn_1_30708(M708SPRQ *this, GXColor *color, f32 w, f32 volatile h, s32 volatile layer)
+M708SPRQ *fn_1_30708(M708SPRQ *thisP, GXColor *color, f32 w, f32 volatile h, s32 volatile layer)
 {
-    this->id = -1;
-    this->f4 = layer;
-    this->bmpNum = 0;
-    this->f0C = 0;
-    this->u0 = 0.0f;
-    this->u1 = 1.0f;
-    this->v0 = 0.0f;
-    this->v1 = 1.0f;
-    this->w = w;
-    this->h = h;
-    this->sx = 1.0f;
-    this->sy = 1.0f;
-    this->color.r = color->r;
-    this->color.g = color->g;
-    this->color.b = color->b;
-    this->color.a = color->a;
-    fn_1_31460(&this->tween, 1.0f, 0);
-    fn_1_30914(this);
-    return this;
+    thisP->id = -1;
+    thisP->f4 = layer;
+    thisP->bmpNum = 0;
+    thisP->f0C = 0;
+    thisP->u0 = 0.0f;
+    thisP->u1 = 1.0f;
+    thisP->v0 = 0.0f;
+    thisP->v1 = 1.0f;
+    thisP->w = w;
+    thisP->h = h;
+    thisP->sx = 1.0f;
+    thisP->sy = 1.0f;
+    thisP->color.r = color->r;
+    thisP->color.g = color->g;
+    thisP->color.b = color->b;
+    thisP->color.a = color->a;
+    fn_1_31460(&thisP->tween, 1.0f, 0);
+    fn_1_30914(thisP);
+    return thisP;
 }
 
 /* fn_1_3081C <- m708DLL:fn_1_24330 (100%) */
-M708SPRQ *fn_1_3081C(M708SPRQ *this, M708SPRQ *src)
+M708SPRQ *fn_1_3081C(M708SPRQ *thisP, M708SPRQ *src)
 {
-    this->id = src->id;
-    this->f4 = src->f4;
-    this->bmpNum = src->bmpNum;
-    this->f0C = src->f0C;
-    this->u0 = src->u0;
-    this->u1 = src->u1;
-    this->v0 = src->v0;
-    this->v1 = src->v1;
-    this->w = src->w;
-    this->h = src->h;
-    this->x = src->x;
-    this->y = src->y;
-    this->sx = src->sx;
-    this->sy = src->sy;
-    this->color = src->color;
-    this->tween.total = src->tween.total;
-    this->tween.frame = src->tween.frame;
-    this->tween.cur = src->tween.cur;
-    this->tween.a = src->tween.a;
-    this->tween.b = src->tween.b;
-    fn_1_30914(this);
-    return this;
+    thisP->id = src->id;
+    thisP->f4 = src->f4;
+    thisP->bmpNum = src->bmpNum;
+    thisP->f0C = src->f0C;
+    thisP->u0 = src->u0;
+    thisP->u1 = src->u1;
+    thisP->v0 = src->v0;
+    thisP->v1 = src->v1;
+    thisP->w = src->w;
+    thisP->h = src->h;
+    thisP->x = src->x;
+    thisP->y = src->y;
+    thisP->sx = src->sx;
+    thisP->sy = src->sy;
+    thisP->color = src->color;
+    thisP->tween.total = src->tween.total;
+    thisP->tween.frame = src->tween.frame;
+    thisP->tween.cur = src->tween.cur;
+    thisP->tween.a = src->tween.a;
+    thisP->tween.b = src->tween.b;
+    fn_1_30914(thisP);
+    return thisP;
 }
 
 /* fn_1_30914 <- m708DLL:fn_1_24428 (100%) */
@@ -495,7 +495,7 @@ void fn_1_30914(M708SPRQ *item)
 }
 
 /* Record dtor: removes the record from the draw queue. */
-M708SPRQ *fn_1_30A30(M708SPRQ *this, s16 del)
+M708SPRQ *fn_1_30A30(M708SPRQ *thisP, s16 del)
 {
     M708SPRQ **it;
     M708SPRQ **first;
@@ -513,7 +513,7 @@ M708SPRQ *fn_1_30A30(M708SPRQ *this, s16 del)
     M708SPRQ **e2;
     M708SPRQ **b0;
 
-    if (this != 0) {
+    if (thisP != 0) {
         e1 = lbl_1_bss_C18.data + lbl_1_bss_C18.count;
         q1 = e1;
         qend = q1;
@@ -524,7 +524,7 @@ M708SPRQ *fn_1_30A30(M708SPRQ *this, s16 del)
         b1 = b0;
         first = b1;
         it = first;
-        for (; it != last && *it != this; it++) {
+        for (; it != last && *it != thisP; it++) {
         }
         f = it;
         first = f;
@@ -533,123 +533,123 @@ M708SPRQ *fn_1_30A30(M708SPRQ *this, s16 del)
             res = first;
         } else {
             i++;
-            res = fn_1_317BC(i, last, first, &this);
+            res = fn_1_317BC(i, last, first, &thisP);
         }
         res2 = res;
         res3 = res2;
         fn_1_32008((M783INTVEC *)&lbl_1_bss_C18, (s32 *)res3, (s32 *)qend);
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Drawn width. */
-f32 fn_1_30B64(M708SPRQ *this)
+f32 fn_1_30B64(M708SPRQ *thisP)
 {
-    return this->w * this->sx;
+    return thisP->w * thisP->sx;
 }
 
 /* Drawn height. */
-f32 fn_1_30B74(M708SPRQ *this)
+f32 fn_1_30B74(M708SPRQ *thisP)
 {
-    return this->h * this->sy;
+    return thisP->h * thisP->sy;
 }
 
 #pragma dont_inline reset
 /* Record fade (0..1). */
-f32 fn_1_30B84(M708SPRQ *this)
+f32 fn_1_30B84(M708SPRQ *thisP)
 {
-    return this->tween.cur;
+    return thisP->tween.cur;
 }
 
 /* Number of bitmaps (animation frames) of the record's sprite data. */
-s32 fn_1_30B8C(M708SPRQ *this)
+s32 fn_1_30B8C(M708SPRQ *thisP)
 {
-    return this->bmpNum;
+    return thisP->bmpNum;
 }
 
 #pragma dont_inline on
 /* fn_1_30B94 <- m708DLL:fn_1_246A8 (100%) */
-void fn_1_30B94(M708SPRQ *this, s32 dataNum, u8 volatile flag) // MATCH HACK
+void fn_1_30B94(M708SPRQ *thisP, s32 dataNum, u8 volatile flag) // MATCH HACK
 {
-    this->id = dataNum;
-    this->bmpNum = fn_1_1A4A8(dataNum)->bmpNum;
-    this->f0C = 0;
-    this->u0 = lbl_1_rodata_DD8;
-    this->u1 = lbl_1_rodata_DE0;
-    this->v0 = lbl_1_rodata_DD8;
-    this->v1 = lbl_1_rodata_DE0;
+    thisP->id = dataNum;
+    thisP->bmpNum = fn_1_1A4A8(dataNum)->bmpNum;
+    thisP->f0C = 0;
+    thisP->u0 = lbl_1_rodata_DD8;
+    thisP->u1 = lbl_1_rodata_DE0;
+    thisP->v0 = lbl_1_rodata_DD8;
+    thisP->v1 = lbl_1_rodata_DE0;
     if (flag != 0) {
-        this->w = fn_1_1A4A8(dataNum)->bmp->sizeX;
-        this->h = fn_1_1A4A8(dataNum)->bmp->sizeY;
+        thisP->w = fn_1_1A4A8(dataNum)->bmp->sizeX;
+        thisP->h = fn_1_1A4A8(dataNum)->bmp->sizeY;
     }
 }
 
 /* Shown bitmap of the record's sprite data. */
-void fn_1_30CA4(M708SPRQ *this, s32 bmp)
+void fn_1_30CA4(M708SPRQ *thisP, s32 bmp)
 {
-    this->f0C = bmp;
+    thisP->f0C = bmp;
 }
 
-void fn_1_30CAC(M708SPRQ *this, f32 u0, f32 u1, f32 v0, f32 v1)
+void fn_1_30CAC(M708SPRQ *thisP, f32 u0, f32 u1, f32 v0, f32 v1)
 {
-    this->u0 = u0;
-    this->u1 = u1;
-    this->v0 = v0;
-    this->v1 = v1;
+    thisP->u0 = u0;
+    thisP->u1 = u1;
+    thisP->v0 = v0;
+    thisP->v1 = v1;
 }
 
 #pragma dont_inline reset
 /* Record tint. */
-void fn_1_30CC0(M708SPRQ *this, GXColor *color)
+void fn_1_30CC0(M708SPRQ *thisP, GXColor *color)
 {
-    this->color.r = color->r;
-    this->color.g = color->g;
-    this->color.b = color->b;
-    this->color.a = color->a;
+    thisP->color.r = color->r;
+    thisP->color.g = color->g;
+    thisP->color.b = color->b;
+    thisP->color.a = color->a;
 }
 
-void fn_1_30CE4(M708SPRQ *this, u8 r, u8 g, u8 b, u8 a)
+void fn_1_30CE4(M708SPRQ *thisP, u8 r, u8 g, u8 b, u8 a)
 {
-    this->color.r = r;
-    this->color.g = g;
-    this->color.b = b;
-    this->color.a = a;
+    thisP->color.r = r;
+    thisP->color.g = g;
+    thisP->color.b = b;
+    thisP->color.a = a;
 }
 
 #pragma dont_inline on
 /* Record position (quad centre). */
-void fn_1_30CF8(M708SPRQ *this, f32 x, f32 y)
+void fn_1_30CF8(M708SPRQ *thisP, f32 x, f32 y)
 {
-    this->x = x;
-    this->y = y;
+    thisP->x = x;
+    thisP->y = y;
 }
 
 /* Record size. */
-void fn_1_30D04(M708SPRQ *this, f32 w, f32 h)
+void fn_1_30D04(M708SPRQ *thisP, f32 w, f32 h)
 {
-    this->w = w;
-    this->h = h;
+    thisP->w = w;
+    thisP->h = h;
 }
 
 /* Record scale (both axes). */
-void fn_1_30D10(M708SPRQ *this, f32 scale)
+void fn_1_30D10(M708SPRQ *thisP, f32 scale)
 {
-    this->sx = scale;
-    this->sy = scale;
+    thisP->sx = scale;
+    thisP->sy = scale;
 }
 
 /* Record scale per axis. */
-void fn_1_30D1C(M708SPRQ *this, f32 sx, f32 sy)
+void fn_1_30D1C(M708SPRQ *thisP, f32 sx, f32 sy)
 {
-    this->sx = sx;
-    this->sy = sy;
+    thisP->sx = sx;
+    thisP->sy = sy;
 }
 
 /* fn_1_30D28 <- m708DLL:fn_1_2483C (100%) */
-void fn_1_30D28(M708SPRQ *this, f32 target, f32 sec)
+void fn_1_30D28(M708SPRQ *thisP, f32 target, f32 sec)
 {
     f32 v;
 
@@ -660,7 +660,7 @@ void fn_1_30D28(M708SPRQ *this, f32 target, f32 sec)
     } else {
         v = target;
     }
-    fn_1_31460(&this->tween, v, (s32)fn_1_111C(sec));
+    fn_1_31460(&thisP->tween, v, (s32)fn_1_111C(sec));
 }
 
 /* fn_1_30DE0 <- m708DLL:fn_1_248F4 (100%) */
@@ -686,9 +686,9 @@ f32 fn_1_30E94(void)
 
 #pragma dont_inline off
 /* Record update (delegate lbl_1_data_920): advances its fade. */
-void fn_1_30EA4(M708SPRQ *volatile this)
+void fn_1_30EA4(M708SPRQ *volatile thisP)
 {
-    fn_1_314D8((M783RAMP *)&this->tween);
+    fn_1_314D8((M783RAMP *)&thisP->tween);
 }
 
 #pragma dont_inline reset
@@ -730,7 +730,7 @@ void fn_1_30EF0(void)
    sprite data, tinted by its color with alpha scaled by its fade and the global fade. Skipped when scaled to
    nothing, faded out or fully transparent. */
 #pragma dont_inline off
-void fn_1_31020(M708SPRQ *this)
+void fn_1_31020(M708SPRQ *thisP)
 {
     GXColor c;
     f32 hw;
@@ -740,52 +740,52 @@ void fn_1_31020(M708SPRQ *this)
     f32 y0;
     f32 y1;
 
-    if (0.0f == this->sx || 0.0f == this->sy || Tween_Get(&this->tween) <= 0.0 || this->color.a == 0) {
+    if (0.0f == thisP->sx || 0.0f == thisP->sy || Tween_Get(&thisP->tween) <= 0.0 || thisP->color.a == 0) {
         return;
     }
     c = lbl_1_rodata_E38;
-    c.r = (s32)this->color.r;
-    c.g = (s32)this->color.g;
-    c.b = (s32)this->color.b;
-    c.a = (f64)this->color.a * Tween_Get(&this->tween) * Tween_Get(&lbl_1_bss_BF8);
+    c.r = (s32)thisP->color.r;
+    c.g = (s32)thisP->color.g;
+    c.b = (s32)thisP->color.b;
+    c.a = (f64)thisP->color.a * Tween_Get(&thisP->tween) * Tween_Get(&lbl_1_bss_BF8);
     GXSetTevColor(GX_TEVREG0, c);
-    if (this->bmpNum > 0) {
-        fn_1_1A584(this->id, this->f0C, 0, 0, 0);
+    if (thisP->bmpNum > 0) {
+        fn_1_1A584(thisP->id, thisP->f0C, 0, 0, 0);
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_C0, GX_CC_ZERO);
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_A0, GX_CA_ZERO);
     } else {
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
     }
-    hw = 0.5 * (this->w * this->sx);
-    hh = 0.5 * (this->h * this->sy);
-    x0 = this->x - hw;
-    x1 = this->x + hw;
-    y0 = this->y - hh;
-    y1 = this->y + hh;
+    hw = 0.5 * (thisP->w * thisP->sx);
+    hh = 0.5 * (thisP->h * thisP->sy);
+    x0 = thisP->x - hw;
+    x1 = thisP->x + hw;
+    y0 = thisP->y - hh;
+    y1 = thisP->y + hh;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     GXPosition2f32(x0, y0);
-    GXTexCoord2f32(this->u0, this->v0);
+    GXTexCoord2f32(thisP->u0, thisP->v0);
     GXPosition2f32(x1, y0);
-    GXTexCoord2f32(this->u1, this->v0);
+    GXTexCoord2f32(thisP->u1, thisP->v0);
     GXPosition2f32(x1, y1);
-    GXTexCoord2f32(this->u1, this->v1);
+    GXTexCoord2f32(thisP->u1, thisP->v1);
     GXPosition2f32(x0, y1);
-    GXTexCoord2f32(this->u0, this->v1);
+    GXTexCoord2f32(thisP->u0, thisP->v1);
 }
 #pragma dont_inline reset
 
 /* fn_1_31404 <- m784DLL:fn_1_BBB0 (100%) */
 /* Timer base release: clears the singleton. */
-M784TIMER *fn_1_31404(M784TIMER *this, s16 del)
+M784TIMER *fn_1_31404(M784TIMER *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_C24 = NULL;
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -1126,15 +1126,15 @@ void fn_1_31DF0(void)
 }
 
 /* fn_1_31EE8 <- m784DLL:fn_1_6544 (100%) */
-M784INTVEC *fn_1_31EE8(M784INTVEC *this, s16 del)
+M784INTVEC *fn_1_31EE8(M784INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     fn_1_1BA10(d);
@@ -1142,31 +1142,31 @@ M784INTVEC *fn_1_31EE8(M784INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_31F7C <- m784DLL:fn_1_65D8 (100%) */
-M784INTVEC *fn_1_31F7C(M784INTVEC *this, s16 del)
+M784INTVEC *fn_1_31F7C(M784INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 fn_1_1BA10(d);
             }
         }
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on

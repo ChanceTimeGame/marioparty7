@@ -648,7 +648,7 @@ typedef struct M745Backdrop_s {
     /* 0x1C */ u8 pad1C[0xC];
 } M745BACKDROP; /* size 0x28 */
 
-#define BD_NEWMODEL(slot, num, p, nw, old)                        p = OpNew(2);                                                 if (p != 0) {                                                     p = fn_1_29D68(p, num);                                   }                                                             nw = p;                                                       if (this->mdl[slot].mdl != nw) {                                  old = this->mdl[slot].mdl;                                    if (old != 0) {                                                   if (old != 0) {                                                   fn_1_2A1CC(old, -1);                                      }                                                             OpDelete(old);                                            }                                                             this->mdl[slot].mdl = nw;                                 }
+#define BD_NEWMODEL(slot, num, p, nw, old)                        p = OpNew(2);                                                 if (p != 0) {                                                     p = fn_1_29D68(p, num);                                   }                                                             nw = p;                                                       if (thisP->mdl[slot].mdl != nw) {                                  old = thisP->mdl[slot].mdl;                                    if (old != 0) {                                                   if (old != 0) {                                                   fn_1_2A1CC(old, -1);                                      }                                                             OpDelete(old);                                            }                                                             thisP->mdl[slot].mdl = nw;                                 }
 
 extern void __destroy_arr(void *ptr, void *dtor, u32 size, u32 count);
 
@@ -1257,60 +1257,60 @@ void fn_1_14F8C(M745ITEM *it, f32 r, f32 g, f32 b)
 }
 #pragma pop
 #pragma dont_inline reset
-void fn_1_0(M745CTL *this);
-M745PADCTL *fn_1_80(M745PADCTL *this, M745UNIT *owner);
-void fn_1_CC(M745PADCTL *this, M745PADIN *out);
-M745COM *fn_1_330(M745COM *this, M745UNIT *owner, s32 level);
-M745COM *fn_1_5E4(M745COM *this, s16 del);
-void fn_1_65C(M745COM *this, s32 no);
-void fn_1_7A4(M745COM *this, M745PADIN *in);
+void fn_1_0(M745CTL *thisP);
+M745PADCTL *fn_1_80(M745PADCTL *thisP, M745UNIT *owner);
+void fn_1_CC(M745PADCTL *thisP, M745PADIN *out);
+M745COM *fn_1_330(M745COM *thisP, M745UNIT *owner, s32 level);
+M745COM *fn_1_5E4(M745COM *thisP, s16 del);
+void fn_1_65C(M745COM *thisP, s32 no);
+void fn_1_7A4(M745COM *thisP, M745PADIN *in);
 void fn_1_810(void);
-void fn_1_814(M745COM *this);
-void fn_1_9F8(M745COM *this);
-void fn_1_B3C(M745COM *this, M745PADIN *in);
-void fn_1_F6C(M745COM *this);
-void fn_1_10B0(M745COM *this);
-void fn_1_1234(M745COM *this);
-void fn_1_1524(M745COM *this, M745PADIN *in);
+void fn_1_814(M745COM *thisP);
+void fn_1_9F8(M745COM *thisP);
+void fn_1_B3C(M745COM *thisP, M745PADIN *in);
+void fn_1_F6C(M745COM *thisP);
+void fn_1_10B0(M745COM *thisP);
+void fn_1_1234(M745COM *thisP);
+void fn_1_1524(M745COM *thisP, M745PADIN *in);
 void fn_1_1814(void *p);
-void fn_1_183C(M745COM *this);
-M745PADCTL *fn_1_2524(M745PADCTL *this, s16 del);
-M745CTL *fn_1_2590(M745CTL *this, s16 del);
-void fn_1_25E8(M745CTL *this);
+void fn_1_183C(M745COM *thisP);
+M745PADCTL *fn_1_2524(M745PADCTL *thisP, s16 del);
+M745CTL *fn_1_2590(M745CTL *thisP, s16 del);
+void fn_1_25E8(M745CTL *thisP);
 void fn_1_25EC(M745BCAST *bc, M745BOUND *src, s32 key);
-void *fn_1_269C(void **this, s16 del);
-M745VTBLOBJ *fn_1_26F4(M745VTBLOBJ *this, s16 del);
+void *fn_1_269C(void **thisP, s16 del);
+M745VTBLOBJ *fn_1_26F4(M745VTBLOBJ *thisP, s16 del);
 s32 fn_1_4610(s32 id);
 void *fn_1_4FE4(M745VEC *v, s16 del);
 void *fn_1_5044(M745VEC *v, s16 del);
 void fn_1_509C(struct M745Res_s *res);
 void fn_1_50A0(struct M745Res_s *res);
-void fn_1_5194(struct M745Res_s *this, M745EVMSG *msg);
-void fn_1_5198(struct M745Res_s *this, M745EVMSG *msg);
-M745INTVEC *fn_1_52C4(M745INTVEC *this, s16 del);
-M745INTVEC *fn_1_5358(M745INTVEC *this, s16 del);
-M745INTVEC *fn_1_53E4(M745INTVEC *this, s16 del);
-M745INTVEC *fn_1_5478(M745INTVEC *this, s16 del);
-M745INTVEC *fn_1_5504(M745INTVEC *this, s16 del);
+void fn_1_5194(struct M745Res_s *thisP, M745EVMSG *msg);
+void fn_1_5198(struct M745Res_s *thisP, M745EVMSG *msg);
+M745INTVEC *fn_1_52C4(M745INTVEC *thisP, s16 del);
+M745INTVEC *fn_1_5358(M745INTVEC *thisP, s16 del);
+M745INTVEC *fn_1_53E4(M745INTVEC *thisP, s16 del);
+M745INTVEC *fn_1_5478(M745INTVEC *thisP, s16 del);
+M745INTVEC *fn_1_5504(M745INTVEC *thisP, s16 del);
 void VecInsert(M745INTVEC *vec, s32 *pos, u32 n, s32 *val);
 void fn_1_5940(M745VEC *v, Vec *pos, u32 n, Vec *val);
 M745VEC *fn_1_5EF0(M745VEC *v, s16 del);
 void fn_1_5F7C(M745VEC *v);
-GAMESHELL *fn_1_5FD8(GAMESHELL *this, s16 del);
-M745GAMEOBJ *Game_ctor(M745GAMEOBJ *this);
-M745GAMEOBJ *fn_1_61BC(M745GAMEOBJ *this, s16 del);
+GAMESHELL *fn_1_5FD8(GAMESHELL *thisP, s16 del);
+M745GAMEOBJ *Game_ctor(M745GAMEOBJ *thisP);
+M745GAMEOBJ *fn_1_61BC(M745GAMEOBJ *thisP, s16 del);
 void Game_Run(M745GAMEOBJ *game);
-M745INTVEC *fn_1_6774(M745INTVEC *this, s16 del);
-M745INTVEC *fn_1_6808(M745INTVEC *this, s16 del);
+M745INTVEC *fn_1_6774(M745INTVEC *thisP, s16 del);
+M745INTVEC *fn_1_6808(M745INTVEC *thisP, s16 del);
 void fn_1_68D0(void);
 f64 fn_1_69B0(f64 sec);
 s32 SecToFrames(s32 sec);
 asm void Game_RunThunk(void);
 asm void fn_1_6A08(void);
-M745VTBLOBJ *fn_1_7B40(M745VTBLOBJ *this, s16 del);
+M745VTBLOBJ *fn_1_7B40(M745VTBLOBJ *thisP, s16 del);
 s32 fn_1_7BF8(s32 id);
-M745INTVEC *fn_1_7F50(M745INTVEC *this, s16 del);
-M745INTVEC *fn_1_7FE4(M745INTVEC *this, s16 del);
+M745INTVEC *fn_1_7F50(M745INTVEC *thisP, s16 del);
+M745INTVEC *fn_1_7FE4(M745INTVEC *thisP, s16 del);
 void fn_1_814C(void);
 void fn_1_8150(M745FIELD *f, s32 v);
 s32 fn_1_8158(M745FIELD *f);
@@ -1345,35 +1345,35 @@ u8 fn_1_89BC(M745FIELD *f, s32 item, s32 p);
 void fn_1_8A00(M745FIELD *f, s32 i, Vec *v);
 void fn_1_8A3C(Vec *out, M745FIELD *f, s32 i);
 void **fn_1_8A64(M745PTRVEC *v, u32 i);
-GAMESHELL *fn_1_8ADC(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_8ADC(GAMESHELL *thisP, s16 del);
 void ObjectSetup(void);
 void fn_1_8B98(void);
 void fn_1_906C(void);
-M745VTBLOBJ *fn_1_92FC(M745VTBLOBJ *this, s16 del);
+M745VTBLOBJ *fn_1_92FC(M745VTBLOBJ *thisP, s16 del);
 M745MODELREC *fn_1_94BC(M745MODELREC *r, s16 del);
 void fn_1_AA5C(void);
 void fn_1_DD14(void);
-M745CTRLHOLDER *fn_1_EE7C(M745CTRLHOLDER *this, s16 del);
-M745VTBLOBJ *fn_1_EFA8(M745VTBLOBJ *this, s16 del);
+M745CTRLHOLDER *fn_1_EE7C(M745CTRLHOLDER *thisP, s16 del);
+M745VTBLOBJ *fn_1_EFA8(M745VTBLOBJ *thisP, s16 del);
 void fn_1_F7D0(void);
 void fn_1_11CC4(void);
-GAMESHELL *fn_1_128EC(GAMESHELL *this, s16 del);
-M745VTBLOBJ *fn_1_129F8(M745VTBLOBJ *this, s16 del);
+GAMESHELL *fn_1_128EC(GAMESHELL *thisP, s16 del);
+M745VTBLOBJ *fn_1_129F8(M745VTBLOBJ *thisP, s16 del);
 void fn_1_12CB4(void *data);
-M745TIMERHOLDER *fn_1_12DC0(M745TIMERHOLDER *this, s16 del);
-void fn_1_12E40(M745CAMMOTION *this);
+M745TIMERHOLDER *fn_1_12DC0(M745TIMERHOLDER *thisP, s16 del);
+void fn_1_12E40(M745CAMMOTION *thisP);
 u8 fn_1_12F44(M745TIMERHOLDER *t);
 void fn_1_13274(void);
 void fn_1_13F18(void);
 void fn_1_144BC(void *p);
 void fn_1_144E8(M745CHROBJ *o, s32 slot);
-GAMESHELL *fn_1_144F0(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_144F0(GAMESHELL *thisP, s16 del);
 f32 SecToFramesF32(f32 sec);
 asm void fn_1_14560(void);
 asm void fn_1_14568(void);
 void fn_1_15698(void);
 void fn_1_15A28(void);
-M745VTBLOBJ *fn_1_170FC(M745VTBLOBJ *this, s16 del);
+M745VTBLOBJ *fn_1_170FC(M745VTBLOBJ *thisP, s16 del);
 void fn_1_1721C(s32 *arr, s32 n);
 void fn_1_172D0(s32 *out);
 void fn_1_173AC(s32 *out);
@@ -1428,7 +1428,7 @@ SPRNODE *fn_1_1BAE4(SPRCACHE *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair
 void fn_1_1BC4C(SPRNODE *x, SPRNODE *root);
 void fn_1_1C08C(SPRNODE *x, SPRNODE **root);
 void fn_1_1C154(SPRNODE *x, SPRNODE **root);
-GAMESHELL *fn_1_1C21C(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_1C21C(GAMESHELL *thisP, s16 del);
 void fn_1_1C278(void *a);
 void fn_1_1C27C(SPRCACHE *m);
 void fn_1_1C280(void *alloc, void *p, s32 n);
@@ -1471,11 +1471,11 @@ void fn_1_1D26C(M745CAMENT *e, u16 bit);
 void fn_1_1D2AC(M745LOOK *look);
 f32 fn_1_1D2E4(M745LOOK *look, void *b, M745VEC *list);
 M745SOLVE *fn_1_1D3B0(M745SOLVE *s, s16 del);
-M745INTVEC *fn_1_1D47C(M745INTVEC *this, s16 del);
-M745INTVEC *fn_1_1D510(M745INTVEC *this, s16 del);
+M745INTVEC *fn_1_1D47C(M745INTVEC *thisP, s16 del);
+M745INTVEC *fn_1_1D510(M745INTVEC *thisP, s16 del);
 f32 fn_1_1D59C(M745LOOK *look, void *b, void *target);
-M745INTVEC *fn_1_1D6D8(M745INTVEC *this, s16 del);
-M745INTVEC *fn_1_1D76C(M745INTVEC *this, s16 del);
+M745INTVEC *fn_1_1D6D8(M745INTVEC *thisP, s16 del);
+M745INTVEC *fn_1_1D76C(M745INTVEC *thisP, s16 del);
 void fn_1_1D7F8(M745SOLVE *s, M745LOOK *look, void *b, M745VEC *arr);
 s32 fn_1_1D888(M745SOLVE *s, M745LOOK *look, M745VEC *arr);
 void fn_1_1DA50(M745SOLVE *s, void *b);
@@ -1489,17 +1489,17 @@ void fn_1_1E480(M745VPORT *v, u16 bit);
 void fn_1_1E4D8(M745VEC *v, u32 n, s32 *valp);
 void fn_1_1E5D0(M745VEC *v, u32 n);
 void fn_1_1E704(M745VEC *v, u32 n);
-M745CAMMOTION *fn_1_1E928(M745CAMMOTION *this, s32 dataNum, u16 bit);
-M745CAMMOTION *fn_1_1E9C0(M745CAMMOTION *this, s16 del);
-void fn_1_1EA50(M745CAMMOTION *this, u16 bit);
-void fn_1_1EADC(M745CAMMOTION *this, u16 bit);
-void fn_1_1EB38(M745CAMMOTION *this);
-s32 fn_1_1EB8C(M745CAMMOTION *this);
-f32 fn_1_1EBC0(M745CAMMOTION *this);
-void fn_1_1EC38(M745CAMMOTION *this);
+M745CAMMOTION *fn_1_1E928(M745CAMMOTION *thisP, s32 dataNum, u16 bit);
+M745CAMMOTION *fn_1_1E9C0(M745CAMMOTION *thisP, s16 del);
+void fn_1_1EA50(M745CAMMOTION *thisP, u16 bit);
+void fn_1_1EADC(M745CAMMOTION *thisP, u16 bit);
+void fn_1_1EB38(M745CAMMOTION *thisP);
+s32 fn_1_1EB8C(M745CAMMOTION *thisP);
+f32 fn_1_1EBC0(M745CAMMOTION *thisP);
+void fn_1_1EC38(M745CAMMOTION *thisP);
 asm void fn_1_1EC98(void);
 asm void fn_1_1ECA0(void);
-M745MODELREC *fn_1_1ECA8(M745MODELREC *this, s16 del);
+M745MODELREC *fn_1_1ECA8(M745MODELREC *thisP, s16 del);
 M745CHAR *fn_1_1ED00(M745CHAR *c, s32 id, s32 arg);
 void *fn_1_1ED8C(M745VEC *v, s16 del);
 void *fn_1_1EDEC(M745VEC *v, s16 del);
@@ -1591,7 +1591,7 @@ void fn_1_231F4(FNSET *s, FNNODE **it);
 void fn_1_23330(FNNODE *z, FNNODE *root);
 EVPAIR *fn_1_24110(EVPAIR *out, s32 key, FNSET *set);
 SPRCACHE *fn_1_24168(SPRCACHE *m, s16 del);
-GAMESHELL *fn_1_241EC(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_241EC(GAMESHELL *thisP, s16 del);
 f32 fn_1_24248(f32 x);
 void fn_1_24260(void *a);
 void fn_1_24264(SPRCACHE *m);
@@ -1639,12 +1639,12 @@ void fn_1_25FF4(SPRCACHE *m, u8 *cmp, u8 *cmp2);
 SPRNODE *fn_1_26034(SPRCACHE *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair);
 void fn_1_2619C(void *a);
 void fn_1_261A0(SPRCACHE *m);
-void *fn_1_261A4(struct M745Obj_s *this, s32 type);
+void *fn_1_261A4(struct M745Obj_s *thisP, s32 type);
 void *fn_1_26228(M745VEC *v, s16 del);
 void *fn_1_26280(void *obj, s16 del);
-M745REG *fn_1_262EC(M745REG *this);
+M745REG *fn_1_262EC(M745REG *thisP);
 SPRCACHE *fn_1_26378(SPRCACHE *m, s16 del);
-void *fn_1_263FC(M745REG *this, s16 del);
+void *fn_1_263FC(M745REG *thisP, s16 del);
 void fn_1_26628(M745REG *reg, M745OBJ *obj);
 void fn_1_26710(void *obj);
 void fn_1_26744(M745REG *reg, REGPAIR *pair);
@@ -1674,7 +1674,7 @@ void fn_1_280E0(SPRCACHE *m, u8 *cmp, u8 *cmp2);
 SPRNODE *fn_1_28120(SPRCACHE *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair);
 SPRNODE *fn_1_28288(SPRCACHE *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair);
 void fn_1_283F0(REGMAP *m, REGNODE **it);
-GAMESHELL *fn_1_2852C(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_2852C(GAMESHELL *thisP, s16 del);
 void fn_1_28588(LNODE *list, void (*fn)(void *obj));
 void *fn_1_28678(M745VEC *v, s16 del);
 void fn_1_286D0(void *a);
@@ -1690,13 +1690,13 @@ void *fn_1_28744(LNODE *n, s16 del);
 void fn_1_287A8(LNODE *n);
 void fn_1_287CC(LNODE *n, LNODE *pos);
 void fn_1_287FC(LNODE *n, LNODE *pos);
-void fn_1_2882C(LNODE *this, LNODE *other);
-void fn_1_288B4(LNODE *this, LSNCMP cmp);
+void fn_1_2882C(LNODE *thisP, LNODE *other);
+void fn_1_288B4(LNODE *thisP, LSNCMP cmp);
 LSN *fn_1_2896C(LSNCMP cmp, LSN *volatile head);
 LSN *fn_1_29014(LSN *a);
 LSN *fn_1_29068(LSNCMP cmp, LSN *a, LSN *b);
-GAMESHELL *GameShell_ctor(GAMESHELL *this);
-GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del);
+GAMESHELL *GameShell_ctor(GAMESHELL *thisP);
+GAMESHELL *GameShell_dtor(GAMESHELL *thisP, s16 del);
 void GameShell_Start(GAMESHELL *shell, s32 objMax, s32 prio);
 void GameShell_StartActor(GAMESHELL *shell);
 void fn_1_2938C(void);
@@ -1716,82 +1716,82 @@ void GameShell_Finish(void);
 void fn_1_29AAC(void);
 void GameShell_FadeOutWait(void *thread);
 void GameShell_FadeInWait(void *thread);
-GAMESHELL *fn_1_29B70(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_29B70(GAMESHELL *thisP, s16 del);
 void fn_1_29BCC(void);
 void fn_1_29C4C(void);
-void fn_1_29C50(M745MODELREC *this);
-M745MODELREC *fn_1_29CCC(M745MODELREC *this, void *data);
-M745MODELREC *fn_1_29D68(M745MODELREC *this, s32 dataNum);
-void fn_1_29DAC(M745MODELREC *this, s32 dataNum);
-M745MODELREC *fn_1_29E4C(M745MODELREC *this, void *data);
+void fn_1_29C50(M745MODELREC *thisP);
+M745MODELREC *fn_1_29CCC(M745MODELREC *thisP, void *data);
+M745MODELREC *fn_1_29D68(M745MODELREC *thisP, s32 dataNum);
+void fn_1_29DAC(M745MODELREC *thisP, s32 dataNum);
+M745MODELREC *fn_1_29E4C(M745MODELREC *thisP, void *data);
 s32 fn_1_29EE8(s32 n);
-M745MODELREC *fn_1_29F54(M745MODELREC *this, s32 charNo, s32 kind);
-M745MODELREC *fn_1_2A068(M745MODELREC *this, M745MODELREC *volatile src);
-M745MODELREC *fn_1_2A118(M745MODELREC *this, M745MODELREC *src);
-s16 fn_1_2A1CC(M745MODELREC *this, s16 id);
-void fn_1_2A214(M745MODELREC *this, s32 attr);
-void fn_1_2A24C(M745MODELREC *this, s32 attr);
-u32 fn_1_2A284(M745MODELREC *this);
-void fn_1_2A2B8(M745MODELREC *this, f32 *src);
-void fn_1_2A334(M745MODELREC *this, Vec *v);
-Vec *fn_1_2A37C(M745MODELREC *this, Vec *v);
-void fn_1_2A3C4(M745MODELREC *this, Vec *v);
-Vec *fn_1_2A40C(M745MODELREC *this, Vec *v);
-void fn_1_2A454(M745MODELREC *this, f32 y);
-f32 fn_1_2A4A4(M745MODELREC *this);
-void fn_1_2A4E0(M745MODELREC *this, Vec *v);
-void fn_1_2A528(M745MODELREC *this, f32 s);
-void fn_1_2A570(M745MODELREC *this, f32 lvl);
-void fn_1_2A5A8(M745MODELREC *this, s16 layer);
-void fn_1_2A5E0(M745MODELREC *this, u16 bit);
-u8 fn_1_2A618(M745MODELREC *this, u16 bit);
-void fn_1_2A664(M745MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color);
-s32 fn_1_2A6CC(M745MODELREC *this, u8 dynamicF);
-void fn_1_2A710(M745MODELREC *this, Vec *v);
-void fn_1_2A754(M745MODELREC *this, void *p);
-Mtx *fn_1_2A774(M745MODELREC *this);
-void fn_1_2A794(M745MODELREC *this, Mtx src);
-void fn_1_2A7FC(M745MODELREC *this, char *objName, Mtx mtx);
-M745NODE *fn_1_2A840(M745MODELREC *this, const char *name);
-void fn_1_2A88C(M745MODELREC *this, M745VEC *out);
-void fn_1_2A938(M745MODELREC *this, M745VEC *out, char *name);
-M745INTVEC *fn_1_2A9D0(M745INTVEC *this, s16 del);
-M745INTVEC *fn_1_2AA64(M745INTVEC *this, s16 del);
-void fn_1_2AAF0(M745MODELREC *this, M745VEC *out, M745VEC *names);
-void fn_1_2AC6C(M745MODELREC *this);
-void fn_1_2AC9C(M745MODELREC *this, char *objName);
-void fn_1_2AD00(M745MODELREC *this, char *objName);
-void fn_1_2AD64(M745MODELREC *this);
-void fn_1_2AD94(M745MODELREC *this);
-void fn_1_2ADC4(M745MODELREC *this, char *name);
-void fn_1_2ADFC(M745MODELREC *this);
-void fn_1_2AE2C(M745MODELREC *this, char *objName);
-void fn_1_2AE90(M745MODELREC *this, char *objName);
-void fn_1_2AEF0(M745MODELREC *this, char *objName);
-void fn_1_2AF50(M745MODELREC *this, char *objName);
-void fn_1_2AFE4(M745MODELREC *this, char *objName);
-Vec *fn_1_2B078(M745MODELREC *this, char *objName, Vec *out);
-void fn_1_2B0C8(M745MODELREC *this, f32 lvl);
-void fn_1_2B100(M745MODELREC *this, f32 lvl);
-void fn_1_2B138(M745MODELREC *this, f32 lvl);
-void fn_1_2B170(M745MODELREC *this, f32 start, f32 end);
-f32 fn_1_2B1E8(M745MODELREC *this);
-f32 fn_1_2B26C(M745MODELREC *this);
-f32 fn_1_2B2A0(M745MODELREC *this);
-f32 fn_1_2B2D4(M745MODELREC *this);
-f32 fn_1_2B308(M745MODELREC *this);
-f32 fn_1_2B33C(M745MODELREC *this);
-void fn_1_2B370(M745MODELREC *this, f32 speed, u8 inFrames);
-void fn_1_2B478(M745MODELREC *this, f32 speed, u8 inFrames);
-u8 fn_1_2B518(M745MODELREC *this);
-s32 fn_1_2B580(M745MODELREC *this);
-u8 fn_1_2B6A8(M745MODELREC *this);
-void fn_1_2B6EC(M745MODELREC *this);
-void fn_1_2B71C(M745MODELREC *this);
-void fn_1_2B74C(M745MODELREC *this, char *objName, u32 attr);
-void fn_1_2B78C(M745MODELREC *this, char *objName, s16 hookModel);
-void fn_1_2B7CC(M745MODELREC *this);
-void fn_1_2B7FC(M745MODELREC *this, char *objName, s16 dst);
+M745MODELREC *fn_1_29F54(M745MODELREC *thisP, s32 charNo, s32 kind);
+M745MODELREC *fn_1_2A068(M745MODELREC *thisP, M745MODELREC *volatile src);
+M745MODELREC *fn_1_2A118(M745MODELREC *thisP, M745MODELREC *src);
+s16 fn_1_2A1CC(M745MODELREC *thisP, s16 id);
+void fn_1_2A214(M745MODELREC *thisP, s32 attr);
+void fn_1_2A24C(M745MODELREC *thisP, s32 attr);
+u32 fn_1_2A284(M745MODELREC *thisP);
+void fn_1_2A2B8(M745MODELREC *thisP, f32 *src);
+void fn_1_2A334(M745MODELREC *thisP, Vec *v);
+Vec *fn_1_2A37C(M745MODELREC *thisP, Vec *v);
+void fn_1_2A3C4(M745MODELREC *thisP, Vec *v);
+Vec *fn_1_2A40C(M745MODELREC *thisP, Vec *v);
+void fn_1_2A454(M745MODELREC *thisP, f32 y);
+f32 fn_1_2A4A4(M745MODELREC *thisP);
+void fn_1_2A4E0(M745MODELREC *thisP, Vec *v);
+void fn_1_2A528(M745MODELREC *thisP, f32 s);
+void fn_1_2A570(M745MODELREC *thisP, f32 lvl);
+void fn_1_2A5A8(M745MODELREC *thisP, s16 layer);
+void fn_1_2A5E0(M745MODELREC *thisP, u16 bit);
+u8 fn_1_2A618(M745MODELREC *thisP, u16 bit);
+void fn_1_2A664(M745MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color);
+s32 fn_1_2A6CC(M745MODELREC *thisP, u8 dynamicF);
+void fn_1_2A710(M745MODELREC *thisP, Vec *v);
+void fn_1_2A754(M745MODELREC *thisP, void *p);
+Mtx *fn_1_2A774(M745MODELREC *thisP);
+void fn_1_2A794(M745MODELREC *thisP, Mtx src);
+void fn_1_2A7FC(M745MODELREC *thisP, char *objName, Mtx mtx);
+M745NODE *fn_1_2A840(M745MODELREC *thisP, const char *name);
+void fn_1_2A88C(M745MODELREC *thisP, M745VEC *out);
+void fn_1_2A938(M745MODELREC *thisP, M745VEC *out, char *name);
+M745INTVEC *fn_1_2A9D0(M745INTVEC *thisP, s16 del);
+M745INTVEC *fn_1_2AA64(M745INTVEC *thisP, s16 del);
+void fn_1_2AAF0(M745MODELREC *thisP, M745VEC *out, M745VEC *names);
+void fn_1_2AC6C(M745MODELREC *thisP);
+void fn_1_2AC9C(M745MODELREC *thisP, char *objName);
+void fn_1_2AD00(M745MODELREC *thisP, char *objName);
+void fn_1_2AD64(M745MODELREC *thisP);
+void fn_1_2AD94(M745MODELREC *thisP);
+void fn_1_2ADC4(M745MODELREC *thisP, char *name);
+void fn_1_2ADFC(M745MODELREC *thisP);
+void fn_1_2AE2C(M745MODELREC *thisP, char *objName);
+void fn_1_2AE90(M745MODELREC *thisP, char *objName);
+void fn_1_2AEF0(M745MODELREC *thisP, char *objName);
+void fn_1_2AF50(M745MODELREC *thisP, char *objName);
+void fn_1_2AFE4(M745MODELREC *thisP, char *objName);
+Vec *fn_1_2B078(M745MODELREC *thisP, char *objName, Vec *out);
+void fn_1_2B0C8(M745MODELREC *thisP, f32 lvl);
+void fn_1_2B100(M745MODELREC *thisP, f32 lvl);
+void fn_1_2B138(M745MODELREC *thisP, f32 lvl);
+void fn_1_2B170(M745MODELREC *thisP, f32 start, f32 end);
+f32 fn_1_2B1E8(M745MODELREC *thisP);
+f32 fn_1_2B26C(M745MODELREC *thisP);
+f32 fn_1_2B2A0(M745MODELREC *thisP);
+f32 fn_1_2B2D4(M745MODELREC *thisP);
+f32 fn_1_2B308(M745MODELREC *thisP);
+f32 fn_1_2B33C(M745MODELREC *thisP);
+void fn_1_2B370(M745MODELREC *thisP, f32 speed, u8 inFrames);
+void fn_1_2B478(M745MODELREC *thisP, f32 speed, u8 inFrames);
+u8 fn_1_2B518(M745MODELREC *thisP);
+s32 fn_1_2B580(M745MODELREC *thisP);
+u8 fn_1_2B6A8(M745MODELREC *thisP);
+void fn_1_2B6EC(M745MODELREC *thisP);
+void fn_1_2B71C(M745MODELREC *thisP);
+void fn_1_2B74C(M745MODELREC *thisP, char *objName, u32 attr);
+void fn_1_2B78C(M745MODELREC *thisP, char *objName, s16 hookModel);
+void fn_1_2B7CC(M745MODELREC *thisP);
+void fn_1_2B7FC(M745MODELREC *thisP, char *objName, s16 dst);
 void fn_1_2B850(void);
 void fn_1_2B864(void);
 void **fn_1_2B878(M745VEC *v, void **it);
@@ -1823,7 +1823,7 @@ f32 fn_1_2D1E8(M745MT *r);
 f64 fn_1_2D3BC(M745MT *r);
 f32 fn_1_2D734(M745MT *r);
 M745PARTICLE *fn_1_2D904(M745PARTICLE *p, HU3D_PARTICLE_HOOK cb, ANIMDATA *anim, s32 maxCnt);
-M745PARTICLE *fn_1_2D9A0(M745PARTICLE *this, s16 del);
+M745PARTICLE *fn_1_2D9A0(M745PARTICLE *thisP, s16 del);
 void *fn_1_2DA18(M745PARTICLE *p);
 HU3D_PARTICLE_DATA *fn_1_2DA50(M745PARTICLE *p);
 HU3D_PARTICLE_DATA *fn_1_2DAA0(M745PARTICLE *p);
@@ -1841,8 +1841,8 @@ s32 fn_1_2DD6C(void *p);
 s32 fn_1_2DD98(void *p);
 void fn_1_2DDB4(s32 *self, s32 type, s32 time);
 s32 fn_1_2DE84(void);
-M745INTVEC *fn_1_2E03C(M745INTVEC *this, s16 del);
-M745INTVEC *fn_1_2E0D0(M745INTVEC *this, s16 del);
+M745INTVEC *fn_1_2E03C(M745INTVEC *thisP, s16 del);
+M745INTVEC *fn_1_2E0D0(M745INTVEC *thisP, s16 del);
 u16 fn_1_2E15C(void *p);
 u16 fn_1_2E20C(void *p);
 u16 fn_1_2E2BC(void *p);
@@ -1871,7 +1871,7 @@ s32 fn_1_2EA20(M745CHR *p);
 s32 fn_1_2EACC(M745CHR *p);
 f32 fn_1_2EB78(M745CHROBJ *o);
 void fn_1_2EBC8(u8 v);
-M745INTVEC *fn_1_2EBD8(M745INTVEC *this, s16 del);
+M745INTVEC *fn_1_2EBD8(M745INTVEC *thisP, s16 del);
 void fn_1_2EC5C(M745S16VEC *v, u32 n, u16 *valp);
 void fn_1_2ED58(M745S16VEC *v, u16 *pos, u32 n, u16 *val);
 void RandSeed(u32 seed);
@@ -1881,11 +1881,11 @@ f32 fn_1_2F1BC(void);
 f32 fn_1_2F1E4(f32 scale);
 f32 fn_1_2F21C(f32 a, f32 b);
 void fn_1_2F26C(void);
-void fn_1_193C(M745COM *this);
-BOOL fn_1_21BC(M745COM *this, s32 id);
-void fn_1_2208(M745COM *this);
-void fn_1_229C(M745COM *this);
-void fn_1_23E0(M745COM *this);
+void fn_1_193C(M745COM *thisP);
+BOOL fn_1_21BC(M745COM *thisP, s32 id);
+void fn_1_2208(M745COM *thisP);
+void fn_1_229C(M745COM *thisP);
+void fn_1_23E0(M745COM *thisP);
 /* signatures not known yet: fn_1_2760 fn_1_27AC fn_1_2A0C fn_1_2A7C fn_1_2AE4 fn_1_2C24 fn_1_2DD4 fn_1_2DE0 fn_1_2E24 fn_1_2FE0 fn_1_3040 fn_1_3160 fn_1_338C fn_1_33F4 fn_1_3410 fn_1_35A4 fn_1_35B0 fn_1_3840 fn_1_3BD8 fn_1_3C48 fn_1_3CD8 fn_1_3D28 fn_1_3EF4 fn_1_3F34 fn_1_3F80 fn_1_410C fn_1_4308 fn_1_434C fn_1_4390 fn_1_45A0 fn_1_4638 fn_1_50A4 fn_1_511C fn_1_5198 fn_1_526C fn_1_6034 fn_1_6288 fn_1_6338 fn_1_6894 fn_1_68D4 fn_1_6924 fn_1_69CC fn_1_6A10 fn_1_6E54 fn_1_6F0C fn_1_6F94 fn_1_6FDC fn_1_6FE8 fn_1_70C4 fn_1_71A0 fn_1_727C fn_1_763C fn_1_771C fn_1_77C8 fn_1_7874 fn_1_7920 fn_1_79D4 fn_1_7A90 fn_1_7BAC fn_1_7C20 fn_1_8070 fn_1_8C18 fn_1_8E8C fn_1_8EFC fn_1_8F44 fn_1_9070 fn_1_90B8 fn_1_9174 fn_1_924C fn_1_9368 fn_1_93B4 fn_1_951C fn_1_95A4 fn_1_9630 fn_1_96BC fn_1_982C fn_1_9930 fn_1_9988 fn_1_9A50 fn_1_A2BC fn_1_A374 fn_1_A384 fn_1_A64C fn_1_A690 fn_1_A754 fn_1_A9D8 fn_1_AA50 fn_1_AA60 fn_1_AC94 fn_1_ACA0 fn_1_B1A4 fn_1_B748 fn_1_BCF8 fn_1_BFC4 fn_1_C2F8 fn_1_C5CC fn_1_C6C0 fn_1_CA78 fn_1_CC3C fn_1_CD0C fn_1_CF48 fn_1_D1AC fn_1_D308 fn_1_D444 fn_1_D9BC fn_1_DC40 fn_1_DD18 fn_1_DDB8 fn_1_DFEC fn_1_E220 fn_1_E4E4 fn_1_E7C4 fn_1_E9F8 fn_1_ED04 fn_1_ED88 fn_1_EEF8 fn_1_F014 fn_1_F060 fn_1_F11C fn_1_F4C4 fn_1_F550 fn_1_F788 fn_1_F7D4 fn_1_FC18 fn_1_FF04 fn_1_10020 fn_1_10334 fn_1_10734 fn_1_10F78 fn_1_11254 fn_1_11568 fn_1_116EC fn_1_11A18 fn_1_11CC8 fn_1_11FC0 fn_1_121F4 fn_1_124B4 fn_1_12714 fn_1_12948 fn_1_12A64 fn_1_12AB0 fn_1_12C38 fn_1_12CD4 fn_1_12D24 fn_1_12E5C fn_1_12EC4 fn_1_12F04 fn_1_12F6C fn_1_12F88 fn_1_12F90 fn_1_13198 fn_1_1322C fn_1_13278 fn_1_1338C fn_1_1350C fn_1_13878 fn_1_138C4 fn_1_13928 fn_1_1395C fn_1_139A8 fn_1_13B40 fn_1_13B94 fn_1_13E3C fn_1_13ED0 fn_1_13F1C fn_1_140A4 fn_1_14180 fn_1_14210 fn_1_1430C fn_1_143CC fn_1_14440 fn_1_14570 fn_1_146C8 fn_1_14E48 fn_1_14F24 fn_1_14F84 fn_1_14F8C fn_1_150CC fn_1_15208 fn_1_152E4 fn_1_15318 fn_1_15538 fn_1_1569C fn_1_1578C fn_1_15A18 fn_1_15A20 fn_1_15A2C fn_1_15ABC fn_1_15CC4 fn_1_16054 fn_1_16118 fn_1_16170 fn_1_161B0 fn_1_161DC fn_1_16454 fn_1_165E8 fn_1_167B8 fn_1_16928 fn_1_16A2C fn_1_16B04 fn_1_16B4C fn_1_16D04 fn_1_16D80 fn_1_16DEC fn_1_1704C fn_1_17168 fn_1_171B4 */
 
 /* ---- helpers ---- */
@@ -2422,23 +2422,23 @@ extern "C" void fn_1_0(M745CTL *self)
 
 #pragma push
 #pragma dont_inline on
-M745PADCTL *fn_1_80(M745PADCTL *this, M745UNIT *owner)
+M745PADCTL *fn_1_80(M745PADCTL *thisP, M745UNIT *owner)
 {
     s32 player;
 
-    this->base.vtbl = &lbl_1_data_DC;
-    this->base.owner = owner;
-    this->base.vtbl = &lbl_1_data_C8;
+    thisP->base.vtbl = &lbl_1_data_DC;
+    thisP->base.owner = owner;
+    thisP->base.vtbl = &lbl_1_data_C8;
     player = owner->player;
-    this->pad = GwPlayerConf[player].padNo;
-    return this;
+    thisP->pad = GwPlayerConf[player].padNo;
+    return thisP;
 }
 #pragma pop
 
 /* Human input: stick, its length, buttons. */
-void fn_1_CC(M745PADCTL *this, M745PADIN *out)
+void fn_1_CC(M745PADCTL *thisP, M745PADIN *out)
 {
-    s32 pad = this->pad;
+    s32 pad = thisP->pad;
     f32 x = HuPadStkXf[pad];
     f32 y = HuPadStkYf[pad];
     f64 len = sqrt(x * x + y * y);
@@ -2516,23 +2516,23 @@ extern "C" M745COM *fn_1_330(M745COM *self, M745UNIT *owner, s32 level)
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-M745COM *fn_1_5E4(M745COM *this, s16 del)
+M745COM *fn_1_5E4(M745COM *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = &lbl_1_data_B4;
-        fn_1_25568(&this->bcast, -1);
-        if (this != 0) {
-            this->base.vtbl = &lbl_1_data_DC;
+    if (thisP != 0) {
+        thisP->base.vtbl = &lbl_1_data_B4;
+        fn_1_25568(&thisP->bcast, -1);
+        if (thisP != 0) {
+            thisP->base.vtbl = &lbl_1_data_DC;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Switches the COM to state no (the table is built on first use). */
-void fn_1_65C(M745COM *this, s32 no)
+void fn_1_65C(M745COM *thisP, s32 no)
 {
     if (lbl_1_bss_0 == 0) {
         lbl_1_data_6C[0] = lbl_1_data_24;
@@ -2543,8 +2543,8 @@ void fn_1_65C(M745COM *this, s32 no)
         lbl_1_data_6C[5] = lbl_1_data_60;
         lbl_1_bss_0 = 1;
     }
-    this->state = lbl_1_data_6C[no];
-    this->stateNo = no;
+    thisP->state = lbl_1_data_6C[no];
+    thisP->stateNo = no;
 }
 
 #pragma cplusplus on
@@ -2572,25 +2572,25 @@ void fn_1_810(void)
 #pragma dont_inline reset
 
 /* State 4: wait a moment at the target, then pick another one. */
-void fn_1_814(M745COM *this)
+void fn_1_814(M745COM *thisP)
 {
     M745UNIT *owner;
 
-    this->waitTime += 1.0 / 60.0;
-    if (!(this->waitTime < this->waitLimit)) {
-        this->waitTime = 0.0f;
-        this->waitLimit = 0.1f + fn_1_2F1E4(0.2f);
-        fn_1_193C(this);
-        owner = this->base.owner;
+    thisP->waitTime += 1.0 / 60.0;
+    if (!(thisP->waitTime < thisP->waitLimit)) {
+        thisP->waitTime = 0.0f;
+        thisP->waitLimit = 0.1f + fn_1_2F1E4(0.2f);
+        fn_1_193C(thisP);
+        owner = thisP->base.owner;
         owner->stuck = 0;
-        fn_1_65C(this, 1);
+        fn_1_65C(thisP, 1);
     }
 }
 
 /* State 5: back to walking. */
-void fn_1_9F8(M745COM *this)
+void fn_1_9F8(M745COM *thisP)
 {
-    fn_1_65C(this, 1);
+    fn_1_65C(thisP, 1);
 }
 
 #pragma dont_inline off
@@ -2698,20 +2698,20 @@ extern "C" void fn_1_B3C(M745COM *self, M745PADIN *in)
 #pragma dont_inline reset
 
 /* -> state 2 (wait for the pick-up). */
-void fn_1_F6C(M745COM *this)
+void fn_1_F6C(M745COM *thisP)
 {
-    fn_1_65C(this, 2);
+    fn_1_65C(thisP, 2);
 }
 
 /* Give up on the target: pick another, then pause one frame (state 5). */
-void fn_1_10B0(M745COM *this)
+void fn_1_10B0(M745COM *thisP)
 {
     M745UNIT *owner;
 
-    fn_1_193C(this);
-    owner = this->base.owner;
+    fn_1_193C(thisP);
+    owner = thisP->base.owner;
     owner->stuck = 0;
-    fn_1_65C(this, 5);
+    fn_1_65C(thisP, 5);
 }
 
 static inline s32 M745UnitState(M745UNIT *unit)
@@ -2720,20 +2720,20 @@ static inline s32 M745UnitState(M745UNIT *unit)
 }
 
 /* State 2: once the unit carries something go to state 3, otherwise pick again. */
-void fn_1_1234(M745COM *this)
+void fn_1_1234(M745COM *thisP)
 {
-    M745UNIT *owner = this->base.owner;
+    M745UNIT *owner = thisP->base.owner;
     M745UNIT *o2;
 
     if (M745UnitState(owner) == 7 || M745UnitState(owner) == 8) {
         if (owner->holding != -1) {
-            fn_1_65C(this, 3);
+            fn_1_65C(thisP, 3);
         }
     } else {
-        fn_1_193C(this);
-        o2 = this->base.owner;
+        fn_1_193C(thisP);
+        o2 = thisP->base.owner;
         o2->stuck = 0;
-        fn_1_65C(this, 1);
+        fn_1_65C(thisP, 1);
     }
 }
 
@@ -2786,16 +2786,16 @@ void fn_1_1814(void *p)
 #pragma dont_inline reset
 
 /* Rolls what to do at the next target (levels 2+ never just wait). */
-void fn_1_183C(M745COM *this)
+void fn_1_183C(M745COM *thisP)
 {
-    this->mode = (fn_1_2F138() < 0 ? -fn_1_2F138() : fn_1_2F138()) % 3;
+    thisP->mode = (fn_1_2F138() < 0 ? -fn_1_2F138() : fn_1_2F138()) % 3;
     if ((fn_1_2F138() & 1) == 0) {
-        this->f80 = 250.0f + fn_1_2F1E4(200.0f);
+        thisP->f80 = 250.0f + fn_1_2F1E4(200.0f);
     } else {
-        this->f80 = 0.0f;
+        thisP->f80 = 0.0f;
     }
-    if (this->level >= 2) {
-        this->mode = (fn_1_2F138() < 0 ? -fn_1_2F138() : fn_1_2F138()) % 2;
+    if (thisP->level >= 2) {
+        thisP->mode = (fn_1_2F138() < 0 ? -fn_1_2F138() : fn_1_2F138()) % 2;
     }
 }
 
@@ -3031,12 +3031,12 @@ extern "C" void fn_1_193C(M745COM *self)
 #pragma cplusplus reset
 
 /* Has the COM already handled item id this round? */
-BOOL fn_1_21BC(M745COM *this, s32 id)
+BOOL fn_1_21BC(M745COM *thisP, s32 id)
 {
     s32 i;
 
-    for (i = 0; i < this->triedCount; i++) {
-        if (this->tried[i] == id) {
+    for (i = 0; i < thisP->triedCount; i++) {
+        if (thisP->tried[i] == id) {
             return TRUE;
         }
     }
@@ -3044,7 +3044,7 @@ BOOL fn_1_21BC(M745COM *this, s32 id)
 }
 
 /* Event 5 (round restart): forget everything and pick a target. */
-void fn_1_2208(M745COM *this)
+void fn_1_2208(M745COM *thisP)
 {
     M745FIELD *field;
     s32 me;
@@ -3054,58 +3054,58 @@ void fn_1_2208(M745COM *this)
     s32 p0;
     s32 p1;
 
-    this->time = 0.0f;
-    this->triedCount = 0;
-    this->waitTime = 0.0f;
+    thisP->time = 0.0f;
+    thisP->triedCount = 0;
+    thisP->waitTime = 0.0f;
     f0 = lbl_1_bss_4;
     f1 = f0;
     field = f1;
-    owner = this->base.owner;
+    owner = thisP->base.owner;
     p0 = owner->player;
     p1 = p0;
     me = p1;
     fn_1_82C4(field, me, -1);
-    fn_1_193C(this);
+    fn_1_193C(thisP);
 }
 
 /* Event 4: back to walking. */
-void fn_1_229C(M745COM *this)
+void fn_1_229C(M745COM *thisP)
 {
-    fn_1_65C(this, 1);
+    fn_1_65C(thisP, 1);
 }
 
 /* Event 8: back to walking. */
-void fn_1_23E0(M745COM *this)
+void fn_1_23E0(M745COM *thisP)
 {
-    fn_1_65C(this, 1);
+    fn_1_65C(thisP, 1);
 }
 
-M745PADCTL *fn_1_2524(M745PADCTL *this, s16 del)
+M745PADCTL *fn_1_2524(M745PADCTL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = &lbl_1_data_C8;
-        if (this != 0) {
-            this->base.vtbl = &lbl_1_data_DC;
+    if (thisP != 0) {
+        thisP->base.vtbl = &lbl_1_data_C8;
+        if (thisP != 0) {
+            thisP->base.vtbl = &lbl_1_data_DC;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M745CTL *fn_1_2590(M745CTL *this, s16 del)
+M745CTL *fn_1_2590(M745CTL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = &lbl_1_data_DC;
+    if (thisP != 0) {
+        thisP->vtbl = &lbl_1_data_DC;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_25E8(M745CTL *this)
+void fn_1_25E8(M745CTL *thisP)
 {
 }
 
@@ -3130,31 +3130,31 @@ void fn_1_25EC(M745BCAST *bc, M745BOUND *src, s32 key)
 
 
 #pragma dont_inline on
-void *fn_1_269C(void **this, s16 del)
+void *fn_1_269C(void **thisP, s16 del)
 {
-    if (this != 0) {
-        *this = &lbl_1_data_100;
+    if (thisP != 0) {
+        *thisP = &lbl_1_data_100;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745VTBLOBJ *fn_1_26F4(M745VTBLOBJ *this, s16 del)
+M745VTBLOBJ *fn_1_26F4(M745VTBLOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_F0;
-        if (this != 0) {
-            this->vtbl = &lbl_1_data_100;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_F0;
+        if (thisP != 0) {
+            thisP->vtbl = &lbl_1_data_100;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -3174,7 +3174,7 @@ extern GXColor lbl_1_rodata_178;
 void fn_1_2AE4(HU3D_MODEL *model, HU3D_PARTICLE *pt, Mtx mtx);
 
 /* Burst ctor: 32 particles fly outward in the XZ plane around pos (hook fn_1_2AE4). */
-M745PARTOBJ *fn_1_27AC(M745PARTOBJ *this, ANIMDATA *anim, Vec *pos)
+M745PARTOBJ *fn_1_27AC(M745PARTOBJ *thisP, ANIMDATA *anim, Vec *pos)
 {
     HU3D_PARTICLE *p;
     HU3D_PARTICLE_DATA *d;
@@ -3182,19 +3182,19 @@ M745PARTOBJ *fn_1_27AC(M745PARTOBJ *this, ANIMDATA *anim, Vec *pos)
     f32 ang;
     s16 model;
 
-    fn_1_261A4((struct M745Obj_s *)this, 6);
-    this->vtbl = &lbl_1_data_124;
-    this->f10 = 0;
-    this->f11 = 0;
-    fn_1_2D904(&this->part, (HU3D_PARTICLE_HOOK)fn_1_2AE4, anim, 0x20);
-    fn_1_2A334((M745MODELREC *)&this->part, pos);
-    fn_1_2A5E0((M745MODELREC *)&this->part, 1);
-    fn_1_2A5A8((M745MODELREC *)&this->part, 4);
-    fn_1_2DB60(&this->part, 0.0f);
-    fn_1_2DBA4(&this->part, 0.0f);
-    model = (s16)this->part.model; // MATCH HACK
+    fn_1_261A4((struct M745Obj_s *)thisP, 6);
+    thisP->vtbl = &lbl_1_data_124;
+    thisP->f10 = 0;
+    thisP->f11 = 0;
+    fn_1_2D904(&thisP->part, (HU3D_PARTICLE_HOOK)fn_1_2AE4, anim, 0x20);
+    fn_1_2A334((M745MODELREC *)&thisP->part, pos);
+    fn_1_2A5E0((M745MODELREC *)&thisP->part, 1);
+    fn_1_2A5A8((M745MODELREC *)&thisP->part, 4);
+    fn_1_2DB60(&thisP->part, 0.0f);
+    fn_1_2DBA4(&thisP->part, 0.0f);
+    model = (s16)thisP->part.model; // MATCH HACK
     Hu3DParticleBlendModeSet(model, 0);
-    p = fn_1_2DA18(&this->part);
+    p = fn_1_2DA18(&thisP->part);
     d = p->data;
     end = p->data + p->maxCnt;
     for (; d != end; d++) {
@@ -3214,36 +3214,36 @@ M745PARTOBJ *fn_1_27AC(M745PARTOBJ *this, ANIMDATA *anim, Vec *pos)
         d->scale = 75.0f;
     }
     p->dataCnt = 1;
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
-M745PARTOBJ *fn_1_2A0C(M745PARTOBJ *this, s16 del)
+M745PARTOBJ *fn_1_2A0C(M745PARTOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = &lbl_1_data_124;
-        fn_1_2D9A0(&this->part, -1);
-        fn_1_26280(this, 0);
+    if (thisP != 0) {
+        thisP->vtbl = &lbl_1_data_124;
+        fn_1_2D9A0(&thisP->part, -1);
+        fn_1_26280(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 /* Latches the particle model's attribute reset once its data count reaches 0 (the particles are spent). */
-void fn_1_2A7C(M745PARTOBJ *this)
+void fn_1_2A7C(M745PARTOBJ *thisP)
 {
     HU3D_PARTICLE *hp;
 
-    if (this->f11 == 1) {
+    if (thisP->f11 == 1) {
         return;
     }
-    hp = fn_1_2DA18(&this->part);
+    hp = fn_1_2DA18(&thisP->part);
     if (hp->dataCnt == 0) {
-        this->f11 = 1;
-        fn_1_2A24C((M745MODELREC *)&this->part, 1);
+        thisP->f11 = 1;
+        fn_1_2A24C((M745MODELREC *)&thisP->part, 1);
     }
 }
 
@@ -3298,8 +3298,8 @@ typedef struct M745Puff_s {
     /* 0x25 */ u8 done;
 } M745PUFF;
 
-void fn_1_3160(M745PUFF *this, Mtx mtx);
-void fn_1_338C(M745PUFF *this, Vec *pos);
+void fn_1_3160(M745PUFF *thisP, Mtx mtx);
+void fn_1_338C(M745PUFF *thisP, Vec *pos);
 
 void fn_1_2DE0(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
 {
@@ -3377,16 +3377,16 @@ typedef struct M745Spray_s {
 } M745SPRAY;
 
 /* fn_1_2FE0 <- m751DLL:fn_1_4214 (100%) */
-M745SPRAY *fn_1_2FE0(M745SPRAY *this, s16 del)
+M745SPRAY *fn_1_2FE0(M745SPRAY *thisP, s16 del)
 {
-    if (this != 0) {
-        this->particle->work = 0;
-        Hu3DModelKill(this->model);
+    if (thisP != 0) {
+        thisP->particle->work = 0;
+        Hu3DModelKill(thisP->model);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 extern f32 lbl_1_bss_10;
@@ -3488,17 +3488,17 @@ extern u8 lbl_1_data_114;
 
 #pragma dont_inline off
 /* Fire burst ctor (type 6, 32 sparks). */
-M745DUST *fn_1_3840(M745DUST *this, ANIMDATA *anim, Vec *pos)
+M745DUST *fn_1_3840(M745DUST *thisP, ANIMDATA *anim, Vec *pos)
 {
     HU3D_PARTICLE_DATA *d;
     HU3D_PARTICLE_DATA *end;
     HU3D_PARTICLE *hp;
 
-    fn_1_261A4(&this->base, 6);
-    fn_1_2D904(&this->part, (HU3D_PARTICLE_HOOK)fn_1_3CD8, anim, 0x40);
-    this->base.vtbl = (void **)&lbl_1_data_114;
+    fn_1_261A4(&thisP->base, 6);
+    fn_1_2D904(&thisP->part, (HU3D_PARTICLE_HOOK)fn_1_3CD8, anim, 0x40);
+    thisP->base.vtbl = (void **)&lbl_1_data_114;
     {
-        M745PARTICLE *p0 = (M745PARTICLE *)this;
+        M745PARTICLE *p0 = (M745PARTICLE *)thisP;
         M745PARTICLE *p;
         s16 m0;
         s16 m;
@@ -3513,7 +3513,7 @@ M745DUST *fn_1_3840(M745DUST *this, ANIMDATA *anim, Vec *pos)
         Hu3DParticleColSet(m, 0xE0, 0x60, 0x30);
     }
     {
-        M745PARTICLE *p0 = (M745PARTICLE *)this;
+        M745PARTICLE *p0 = (M745PARTICLE *)thisP;
         M745PARTICLE *p;
         s16 m0;
         s16 m;
@@ -3527,16 +3527,16 @@ M745DUST *fn_1_3840(M745DUST *this, ANIMDATA *anim, Vec *pos)
 
         Hu3DParticleBlendModeSet(m, 1);
     }
-    fn_1_2A5A8((M745MODELREC *)&this->part, 6);
-    fn_1_2A5E0((M745MODELREC *)&this->part, 1);
-    fn_1_2A334((M745MODELREC *)&this->part, pos);
-    d = fn_1_2DA50(&this->part);
-    end = fn_1_2DAA0(&this->part);
+    fn_1_2A5A8((M745MODELREC *)&thisP->part, 6);
+    fn_1_2A5E0((M745MODELREC *)&thisP->part, 1);
+    fn_1_2A334((M745MODELREC *)&thisP->part, pos);
+    d = fn_1_2DA50(&thisP->part);
+    end = fn_1_2DAA0(&thisP->part);
     for (; d != end; d++) {
         fn_1_35B0(d);
     }
     {
-        M745PARTICLE *tp = (M745PARTICLE *)this;
+        M745PARTICLE *tp = (M745PARTICLE *)thisP;
 
         if (tp != 0) {
             tp = (M745PARTICLE *)((u8 *)tp + 0x10);
@@ -3544,7 +3544,7 @@ M745DUST *fn_1_3840(M745DUST *this, ANIMDATA *anim, Vec *pos)
         hp = fn_1_2DA18(tp);
         hp->dataCnt = 1;
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -3587,15 +3587,15 @@ extern "C" void fn_1_3C48(M745DUST *self)
 
 /* fn_1_3040 <- m749DLL:fn_1_1858 */
 /* Respawns one puff particle around the emitter position. */
-void fn_1_3040(M745PUFF *this, HU3D_PARTICLE_DATA *d)
+void fn_1_3040(M745PUFF *thisP, HU3D_PARTICLE_DATA *d)
 {
     u32 c;
 
     d->time = 0;
     d->parManId = (fn_1_2F138() & 15) + 15;
-    d->pos.x = this->pos.x + fn_1_2F1E4(50.0f);
-    d->pos.y = this->pos.y;
-    d->pos.z = this->pos.z + fn_1_2F1E4(50.0f);
+    d->pos.x = thisP->pos.x + fn_1_2F1E4(50.0f);
+    d->pos.y = thisP->pos.y;
+    d->pos.z = thisP->pos.z + fn_1_2F1E4(50.0f);
     d->scale = 100.0f * (0.2f + fn_1_2F1E4(0.2f));
     d->zRot = 0.017453292f * fn_1_2F1E4(360.0f);
     c = fn_1_2F138();
@@ -3607,7 +3607,7 @@ void fn_1_3040(M745PUFF *this, HU3D_PARTICLE_DATA *d)
 
 /* fn_1_3160 <- m737DLL:fn_1_24D8 */
 /* Sparkle hook body: fade sparkles in/out and float them down; hides the model once all are spent. */
-void fn_1_3160(M745PUFF *this, Mtx mtx)
+void fn_1_3160(M745PUFF *thisP, Mtx mtx)
 {
     HU3D_MODEL *volatile model;
     HU3D_PARTICLE *pt;
@@ -3617,22 +3617,22 @@ void fn_1_3160(M745PUFF *this, Mtx mtx)
     s32 a;
     u32 c;
 
-    if (this->on != 0) {
-        model = &Hu3DData[this->model];
-        pt = this->pt;
+    if (thisP->on != 0) {
+        model = &Hu3DData[thisP->model];
+        pt = thisP->pt;
         allDone = 1;
         i = 0;
         d = pt->data;
         for (; i < pt->maxCnt; i++, d++) {
             if (d->time == 0xFF) {
-                if (this->done != 0) {
+                if (thisP->done != 0) {
                     continue;
                 }
                 d->time = 0;
                 d->parManId = (fn_1_2F138() & 15) + 15;
-                d->pos.x = this->pos.x + fn_1_2F1E4(50.0f);
-                d->pos.y = this->pos.y;
-                d->pos.z = this->pos.z + fn_1_2F1E4(50.0f);
+                d->pos.x = thisP->pos.x + fn_1_2F1E4(50.0f);
+                d->pos.y = thisP->pos.y;
+                d->pos.z = thisP->pos.z + fn_1_2F1E4(50.0f);
                 d->scale = 100.0f * (0.2f + fn_1_2F1E4(0.2f));
                 d->zRot = 0.017453292f * fn_1_2F1E4(360.0f);
                 c = fn_1_2F138();
@@ -3661,63 +3661,63 @@ void fn_1_3160(M745PUFF *this, Mtx mtx)
             allDone = 0;
         }
         if (allDone == 1) {
-            this->done = 1;
-            Hu3DModelAttrSet(this->model, 1);
+            thisP->done = 1;
+            Hu3DModelAttrSet(thisP->model, 1);
         }
     }
 }
 
 /* fn_1_338C <- m761DLL:fn_1_5154 */
 /* Sparkle start: move to pos, turn the sparkles on and show the model. */
-void fn_1_338C(M745PUFF *this, Vec *pos)
+void fn_1_338C(M745PUFF *thisP, Vec *pos)
 {
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
-    this->on = 1;
-    this->done = 0;
-    Hu3DModelAttrReset(this->model, 1);
+    thisP->pos.x = pos->x;
+    thisP->pos.y = pos->y;
+    thisP->pos.z = pos->z;
+    thisP->on = 1;
+    thisP->done = 0;
+    Hu3DModelAttrReset(thisP->model, 1);
 }
 
 
 #pragma dont_inline on
-void fn_1_2DD4(void *this)
+void fn_1_2DD4(void *thisP)
 {
-    ((u8 *)this)[0x11] = 1;
+    ((u8 *)thisP)[0x11] = 1;
 }
 
-void fn_1_33F4(M745LOOK *this, Vec *v)
+void fn_1_33F4(M745LOOK *thisP, Vec *v)
 {
-    this->target.x = v->x;
-    this->target.y = v->y;
-    this->target.z = v->z;
+    thisP->target.x = v->x;
+    thisP->target.y = v->y;
+    thisP->target.z = v->z;
 }
 
 #pragma dont_inline off
 #define M745_ABS(x) ((x) < 0 ? -(x) : (x))
 /* fn_1_3410 <- m737DLL:fn_1_2788 */
 /* Turn the sparkles on at pos and respawn every particle with a random phase. */
-void fn_1_3410(M745PUFF *this, Vec *pos)
+void fn_1_3410(M745PUFF *thisP, Vec *pos)
 {
-    HU3D_PARTICLE *pt = this->pt;
+    HU3D_PARTICLE *pt = thisP->pt;
     HU3D_PARTICLE_DATA *d = pt->data;
     s32 i;
 
-    this->on = 1;
-    this->done = 0;
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
+    thisP->on = 1;
+    thisP->done = 0;
+    thisP->pos.x = pos->x;
+    thisP->pos.y = pos->y;
+    thisP->pos.z = pos->z;
     for (i = 0; i < pt->maxCnt; i++, d++) {
-        fn_1_3040(this, d);
+        fn_1_3040(thisP, d);
         d->color.a = M745_ABS((s32)(u8)fn_1_2F138()); // MATCH HACK
     }
 }
 #pragma dont_inline on
 
-void fn_1_35A4(void *this)
+void fn_1_35A4(void *thisP)
 {
-    ((u8 *)this)[0x25] = 1;
+    ((u8 *)thisP)[0x25] = 1;
 }
 
 s32 fn_1_4610(s32 id)
@@ -3767,7 +3767,7 @@ void fn_1_50A0(M745RES *res)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_5194(struct M745Res_s *this, M745EVMSG *msg)
+void fn_1_5194(struct M745Res_s *thisP, M745EVMSG *msg)
 {
 }
 #pragma dont_inline reset
@@ -3775,15 +3775,15 @@ void fn_1_5194(struct M745Res_s *this, M745EVMSG *msg)
 #pragma dont_inline on
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
-M745INTVEC *fn_1_52C4(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_52C4(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -3791,47 +3791,47 @@ M745INTVEC *fn_1_52C4(M745INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745INTVEC *fn_1_5358(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_5358(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
-M745INTVEC *fn_1_53E4(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_53E4(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -3839,52 +3839,52 @@ M745INTVEC *fn_1_53E4(M745INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745INTVEC *fn_1_5478(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_5478(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745INTVEC *fn_1_5504(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_5504(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        s32 *const *p = &this->data;
+    if (thisP != 0) {
+        s32 *const *p = &thisP->data;
 
         if (*p != 0) {
-            s32 **q = &this->data;
+            s32 **q = &thisP->data;
             s32 *d = *q;
 
             OpDelete(d);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -4322,30 +4322,30 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma dont_inline reset
 
 #pragma dont_inline on
-GAMESHELL *fn_1_5FD8(GAMESHELL *this, s16 del)
+GAMESHELL *fn_1_5FD8(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_14 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
-M745INTVEC *fn_1_6774(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_6774(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -4353,32 +4353,32 @@ M745INTVEC *fn_1_6774(M745INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745INTVEC *fn_1_6808(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_6808(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -4432,23 +4432,23 @@ asm void fn_1_6A08(void)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_6FDC(void *this)
+void fn_1_6FDC(void *thisP)
 {
-    *(u8 *)((u8 *)this + 0x44) = 1;
+    *(u8 *)((u8 *)thisP + 0x44) = 1;
 }
 
-M745VTBLOBJ *fn_1_7B40(M745VTBLOBJ *this, s16 del)
+M745VTBLOBJ *fn_1_7B40(M745VTBLOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_2C0;
-        if (this != 0) {
-            this->vtbl = &lbl_1_data_100;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_2C0;
+        if (thisP != 0) {
+            thisP->vtbl = &lbl_1_data_100;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -4463,15 +4463,15 @@ s32 fn_1_7BF8(s32 id)
 #pragma dont_inline on
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
-M745INTVEC *fn_1_7F50(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_7F50(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -4479,32 +4479,32 @@ M745INTVEC *fn_1_7F50(M745INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745INTVEC *fn_1_7FE4(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_7FE4(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -4563,31 +4563,31 @@ extern M745DELEGATE lbl_1_data_4C4;
 
 #pragma dont_inline on
 /* Switch to state st (0..11); the delegate table is filled on first use. */
-void fn_1_A384(M745STM *this, s32 st)
+void fn_1_A384(M745STM *thisP, s32 st)
 {
     M745_STM_INIT()
-    this->state = lbl_1_data_4D0[st];
-    this->stateNo = st;
+    thisP->state = lbl_1_data_4D0[st];
+    thisP->stateNo = st;
 }
 
-void fn_1_AA60(M745STM *this)
+void fn_1_AA60(M745STM *thisP)
 {
     M745_STM_INIT()
-    this->state = lbl_1_data_4D0[1];
-    this->stateNo = 1;
+    thisP->state = lbl_1_data_4D0[1];
+    thisP->stateNo = 1;
 }
 
-void fn_1_CD0C(M745STM *this)
+void fn_1_CD0C(M745STM *thisP)
 {
-    this->flag58 = 1;
+    thisP->flag58 = 1;
     M745_STM_INIT()
-    this->state = lbl_1_data_4D0[1];
-    this->stateNo = 1;
+    thisP->state = lbl_1_data_4D0[1];
+    thisP->stateNo = 1;
 }
 
 /* fn_1_D1AC <- m737DLL:fn_1_9524 */
 /* Push this and other apart (half each) when closer than 120; counts a bump. */
-void fn_1_D1AC(M745UNIT *this, M745UNIT *other)
+void fn_1_D1AC(M745UNIT *thisP, M745UNIT *other)
 {
     Vec o2;
     Vec d;
@@ -4601,25 +4601,25 @@ void fn_1_D1AC(M745UNIT *this, M745UNIT *other)
     op = other->pos;
     opp = &op;
     o2 = *opp;
-    PSVECSubtract(&this->pos, &o2, &d);
+    PSVECSubtract(&thisP->pos, &o2, &d);
     m = PSVECMag(&d);
     dist = m;
     if (!(dist >= 120.00001f)) {
         PSVECScale(&d, &d, (120.00001f - dist) / dist);
         PSVECScale(&d, &a, 0.5f);
         PSVECScale(&d, &b, -0.5f);
-        PSVECAdd(&a, &this->pos, &this->pos);
+        PSVECAdd(&a, &thisP->pos, &thisP->pos);
         PSVECAdd(&b, &o2, &o2);
         other->pos.x = o2.x;
         other->pos.y = o2.y;
         other->pos.z = o2.z;
-        this->stuck++;
+        thisP->stuck++;
     }
 }
 
 /* fn_1_D308 <- m737DLL:fn_1_9524 */
 /* Push this away from an item's center (same height) when closer than 80; counts a bump. */
-void fn_1_D308(M745UNIT *this, s32 unused, M745ITEM *item)
+void fn_1_D308(M745UNIT *thisP, s32 unused, M745ITEM *item)
 {
     Vec p;
     Vec o2;
@@ -4630,7 +4630,7 @@ void fn_1_D308(M745UNIT *this, s32 unused, M745ITEM *item)
     f32 m;
     f32 dist;
 
-    p = this->pos;
+    p = thisP->pos;
     op = item->center;
     opp = &op;
     o2 = *opp;
@@ -4641,30 +4641,30 @@ void fn_1_D308(M745UNIT *this, s32 unused, M745ITEM *item)
     if (!(dist >= 80.0f)) {
         PSVECScale(&d, &d, (80.0f - dist) / dist);
         PSVECScale(&d, &a, 1.0f);
-        PSVECAdd(&a, &this->pos, &this->pos);
-        this->stuck++;
+        PSVECAdd(&a, &thisP->pos, &thisP->pos);
+        thisP->stuck++;
     }
 }
 
-void fn_1_DDB8(M745STM *this)
+void fn_1_DDB8(M745STM *thisP)
 {
     M745_STM_INIT()
-    this->state = lbl_1_data_4D0[2];
-    this->stateNo = 2;
+    thisP->state = lbl_1_data_4D0[2];
+    thisP->stateNo = 2;
 }
 
-void fn_1_DFEC(M745STM *this)
+void fn_1_DFEC(M745STM *thisP)
 {
     M745_STM_INIT()
-    this->state = lbl_1_data_4D0[3];
-    this->stateNo = 3;
+    thisP->state = lbl_1_data_4D0[3];
+    thisP->stateNo = 3;
 }
 
-void fn_1_E7C4(M745STM *this)
+void fn_1_E7C4(M745STM *thisP)
 {
     M745_STM_INIT()
-    this->state = lbl_1_data_4D0[0];
-    this->stateNo = 0;
+    thisP->state = lbl_1_data_4D0[0];
+    thisP->stateNo = 0;
 }
 
 extern s8 lbl_1_bss_60;
@@ -4700,18 +4700,18 @@ extern M745DELEGATE lbl_1_data_634;
         lbl_1_bss_60 = 1; \
     }
 
-void fn_1_F550(M745STM2 *this, s32 st)
+void fn_1_F550(M745STM2 *thisP, s32 st)
 {
     M745_STM2_INIT()
-    this->state = lbl_1_data_640[st];
-    this->stateNo = st;
+    thisP->state = lbl_1_data_640[st];
+    thisP->stateNo = st;
 }
 
-void fn_1_11FC0(M745STM2 *this)
+void fn_1_11FC0(M745STM2 *thisP)
 {
     M745_STM2_INIT()
-    this->state = lbl_1_data_640[1];
-    this->stateNo = 1;
+    thisP->state = lbl_1_data_640[1];
+    thisP->stateNo = 1;
 }
 
 /* Scene board: object header, model record, anim bank and four anim ids, a Vec, and a ready flag at 0x30. */
@@ -4766,7 +4766,7 @@ typedef struct M745Scene_s {
     }
 
 /* Switch to state st (0..11); the delegate table is filled on first use. */
-static inline void M745SceneSet(M745SCENE *this, s32 st)
+static inline void M745SceneSet(M745SCENE *thisP, s32 st)
 {
     if (!lbl_1_bss_60) {
         lbl_1_data_640[0] = lbl_1_data_5B0;
@@ -4783,8 +4783,8 @@ static inline void M745SceneSet(M745SCENE *this, s32 st)
         lbl_1_data_640[11] = lbl_1_data_634;
         lbl_1_bss_60 = 1;
     }
-    this->state = lbl_1_data_640[st];
-    this->stateNo = st;
+    thisP->state = lbl_1_data_640[st];
+    thisP->stateNo = st;
 }
 
 extern u8 lbl_1_data_6D0;
@@ -4793,7 +4793,7 @@ extern u8 lbl_1_data_58C;
 extern u8 lbl_1_data_598;
 extern u8 lbl_1_data_5A4;
 void fn_1_12948(M745BCAST *b, M745BOUND *bound, s32 key);
-M745TIMERHOLDER *fn_1_12D24(M745TIMERHOLDER *this);
+M745TIMERHOLDER *fn_1_12D24(M745TIMERHOLDER *thisP);
 extern u8 lbl_1_data_854;
 extern u8 lbl_1_data_7AC;
 extern char *lbl_1_rodata_A2C[4];
@@ -4956,7 +4956,7 @@ extern Vec lbl_1_data_818;
 extern s32 lbl_1_rodata_A4C[2];
 extern f32 lbl_1_rodata_A54;
 
-M745SIDE *fn_1_13B94(M745SIDE *this, s32 side);
+M745SIDE *fn_1_13B94(M745SIDE *thisP, s32 side);
 extern char *lbl_1_data_83C[2];
 
 /* Sets the float at +0x2C of the side's model object (picked by the side's name from lbl_1_data_83C) to v. */
@@ -5037,7 +5037,7 @@ extern f32 lbl_1_rodata_AF4;
 
 /* Clamps the base point into the range row (x into [lo + margin, hi - margin], z under top - C10). When z is under C14
    and the x distance to the row's point is at least C18, z is set to C14 and the offset moves by the difference. */
-void fn_1_15318(M745ITEM *this)
+void fn_1_15318(M745ITEM *thisP)
 {
     Vec pt;
     Vec v;
@@ -5048,13 +5048,13 @@ void fn_1_15318(M745ITEM *this)
     f32 hi;
     f32 volatile f8;
 
-    f8 = lbl_1_rodata_A68[this->side].f08;
-    lo = lbl_1_rodata_A68[this->side].lo;
-    top = lbl_1_rodata_A68[this->side].top;
-    hi = lbl_1_rodata_A68[this->side].hi;
-    pt = lbl_1_rodata_A98[this->side];
-    margin = this->radius;
-    v = this->center;
+    f8 = lbl_1_rodata_A68[thisP->side].f08;
+    lo = lbl_1_rodata_A68[thisP->side].lo;
+    top = lbl_1_rodata_A68[thisP->side].top;
+    hi = lbl_1_rodata_A68[thisP->side].hi;
+    pt = lbl_1_rodata_A98[thisP->side];
+    margin = thisP->radius;
+    v = thisP->center;
     if (v.x < lo + margin) {
         v.x = lo + margin;
     }
@@ -5070,8 +5070,8 @@ void fn_1_15318(M745ITEM *this)
         }
         v.z = lbl_1_rodata_C14;
     }
-    PSVECSubtract(&v, &this->center, &d);
-    PSVECAdd(&this->pos, &d, &this->pos);
+    PSVECSubtract(&v, &thisP->center, &d);
+    PSVECAdd(&thisP->pos, &d, &thisP->pos);
 }
 
 extern f32 lbl_1_bss_6C;
@@ -5085,7 +5085,7 @@ extern f32 lbl_1_bss_70;
 /* Pull on the limit point: once (flag lbl_1_bss_74) sets lbl_1_bss_70 to C18 + margin. The acc vector, lifted to
    lbl_1_rodata_AF4 in y, is compared with the row point A98[idx]; when its length is not above lbl_1_bss_70 it is
    pushed back by (limit - len) / len, scaled by lbl_1_rodata_AF8 and added into acc. */
-void fn_1_15538(M745ITEM *this)
+void fn_1_15538(M745ITEM *thisP)
 {
     Vec pt;
     Vec dd;
@@ -5094,12 +5094,12 @@ void fn_1_15538(M745ITEM *this)
     f32 len;
     f32 mag;
 
-    pt = lbl_1_rodata_A98[this->side];
+    pt = lbl_1_rodata_A98[thisP->side];
     if (lbl_1_bss_74 == 0) {
-        lbl_1_bss_70 = lbl_1_rodata_C18 + this->radius;
+        lbl_1_bss_70 = lbl_1_rodata_C18 + thisP->radius;
         lbl_1_bss_74 = 1;
     }
-    v = this->pos;
+    v = thisP->pos;
     v.y = lbl_1_rodata_AF4;
     PSVECSubtract(&v, &pt, &dd);
     len = PSVECMag(&dd);
@@ -5109,7 +5109,7 @@ void fn_1_15538(M745ITEM *this)
     }
     PSVECScale(&dd, &dd, (lbl_1_bss_70 - mag) / mag);
     PSVECScale(&dd, &tmp, lbl_1_rodata_AF8);
-    PSVECAdd(&tmp, &this->pos, &this->pos);
+    PSVECAdd(&tmp, &thisP->pos, &thisP->pos);
 }
 
 extern f32 lbl_1_rodata_C08;
@@ -5201,7 +5201,7 @@ extern f32 lbl_1_rodata_1A4;
    gives every segment of the emitter a random angle a in [C180, C184]: a circle of radius C188 (cos, sin), a
    fixed C190, a fixed C194 times the cos part, a random offset from [C17C, C19C] times C198, the sin part times C1A0,
    and a random frame index 2..5. The emitter is marked done at the end. */
-void fn_1_2C24(M745FX *this, Vec *at)
+void fn_1_2C24(M745FX *thisP, Vec *at)
 {
     M745EMIT *emit;
     M745SEG *seg;
@@ -5209,11 +5209,11 @@ void fn_1_2C24(M745FX *this, Vec *at)
     f32 a;
     f32 b;
 
-    this->flagA = 1;
-    this->flagB = 0;
-    fn_1_2A334((M745MODELREC *)&this->part, at);
-    fn_1_2A24C((M745MODELREC *)&this->part, 1);
-    emit = fn_1_2DA18(&this->part);
+    thisP->flagA = 1;
+    thisP->flagB = 0;
+    fn_1_2A334((M745MODELREC *)&thisP->part, at);
+    fn_1_2A24C((M745MODELREC *)&thisP->part, 1);
+    emit = fn_1_2DA18(&thisP->part);
     seg = emit->segs;
     end = (M745SEG *)((u8 *)emit->segs + emit->count * sizeof(M745SEG));
     for (; seg != end; seg++) {
@@ -5243,46 +5243,46 @@ extern f32 lbl_1_rodata_BF4;
    and once it reaches f84 the item falls (gravity, displacement), eases ease toward C38, and when it lands
    (pos.y under lbl_1_data_88C) it takes the landing vel and pos, copies pos to goal, runs the effect (fn_1_2C24),
    marks ready and sets the busy delegate. The landing cue 0x65A plays once on side 0. */
-void fn_1_1578C(M745ITEM *this)
+void fn_1_1578C(M745ITEM *thisP)
 {
     Vec start;
     Vec disp;
 
-    this->f88 = (f32)(this->f88 + lbl_1_rodata_C20 * (lbl_1_rodata_C28 * (lbl_1_rodata_BF4 - this->f88)));
-    if (this->f88 > lbl_1_rodata_BF4) {
-        this->f88 = lbl_1_rodata_BF4;
+    thisP->f88 = (f32)(thisP->f88 + lbl_1_rodata_C20 * (lbl_1_rodata_C28 * (lbl_1_rodata_BF4 - thisP->f88)));
+    if (thisP->f88 > lbl_1_rodata_BF4) {
+        thisP->f88 = lbl_1_rodata_BF4;
     }
-    fn_1_2A528((M745MODELREC *)&this->model, this->f88);
-    this->f80 = (f32)(this->f80 + lbl_1_rodata_C28);
-    if (!(this->f80 < this->f84)) {
-        start = this->pos;
-        disp = this->vel;
-        this->vel.y = this->vel.y + -lbl_1_bss_6C;
-        disp.y = lbl_1_rodata_AF0 * (disp.y + this->vel.y);
-        PSVECAdd(&disp, &this->pos, &this->pos);
-        this->ease = (f32)(this->ease + lbl_1_rodata_C30 * (lbl_1_rodata_C28 * (lbl_1_rodata_C38 - this->ease)));
-        if (this->pos.y < lbl_1_data_88C) {
-            this->vel.x = lbl_1_rodata_AF4;
-            this->vel.y = lbl_1_rodata_AF4;
-            this->vel.z = lbl_1_rodata_AF4;
-            this->pos.y = lbl_1_data_88C;
-            this->goal.x = this->pos.x;
-            this->goal.y = this->pos.y;
-            this->goal.z = this->pos.z;
-            fn_1_2C24((M745FX *)this->fx, &this->pos);
-            this->ready = 1;
-            if (this->side == 0) {
-                fn_1_197B4(1, 0x65D, &this->pos);
+    fn_1_2A528((M745MODELREC *)&thisP->model, thisP->f88);
+    thisP->f80 = (f32)(thisP->f80 + lbl_1_rodata_C28);
+    if (!(thisP->f80 < thisP->f84)) {
+        start = thisP->pos;
+        disp = thisP->vel;
+        thisP->vel.y = thisP->vel.y + -lbl_1_bss_6C;
+        disp.y = lbl_1_rodata_AF0 * (disp.y + thisP->vel.y);
+        PSVECAdd(&disp, &thisP->pos, &thisP->pos);
+        thisP->ease = (f32)(thisP->ease + lbl_1_rodata_C30 * (lbl_1_rodata_C28 * (lbl_1_rodata_C38 - thisP->ease)));
+        if (thisP->pos.y < lbl_1_data_88C) {
+            thisP->vel.x = lbl_1_rodata_AF4;
+            thisP->vel.y = lbl_1_rodata_AF4;
+            thisP->vel.z = lbl_1_rodata_AF4;
+            thisP->pos.y = lbl_1_data_88C;
+            thisP->goal.x = thisP->pos.x;
+            thisP->goal.y = thisP->pos.y;
+            thisP->goal.z = thisP->pos.z;
+            fn_1_2C24((M745FX *)thisP->fx, &thisP->pos);
+            thisP->ready = 1;
+            if (thisP->side == 0) {
+                fn_1_197B4(1, 0x65D, &thisP->pos);
             }
             {
                 M745DELEGATE dl = lbl_1_data_8CC;
 
-                this->busy = dl;
+                thisP->busy = dl;
             }
         }
-        if (this->side == 0 && this->flagBA == 0) {
+        if (thisP->side == 0 && thisP->flagBA == 0) {
             fn_1_18528(0x65A);
-            this->flagBA = 1;
+            thisP->flagBA = 1;
         }
     }
 }
@@ -5290,20 +5290,20 @@ void fn_1_1578C(M745ITEM *this)
 /* Item fall step (unless stepping): gravity lbl_1_bss_6C on vel.y, the trapezoid of old and new vel.y scaled by
    lbl_1_rodata_AF0 moves pos; below lbl_1_data_88C the item lands: vel is set to lbl_1_rodata_AF4 and pos.y to the
    floor. */
-void fn_1_1569C(M745ITEM *this)
+void fn_1_1569C(M745ITEM *thisP)
 {
     Vec tmp;
 
-    if (this->stepping != 1) {
-        tmp = this->vel;
-        this->vel.y = this->vel.y + -lbl_1_bss_6C;
-        tmp.y = lbl_1_rodata_AF0 * (tmp.y + this->vel.y);
-        PSVECAdd(&tmp, &this->pos, &this->pos);
-        if (this->pos.y < lbl_1_data_88C) {
-            this->vel.x = lbl_1_rodata_AF4;
-            this->vel.y = lbl_1_rodata_AF4;
-            this->vel.z = lbl_1_rodata_AF4;
-            this->pos.y = lbl_1_data_88C;
+    if (thisP->stepping != 1) {
+        tmp = thisP->vel;
+        thisP->vel.y = thisP->vel.y + -lbl_1_bss_6C;
+        tmp.y = lbl_1_rodata_AF0 * (tmp.y + thisP->vel.y);
+        PSVECAdd(&tmp, &thisP->pos, &thisP->pos);
+        if (thisP->pos.y < lbl_1_data_88C) {
+            thisP->vel.x = lbl_1_rodata_AF4;
+            thisP->vel.y = lbl_1_rodata_AF4;
+            thisP->vel.z = lbl_1_rodata_AF4;
+            thisP->pos.y = lbl_1_data_88C;
         }
     }
 }
@@ -5336,42 +5336,42 @@ void fn_1_14570(Vec *out, Vec *a, Vec *src, f32 h)
 }
 
 /* Then it updates the side's view. */
-void fn_1_13F1C(M745SIDE *this)
+void fn_1_13F1C(M745SIDE *thisP)
 {
     u8 hit;
     Vec p;
 
     hit = 0;
-    if (this->flag24 == 0) {
-        this->f1C = this->f1C + this->f20;
-        this->f20 = (f32)((f64)this->f20 + lbl_1_rodata_A58);
-        if (this->f1C > lbl_1_rodata_A54) {
-            this->f1C = lbl_1_rodata_A54;
+    if (thisP->flag24 == 0) {
+        thisP->f1C = thisP->f1C + thisP->f20;
+        thisP->f20 = (f32)((f64)thisP->f20 + lbl_1_rodata_A58);
+        if (thisP->f1C > lbl_1_rodata_A54) {
+            thisP->f1C = lbl_1_rodata_A54;
             hit = 1;
         }
     } else {
-        this->f1C = this->f1C + this->f20;
-        this->f20 = (f32)((f64)this->f20 - lbl_1_rodata_A58);
-        if (this->f1C < lbl_1_rodata_A40.x) {
-            this->f1C = lbl_1_rodata_A40.x;
+        thisP->f1C = thisP->f1C + thisP->f20;
+        thisP->f20 = (f32)((f64)thisP->f20 - lbl_1_rodata_A58);
+        if (thisP->f1C < lbl_1_rodata_A40.x) {
+            thisP->f1C = lbl_1_rodata_A40.x;
             hit = 1;
         }
     }
-    if (this->flag24 == 0) {
-        fn_1_1430C(this, this->f28, this->f2C, this->f1C);
+    if (thisP->flag24 == 0) {
+        fn_1_1430C(thisP, thisP->f28, thisP->f2C, thisP->f1C);
     } else {
-        fn_1_1430C(this, this->f2C, this->f28, this->f1C);
+        fn_1_1430C(thisP, thisP->f2C, thisP->f28, thisP->f1C);
     }
-    fn_1_143CC(this, this->f1C);
+    fn_1_143CC(thisP, thisP->f1C);
     if (hit != 0) {
-        this->flag24 = this->flag24 ^ 1;
+        thisP->flag24 = thisP->flag24 ^ 1;
         p = lbl_1_data_824;
-        this->pos = p;
+        thisP->pos = p;
     }
 }
 
 /* Side unit ctor (one per side of the scene): two models, the side's offsets and the start position. */
-M745SIDE *fn_1_13B94(M745SIDE *this, s32 side)
+M745SIDE *fn_1_13B94(M745SIDE *thisP, s32 side)
 {
     M745PAIR tbl;
     HSF_OBJECT *o;
@@ -5390,78 +5390,78 @@ M745SIDE *fn_1_13B94(M745SIDE *this, s32 side)
     f64 fy;
     f64 fz;
 
-    fn_1_261A4(&this->base, 1);
-    this->base.vtbl = (void **)&lbl_1_data_844;
-    this->side = side;
+    fn_1_261A4(&thisP->base, 1);
+    thisP->base.vtbl = (void **)&lbl_1_data_844;
+    thisP->side = side;
     tbl = *(M745PAIR *)lbl_1_rodata_A4C;
     if ((mdl = OpNew(2)) != 0) {
         mdl = fn_1_29D68(mdl, tbl.v[side]);
     }
-    this->mdl = mdl;
-    fn_1_2A5E0(this->mdl, 1);
-    fn_1_2A5A8(this->mdl, 3);
-    this->f20 = lbl_1_rodata_A40.x;
+    thisP->mdl = mdl;
+    fn_1_2A5E0(thisP->mdl, 1);
+    fn_1_2A5A8(thisP->mdl, 3);
+    thisP->f20 = lbl_1_rodata_A40.x;
     if ((chr = OpNew(2)) != 0) {
         chr = fn_1_29D68(chr, 0x7B0007);
     }
-    this->chr = chr;
-    fn_1_2A5E0(this->chr, 1);
-    fn_1_2A5A8(this->chr, 3);
-    fn_1_14180(this);
-    if (this->side == 0) {
-        this->flag24 = 0;
-        fn_1_14210(this, 8, 1);
-        fn_1_1430C(this, 8, 1, lbl_1_rodata_A40.x);
-        this->f1C = lbl_1_rodata_A40.x;
-        this->f2C = 8;
+    thisP->chr = chr;
+    fn_1_2A5E0(thisP->chr, 1);
+    fn_1_2A5A8(thisP->chr, 3);
+    fn_1_14180(thisP);
+    if (thisP->side == 0) {
+        thisP->flag24 = 0;
+        fn_1_14210(thisP, 8, 1);
+        fn_1_1430C(thisP, 8, 1, lbl_1_rodata_A40.x);
+        thisP->f1C = lbl_1_rodata_A40.x;
+        thisP->f2C = 8;
     } else {
-        this->flag24 = 1;
-        fn_1_14210(this, 8, 1);
-        fn_1_1430C(this, 1, 8, lbl_1_rodata_A54);
-        this->f1C = lbl_1_rodata_A54;
-        this->f2C = 8;
+        thisP->flag24 = 1;
+        fn_1_14210(thisP, 8, 1);
+        fn_1_1430C(thisP, 1, 8, lbl_1_rodata_A54);
+        thisP->f1C = lbl_1_rodata_A54;
+        thisP->f2C = 8;
     }
-    this->f28 = 0;
+    thisP->f28 = 0;
     f0 = lbl_1_bss_4;
     f1 = f0;
     field = f1;
-    rec = this->mdl;
+    rec = thisP->mdl;
     id0 = (s16)(s32)rec->model;
     id1 = id0;
     id2 = id1;
-    o = Hu3DModelObjPtrGet(id2, lbl_1_data_810[this->side]);
+    o = Hu3DModelObjPtrGet(id2, lbl_1_data_810[thisP->side]);
     fz = *(f32 *)((u8 *)o + 0x24);
     fy = *(f32 *)((u8 *)o + 0x20);
     fx = *(f32 *)((u8 *)o + 0x1C);
     v.x = fx;
     v.y = fy;
     v.z = fz;
-    fn_1_8A00(field, this->side, &v);
+    fn_1_8A00(field, thisP->side, &v);
     pos = lbl_1_data_818;
-    this->pos = pos;
-    return this;
+    thisP->pos = pos;
+    return thisP;
 }
 
 extern Vec lbl_1_data_830;
 
-void fn_1_140A4(M745SIDE *this, s32 v)
+void fn_1_140A4(M745SIDE *thisP, s32 v)
 {
     Vec pos;
 
-    this->f28 = this->f2C;
-    this->f2C = v;
-    this->f20 = lbl_1_rodata_A40.x;
-    if (this->flag24 == 0) {
-        fn_1_14210(this, this->f28, this->f2C);
-        fn_1_1430C(this, this->f28, this->f2C, this->f1C);
+    thisP->f28 = thisP->f2C;
+    thisP->f2C = v;
+    thisP->f20 = lbl_1_rodata_A40.x;
+    if (thisP->flag24 == 0) {
+        fn_1_14210(thisP, thisP->f28, thisP->f2C);
+        fn_1_1430C(thisP, thisP->f28, thisP->f2C, thisP->f1C);
     } else {
-        fn_1_14210(this, this->f28, this->f2C);
-        fn_1_1430C(this, this->f2C, this->f28, this->f1C);
+        fn_1_14210(thisP, thisP->f28, thisP->f2C);
+        fn_1_1430C(thisP, thisP->f2C, thisP->f28, thisP->f1C);
     }
     pos = lbl_1_data_830;
-    this->pos = pos;
+    thisP->pos = pos;
 }
-void fn_1_F550(M745STM2 *this, s32 st);
+void fn_1_F550(M745STM2 *thisP, s32 st);
 
 static inline void M745PtmfSet(M745PTMF *dst, M745PTMF f)
 {
@@ -5526,27 +5526,27 @@ extern "C" M745SCENE *fn_1_F11C(M745SCENE *self)
 #pragma dont_inline reset
 
 /* Scene dtor: resets the bss_20 scene pointer, drops the broadcaster and listener base, frees the scene when del > 0. */
-M745SCENE *fn_1_F4C4(M745SCENE *this, s16 del)
+M745SCENE *fn_1_F4C4(M745SCENE *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (void **)&lbl_1_data_6D0;
-        fn_1_25568(&this->bcast, -1);
-        if (&this->timer != 0) {
+    if (thisP != 0) {
+        thisP->base.vtbl = (void **)&lbl_1_data_6D0;
+        fn_1_25568(&thisP->bcast, -1);
+        if (&thisP->timer != 0) {
             lbl_1_bss_20 = 0;
         }
-        fn_1_26280(this, 0);
+        fn_1_26280(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
-void fn_1_1395C(struct M745Shot_s *this);
+void fn_1_1395C(struct M745Shot_s *thisP);
 /* fn_1_10F78 <- m737DLL:fn_1_F438 family */
 /* State 7: wait until both sides' items are ready, then stop the board and go to state 8. */
-void fn_1_10F78(M745SCENE *this)
+void fn_1_10F78(M745SCENE *thisP)
 {
     M745FIELD *field;
     M745FIELD *f0;
@@ -5570,18 +5570,18 @@ void fn_1_10F78(M745SCENE *this)
             return;
         }
     }
-    fn_1_1395C((struct M745Shot_s *)this->board);
-    M745SceneSet(this, 8);
+    fn_1_1395C((struct M745Shot_s *)thisP->board);
+    M745SceneSet(thisP, 8);
 }
 
 /* State 8: wait for the board and all players. */
-void fn_1_11254(M745SCENE *this)
+void fn_1_11254(M745SCENE *thisP)
 {
     M745VEC list;
     M745VEC *lp;
     s32 i;
     M745UNIT *p;
-    M745BOARD *b = this->board;
+    M745BOARD *b = thisP->board;
     M745UNIT **pp;
     s32 n;
     M745VEC *l0;
@@ -5613,7 +5613,7 @@ void fn_1_11254(M745SCENE *this)
                 return;
             }
         }
-        M745SceneSet(this, 4);
+        M745SceneSet(thisP, 4);
         if (list.data != 0) {
             d2 = list.data;
             OpDelete(d2);
@@ -5625,29 +5625,29 @@ void fn_1_11254(M745SCENE *this)
 void fn_1_12EC4(M745TIMERHOLDER *timer);
 u8 fn_1_348AC(MGTIMER **t);
 void fn_1_139A8(M745BOARD *board);
-void fn_1_12CD4(void **this, s32 idx, s32 n);
+void fn_1_12CD4(void **thisP, s32 idx, s32 n);
 extern Vec lbl_1_data_7B8;
 
 /* Dtor of the second board-like object: same shape as fn_1_13198 with the vtable at lbl_1_data_844. */
-M745BOARD *fn_1_13E3C(M745BOARD *this, s16 del)
+M745BOARD *fn_1_13E3C(M745BOARD *thisP, s16 del)
 {
     M745MODELREC *rec;
 
-    if (this != 0) {
-        this->base.vtbl = (void **)&lbl_1_data_844;
-        rec = this->rec;
+    if (thisP != 0) {
+        thisP->base.vtbl = (void **)&lbl_1_data_844;
+        rec = thisP->rec;
         if (rec != 0) {
             if (rec != 0) {
                 fn_1_2A1CC(rec, -1);
             }
             OpDelete(rec);
         }
-        fn_1_26280(this, 0);
+        fn_1_26280(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Board anims for two rounds: anim banks 0 and 1 take a % 9 and a % 9 + 9, banks 2 and 3 take b % 9 and b % 9 + 9. */
@@ -5669,25 +5669,25 @@ void fn_1_13278(M745BOARD *board, s32 a, s32 b)
 
 /* Board dtor: sets the board vtable, frees the model record (killing its model), runs the base dtor and frees the
    board when del is positive. Returns the board. */
-M745BOARD *fn_1_13198(M745BOARD *this, s16 del)
+M745BOARD *fn_1_13198(M745BOARD *thisP, s16 del)
 {
     M745MODELREC *rec;
 
-    if (this != 0) {
-        this->base.vtbl = (void **)&lbl_1_data_854;
-        rec = this->rec;
+    if (thisP != 0) {
+        thisP->base.vtbl = (void **)&lbl_1_data_854;
+        rec = thisP->rec;
         if (rec != 0) {
             if (rec != 0) {
                 fn_1_2A1CC(rec, -1);
             }
             OpDelete(rec);
         }
-        fn_1_26280(this, 0);
+        fn_1_26280(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Board init: clears the ready flag and the field value, takes the field value for this board (fn_1_8170) and steps
@@ -5804,7 +5804,7 @@ void fn_1_1350C(M745BOARD *board)
 #pragma dont_inline off
 /* fn_1_121F4 <- m737DLL:fn_1_F438 */
 /* Event 7 (start): reset the score display, start the board and field, begin the first round. */
-void fn_1_121F4(M745SCENE *this)
+void fn_1_121F4(M745SCENE *thisP)
 {
     void *score;
     M745FIELD *field;
@@ -5819,40 +5819,40 @@ void fn_1_121F4(M745SCENE *this)
     fn_1_12CB4(score);
     fn_1_12CD4(score, 0, 0);
     fn_1_12CD4(score, 1, 0);
-    fn_1_139A8(this->board);
+    fn_1_139A8(thisP->board);
     f0 = lbl_1_bss_4;
     f1 = f0;
     field = f1;
     fn_1_82E4(field);
-    M745SceneSet(this, 3);
+    M745SceneSet(thisP, 3);
 }
 
 /* State 6: board picks the next kind. */
-void fn_1_124B4(M745SCENE *this)
+void fn_1_124B4(M745SCENE *thisP)
 {
-    fn_1_12EC4(this->timer);
-    M745SceneSet(this, 7);
+    fn_1_12EC4(thisP->timer);
+    M745SceneSet(thisP, 7);
 }
 
 /* State 5: next round (event 4), board and field reset. */
-void fn_1_11A18(M745SCENE *this)
+void fn_1_11A18(M745SCENE *thisP)
 {
     M745FIELD *field;
     M745FIELD *f0;
     M745FIELD *f1;
 
     SeqLog(0, 4, 0.0f);
-    fn_1_1338C(this->board);
+    fn_1_1338C(thisP->board);
     f0 = lbl_1_bss_4;
     f1 = f0;
     field = f1;
     fn_1_82E4(field);
-    M745SceneSet(this, 3);
+    M745SceneSet(thisP, 3);
 }
 
 /* fn_1_11CC8 <- m737DLL:fn_1_F438 family */
 /* State 10: wait until every live item is ready and the board is ready, then mark the round over. */
-void fn_1_11CC8(M745SCENE *this)
+void fn_1_11CC8(M745SCENE *thisP)
 {
     M745FIELD *field;
     M745FIELD *f0;
@@ -5873,7 +5873,7 @@ void fn_1_11CC8(M745SCENE *this)
         }
     }
     {
-        M745BOARD *b = this->board;
+        M745BOARD *b = thisP->board;
         u8 r0 = b->ready;
         u8 ready = r0;
 
@@ -5881,8 +5881,8 @@ void fn_1_11CC8(M745SCENE *this)
             return;
         }
     }
-    this->ended = 1;
-    M745SceneSet(this, 0);
+    thisP->ended = 1;
+    M745SceneSet(thisP, 0);
 }
 #pragma dont_inline reset
 
@@ -5925,7 +5925,7 @@ void fn_1_16928(M745ITEM *cell)
 
 #pragma dont_inline off
 extern f32 lbl_1_rodata_984;
-void fn_1_16B04(u8 *this);
+void fn_1_16B04(u8 *thisP);
 
 /* Release pass for the current kind: items of the kind (or kind + 0x10) that are not skipped are released (fn_1_16B04),
    and so is every listed item whose centre z is not above lbl_1_rodata_984. The list is freed at the end. */
@@ -5965,7 +5965,7 @@ extern "C" void fn_1_12714(void)
 #pragma cplusplus reset
 
 /* State 4: flash the cells of the current kind. */
-void fn_1_116EC(M745SCENE *this)
+void fn_1_116EC(M745SCENE *thisP)
 {
     M745VEC list;
     M745VEC *lp;
@@ -6009,7 +6009,7 @@ void fn_1_116EC(M745SCENE *this)
             }
         }
     }
-    M745SceneSet(this, 5);
+    M745SceneSet(thisP, 5);
     if (list.data != 0) {
         d_ = list.data;
         OpDelete(d_);
@@ -6022,12 +6022,12 @@ typedef struct M745Int2_s {
 } M745INT2;
 
 extern M745INT2 lbl_1_rodata_97C;
-u8 fn_1_FF04(M745SCENE *this);
+u8 fn_1_FF04(M745SCENE *thisP);
 
-void fn_1_12E5C(M745TIMERHOLDER *this);
+void fn_1_12E5C(M745TIMERHOLDER *thisP);
 BOOL fn_1_12F6C(void *p);
-void *fn_1_12F88(M745LISTOWNER *this);
-void fn_1_16A2C(M745ITEM *this, s32 arg);
+void *fn_1_12F88(M745LISTOWNER *thisP);
+void fn_1_16A2C(M745ITEM *thisP, s32 arg);
 extern f32 lbl_1_rodata_978;
 
 #pragma dont_inline off
@@ -6088,33 +6088,33 @@ extern "C" void fn_1_F7D4(M745SCENE *self)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_FC18(M745SCENE *this)
+void fn_1_FC18(M745SCENE *thisP)
 {
     u8 done;
     M745FIELD *field;
     M745FIELD *f0;
     M745FIELD *f1;
 
-    if (fn_1_12F44(this->timer)) {
-        this->timeUp = 1;
+    if (fn_1_12F44(thisP->timer)) {
+        thisP->timeUp = 1;
     }
-    done = fn_1_FF04(this);
-    if (this->timeUp || done == 1) {
-        fn_1_12EC4(this->timer);
+    done = fn_1_FF04(thisP);
+    if (thisP->timeUp || done == 1) {
+        fn_1_12EC4(thisP->timer);
         SeqLog(0, 6, 0.0f);
-        M745SceneSet(this, 10);
-        this->rounds++;
+        M745SceneSet(thisP, 10);
+        thisP->rounds++;
         f0 = lbl_1_bss_4;
         f1 = f0;
         field = f1;
-        fn_1_8160(field, this->rounds);
+        fn_1_8160(field, thisP->rounds);
     }
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
 /* Returns TRUE if decided. */
-u8 fn_1_FF04(M745SCENE *this)
+u8 fn_1_FF04(M745SCENE *thisP)
 {
     u8 ret = 0;
     M745FIELD *field;
@@ -6131,18 +6131,18 @@ u8 fn_1_FF04(M745SCENE *this)
         n.v[t] = fn_1_8218(field, t);
     }
     if (n.v[0] >= 2 && n.v[1] >= 2) {
-        this->roundWin = fn_1_2F138() & 1;
-        this->points[this->roundWin]++;
+        thisP->roundWin = fn_1_2F138() & 1;
+        thisP->points[thisP->roundWin]++;
         ret = 1;
     } else {
         if (n.v[0] >= 2) {
-            this->roundWin = 0;
-            this->points[0]++;
+            thisP->roundWin = 0;
+            thisP->points[0]++;
             ret = 1;
         }
         if (n.v[1] >= 2) {
-            this->roundWin = 1;
-            this->points[1]++;
+            thisP->roundWin = 1;
+            thisP->points[1]++;
             ret = 1;
         }
     }
@@ -6164,7 +6164,7 @@ typedef struct M745AnimFn_s {
     void (*fn)(ANIMDATA *);
 } M745ANIMFN;
 /* Resources dtor. */
-M745RES *fn_1_410C(M745RES *this, s16 del)
+M745RES *fn_1_410C(M745RES *thisP, s16 del)
 {
     /* stack objects, highest slot first */
     M745ANIMFN ret;
@@ -6190,16 +6190,16 @@ M745RES *fn_1_410C(M745RES *this, s16 del)
     void *d1;
     void *d2;
 
-    if (this != 0) {
-        this->vtbl = ((void **)&lbl_1_data_144);
+    if (thisP != 0) {
+        thisP->vtbl = ((void **)&lbl_1_data_144);
         kill.fn = HuSprAnimKill;
         kp = &kill;
         f.fn = kp->fn;
-        pde = &this->anims.data;
-        e1 = (ANIMDATA **)*pde + this->anims.count;
+        pde = &thisP->anims.data;
+        e1 = (ANIMDATA **)*pde + thisP->anims.count;
         e2 = e1;
         last = e2;
-        pdb = &this->anims.data;
+        pdb = &thisP->anims.data;
         b1 = (ANIMDATA **)*pdb;
         b2 = b1;
         first = b2;
@@ -6208,56 +6208,56 @@ M745RES *fn_1_410C(M745RES *this, s16 del)
             f.fn(a);
         }
         ret.fn = f.fn;
-        fn_1_6034(&this->v14);
-        fn_1_6034(&this->v20);
-        if (&this->p2C != 0) {
-            fn_1_12C38(this->p2C, 1);
+        fn_1_6034(&thisP->v14);
+        fn_1_6034(&thisP->v20);
+        if (&thisP->p2C != 0) {
+            fn_1_12C38(thisP->p2C, 1);
         }
-        if (&this->v20 != 0) {
-            if (&this->v20 != 0) {
-                if (&this->v20 != 0) {
-                    p1 = &this->v20.data;
+        if (&thisP->v20 != 0) {
+            if (&thisP->v20 != 0) {
+                if (&thisP->v20 != 0) {
+                    p1 = &thisP->v20.data;
                     if (*p1 != 0) {
-                        q1 = &this->v20.data;
+                        q1 = &thisP->v20.data;
                         d1 = *q1;
                         OpDelete(d1);
                     }
                 }
             }
         }
-        if (&this->v14 != 0) {
-            if (&this->v14 != 0) {
-                if (&this->v14 != 0) {
-                    p2 = &this->v14.data;
+        if (&thisP->v14 != 0) {
+            if (&thisP->v14 != 0) {
+                if (&thisP->v14 != 0) {
+                    p2 = &thisP->v14.data;
                     if (*p2 != 0) {
-                        q2 = &this->v14.data;
+                        q2 = &thisP->v14.data;
                         d2 = *q2;
                         OpDelete(d2);
                     }
                 }
             }
         }
-        if (&this->anims != 0) {
-            if (&this->anims != 0) {
-                if (&this->anims != 0) {
-                    p3 = &this->anims.data;
+        if (&thisP->anims != 0) {
+            if (&thisP->anims != 0) {
+                if (&thisP->anims != 0) {
+                    p3 = &thisP->anims.data;
                     if (*p3 != 0) {
-                        q3 = &this->anims.data;
+                        q3 = &thisP->anims.data;
                         d3 = *q3;
                         OpDelete(d3);
                     }
                 }
             }
         }
-        fn_1_20C8C(this, 0);
-        if (this != 0) {
+        fn_1_20C8C(thisP, 0);
+        if (thisP != 0) {
             (*(M745RES **)&lbl_1_bss_14) = 0;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -6314,17 +6314,17 @@ extern "C" M745RES *fn_1_3F80(M745RES *self)
 
 #pragma dont_inline on
 /* Derived game object ctor: shell, thread wrapper at +0x30, 0x64 byte state holder. */
-M745GAMEOBJ *Game_ctor(M745GAMEOBJ *this)
+M745GAMEOBJ *Game_ctor(M745GAMEOBJ *thisP)
 {
     void *p;
     void *obj;
     void *st;
     void *q;
 
-    GameShell_ctor(&this->shell);
-    fn_1_31FB8((THREADOBJ *)&this->thread, 0x10000);
-    this->shell.vtbl = (GAMESHELLVTBL *)&lbl_1_data_190;
-    *(void **)this->thread = &lbl_1_data_190 + 0x18;
+    GameShell_ctor(&thisP->shell);
+    fn_1_31FB8((THREADOBJ *)&thisP->thread, 0x10000);
+    thisP->shell.vtbl = (GAMESHELLVTBL *)&lbl_1_data_190;
+    *(void **)thisP->thread = &lbl_1_data_190 + 0x18;
     obj = OpNew(0x64);
     if (obj != 0) {
         p = obj;
@@ -6335,11 +6335,11 @@ M745GAMEOBJ *Game_ctor(M745GAMEOBJ *this)
         obj = q;
     }
     st = obj;
-    this->state = st;
+    thisP->state = st;
     RandSeed(OSGetTick());
     fn_1_185A8(1, 0x30, 0x50, 1.2f);
     fn_1_18578(0x68, 0x7F, 3000.0f, 1.0f);
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -6356,7 +6356,7 @@ extern f32 lbl_1_rodata_2C8;
 extern u8 lbl_1_data_138;
 
 /* Two model records (ids 0x7B0000 and 0x7B0001) pushed to the res list, plus the shadow light setup. */
-void fn_1_4390(M745RES *this)
+void fn_1_4390(M745RES *thisP)
 {
     M745MODELREC *stage;
     M745MODELREC *col;
@@ -6388,12 +6388,12 @@ void fn_1_4390(M745RES *this)
     fn_1_2AD94(stage);
     fn_1_2AE2C(stage, ((char *)&lbl_1_data_138));
     fn_1_2A5A8(col, 7);
-    pd1 = (s32 **)&this->v14.data;
-    pe1 = *pd1 + this->v14.count;
-    VecInsert((M745INTVEC *)&this->v14, pe1, 1, (s32 *)&stage);
-    pd2 = (s32 **)&this->v14.data;
-    pe2 = *pd2 + this->v14.count;
-    VecInsert((M745INTVEC *)&this->v14, pe2, 1, (s32 *)&col);
+    pd1 = (s32 **)&thisP->v14.data;
+    pe1 = *pd1 + thisP->v14.count;
+    VecInsert((M745INTVEC *)&thisP->v14, pe1, 1, (s32 *)&stage);
+    pd2 = (s32 **)&thisP->v14.data;
+    pe2 = *pd2 + thisP->v14.count;
+    VecInsert((M745INTVEC *)&thisP->v14, pe2, 1, (s32 *)&col);
     pos = lbl_1_rodata_298;
     target = lbl_1_rodata_2A4;
     up = lbl_1_rodata_2B0;
@@ -6405,21 +6405,21 @@ void fn_1_4390(M745RES *this)
 }
 void fn_1_4638(M745RES *res);
 void fn_1_45A0(M745RES *res);
-void fn_1_50A4(M745RES *this);
-struct M745Scene_s *fn_1_F11C(struct M745Scene_s *this);
+void fn_1_50A4(M745RES *thisP);
+struct M745Scene_s *fn_1_F11C(struct M745Scene_s *thisP);
 
 #pragma dont_inline on
 /* fn_1_61BC <- m737DLL:fn_1_5A74 */
 /* Derived game object dtor. */
-M745GAMEOBJ *fn_1_61BC(M745GAMEOBJ *this, s16 del)
+M745GAMEOBJ *fn_1_61BC(M745GAMEOBJ *thisP, s16 del)
 {
     u8 *holder;
 
-    if (this != 0) {
-        this->shell.vtbl = (GAMESHELLVTBL *)&lbl_1_data_190;
-        *(void **)this->thread = &lbl_1_data_190 + 0x18;
-        if (&this->state != 0) {
-            holder = this->state;
+    if (thisP != 0) {
+        thisP->shell.vtbl = (GAMESHELLVTBL *)&lbl_1_data_190;
+        *(void **)thisP->thread = &lbl_1_data_190 + 0x18;
+        if (&thisP->state != 0) {
+            holder = thisP->state;
             if (holder != 0) {
                 fn_1_410C((M745RES *)(holder + 0x34), -1);
                 fn_1_263FC((M745REG *)(holder + 4), -1);
@@ -6427,18 +6427,18 @@ M745GAMEOBJ *fn_1_61BC(M745GAMEOBJ *this, s16 del)
                 OpDelete(holder);
             }
         }
-        fn_1_32034((THREADOBJ *)this->thread, 0);
-        GameShell_dtor(&this->shell, 0);
+        fn_1_32034((THREADOBJ *)thisP->thread, 0);
+        GameShell_dtor(&thisP->shell, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_6288 <- m737DLL:fn_1_5B40 */
 /* Game setup (vtbl slot 3): builds everything off the resources object, then the scene. */
-void fn_1_6288(M745GAMEOBJ *this)
+void fn_1_6288(M745GAMEOBJ *thisP)
 {
     M745RES *r0 = lbl_1_bss_14;
     M745RES *r1 = r0;
@@ -6467,18 +6467,18 @@ extern M745DELEGATE lbl_1_data_904;
 extern f32 lbl_1_data_110;
 
 #pragma dont_inline on
-void fn_1_12EC4(M745TIMERHOLDER *this)
+void fn_1_12EC4(M745TIMERHOLDER *thisP)
 {
-    fn_1_34814((MGTIMER **)this);
-    this->state = 3;
-    this->count = 0;
+    fn_1_34814((MGTIMER **)thisP);
+    thisP->state = 3;
+    thisP->count = 0;
 }
 
-void fn_1_12F04(M745TIMERHOLDER *this)
+void fn_1_12F04(M745TIMERHOLDER *thisP)
 {
-    fn_1_347E4((MGTIMER **)this);
-    this->state = 2;
-    this->count = 0;
+    fn_1_347E4((MGTIMER **)thisP);
+    thisP->state = 2;
+    thisP->count = 0;
 }
 
 void fn_1_3EF4(void)
@@ -6495,14 +6495,14 @@ u8 fn_1_6894(void *game)
     return p[0x21];
 }
 
-u8 fn_1_16170(void *this)
+u8 fn_1_16170(void *thisP)
 {
-    return fn_1_1C4B4((M745DELEGATE *)((u8 *)this + 0xE4), &lbl_1_data_904) == 0;
+    return fn_1_1C4B4((M745DELEGATE *)((u8 *)thisP + 0xE4), &lbl_1_data_904) == 0;
 }
 
-void fn_1_6338(M745GAMEOBJ *this)
+void fn_1_6338(M745GAMEOBJ *thisP)
 {
-    ThreadResume((THREADOBJ *)&this->thread, 0);
+    ThreadResume((THREADOBJ *)&thisP->thread, 0);
     EngineUpdateA();
     EngineUpdateB();
 }
@@ -6520,48 +6520,48 @@ typedef struct M745Shot_s {
 
 extern M745DELEGATE lbl_1_data_7D0;
 extern M745DELEGATE lbl_1_data_7E8;
-s32 fn_1_30B6C(void *this, s32 v);
+s32 fn_1_30B6C(void *thisP, s32 v);
 
 #pragma dont_inline on
 /* Starts the shot: active, flying state. */
-void fn_1_13878(M745SHOT *this)
+void fn_1_13878(M745SHOT *thisP)
 {
     M745DELEGATE d;
 
-    this->active = 1;
+    thisP->active = 1;
     d = lbl_1_data_7D0;
-    this->state = d;
+    thisP->state = d;
 }
 
 /* Stops the shot: inactive, idle state. */
-void fn_1_1395C(M745SHOT *this)
+void fn_1_1395C(M745SHOT *thisP)
 {
     M745DELEGATE d;
 
-    this->active = 0;
+    thisP->active = 0;
     d = lbl_1_data_7E8;
-    this->state = d;
+    thisP->state = d;
 }
 
 /* Update: runs the per-frame delegate. */
-void fn_1_1322C(register M745SHOT *this)
+void fn_1_1322C(register M745SHOT *thisP)
 {
-    if (fn_1_1C484(&this->state)) {
+    if (fn_1_1C484(&thisP->state)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x34
+            mr r3, thisP
+            addi r12, thisP, 0x34
             bl fn_1_1C558
             nop
         }
     }
 }
 
-void fn_1_13ED0(register M745SHOT *this)
+void fn_1_13ED0(register M745SHOT *thisP)
 {
-    if (fn_1_1C484((M745DELEGATE *)((u8 *)this + 0x30))) {
+    if (fn_1_1C484((M745DELEGATE *)((u8 *)thisP + 0x30))) {
         asm {
-            mr r3, this
-            addi r12, this, 0x30
+            mr r3, thisP
+            addi r12, thisP, 0x30
             bl fn_1_1C558
             nop
         }
@@ -6615,9 +6615,9 @@ void fn_1_2760(register M745FUNCTOR *fp, register void *ap)
 }
 
 /* Set the filled marks of entry idx. */
-void fn_1_12CD4(void **this, s32 idx, s32 n)
+void fn_1_12CD4(void **thisP, s32 idx, s32 n)
 {
-    void *m = this[idx];
+    void *m = thisP[idx];
 
     fn_1_30B6C(m, n);
 }
@@ -6754,7 +6754,7 @@ extern f32 lbl_1_rodata_898;
 
 /* Self version of fn_1_CF48's push: sets this unit's height from its distance to its side point, then pushes it
    out along the side offset when it is close to the band edge. */
-void fn_1_CA78(M745UNIT *this)
+void fn_1_CA78(M745UNIT *thisP)
 {
     Vec dir;
     Vec d;
@@ -6763,8 +6763,8 @@ void fn_1_CA78(M745UNIT *this)
     f32 f30;
     f32 f31;
 
-    dir = lbl_1_rodata_760[this->side];
-    p = this->pos;
+    dir = lbl_1_rodata_760[thisP->side];
+    p = thisP->pos;
     p.y = lbl_1_rodata_7C0;
     PSVECSubtract(&p, &dir, &d);
     f30 = PSVECMag(&d);
@@ -6772,24 +6772,24 @@ void fn_1_CA78(M745UNIT *this)
     if (f31 < lbl_1_rodata_888) {
         /* literal subtrahend and divisor, the multiplier read from rodata: the product is then computed
            quotient first (all-literal or all-label forms load the multiplier first) */
-        this->pos.y = 50.0f - ((f31 - 120.0f) / 30.000002f) * lbl_1_rodata_890;
+        thisP->pos.y = 50.0f - ((f31 - 120.0f) / 30.000002f) * lbl_1_rodata_890;
         if (f31 < lbl_1_rodata_86C) {
-            this->pos.y = lbl_1_rodata_88C;
+            thisP->pos.y = lbl_1_rodata_88C;
         }
     } else {
-        this->pos.y = lbl_1_rodata_858;
+        thisP->pos.y = lbl_1_rodata_858;
     }
     if (!(d.z >= lbl_1_rodata_7C0)) {
         if (!(f31 < lbl_1_rodata_894)) {
             PSVECScale(&d, &d, ((lbl_1_rodata_894 - f31) / f31));
             PSVECScale(&d, &t, lbl_1_rodata_898);
-            PSVECAdd(&t, &this->pos, &this->pos);
+            PSVECAdd(&t, &thisP->pos, &thisP->pos);
         }
     }
 }
-void fn_1_C6C0(M745UNIT *this);
+void fn_1_C6C0(M745UNIT *thisP);
 struct M745CamObj_s;
-void fn_1_9174(struct M745CamObj_s *this, f32 t);
+void fn_1_9174(struct M745CamObj_s *thisP, f32 t);
 
 #pragma dont_inline on
 void fn_1_4308(M745RES *res)
@@ -6883,36 +6883,36 @@ void fn_1_F060(void)
     lbl_1_bss_54 = 1.0 / 60.0 * (1.0 / 60.0 * lbl_1_data_3E8);
 }
 
-void fn_1_6F94(register void *this)
+void fn_1_6F94(register void *thisP)
 {
-    if (fn_1_1C484((M745DELEGATE *)((u8 *)this + 0x48))) {
+    if (fn_1_1C484((M745DELEGATE *)((u8 *)thisP + 0x48))) {
         asm {
-            mr r3, this
-            addi r12, this, 0x48
+            mr r3, thisP
+            addi r12, thisP, 0x48
             bl fn_1_1C558
             nop
         }
     }
 }
 
-void fn_1_8EFC(register void *this)
+void fn_1_8EFC(register void *thisP)
 {
-    if (fn_1_1C484((M745DELEGATE *)((u8 *)this + 0x68))) {
+    if (fn_1_1C484((M745DELEGATE *)((u8 *)thisP + 0x68))) {
         asm {
-            mr r3, this
-            addi r12, this, 0x68
+            mr r3, thisP
+            addi r12, thisP, 0x68
             bl fn_1_1C558
             nop
         }
     }
 }
 
-void fn_1_F788(register void *this)
+void fn_1_F788(register void *thisP)
 {
-    if (fn_1_1C484((M745DELEGATE *)((u8 *)this + 0x48))) {
+    if (fn_1_1C484((M745DELEGATE *)((u8 *)thisP + 0x48))) {
         asm {
-            mr r3, this
-            addi r12, this, 0x48
+            mr r3, thisP
+            addi r12, thisP, 0x48
             bl fn_1_1C558
             nop
         }
@@ -6922,59 +6922,59 @@ void fn_1_F788(register void *this)
 extern M745DELEGATE lbl_1_data_7F4;
 extern M745DELEGATE lbl_1_data_7DC;
 
-void fn_1_13B40(M745SHOT *this)
+void fn_1_13B40(M745SHOT *thisP)
 {
     M745DELEGATE d;
 
-    this->count = 0;
-    this->active = 0;
+    thisP->count = 0;
+    thisP->active = 0;
     d = lbl_1_data_7F4;
-    this->state = d;
+    thisP->state = d;
 }
 
 extern M745DELEGATE lbl_1_data_960;
 extern f32 lbl_1_rodata_AF4;
 
 /* Item claim setup: when the gate fields pass, stores arg (xor side for side != 0), resets the model and installs busy. */
-void fn_1_16A2C(M745ITEM *this, s32 arg)
+void fn_1_16A2C(M745ITEM *thisP, s32 arg)
 {
     M745DELEGATE d;
     s32 v;
 
-    if (!this->alive) {
+    if (!thisP->alive) {
         return;
     }
-    if (!this->skip8C) {
+    if (!thisP->skip8C) {
         return;
     }
-    if (!this->f94) {
+    if (!thisP->f94) {
         return;
     }
-    if (this->side == 0) {
+    if (thisP->side == 0) {
         v = arg;
     } else {
-        v = arg ^ this->side;
+        v = arg ^ thisP->side;
     }
-    this->fA4 = v;
-    this->fA8 = lbl_1_rodata_AF4;
-    fn_1_2ADFC((M745MODELREC *)&this->model);
-    fn_1_2AD64((M745MODELREC *)&this->model);
+    thisP->fA4 = v;
+    thisP->fA8 = lbl_1_rodata_AF4;
+    fn_1_2ADFC((M745MODELREC *)&thisP->model);
+    fn_1_2AD64((M745MODELREC *)&thisP->model);
     d = lbl_1_data_960;
-    this->busy = d;
+    thisP->busy = d;
 }
 
-void fn_1_16B04(u8 *this)
+void fn_1_16B04(u8 *thisP)
 {
-    if (this[0xA0] != 0) {
-        this[0xA0] = 0;
-        fn_1_2A214((M745MODELREC *)(this + 0x10), 1);
+    if (thisP[0xA0] != 0) {
+        thisP[0xA0] = 0;
+        fn_1_2A214((M745MODELREC *)(thisP + 0x10), 1);
     }
 }
 
 extern f32 lbl_1_rodata_840;
 void fn_1_15A18(M745ITEM *it, u8 held, s32 side);
 void fn_1_15A20(M745ITEM *it, u8 v, s32 side);
-u8 fn_1_A9D8(struct M745Actor_s *this);
+u8 fn_1_A9D8(struct M745Actor_s *thisP);
 
 #pragma dont_inline off
 /* Distance test: TRUE when the 3D distance from the unit's pos to the point v is under the radius lbl_1_rodata_840. */
@@ -6983,15 +6983,15 @@ static inline f32 M745A690Mag(Vec *v)
     return PSVECMag(v);
 }
 
-u8 fn_1_A690(M745UNIT *this, Vec *v)
+u8 fn_1_A690(M745UNIT *thisP, Vec *v)
 {
     Vec d;
     Vec p;
     f32 dist;
 
-    p = this->pos;
+    p = thisP->pos;
     p.y = v->y;
-    PSVECSubtract(&this->pos, v, &d);
+    PSVECSubtract(&thisP->pos, v, &d);
     dist = M745A690Mag(&d);
     if (M745A690Mag(&d) >= lbl_1_rodata_840) {
         return 0;
@@ -7044,8 +7044,8 @@ extern "C" s32 fn_1_A754(M745UNIT *self)
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-void fn_1_CF48(M745UNIT *this);
-void fn_1_A64C(void *this);
+void fn_1_CF48(M745UNIT *thisP);
+void fn_1_A64C(void *thisP);
 
 extern f32 lbl_1_rodata_844;
 extern f32 lbl_1_rodata_848;
@@ -7057,7 +7057,7 @@ extern f32 lbl_1_rodata_7C8;
 extern f64 lbl_1_rodata_7B8;
 extern f64 lbl_1_rodata_7D0;
 extern f64 lbl_1_rodata_7D8;
-void fn_1_DD18(struct M745MotActor_s *this, u32 mot, u8 loop, f32 blend);
+void fn_1_DD18(struct M745MotActor_s *thisP, u32 mot, u8 loop, f32 blend);
 
 /* Unit AI step: turns the unit toward the stick heading and walks it (motion 0xB00001 / 0xB00002 by stick length,
    idle 0xB00000 otherwise); a pressed button (0x100 in btnDown) claims an item and enters state 7. */
@@ -7088,7 +7088,7 @@ static inline f32 M745AngleApproach(f32 from, f32 to)
     return turn;
 }
 
-void fn_1_ACA0(M745UNIT *this)
+void fn_1_ACA0(M745UNIT *thisP)
 {
     u32 btn;
     M745CTL *c0;
@@ -7099,7 +7099,7 @@ void fn_1_ACA0(M745UNIT *this)
     f32 ang;
     u32 mot;
 
-    c0 = this->ctl;
+    c0 = thisP->ctl;
     ctl = c0;
     v.x = lbl_1_rodata_7C0;
     v.y = lbl_1_rodata_7C0;
@@ -7116,21 +7116,21 @@ void fn_1_ACA0(M745UNIT *this)
         } else {
             mot = 0xB00002;
         }
-        fn_1_DD18((struct M745MotActor_s *)this, mot, 1, lbl_1_rodata_850);
+        fn_1_DD18((struct M745MotActor_s *)thisP, mot, 1, lbl_1_rodata_850);
         PSVECScale(&v, &v, sc * len);
-        PSVECAdd(&this->pos, &v, &this->pos);
+        PSVECAdd(&thisP->pos, &v, &thisP->pos);
         ang = M745VecYaw(&v);
-        this->rotY = M745AngleApproach(this->rotY, ang);
+        thisP->rotY = M745AngleApproach(thisP->rotY, ang);
     } else {
-        fn_1_DD18((struct M745MotActor_s *)this, mot, 1, lbl_1_rodata_850);
+        fn_1_DD18((struct M745MotActor_s *)thisP, mot, 1, lbl_1_rodata_850);
     }
     if (btn & 0x100) {
-        this->mode60 = 1;
-        fn_1_DD18((struct M745MotActor_s *)this, 0xAA002A, 0, lbl_1_rodata_850);
-        fn_1_A754(this);
+        thisP->mode60 = 1;
+        fn_1_DD18((struct M745MotActor_s *)thisP, 0xAA002A, 0, lbl_1_rodata_850);
+        fn_1_A754(thisP);
         M745_STM_INIT()
-        this->delegate = lbl_1_data_4D0[7];
-        this->state = 7;
+        thisP->delegate = lbl_1_data_4D0[7];
+        thisP->state = 7;
     }
 }
 #pragma dont_inline reset
@@ -7186,7 +7186,7 @@ extern M745DELEGATE lbl_1_data_93C;
 
 /* Throw: counts the frames until the item's height falls to lbl_1_rodata_AF4 under gravity lbl_1_bss_6C (starting
    vertical speed lbl_1_rodata_AF8), then sets the launch velocity so it covers goal - pos in that many frames. */
-void fn_1_165E8(M745ITEM *this, Vec *goal)
+void fn_1_165E8(M745ITEM *thisP, Vec *goal)
 {
     Vec vv;
     M745DELEGATE dl;
@@ -7197,11 +7197,11 @@ void fn_1_165E8(M745ITEM *this, Vec *goal)
     f32 scale;
     s32 count;
 
-    this->goal.x = goal->x;
-    this->goal.y = goal->y;
-    this->goal.z = goal->z;
+    thisP->goal.x = goal->x;
+    thisP->goal.y = goal->y;
+    thisP->goal.z = goal->z;
     v = lbl_1_rodata_AF8;
-    tmp = this->pos;
+    tmp = thisP->pos;
     count = 0;
     while (tmp.y > lbl_1_rodata_AF4) {
         prev = v;
@@ -7210,21 +7210,21 @@ void fn_1_165E8(M745ITEM *this, Vec *goal)
         tmp.y = tmp.y + prev;
         count++;
     }
-    PSVECSubtract(&this->goal, &this->pos, &d);
+    PSVECSubtract(&thisP->goal, &thisP->pos, &d);
     scale = lbl_1_rodata_AF8 / (f32)count;
     PSVECScale(&d, &d, scale);
     d.y = lbl_1_rodata_AF8;
     vv = d;
-    this->vel.x = vv.x;
-    this->vel.y = vv.y;
-    this->vel.z = vv.z;
+    thisP->vel.x = vv.x;
+    thisP->vel.y = vv.y;
+    thisP->vel.z = vv.z;
     dl = lbl_1_data_93C;
-    this->busy = dl;
+    thisP->busy = dl;
 }
 
 /* Radius test on the ground plane: TRUE when the distance from p (height dropped) to the unit's side point is under
    radius. */
-u8 fn_1_C5CC(M745UNIT *this, Vec *p, f32 radius)
+u8 fn_1_C5CC(M745UNIT *thisP, Vec *p, f32 radius)
 {
     Vec dir;
     Vec d;
@@ -7233,7 +7233,7 @@ u8 fn_1_C5CC(M745UNIT *this, Vec *p, f32 radius)
     f32 dist;
     f32 m;
 
-    dir = lbl_1_rodata_760[this->side];
+    dir = lbl_1_rodata_760[thisP->side];
     q = *p;
     q.y = lbl_1_rodata_7C0;
     PSVECSubtract(&q, &dir, &d);
@@ -7256,11 +7256,11 @@ float CharMotionTimeGet(s16 charNo);
    that cell toward the unit and records its owner for the player; otherwise it switches the delegate to state 8 (cell
    held) or state 4 (no cell). */
 
-void fn_1_161B0(void *this);
+void fn_1_161B0(void *thisP);
 
 /* Unit setup: sets the char model and claim motion 0xAA002A, and when a cell is held throws it (fn_1_165E8) and clears
    the cell, records the owner for the player with no item (-1); then installs the delegate table and state 11. */
-void fn_1_BFC4(M745UNIT *this)
+void fn_1_BFC4(M745UNIT *thisP)
 {
     M745ITEM *cell;
     Vec *ap;
@@ -7271,47 +7271,47 @@ void fn_1_BFC4(M745UNIT *this)
     Vec at;
     Vec wp;
 
-    fn_1_2A214(&this->model, 0x40000002);
-    fn_1_1F20C(&this->model, 0xAA002A, lbl_1_rodata_850, lbl_1_rodata_7C0, 0x40000004);
-    if (this->cell != 0) {
-        cell = (M745ITEM *)this->cell;
+    fn_1_2A214(&thisP->model, 0x40000002);
+    fn_1_1F20C(&thisP->model, 0xAA002A, lbl_1_rodata_850, lbl_1_rodata_7C0, 0x40000004);
+    if (thisP->cell != 0) {
+        cell = (M745ITEM *)thisP->cell;
         at = cell->spot;
         ap = &at;
         wq = *ap;
-        fn_1_CC3C(&wp, this, &wq);
-        fn_1_165E8((M745ITEM *)this->cell, &wp);
-        fn_1_161B0(this->cell);
-        this->cell = 0;
+        fn_1_CC3C(&wp, thisP, &wq);
+        fn_1_165E8((M745ITEM *)thisP->cell, &wp);
+        fn_1_161B0(thisP->cell);
+        thisP->cell = 0;
         f0 = lbl_1_bss_4;
         f1 = f0;
         field = f1;
-        fn_1_82C4(field, this->player, -1);
+        fn_1_82C4(field, thisP->player, -1);
     }
     M745_STM_INIT()
-    this->delegate = lbl_1_data_4D0[11];
-    this->state = 11;
+    thisP->delegate = lbl_1_data_4D0[11];
+    thisP->state = 11;
 }
 
-void fn_1_161DC(M745ITEM *this, s32 volatile slot, u8 volatile claim);
+void fn_1_161DC(M745ITEM *thisP, s32 volatile slot, u8 volatile claim);
 
 /* Unit reset: clears the active flag, drops the held cell (releases its claim), sets the idle motion 0xB00000 when it
    is not already playing, then installs the delegate table and state 10. */
-void fn_1_E4E4(M745UNIT *this)
+void fn_1_E4E4(M745UNIT *thisP)
 {
-    this->active = 0;
-    if (this->cell != 0) {
-        fn_1_161DC((M745ITEM *)this->cell, this->slot, 0);
-        fn_1_161B0(this->cell);
-        this->cell = 0;
+    thisP->active = 0;
+    if (thisP->cell != 0) {
+        fn_1_161DC((M745ITEM *)thisP->cell, thisP->slot, 0);
+        fn_1_161B0(thisP->cell);
+        thisP->cell = 0;
     }
-    if (this->mot != 0xB00000) {
-        fn_1_2A214(&this->model, 0x40000002);
-        fn_1_1F20C(&this->model, 0xB00000, lbl_1_rodata_850, lbl_1_rodata_7C0, 0x40000001);
-        this->mot = 0xB00000;
+    if (thisP->mot != 0xB00000) {
+        fn_1_2A214(&thisP->model, 0x40000002);
+        fn_1_1F20C(&thisP->model, 0xB00000, lbl_1_rodata_850, lbl_1_rodata_7C0, 0x40000001);
+        thisP->mot = 0xB00000;
     }
     M745_STM_INIT()
-    this->delegate = lbl_1_data_4D0[10];
-    this->state = 10;
+    thisP->delegate = lbl_1_data_4D0[10];
+    thisP->state = 10;
 }
 
 /* Start positions (by slot) and the char motion key list of a unit. */
@@ -7320,7 +7320,7 @@ typedef struct M745StartPos_s {
 } M745STARTPOS;
 
 /* Unit placement: moves the unit to its start spot for slot, faces it along rodata 7C0, then installs delegate 1. */
-void fn_1_E9F8(M745UNIT *this)
+void fn_1_E9F8(M745UNIT *thisP)
 {
     M745STARTPOS spots = { {
         { -350.0f, 0.0f, 150.0f },
@@ -7329,16 +7329,16 @@ void fn_1_E9F8(M745UNIT *this)
         { 350.0f, 0.0f, 150.0f },
     } };
 
-    Vec *sp = &spots.v[this->slot];
+    Vec *sp = &spots.v[thisP->slot];
 
-    this->pos.x = sp->x;
-    this->pos.y = sp->y;
-    this->pos.z = sp->z;
-    this->rotY = lbl_1_rodata_7C0;
-    fn_1_2A454(&this->model, this->rotY);
+    thisP->pos.x = sp->x;
+    thisP->pos.y = sp->y;
+    thisP->pos.z = sp->z;
+    thisP->rotY = lbl_1_rodata_7C0;
+    fn_1_2A454(&thisP->model, thisP->rotY);
     M745_STM_INIT()
-    this->delegate = lbl_1_data_4D0[1];
-    this->state = 1;
+    thisP->delegate = lbl_1_data_4D0[1];
+    thisP->state = 1;
 }
 
 extern f32 lbl_1_rodata_860;
@@ -7350,9 +7350,9 @@ extern f32 lbl_1_rodata_868;
    near the unit's centre, switches to state 9 with motion 0xAA007A; when it is not, a pressed 0x100 button calls
    fn_1_BFC4. */
 #pragma dont_inline off
-void fn_1_B748(M745UNIT *this)
+void fn_1_B748(M745UNIT *thisP)
 {
-    extern void fn_1_167B8(M745ITEM *this, Vec *target, f32 a48, f32 t); /* the item code is a later source file: calls */
+    extern void fn_1_167B8(M745ITEM *thisP, Vec *target, f32 a48, f32 t); /* the item code is a later source file: calls */
     u32 btn;
     M745CTL *c0;
     M745CTL *ctl;
@@ -7367,14 +7367,14 @@ void fn_1_B748(M745UNIT *this)
     f32 ang;
     u32 mot;
 
-    c0 = this->ctl;
+    c0 = thisP->ctl;
     ctl = c0;
-    cell = (M745ITEM *)this->cell;
+    cell = (M745ITEM *)thisP->cell;
     at = cell->spot;
     ap = &at;
-    fn_1_CC3C(&wp, this, ap);
+    fn_1_CC3C(&wp, thisP, ap);
     wq = wp;
-    fn_1_167B8((M745ITEM *)this->cell, &wq, this->rotY, lbl_1_rodata_84C);
+    fn_1_167B8((M745ITEM *)thisP->cell, &wq, thisP->rotY, lbl_1_rodata_84C);
     v.x = lbl_1_rodata_7C0;
     v.y = lbl_1_rodata_7C0;
     v.z = lbl_1_rodata_7C0;
@@ -7390,29 +7390,29 @@ void fn_1_B748(M745UNIT *this)
         } else {
             mot = 0xAA008B;
         }
-        fn_1_DD18((struct M745MotActor_s *)this, mot, 1, lbl_1_rodata_850);
+        fn_1_DD18((struct M745MotActor_s *)thisP, mot, 1, lbl_1_rodata_850);
         PSVECScale(&v, &v, sc * len);
-        PSVECAdd(&this->pos, &v, &this->pos);
+        PSVECAdd(&thisP->pos, &v, &thisP->pos);
         ang = M745VecYaw(&v);
-        this->rotY = M745AngleApproach(this->rotY, ang);
+        thisP->rotY = M745AngleApproach(thisP->rotY, ang);
     } else {
-        fn_1_DD18((struct M745MotActor_s *)this, mot, 1, lbl_1_rodata_850);
+        fn_1_DD18((struct M745MotActor_s *)thisP, mot, 1, lbl_1_rodata_850);
     }
-    if (!fn_1_C5CC(this, &wq, lbl_1_rodata_868)) {
+    if (!fn_1_C5CC(thisP, &wq, lbl_1_rodata_868)) {
         if (btn & 0x100) {
-            fn_1_BFC4(this);
+            fn_1_BFC4(thisP);
         }
         return;
-    } else if (fn_1_C5CC(this, &this->pos, lbl_1_rodata_86C)) {
-        fn_1_DD18((struct M745MotActor_s *)this, 0xAA007A, 0, lbl_1_rodata_850);
+    } else if (fn_1_C5CC(thisP, &thisP->pos, lbl_1_rodata_86C)) {
+        fn_1_DD18((struct M745MotActor_s *)thisP, 0xAA007A, 0, lbl_1_rodata_850);
         M745_STM_INIT()
-        this->delegate = lbl_1_data_4D0[9];
-        this->state = 9;
+        thisP->delegate = lbl_1_data_4D0[9];
+        thisP->state = 9;
     }
 }
 #pragma dont_inline reset
 
-void fn_1_DC40(M745UNIT *this);
+void fn_1_DC40(M745UNIT *thisP);
 
 /* Claim motion ends: when the char motion has finished, plays the idle motion 0xB00000, releases the panel (fn_1_DC40),
    resets the controller, clears the holding slot and the claim flags and installs delegate state 4. */
@@ -7462,19 +7462,19 @@ extern "C" void fn_1_C2F8(M745UNIT *self)
 #pragma cplusplus reset
 
 /* Idle wait: when the char motion has finished, plays the idle motion 0xB00000 and installs delegate state 1. */
-void fn_1_D9BC(M745UNIT *this)
+void fn_1_D9BC(M745UNIT *thisP)
 {
-    if (CharMotionEndCheck(*(s16 *)((u8 *)this + 0x28))) {
-        fn_1_DD18((struct M745MotActor_s *)this, 0xB00000, 1, lbl_1_rodata_850);
+    if (CharMotionEndCheck(*(s16 *)((u8 *)thisP + 0x28))) {
+        fn_1_DD18((struct M745MotActor_s *)thisP, 0xB00000, 1, lbl_1_rodata_850);
         M745_STM_INIT()
-        this->delegate = lbl_1_data_4D0[1];
-        this->state = 1;
+        thisP->delegate = lbl_1_data_4D0[1];
+        thisP->state = 1;
     }
 }
 
 /* Unit reset: clears the player's field entry, marks the unit as not holding (-1), clears the claim flags, clears the
    player's item slot (fn_1_82C4 with -1) and installs delegate state 4. */
-void fn_1_E220(M745UNIT *this)
+void fn_1_E220(M745UNIT *thisP)
 {
     M745FIELD *f0;
     M745FIELD *f1;
@@ -7483,51 +7483,51 @@ void fn_1_E220(M745UNIT *this)
     f0 = lbl_1_bss_4;
     f1 = f0;
     field = f1;
-    fn_1_8248(field, this->player, 0);
-    this->holding = -1;
-    this->pressed = 0;
-    this->active = 1;
-    this->mode60 = 0;
-    fn_1_82C4(field, this->player, -1);
+    fn_1_8248(field, thisP->player, 0);
+    thisP->holding = -1;
+    thisP->pressed = 0;
+    thisP->active = 1;
+    thisP->mode60 = 0;
+    fn_1_82C4(field, thisP->player, -1);
     M745_STM_INIT()
-    this->delegate = lbl_1_data_4D0[4];
-    this->state = 4;
+    thisP->delegate = lbl_1_data_4D0[4];
+    thisP->state = 4;
 }
 
 /* Per-frame unit update: polls the controller, runs the delegate if set, then pushes and places the model. */
-void fn_1_A5BC(register M745UNIT *this)
+void fn_1_A5BC(register M745UNIT *thisP)
 {
     M745CTL *ctl;
     M745CTL *c;
 
-    c = this->ctl;
+    c = thisP->ctl;
     ctl = c;
     fn_1_0(ctl);
-    if (fn_1_1C484(&this->delegate)) {
+    if (fn_1_1C484(&thisP->delegate)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x78
+            mr r3, thisP
+            addi r12, thisP, 0x78
             bl fn_1_1C558
             nop
         }
     }
-    fn_1_CF48(this);
-    fn_1_A64C(this);
-    fn_1_2A334((M745MODELREC *)((u8 *)this + 0x14), &this->pos);
-    fn_1_2A454((M745MODELREC *)((u8 *)this + 0x14), this->rotY);
+    fn_1_CF48(thisP);
+    fn_1_A64C(thisP);
+    fn_1_2A334((M745MODELREC *)((u8 *)thisP + 0x14), &thisP->pos);
+    fn_1_2A454((M745MODELREC *)((u8 *)thisP + 0x14), thisP->rotY);
 }
 
-void fn_1_A64C(void *this)
+void fn_1_A64C(void *thisP)
 {
-    fn_1_CA78(this);
-    fn_1_C6C0(this);
-    fn_1_2A334((M745MODELREC *)((u8 *)this + 0x14), (Vec *)((u8 *)this + 0x34));
+    fn_1_CA78(thisP);
+    fn_1_C6C0(thisP);
+    fn_1_2A334((M745MODELREC *)((u8 *)thisP + 0x14), (Vec *)((u8 *)thisP + 0x34));
 }
 
-void fn_1_9070(void *this)
+void fn_1_9070(void *thisP)
 {
-    fn_1_9174(this, 1.0f);
-    fn_1_1D22C((M745CAMENT *)((u8 *)this + 0x10), 1);
+    fn_1_9174(thisP, 1.0f);
+    fn_1_1D22C((M745CAMENT *)((u8 *)thisP + 0x10), 1);
 }
 
 /* Camera object: object header (vtable at 0x8), a camera entry, the motion camera id, a broadcaster and a Vec. */
@@ -7619,9 +7619,9 @@ extern "C" void *fn_1_8C18(M745CAMOBJ *self)
 #pragma dont_inline reset
 
 /* Move position and target a fraction t toward their goals. */
-void fn_1_9174(M745CAMOBJ *this, f32 t)
+void fn_1_9174(M745CAMOBJ *thisP, f32 t)
 {
-    M745CAMENT *e = (M745CAMENT *)&this->cam;
+    M745CAMENT *e = (M745CAMENT *)&thisP->cam;
     Vec *a = &e->a;
     Vec *c = &e->c;
 
@@ -7789,7 +7789,7 @@ typedef struct M745MotActor_s {
     /* 0x14 */ u8 rec[0x74]; /* M745MODELREC */
     /* 0x88 */ u32 mot;
 } M745MOTACTOR;
-void fn_1_B1A4(M745UNIT *this)
+void fn_1_B1A4(M745UNIT *thisP)
 {
     M745ITEM *cell;
     M745ITEM *cell2;
@@ -7803,49 +7803,49 @@ void fn_1_B1A4(M745UNIT *this)
     Vec wp;
     Vec at;
 
-    if (this->mot == 0xAA002A) {
-        if (CharMotionEndCheck(*(s16 *)((u8 *)this + 0x28))) {
-            fn_1_DD18((struct M745MotActor_s *)this, 0xB00000, 1, lbl_1_rodata_850);
+    if (thisP->mot == 0xAA002A) {
+        if (CharMotionEndCheck(*(s16 *)((u8 *)thisP + 0x28))) {
+            fn_1_DD18((struct M745MotActor_s *)thisP, 0xB00000, 1, lbl_1_rodata_850);
         }
-        if (this->cell != 0) {
-            if (CharMotionTimeGet(*(s16 *)((u8 *)this + 0x28)) > lbl_1_rodata_858) {
-                cell = (M745ITEM *)this->cell;
+        if (thisP->cell != 0) {
+            if (CharMotionTimeGet(*(s16 *)((u8 *)thisP + 0x28)) > lbl_1_rodata_858) {
+                cell = (M745ITEM *)thisP->cell;
                 at = cell->spot;
                 ap = &at;
-                fn_1_CC3C(&wp, this, ap);
+                fn_1_CC3C(&wp, thisP, ap);
                 wq = wp;
-                fn_1_167B8((M745ITEM *)this->cell, &wq, this->rotY, lbl_1_rodata_85C);
+                fn_1_167B8((M745ITEM *)thisP->cell, &wq, thisP->rotY, lbl_1_rodata_85C);
             }
             f0 = lbl_1_bss_4;
             f1 = f0;
             field = f1;
-            cell2 = (M745ITEM *)this->cell;
+            cell2 = (M745ITEM *)thisP->cell;
             own = cell2->owner;
             owner = own;
-            fn_1_82C4(field, this->player, owner);
+            fn_1_82C4(field, thisP->player, owner);
         }
         return;
     } else {
-        if (this->cell != 0) {
+        if (thisP->cell != 0) {
             M745_STM_INIT()
-            this->delegate = lbl_1_data_4D0[8];
-            this->state = 8;
-            this->active = 0;
+            thisP->delegate = lbl_1_data_4D0[8];
+            thisP->state = 8;
+            thisP->active = 0;
         } else {
             M745_STM_INIT()
-            this->delegate = lbl_1_data_4D0[4];
-            this->state = 4;
+            thisP->delegate = lbl_1_data_4D0[4];
+            thisP->state = 4;
         }
     }
 }
 
 /* Play a char motion unless it is already playing. */
-void fn_1_DD18(M745MOTACTOR *this, u32 mot, u8 loop, f32 blend)
+void fn_1_DD18(M745MOTACTOR *thisP, u32 mot, u8 loop, f32 blend)
 {
-    if (this->mot != mot) {
-        fn_1_2A214((M745MODELREC *)&this->rec, 0x40000002);
-        fn_1_1F20C(&this->rec, mot, blend, 0.0f, !loop ? 0 : 0x40000001);
-        this->mot = mot;
+    if (thisP->mot != mot) {
+        fn_1_2A214((M745MODELREC *)&thisP->rec, 0x40000002);
+        fn_1_1F20C(&thisP->rec, mot, blend, 0.0f, !loop ? 0 : 0x40000001);
+        thisP->mot = mot;
     }
 }
 
@@ -7881,50 +7881,50 @@ extern M745DELEGATE lbl_1_data_220;
 
 #pragma dont_inline on
 /* Waits 30 ticks, then plays motion 0x7B0009 and hands over to the next state. */
-void fn_1_6FE8(M745MOVER *this)
+void fn_1_6FE8(M745MOVER *thisP)
 {
-    this->timer += 0.26f;
-    if (!(this->timer < 30.0f)) {
-        if (this->motKey != 0x7B0009) {
-            fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B0009, 8.0f, 0.0f, 0x40000001);
-            this->motKey = 0x7B0009;
+    thisP->timer += 0.26f;
+    if (!(thisP->timer < 30.0f)) {
+        if (thisP->motKey != 0x7B0009) {
+            fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B0009, 8.0f, 0.0f, 0x40000001);
+            thisP->motKey = 0x7B0009;
         }
         {
             M745DELEGATE d = lbl_1_data_208;
 
-            this->state = d;
+            thisP->state = d;
         }
     }
 }
 
-void fn_1_70C4(M745MOVER *this)
+void fn_1_70C4(M745MOVER *thisP)
 {
-    this->timer += 1.0f;
-    if (!(this->timer < 102.0f)) {
-        if (this->motKey != 0x7B0009) {
-            fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B0009, 8.0f, 0.0f, 0x40000001);
-            this->motKey = 0x7B0009;
+    thisP->timer += 1.0f;
+    if (!(thisP->timer < 102.0f)) {
+        if (thisP->motKey != 0x7B0009) {
+            fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B0009, 8.0f, 0.0f, 0x40000001);
+            thisP->motKey = 0x7B0009;
         }
         {
             M745DELEGATE d = lbl_1_data_214;
 
-            this->state = d;
+            thisP->state = d;
         }
     }
 }
 
-void fn_1_71A0(M745MOVER *this)
+void fn_1_71A0(M745MOVER *thisP)
 {
-    this->timer += 1.0f;
-    if (!(this->timer < 72.0f)) {
-        if (this->motKey != 0x7B0009) {
-            fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B0009, 8.0f, 0.0f, 0x40000001);
-            this->motKey = 0x7B0009;
+    thisP->timer += 1.0f;
+    if (!(thisP->timer < 72.0f)) {
+        if (thisP->motKey != 0x7B0009) {
+            fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B0009, 8.0f, 0.0f, 0x40000001);
+            thisP->motKey = 0x7B0009;
         }
         {
             M745DELEGATE d = lbl_1_data_220;
 
-            this->state = d;
+            thisP->state = d;
         }
     }
 }
@@ -7940,17 +7940,17 @@ typedef struct M745FieldObj_s {
 extern u8 lbl_1_data_314;
 
 #pragma dont_inline on
-M745FIELDOBJ *fn_1_8070(M745FIELDOBJ *this, s16 del)
+M745FIELDOBJ *fn_1_8070(M745FIELDOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (void **)&lbl_1_data_314;
-        if (&this->v18 != 0) {
-            if (&this->v18 != 0) {
-                if (&this->v18 != 0) {
-                    void **p = &this->v18.data;
+    if (thisP != 0) {
+        thisP->base.vtbl = (void **)&lbl_1_data_314;
+        if (&thisP->v18 != 0) {
+            if (&thisP->v18 != 0) {
+                if (&thisP->v18 != 0) {
+                    void **p = &thisP->v18.data;
 
                     if (*p != 0) {
-                        void **q = &this->v18.data;
+                        void **q = &thisP->v18.data;
                         void *d = *q;
 
                         OpDelete(d);
@@ -7958,15 +7958,15 @@ M745FIELDOBJ *fn_1_8070(M745FIELDOBJ *this, s16 del)
                 }
             }
         }
-        if (&this->f10 != 0) {
+        if (&thisP->f10 != 0) {
             lbl_1_bss_4 = 0;
         }
-        fn_1_26280(this, 0);
+        fn_1_26280(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -7977,57 +7977,57 @@ extern M745DELEGATE lbl_1_data_28C;
 extern M745DELEGATE lbl_1_data_2A4;
 
 #pragma dont_inline on
-void fn_1_771C(M745MOVER *this)
+void fn_1_771C(M745MOVER *thisP)
 {
-    if (this->motKey != 0x7B000C) {
-        fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B000C, 8.0f, 0.0f, 0x40000001);
-        this->motKey = 0x7B000C;
+    if (thisP->motKey != 0x7B000C) {
+        fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B000C, 8.0f, 0.0f, 0x40000001);
+        thisP->motKey = 0x7B000C;
     }
     {
         M745DELEGATE d = lbl_1_data_274;
 
-        this->state = d;
+        thisP->state = d;
     }
 }
 
-void fn_1_77C8(M745MOVER *this)
+void fn_1_77C8(M745MOVER *thisP)
 {
-    if (this->motKey != 0x7B0009) {
-        fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B0009, 8.0f, 0.0f, 0x40000001);
-        this->motKey = 0x7B0009;
+    if (thisP->motKey != 0x7B0009) {
+        fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B0009, 8.0f, 0.0f, 0x40000001);
+        thisP->motKey = 0x7B0009;
     }
     {
         M745DELEGATE d = lbl_1_data_280;
 
-        this->state = d;
+        thisP->state = d;
     }
 }
 
-void fn_1_79D4(M745MOVER *this)
+void fn_1_79D4(M745MOVER *thisP)
 {
-    this->timer = 0.0f;
-    if (this->motKey != 0x7B000C) {
-        fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B000C, 8.0f, 0.0f, 0x40000001);
-        this->motKey = 0x7B000C;
+    thisP->timer = 0.0f;
+    if (thisP->motKey != 0x7B000C) {
+        fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B000C, 8.0f, 0.0f, 0x40000001);
+        thisP->motKey = 0x7B000C;
     }
     {
         M745DELEGATE d = lbl_1_data_2A4;
 
-        this->state = d;
+        thisP->state = d;
     }
 }
 
-void fn_1_7920(M745MOVER *this)
+void fn_1_7920(M745MOVER *thisP)
 {
-    this->flag44 = 0;
-    if (this->motKey != 0x7B000A) {
-        fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B000A, 8.0f, 0.0f, 0x40000001);
-        this->motKey = 0x7B000A;
+    thisP->flag44 = 0;
+    if (thisP->motKey != 0x7B000A) {
+        fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B000A, 8.0f, 0.0f, 0x40000001);
+        thisP->motKey = 0x7B000A;
     }
     {
         M745DELEGATE d = lbl_1_data_298;
 
-        this->state = d;
+        thisP->state = d;
     }
 }
 
@@ -8086,16 +8086,16 @@ void fn_1_9630(void)
     GXSetFog(GX_FOG_NONE, 0.0f, 0.0f, 0.0f, 0.0f, color);
 }
 
-void fn_1_7874(M745MOVER *this)
+void fn_1_7874(M745MOVER *thisP)
 {
-    if (this->motKey != 0x7B0009) {
-        fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B0009, 8.0f, 0.0f, 0x40000001);
-        this->motKey = 0x7B0009;
+    if (thisP->motKey != 0x7B0009) {
+        fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B0009, 8.0f, 0.0f, 0x40000001);
+        thisP->motKey = 0x7B0009;
     }
     {
         M745DELEGATE d = lbl_1_data_28C;
 
-        this->state = d;
+        thisP->state = d;
     }
 }
 
@@ -8191,27 +8191,27 @@ extern "C" M745MODELOBJ *fn_1_93B4(M745MODELOBJ *self)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745MODELOBJ *fn_1_951C(M745MODELOBJ *this, s16 del)
+M745MODELOBJ *fn_1_951C(M745MODELOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (void **)&lbl_1_data_3D8;
-        if (&this->rec != 0) {
-            if (&this->rec != 0) {
-                fn_1_2A1CC(&this->rec, -1);
+    if (thisP != 0) {
+        thisP->base.vtbl = (void **)&lbl_1_data_3D8;
+        if (&thisP->rec != 0) {
+            if (&thisP->rec != 0) {
+                fn_1_2A1CC(&thisP->rec, -1);
             }
         }
-        fn_1_26280(this, 0);
+        fn_1_26280(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M745STATEHOLDER *fn_1_6924(M745STATEHOLDER *this, s16 del)
+M745STATEHOLDER *fn_1_6924(M745STATEHOLDER *thisP, s16 del)
 {
-    if (this != 0) {
-        u8 *o = this->obj;
+    if (thisP != 0) {
+        u8 *o = thisP->obj;
 
         if (o != 0) {
             fn_1_410C((M745RES *)(o + 0x34), -1);
@@ -8220,25 +8220,25 @@ M745STATEHOLDER *fn_1_6924(M745STATEHOLDER *this, s16 del)
             OpDelete(o);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M745MOTOBJ *fn_1_6F0C(M745MOTOBJ *this, s16 del)
+M745MOTOBJ *fn_1_6F0C(M745MOTOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (void **)&lbl_1_data_2B0;
-        fn_1_25568(&this->bc5C, -1);
-        fn_1_25568(&this->bc54, -1);
-        fn_1_2BA98((M745MOTMODEL *)this->model, 0);
-        fn_1_26280(this, 0);
+    if (thisP != 0) {
+        thisP->base.vtbl = (void **)&lbl_1_data_2B0;
+        fn_1_25568(&thisP->bc5C, -1);
+        fn_1_25568(&thisP->bc54, -1);
+        fn_1_2BA98((M745MOTMODEL *)thisP->model, 0);
+        fn_1_26280(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -8336,56 +8336,56 @@ extern u8 lbl_1_data_114;
 extern u8 lbl_1_data_3B0;
 
 #pragma dont_inline on
-void fn_1_16D04(M745ACTOR *this)
+void fn_1_16D04(M745ACTOR *thisP)
 {
-    if (this->fA0 != 0 && this->f8C != 1) {
+    if (thisP->fA0 != 0 && thisP->f8C != 1) {
         M745DELEGATE d;
 
-        this->f7C = 0;
-        this->f7D = 0;
-        this->fB9 = 0;
-        this->f8D = 0;
+        thisP->f7C = 0;
+        thisP->f7D = 0;
+        thisP->fB9 = 0;
+        thisP->f8D = 0;
         d = lbl_1_data_978;
-        this->state = d;
+        thisP->state = d;
     }
 }
 
-void fn_1_16D80(M745ACTOR *this)
+void fn_1_16D80(M745ACTOR *thisP)
 {
-    if (this->fA0 != 0 && this->f8C != 1) {
+    if (thisP->fA0 != 0 && thisP->f8C != 1) {
         M745DELEGATE d;
 
-        this->f7C = 0;
-        this->f7D = 0;
+        thisP->f7C = 0;
+        thisP->f7D = 0;
         d = lbl_1_data_984;
-        this->state = d;
+        thisP->state = d;
     }
 }
 
-M745PARTICLE *fn_1_3BD8(M745DUST *this, s16 del)
+M745PARTICLE *fn_1_3BD8(M745DUST *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (void **)&lbl_1_data_114;
-        fn_1_2D9A0(&this->part, 0);
-        fn_1_26280(this, 0);
+    if (thisP != 0) {
+        thisP->base.vtbl = (void **)&lbl_1_data_114;
+        fn_1_2D9A0(&thisP->part, 0);
+        fn_1_26280(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return (M745PARTICLE *)this;
+    return (M745PARTICLE *)thisP;
 }
 
-M745MOTOBJ *fn_1_8E8C(M745MOTOBJ *this, s16 del)
+M745MOTOBJ *fn_1_8E8C(M745MOTOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (void **)&lbl_1_data_3B0;
-        fn_1_25568((M745BCAST *)((u8 *)this + 0x60), -1);
-        fn_1_26280(this, 0);
+    if (thisP != 0) {
+        thisP->base.vtbl = (void **)&lbl_1_data_3B0;
+        fn_1_25568((M745BCAST *)((u8 *)thisP + 0x60), -1);
+        fn_1_26280(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_45A0(M745RES *res)
@@ -8403,7 +8403,7 @@ void fn_1_45A0(M745RES *res)
     }
 }
 
-u8 fn_1_A9D8(M745ACTOR *this)
+u8 fn_1_A9D8(M745ACTOR *thisP)
 {
     M745FIELD *field;
     M745FIELD *f0;
@@ -8416,7 +8416,7 @@ u8 fn_1_A9D8(M745ACTOR *this)
     field = f1;
     kind = fn_1_8158(field);
     ret = 0;
-    if (kind == this->want || kind + 8 == this->want) {
+    if (kind == thisP->want || kind + 8 == thisP->want) {
         ret = 1;
     }
     return ret;
@@ -8427,10 +8427,10 @@ extern s32 lbl_1_rodata_A10[4];
 typedef struct M745Int4_s {
     s32 v[2][2];
 } M745INT4;
-void *fn_1_14440(M745OBJ **this, s16 del);
-void *fn_1_30634(void *this, s32 n, s32 *ids);
-void fn_1_30EF8(void *this, f32 x, f32 y);
-void fn_1_30580(void *this, s32 color);
+void *fn_1_14440(M745OBJ **thisP, s16 del);
+void *fn_1_30634(void *thisP, s32 n, s32 *ids);
+void fn_1_30EF8(void *thisP, f32 x, f32 y);
+void fn_1_30580(void *thisP, s32 color);
 
 /* Holder ctor: registers the array in lbl_1_bss_18, constructs its two slots, and fills each with a meter
    (fn_1_30634), its layout values from lbl_1_rodata_A10 and its colour index. */
@@ -8474,24 +8474,24 @@ extern "C" void *fn_1_12AB0(void *p)
 #pragma cplusplus reset
 
 #pragma dont_inline on
-void *fn_1_526C(void **this, s16 del)
+void *fn_1_526C(void **thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_12C38(*this, 1);
+    if (thisP != 0) {
+        fn_1_12C38(*thisP, 1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_14F24(M745ACTOR *this, u8 v)
+void fn_1_14F24(M745ACTOR *thisP, u8 v)
 {
-    this->fA0 = v;
+    thisP->fA0 = v;
     if (v == 1) {
-        fn_1_2A24C((M745MODELREC *)((u8 *)this + 0x10), 1);
+        fn_1_2A24C((M745MODELREC *)((u8 *)thisP + 0x10), 1);
     } else {
-        fn_1_2A214((M745MODELREC *)((u8 *)this + 0x10), 1);
+        fn_1_2A214((M745MODELREC *)((u8 *)thisP + 0x10), 1);
     }
 }
 
@@ -8737,30 +8737,30 @@ extern "C" void fn_1_4638(M745RES *res)
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-void fn_1_138C4(M745SHOT *this)
+void fn_1_138C4(M745SHOT *thisP)
 {
     M745DELEGATE d;
 
-    this->count++;
-    if (this->count > 60) {
-        this->active = 1;
+    thisP->count++;
+    if (thisP->count > 60) {
+        thisP->active = 1;
         d = lbl_1_data_7DC;
-        this->state = d;
+        thisP->state = d;
     }
 }
 
-u8 fn_1_16118(M745ACTOR *this)
+u8 fn_1_16118(M745ACTOR *thisP)
 {
     u8 ret = 1;
 
-    fn_1_2A528((M745MODELREC *)((u8 *)this + 0x10), *(f32 *)((u8 *)this + 0x88));
-    this->fA0 = 1;
-    fn_1_2A24C((M745MODELREC *)((u8 *)this + 0x10), 1);
+    fn_1_2A528((M745MODELREC *)((u8 *)thisP + 0x10), *(f32 *)((u8 *)thisP + 0x88));
+    thisP->fA0 = 1;
+    fn_1_2A24C((M745MODELREC *)((u8 *)thisP + 0x10), 1);
     return ret;
 }
 
 /* Replaces the sub-object at +0x2C with a fresh one. */
-void fn_1_50A4(M745RES *this)
+void fn_1_50A4(M745RES *thisP)
 {
     void *o = OpNew(8);
     void *n;
@@ -8769,27 +8769,27 @@ void fn_1_50A4(M745RES *this)
         o = fn_1_12AB0(o);
     }
     n = o;
-    if (this->p2C != n) {
-        fn_1_12C38(this->p2C, 1);
-        this->p2C = n;
+    if (thisP->p2C != n) {
+        fn_1_12C38(thisP->p2C, 1);
+        thisP->p2C = n;
     }
 }
 #pragma dont_inline reset
 
-struct M745PartObj_s *fn_1_27AC(struct M745PartObj_s *this, ANIMDATA *anim, Vec *pos);
+struct M745PartObj_s *fn_1_27AC(struct M745PartObj_s *thisP, ANIMDATA *anim, Vec *pos);
 
 #pragma dont_inline on
 /* Event dispatcher: key 0 goes to the empty fn_1_5194, key 2 to fn_1_5198; keys 1 and 3 do nothing. */
-void fn_1_511C(struct M745Res_s *this, M745EVMSG *msg)
+void fn_1_511C(struct M745Res_s *thisP, M745EVMSG *msg)
 {
     switch (msg->key) {
         case 0:
-            fn_1_5194(this, msg);
+            fn_1_5194(thisP, msg);
             break;
         case 1:
             break;
         case 2:
-            fn_1_5198(this, msg);
+            fn_1_5198(thisP, msg);
             break;
     }
 }
@@ -8831,22 +8831,22 @@ extern "C" void fn_1_5198(M745RES *self, M745EVMSG *msg)
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-void *fn_1_14440(M745OBJ **this, s16 del);
+void *fn_1_14440(M745OBJ **thisP, s16 del);
 
 #pragma dont_inline on
 /* Score holder dtor: destroys its two owners. */
-void *fn_1_12C38(void *this, s16 del)
+void *fn_1_12C38(void *thisP, s16 del)
 {
-    if (this != 0) {
-        __destroy_arr(this, fn_1_14440, 4, 2);
-        if (this != 0) {
+    if (thisP != 0) {
+        __destroy_arr(thisP, fn_1_14440, 4, 2);
+        if (thisP != 0) {
             lbl_1_bss_18 = 0;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Holder of one engine object: deletes it through its virtual dtor. */
@@ -9190,15 +9190,15 @@ void **fn_1_8A64(M745PTRVEC *v, u32 i)
 
 
 #pragma dont_inline on
-GAMESHELL *fn_1_8ADC(GAMESHELL *this, s16 del)
+GAMESHELL *fn_1_8ADC(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_4 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -9233,18 +9233,18 @@ void fn_1_906C(void)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745VTBLOBJ *fn_1_92FC(M745VTBLOBJ *this, s16 del)
+M745VTBLOBJ *fn_1_92FC(M745VTBLOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_3C0;
-        if (this != 0) {
-            this->vtbl = &lbl_1_data_100;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_3C0;
+        if (thisP != 0) {
+            thisP->vtbl = &lbl_1_data_100;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -9264,14 +9264,14 @@ M745MODELREC *fn_1_94BC(M745MODELREC *r, s16 del)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_A374(M745MARK *this)
+void fn_1_A374(M745MARK *thisP)
 {
-    this->slot++;
+    thisP->slot++;
 }
 
-void fn_1_AA50(void *this)
+void fn_1_AA50(void *thisP)
 {
-    ((u8 *)this)[0x50] = 1;
+    ((u8 *)thisP)[0x50] = 1;
 }
 
 void fn_1_AA5C(void)
@@ -9289,61 +9289,61 @@ extern u8 lbl_1_data_25C;
 
 /* Result reaction of a motion object: win = winning team (-1 draw), pos.x picks the side. Sets
  * the win or lose motion (0x7B000A / 0x7B000B) and. */
-void fn_1_727C(M745MOTOBJ *this, s32 win, u8 noState)
+void fn_1_727C(M745MOTOBJ *thisP, s32 win, u8 noState)
 {
-    this->f44 = 0;
-    this->f40 = lbl_1_rodata_4B0;
+    thisP->f44 = 0;
+    thisP->f40 = lbl_1_rodata_4B0;
     if (win == -1) {
-        if (this->motKey != 0x7B000B) {
-            fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B000B, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
-            fn_1_2B370((M745MODELREC *)this->model, lbl_1_rodata_4B8, 1);
-            this->motKey = 0x7B000B;
+        if (thisP->motKey != 0x7B000B) {
+            fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B000B, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
+            fn_1_2B370((M745MODELREC *)thisP->model, lbl_1_rodata_4B8, 1);
+            thisP->motKey = 0x7B000B;
         }
         if (!noState) {
             Vec cb = *(Vec *)&lbl_1_data_22C;
-            this->v48 = cb;
+            thisP->v48 = cb;
         }
         return;
     } else if (win == 0) {
-        if (this->pos.x < lbl_1_rodata_4B0) {
-            if (this->motKey != 0x7B000A) {
-                fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B000A, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
-                this->motKey = 0x7B000A;
+        if (thisP->pos.x < lbl_1_rodata_4B0) {
+            if (thisP->motKey != 0x7B000A) {
+                fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B000A, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
+                thisP->motKey = 0x7B000A;
             }
             if (!noState) {
                 Vec cb = *(Vec *)&lbl_1_data_238;
-                this->v48 = cb;
+                thisP->v48 = cb;
             }
         } else {
-            if (this->motKey != 0x7B000B) {
-                fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B000B, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
-                fn_1_2B370((M745MODELREC *)this->model, lbl_1_rodata_4B8, 1);
-                this->motKey = 0x7B000B;
+            if (thisP->motKey != 0x7B000B) {
+                fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B000B, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
+                fn_1_2B370((M745MODELREC *)thisP->model, lbl_1_rodata_4B8, 1);
+                thisP->motKey = 0x7B000B;
             }
             if (!noState) {
                 Vec cb = *(Vec *)&lbl_1_data_244;
-                this->v48 = cb;
+                thisP->v48 = cb;
             }
         }
     } else {
-        if (this->pos.x > lbl_1_rodata_4B0) {
-            if (this->motKey != 0x7B000A) {
-                fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B000A, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
-                this->motKey = 0x7B000A;
+        if (thisP->pos.x > lbl_1_rodata_4B0) {
+            if (thisP->motKey != 0x7B000A) {
+                fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B000A, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
+                thisP->motKey = 0x7B000A;
             }
             if (!noState) {
                 Vec cb = *(Vec *)&lbl_1_data_250;
-                this->v48 = cb;
+                thisP->v48 = cb;
             }
         } else {
-            if (this->motKey != 0x7B000B) {
-                fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B000B, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
-                fn_1_2B370((M745MODELREC *)this->model, lbl_1_rodata_4B8, 1);
-                this->motKey = 0x7B000B;
+            if (thisP->motKey != 0x7B000B) {
+                fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B000B, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
+                fn_1_2B370((M745MODELREC *)thisP->model, lbl_1_rodata_4B8, 1);
+                thisP->motKey = 0x7B000B;
             }
             if (!noState) {
                 Vec cb = *(Vec *)&lbl_1_data_25C;
-                this->v48 = cb;
+                thisP->v48 = cb;
             }
         }
     }
@@ -9450,21 +9450,21 @@ extern "C" void Game_Run(M745GAMEOBJ *game)
 #pragma dont_inline reset
 
 /* Sets the motion key of a motion object (blend flag 0x40000001 when set); the key 0x7B000B also starts the 0x7B000B blend. */
-void fn_1_6E54(M745MOTOBJ *this, u32 key, u8 blend)
+void fn_1_6E54(M745MOTOBJ *thisP, u32 key, u8 blend)
 {
     u32 flags;
 
-    if (this->motKey != key) {
+    if (thisP->motKey != key) {
         if (!blend) {
             flags = 0;
         } else {
             flags = 0x40000001;
         }
-        fn_1_2BD78((M745MOTMODEL *)this->model, key, lbl_1_rodata_4B4, lbl_1_rodata_4B0, flags);
+        fn_1_2BD78((M745MOTMODEL *)thisP->model, key, lbl_1_rodata_4B4, lbl_1_rodata_4B0, flags);
         if (key == 0x7B000B) {
-            fn_1_2B370((M745MODELREC *)this->model, lbl_1_rodata_4B8, 1);
+            fn_1_2B370((M745MODELREC *)thisP->model, lbl_1_rodata_4B8, 1);
         }
-        this->motKey = key;
+        thisP->motKey = key;
     }
 }
 extern f64 lbl_1_rodata_4D0;
@@ -9472,19 +9472,19 @@ extern f32 lbl_1_rodata_4D8;
 extern u8 lbl_1_data_268;
 
 /* Advances the motion timer (f3C) and, once it reaches 4D8, starts the 0x7B0009 motion and its callback (+0x48). */
-void fn_1_763C(M745MOTOBJ *this)
+void fn_1_763C(M745MOTOBJ *thisP)
 {
-    this->f3C = this->f3C + lbl_1_rodata_4D0;
-    if (this->f3C < lbl_1_rodata_4D8) {
+    thisP->f3C = thisP->f3C + lbl_1_rodata_4D0;
+    if (thisP->f3C < lbl_1_rodata_4D8) {
         return;
     }
-    if (this->motKey != 0x7B0009) {
-        fn_1_2BD78((M745MOTMODEL *)this->model, 0x7B0009, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
-        this->motKey = 0x7B0009;
+    if (thisP->motKey != 0x7B0009) {
+        fn_1_2BD78((M745MOTMODEL *)thisP->model, 0x7B0009, lbl_1_rodata_4B4, lbl_1_rodata_4B0, 0x40000001);
+        thisP->motKey = 0x7B0009;
     }
     {
         Vec cb = *(Vec *)&lbl_1_data_268;
-        this->v48 = cb;
+        thisP->v48 = cb;
     }
 }
 extern Vec lbl_1_data_398;
@@ -9514,10 +9514,10 @@ extern f32 lbl_1_rodata_62C;
 extern Vec lbl_1_data_3A4;
 
 /* Camera object preset: sets the two camera entry Vecs (d and e) to constants and the Vec at +0x68. */
-void fn_1_90B8(M745CAMOBJ *this)
+void fn_1_90B8(M745CAMOBJ *thisP)
 {
-    Vec *d = &this->cam.d;
-    Vec *e = &this->cam.e;
+    Vec *d = &thisP->cam.d;
+    Vec *e = &thisP->cam.e;
 
     d->x = lbl_1_rodata_610;
     d->y = lbl_1_rodata_620;
@@ -9527,7 +9527,7 @@ void fn_1_90B8(M745CAMOBJ *this)
     e->z = lbl_1_rodata_62C;
     {
         Vec cb = lbl_1_data_3A4;
-        this->v68 = cb;
+        thisP->v68 = cb;
     }
 }
 extern f32 lbl_1_rodata_6D0;
@@ -9539,7 +9539,7 @@ extern char lbl_1_data_3D0;
 
 /* Model-object time sync: picks the band of the motion time (lo/hi pairs in 6D4), copies the model position of the
    band into the rec at +0x10 and sets its band Vec; a time outside the band uses 6B8, inside uses 6D0. */
-void fn_1_96BC(M745MODELOBJ *this)
+void fn_1_96BC(M745MODELOBJ *thisP)
 {
     s32 i;
     s32 sel;
@@ -9551,7 +9551,7 @@ void fn_1_96BC(M745MODELOBJ *this)
     unused.y = lbl_1_rodata_6D0;
     unused.z = lbl_1_rodata_6D0;
     sel = 0;
-    t = Hu3DMotionTimeGet(this->f12);
+    t = Hu3DMotionTimeGet(thisP->f12);
     for (i = 0; i < 4; i++) {
         if (t < lbl_1_rodata_6D4[i][0]) {
             continue;
@@ -9562,13 +9562,13 @@ void fn_1_96BC(M745MODELOBJ *this)
         sel = i;
         break;
     }
-    Hu3DModelObjPosGet(this->f12, &lbl_1_data_3D0, (HuVecF *)&pos);
-    fn_1_2A334(&this->rec, &pos);
-    fn_1_2A3C4(&this->rec, &lbl_1_rodata_6F4[sel]);
+    Hu3DModelObjPosGet(thisP->f12, &lbl_1_data_3D0, (HuVecF *)&pos);
+    fn_1_2A334(&thisP->rec, &pos);
+    fn_1_2A3C4(&thisP->rec, &lbl_1_rodata_6F4[sel]);
     if (t >= lbl_1_rodata_724 && t <= lbl_1_rodata_728) {
-        fn_1_2A528(&this->rec, lbl_1_rodata_6D0);
+        fn_1_2A528(&thisP->rec, lbl_1_rodata_6D0);
     } else {
-        fn_1_2A528(&this->rec, lbl_1_rodata_6B8);
+        fn_1_2A528(&thisP->rec, lbl_1_rodata_6B8);
     }
 }
 extern f64 lbl_1_rodata_7B8;
@@ -9624,7 +9624,7 @@ extern f32 lbl_1_rodata_884;
 
 /* Keeps the unit (or its target cell) inside a side band (lbl_730 per side, lbl_760 is the side offset): the x and z
    excess beyond the band is pulled back by a scaled step, and z is pinned when the offset is large. */
-void fn_1_C6C0(M745UNIT *this)
+void fn_1_C6C0(M745UNIT *thisP)
 {
     Vec dir;
     Vec v;
@@ -9639,18 +9639,18 @@ void fn_1_C6C0(M745UNIT *this)
     f32 f26;
     f32 f25;
 
-    x8 = lbl_1_rodata_730[this->side].f8;
-    f29 = lbl_1_rodata_730[this->side].lo0;
-    f28 = lbl_1_rodata_730[this->side].f14;
-    f27 = lbl_1_rodata_730[this->side].fC;
-    dir = lbl_1_rodata_760[this->side];
+    x8 = lbl_1_rodata_730[thisP->side].f8;
+    f29 = lbl_1_rodata_730[thisP->side].lo0;
+    f28 = lbl_1_rodata_730[thisP->side].f14;
+    f27 = lbl_1_rodata_730[thisP->side].fC;
+    dir = lbl_1_rodata_760[thisP->side];
     box.x = lbl_1_rodata_7C0;
     box.y = lbl_1_rodata_7C0;
     box.z = lbl_1_rodata_7C0;
-    if (this->cell != 0) {
+    if (thisP->cell != 0) {
         Vec tmp;
 
-        cell = this->cell;
+        cell = thisP->cell;
         tmp = *(Vec *)((u8 *)cell + 0x2C);
         v.x = tmp.x;
         v.y = tmp.y;
@@ -9667,13 +9667,13 @@ void fn_1_C6C0(M745UNIT *this)
             box.z = v.z - (f28 - f30);
         }
         PSVECScale(&box, &box, lbl_1_rodata_878);
-        PSVECAdd(&this->pos, &box, &this->pos);
+        PSVECAdd(&thisP->pos, &box, &thisP->pos);
     }
     f31 = lbl_1_rodata_840;
     f30 = lbl_1_rodata_840;
-    v.x = this->pos.x;
-    v.y = this->pos.y;
-    v.z = this->pos.z;
+    v.x = thisP->pos.x;
+    v.y = thisP->pos.y;
+    v.z = thisP->pos.z;
     box.x = lbl_1_rodata_7C0;
     box.y = lbl_1_rodata_7C0;
     box.z = lbl_1_rodata_7C0;
@@ -9687,16 +9687,16 @@ void fn_1_C6C0(M745UNIT *this)
         box.z = v.z - (f28 - f30);
     }
     PSVECScale(&box, &box, lbl_1_rodata_878);
-    PSVECAdd(&this->pos, &box, &this->pos);
+    PSVECAdd(&thisP->pos, &box, &thisP->pos);
     f26 = lbl_1_rodata_87C;
-    if (this->pos.z < lbl_1_rodata_880 + f26) {
-        if (this->pos.x - dir.x < lbl_1_rodata_7C0) {
-            f25 = -(this->pos.x - dir.x);
+    if (thisP->pos.z < lbl_1_rodata_880 + f26) {
+        if (thisP->pos.x - dir.x < lbl_1_rodata_7C0) {
+            f25 = -(thisP->pos.x - dir.x);
         } else {
-            f25 = this->pos.x - dir.x;
+            f25 = thisP->pos.x - dir.x;
         }
         if (!(f25 < lbl_1_rodata_884)) {
-            this->pos.z = lbl_1_rodata_880 + f26;
+            thisP->pos.z = lbl_1_rodata_880 + f26;
         }
     }
 }
@@ -9710,7 +9710,7 @@ extern f32 lbl_1_rodata_898;
 
 /* Pushes each other unit (not this->player) away from this unit with the side offset, and sets its height from its
    distance; fn_1_C6C0 then clamps it to the band. */
-void fn_1_CF48(M745UNIT *this)
+void fn_1_CF48(M745UNIT *thisP)
 {
     M745FIELD *field;
     M745FIELD *f0;
@@ -9731,15 +9731,15 @@ void fn_1_CF48(M745UNIT *this)
     f1 = f0;
     field = f1;
     for (k = 0; k < 4; k++) {
-        if (this->player == k) {
+        if (thisP->player == k) {
             continue;
         }
         m = (M745UNIT *)fn_1_8238(field, k);
-        fn_1_D1AC(this, m);
+        fn_1_D1AC(thisP, m);
         c0 = m->cell;
         cell = c0;
         if (cell != 0) {
-            fn_1_D308(this, (s32)m, (M745ITEM *)cell);
+            fn_1_D308(thisP, (s32)m, (M745ITEM *)cell);
         }
         dir = lbl_1_rodata_760[m->side];
         p = m->pos;
@@ -9769,38 +9769,38 @@ void fn_1_CF48(M745UNIT *this)
 }
 /* Unit round-end pose: the winner side (win == side) gets pose 0xB0001D; every other unit gets 0xAA003F for char 6
    and 0xB0001E otherwise (win -1 always takes that path). Then installs delegate 6. */
-void fn_1_D444(M745UNIT *this, s32 win)
+void fn_1_D444(M745UNIT *thisP, s32 win)
 {
-    this->mot = -1;
+    thisP->mot = -1;
     if (win == -1) {
-        if (*(s16 *)((u8 *)this + 0x28) == 6) {
-            fn_1_DD18((struct M745MotActor_s *)this, 0xAA003F, 0, lbl_1_rodata_850);
+        if (*(s16 *)((u8 *)thisP + 0x28) == 6) {
+            fn_1_DD18((struct M745MotActor_s *)thisP, 0xAA003F, 0, lbl_1_rodata_850);
         } else {
-            fn_1_DD18((struct M745MotActor_s *)this, 0xB0001E, 0, lbl_1_rodata_850);
+            fn_1_DD18((struct M745MotActor_s *)thisP, 0xB0001E, 0, lbl_1_rodata_850);
         }
         M745_STM_INIT()
-        this->delegate = lbl_1_data_4D0[6];
-        this->state = 6;
+        thisP->delegate = lbl_1_data_4D0[6];
+        thisP->state = 6;
         return;
     }
-    if (win == this->side) {
-        fn_1_DD18((struct M745MotActor_s *)this, 0xB0001D, 0, lbl_1_rodata_850);
+    if (win == thisP->side) {
+        fn_1_DD18((struct M745MotActor_s *)thisP, 0xB0001D, 0, lbl_1_rodata_850);
     } else {
-        if (*(s16 *)((u8 *)this + 0x28) == 6) {
-            fn_1_DD18((struct M745MotActor_s *)this, 0xAA003F, 0, lbl_1_rodata_850);
+        if (*(s16 *)((u8 *)thisP + 0x28) == 6) {
+            fn_1_DD18((struct M745MotActor_s *)thisP, 0xAA003F, 0, lbl_1_rodata_850);
         } else {
-            fn_1_DD18((struct M745MotActor_s *)this, 0xB0001E, 0, lbl_1_rodata_850);
+            fn_1_DD18((struct M745MotActor_s *)thisP, 0xB0001E, 0, lbl_1_rodata_850);
         }
     }
     M745_STM_INIT()
-    this->delegate = lbl_1_data_4D0[6];
-    this->state = 6;
+    thisP->delegate = lbl_1_data_4D0[6];
+    thisP->state = 6;
 }
 
 #pragma dont_inline off
 /* fn_1_10020 <- m737DLL:fn_1_F438 family */
 /* State 8 end: wait until every live item is ready, show the round winner's points, go to state 9. */
-void fn_1_10020(M745SCENE *this)
+void fn_1_10020(M745SCENE *thisP)
 {
     M745FIELD *field;
     void *score;
@@ -9821,18 +9821,18 @@ void fn_1_10020(M745SCENE *this)
             }
         }
     }
-    if (this->roundWin != -1) {
+    if (thisP->roundWin != -1) {
         void *s0 = lbl_1_bss_18;
         void *s1 = s0;
 
         score = s1;
-        fn_1_12CD4(score, this->roundWin, this->points[this->roundWin]);
+        fn_1_12CD4(score, thisP->roundWin, thisP->points[thisP->roundWin]);
     }
-    M745SceneSet(this, 9);
+    M745SceneSet(thisP, 9);
 }
 
 /* State 9: once all players are active, mascots and players react to the round result. */
-void fn_1_10334(M745SCENE *this)
+void fn_1_10334(M745SCENE *thisP)
 {
     /* stack objects, highest slot first (the temporaries below the two lists found no register) */
     M745VEC plys;
@@ -9893,18 +9893,18 @@ void fn_1_10334(M745SCENE *this)
         m0 = (void **)mas.data + j;
         mp = m0;
         m = *mp;
-        fn_1_727C(m, this->roundWin, 0);
+        fn_1_727C(m, thisP->roundWin, 0);
     }
     for (k = 0; k < np; k++) {
         p0b = (M745UNIT **)plys.data + k;
         ppb = p0b;
         pb = *ppb;
-        fn_1_D444(pb, this->roundWin);
+        fn_1_D444(pb, thisP->roundWin);
     }
-    if (this->roundWin != -1) {
-        fn_1_20DCC(2, 1, &this->roundWin, 0.0f);
+    if (thisP->roundWin != -1) {
+        fn_1_20DCC(2, 1, &thisP->roundWin, 0.0f);
     }
-    M745SceneSet(this, 11);
+    M745SceneSet(thisP, 11);
     if (mas.data != 0) {
         d2 = mas.data;
         OpDelete(d2);
@@ -9961,9 +9961,9 @@ extern "C" void fn_1_10734(M745SCENE *self)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_AC94(M745UNIT *this)
+void fn_1_AC94(M745UNIT *thisP)
 {
-    this->stuck = 0;
+    thisP->stuck = 0;
 }
 
 void fn_1_DD14(void)
@@ -9972,20 +9972,20 @@ void fn_1_DD14(void)
 #pragma dont_inline reset
 
 /* Round result pose: winners hold pose 0xB0001F and are logged with GameShell_WinnerAdd; losers take pose 0xAA0031. */
-void fn_1_ED88(M745UNIT *this, u8 win)
+void fn_1_ED88(M745UNIT *thisP, u8 win)
 {
     if (win) {
-        if (this->mot != 0xB0001F) {
-            fn_1_2A214(&this->model, 0x40000002);
-            fn_1_1F20C(&this->model, 0xB0001F, lbl_1_rodata_850, lbl_1_rodata_7C0, 0);
-            this->mot = 0xB0001F;
+        if (thisP->mot != 0xB0001F) {
+            fn_1_2A214(&thisP->model, 0x40000002);
+            fn_1_1F20C(&thisP->model, 0xB0001F, lbl_1_rodata_850, lbl_1_rodata_7C0, 0);
+            thisP->mot = 0xB0001F;
         }
-        GameShell_WinnerAdd(this->player);
+        GameShell_WinnerAdd(thisP->player);
     } else {
-        if (this->mot != 0xAA0031) {
-            fn_1_2A214(&this->model, 0x40000002);
-            fn_1_1F20C(&this->model, 0xAA0031, lbl_1_rodata_850, lbl_1_rodata_7C0, 0);
-            this->mot = 0xAA0031;
+        if (thisP->mot != 0xAA0031) {
+            fn_1_2A214(&thisP->model, 0x40000002);
+            fn_1_1F20C(&thisP->model, 0xAA0031, lbl_1_rodata_850, lbl_1_rodata_7C0, 0);
+            thisP->mot = 0xAA0031;
         }
     }
 }
@@ -9993,18 +9993,18 @@ void fn_1_ED88(M745UNIT *this, u8 win)
 #pragma dont_inline on
 /* fn_1_ED04 <- m737DLL:fn_1_BB98 */
 /* Event 10 (winner side in msg->c, -1 draw): win or lose pose. */
-void fn_1_ED04(M745UNIT *this, M745EVMSG *msg)
+void fn_1_ED04(M745UNIT *thisP, M745EVMSG *msg)
 {
     s32 win = *msg->c;
 
     if (win != -1) {
-        if (win == this->side) {
-            fn_1_ED88(this, 1);
+        if (win == thisP->side) {
+            fn_1_ED88(thisP, 1);
         } else {
-            fn_1_ED88(this, 0);
+            fn_1_ED88(thisP, 0);
         }
     } else {
-        fn_1_ED88(this, 0);
+        fn_1_ED88(thisP, 0);
     }
 }
 #pragma dont_inline reset
@@ -10035,18 +10035,18 @@ extern "C" M745CTRLHOLDER *fn_1_EE7C(M745CTRLHOLDER *self, s16 del)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745VTBLOBJ *fn_1_EFA8(M745VTBLOBJ *this, s16 del)
+M745VTBLOBJ *fn_1_EFA8(M745VTBLOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_570;
-        if (this != 0) {
-            this->vtbl = &lbl_1_data_100;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_570;
+        if (thisP != 0) {
+            thisP->vtbl = &lbl_1_data_100;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -10063,31 +10063,31 @@ void fn_1_11CC4(void)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-GAMESHELL *fn_1_128EC(GAMESHELL *this, s16 del)
+GAMESHELL *fn_1_128EC(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_20 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745VTBLOBJ *fn_1_129F8(M745VTBLOBJ *this, s16 del)
+M745VTBLOBJ *fn_1_129F8(M745VTBLOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_6E0;
-        if (this != 0) {
-            this->vtbl = &lbl_1_data_100;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_6E0;
+        if (thisP != 0) {
+            thisP->vtbl = &lbl_1_data_100;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -10100,7 +10100,7 @@ void fn_1_12CB4(void *data)
 
 
 extern void *lbl_1_data_864[];
-MGTIMER **fn_1_34564(MGTIMER **this, s16 del);
+MGTIMER **fn_1_34564(MGTIMER **thisP, s16 del);
 
 
 MGTIMER **fn_1_344CC(MGTIMER **t, s32 arg);
@@ -10109,33 +10109,33 @@ void fn_1_345B8(MGTIMER **t, s32 maxTime, s32 endTime, s32 recordTime);
 #pragma dont_inline on
 /* fn_1_12D24 <- m737DLL:fn_1_FEEC */
 /* Timer holder ctor: timer, listener base, 20 second round time. */
-M745TIMERHOLDER *fn_1_12D24(M745TIMERHOLDER *this)
+M745TIMERHOLDER *fn_1_12D24(M745TIMERHOLDER *thisP)
 {
-    fn_1_344CC(&this->timer, 0);
-    fn_1_261A4((M745OBJ *)this->base, 0);
-    this->vtbl = lbl_1_data_864;
-    this->vtbl2 = lbl_1_data_864 + 2;
-    this->state = 0;
-    this->count = 0;
-    fn_1_345B8(&this->timer, SecToFramesF32(20.0f), 0, 0);
-    return this;
+    fn_1_344CC(&thisP->timer, 0);
+    fn_1_261A4((M745OBJ *)thisP->base, 0);
+    thisP->vtbl = lbl_1_data_864;
+    thisP->vtbl2 = lbl_1_data_864 + 2;
+    thisP->state = 0;
+    thisP->count = 0;
+    fn_1_345B8(&thisP->timer, SecToFramesF32(20.0f), 0, 0);
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma dont_inline on
 /* fn_1_12DC0 <- m784DLL:fn_1_1210 */
 /* Timer holder dtor. */
-M745TIMERHOLDER *fn_1_12DC0(M745TIMERHOLDER *this, s16 del)
+M745TIMERHOLDER *fn_1_12DC0(M745TIMERHOLDER *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_864;
-        this->vtbl2 = lbl_1_data_864 + 2;
-        fn_1_26280(this->base, 0);
-        fn_1_34564(&this->timer, 0);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_864;
+        thisP->vtbl2 = lbl_1_data_864 + 2;
+        fn_1_26280(thisP->base, 0);
+        fn_1_34564(&thisP->timer, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -10145,19 +10145,19 @@ void fn_1_34760(MGTIMER **t, s32 onType);
 #pragma dont_inline on
 /* fn_1_12E5C <- m737DLL:fn_1_FFE8 */
 /* Restart the round timer at 20 seconds. */
-void fn_1_12E5C(M745TIMERHOLDER *this)
+void fn_1_12E5C(M745TIMERHOLDER *thisP)
 {
-    fn_1_345B8(&this->timer, SecToFramesF32(20.0f), 0, 0);
-    fn_1_34760(&this->timer, 1);
-    this->state = 1;
+    fn_1_345B8(&thisP->timer, SecToFramesF32(20.0f), 0, 0);
+    fn_1_34760(&thisP->timer, 1);
+    thisP->state = 1;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_12E40(M745CAMMOTION *this)
+void fn_1_12E40(M745CAMMOTION *thisP)
 {
-    if (*(s32 *)((u8 *)this + 0x14) == 1) {
-        *(s32 *)((u8 *)this + 0x18) = *(s32 *)((u8 *)this + 0x18) + 1;
+    if (*(s32 *)((u8 *)thisP + 0x14) == 1) {
+        *(s32 *)((u8 *)thisP + 0x18) = *(s32 *)((u8 *)thisP + 0x18) + 1;
     }
 }
 
@@ -10176,9 +10176,9 @@ BOOL fn_1_12F6C(void *p)
     return 1;
 }
 
-void *fn_1_12F88(M745LISTOWNER *this)
+void *fn_1_12F88(M745LISTOWNER *thisP)
 {
-    return this->vtbl14;
+    return thisP->vtbl14;
 }
 
 void fn_1_13274(void)
@@ -10187,9 +10187,9 @@ void fn_1_13274(void)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_13928(M745BACKDROP *this)
+void fn_1_13928(M745BACKDROP *thisP)
 {
-    fn_1_2A214(this->mdl[0].mdl, 1);
+    fn_1_2A214(thisP->mdl[0].mdl, 1);
 }
 
 void fn_1_13F18(void)
@@ -10212,15 +10212,15 @@ void fn_1_144E8(M745CHROBJ *o, s32 slot)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-GAMESHELL *fn_1_144F0(GAMESHELL *this, s16 del)
+GAMESHELL *fn_1_144F0(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_18 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -10255,11 +10255,11 @@ u8 fn_1_14F84(M745ITEM *it)
     return it->alive;
 }
 
-void fn_1_152E4(M745SOLVE *this)
+void fn_1_152E4(M745SOLVE *thisP)
 {
-    this->aspect = 0.0f;
-    this->tanHalf = 0.0f;
-    this->halfW = 0.0f;
+    thisP->aspect = 0.0f;
+    thisP->tanHalf = 0.0f;
+    thisP->halfW = 0.0f;
 }
 
 void fn_1_15698(void)
@@ -10289,35 +10289,35 @@ extern f32 lbl_1_rodata_AF4;
 extern HuVecF lbl_1_rodata_CB8;
 
 /* Shrinks f88 each tick; below CC8 it resets to AF4, shows the hit effect at the actor pos, and returns 1. */
-u8 fn_1_16054(M745ACTOR *this)
+u8 fn_1_16054(M745ACTOR *thisP)
 {
     HuVecF rot;
     u8 hit = 0;
 
-    this->f88 -= lbl_1_rodata_CC4;
-    if (this->f88 < lbl_1_rodata_CC8) {
-        this->f88 = lbl_1_rodata_AF4;
-        fn_1_2A214((M745MODELREC *)((u8 *)this + 0x10), 1);
+    thisP->f88 -= lbl_1_rodata_CC4;
+    if (thisP->f88 < lbl_1_rodata_CC8) {
+        thisP->f88 = lbl_1_rodata_AF4;
+        fn_1_2A214((M745MODELREC *)((u8 *)thisP + 0x10), 1);
         rot = lbl_1_rodata_CB8;
-        CharEffectHitCreate(1, &this->pos, &rot);
+        CharEffectHitCreate(1, &thisP->pos, &rot);
         hit = 1;
     }
-    fn_1_2A528((M745MODELREC *)((u8 *)this + 0x10), this->f88);
+    fn_1_2A528((M745MODELREC *)((u8 *)thisP + 0x10), thisP->f88);
     return hit;
 }
 
 /* fn_1_15A2C <- m737DLL:fn_1_121CC */
 /* State: shrink away, then hide the model and mark settled. */
-void fn_1_15A2C(M745ACTOR *this)
+void fn_1_15A2C(M745ACTOR *thisP)
 {
-    if (fn_1_16054(this)) {
+    if (fn_1_16054(thisP)) {
         M745DELEGATE d;
 
-        this->fA0 = 0;
-        fn_1_2A214((M745MODELREC *)((u8 *)this + 0x10), 1);
-        this->fB9 = 1;
+        thisP->fA0 = 0;
+        fn_1_2A214((M745MODELREC *)((u8 *)thisP + 0x10), 1);
+        thisP->fB9 = 1;
         d = lbl_1_data_8D8;
-        this->state = d;
+        thisP->state = d;
     }
 }
 
@@ -10333,7 +10333,7 @@ extern f32 lbl_1_rodata_AF4;
 
 /* Swings the actor around the field anchor on its Y axis; f48 is the angle, fA8 its rate. Sets the flag when the
    swing reaches its end (fA4 selects which limit), then arms fB9 and loads the state delegate. */
-void fn_1_15ABC(M745ACTOR *this)
+void fn_1_15ABC(M745ACTOR *thisP)
 {
     M745FIELD *field;
     void *s0;
@@ -10349,34 +10349,34 @@ void fn_1_15ABC(M745ACTOR *this)
     s0 = lbl_1_bss_4;
     s1 = s0;
     field = s1;
-    side = (this->pos.x < lbl_1_rodata_AF4) ? 0 : 1;
+    side = (thisP->pos.x < lbl_1_rodata_AF4) ? 0 : 1;
     fn_1_8A3C(&tmp, field, side);
     o = tmp;
     PSVECSubtract(&lbl_1_rodata_C3C[side], &o, &d);
-    PSMTXRotRad(m, 'y', lbl_1_rodata_C54 * this->f48);
+    PSMTXRotRad(m, 'y', lbl_1_rodata_C54 * thisP->f48);
     PSMTXMultVec(m, &d, &d);
-    PSVECAdd(&d, &o, &this->pos);
+    PSVECAdd(&d, &o, &thisP->pos);
     done = 0;
-    if (this->fA4 == 0) {
-        this->f48 += this->fA8;
-        this->fA8 = this->fA8 + lbl_1_rodata_C58;
-        if (this->f48 < lbl_1_rodata_C60) {
-            this->f48 = lbl_1_rodata_C60;
+    if (thisP->fA4 == 0) {
+        thisP->f48 += thisP->fA8;
+        thisP->fA8 = thisP->fA8 + lbl_1_rodata_C58;
+        if (thisP->f48 < lbl_1_rodata_C60) {
+            thisP->f48 = lbl_1_rodata_C60;
             done = 1;
         }
     } else {
-        this->f48 += this->fA8;
-        this->fA8 = this->fA8 + lbl_1_rodata_C68;
-        if (this->f48 > lbl_1_rodata_C70) {
-            this->f48 = lbl_1_rodata_C70;
+        thisP->f48 += thisP->fA8;
+        thisP->fA8 = thisP->fA8 + lbl_1_rodata_C68;
+        if (thisP->f48 > lbl_1_rodata_C70) {
+            thisP->f48 = lbl_1_rodata_C70;
             done = 1;
         }
     }
     if (done) {
-        this->fB9 = 1;
-        fn_1_16B04((u8 *)this);
+        thisP->fB9 = 1;
+        fn_1_16B04((u8 *)thisP);
         dl = lbl_1_data_8E4;
-        this->state = dl;
+        thisP->state = dl;
     }
 }
 
@@ -10390,7 +10390,7 @@ extern M745DELEGATE lbl_1_data_8F8;
 
 /* Phase 0 aims the puff home vector and fires the sparkles; phase 1 drifts the actor toward home, decays f44/f48/f88
    and lands it back at the home point once it is close enough; phase 2 hides the puff and arms the state delegate. */
-void fn_1_15CC4(M745ACTOR *this)
+void fn_1_15CC4(M745ACTOR *thisP)
 {
     void *s0;
     void *s1;
@@ -10408,54 +10408,54 @@ void fn_1_15CC4(M745ACTOR *this)
     s1 = s0;
     fld = s1;
 
-    switch (this->phase) {
+    switch (thisP->phase) {
     case 0:
-        idx = this->base + (this->flags & 2);
-        this->home.x = lbl_1_rodata_C74[idx].x;
-        this->home.y = lbl_1_rodata_C74[idx].y;
-        this->home.z = lbl_1_rodata_C74[idx].z;
-        PSVECSubtract(&this->home, &this->pos, &this->vC0);
-        len = PSVECMag(&this->vC0);
-        this->fBC = len;
-        PSVECScale(&this->vC0, &this->vC0, lbl_1_rodata_CA4);
-        fn_1_3410(this->puff, &this->pos);
-        this->phase++;
+        idx = thisP->base + (thisP->flags & 2);
+        thisP->home.x = lbl_1_rodata_C74[idx].x;
+        thisP->home.y = lbl_1_rodata_C74[idx].y;
+        thisP->home.z = lbl_1_rodata_C74[idx].z;
+        PSVECSubtract(&thisP->home, &thisP->pos, &thisP->vC0);
+        len = PSVECMag(&thisP->vC0);
+        thisP->fBC = len;
+        PSVECScale(&thisP->vC0, &thisP->vC0, lbl_1_rodata_CA4);
+        fn_1_3410(thisP->puff, &thisP->pos);
+        thisP->phase++;
         /* fall through */
     case 1:
-        this->pos.x = this->pos.x + this->vC0.x;
-        this->pos.y = this->pos.y + this->vC0.y;
-        this->pos.z = this->pos.z + this->vC0.z;
-        this->f44 = (f32)(this->f44 + lbl_1_rodata_CA8 * (lbl_1_rodata_C28 * -this->f44));
-        this->f48 = (f32)(this->f48 + lbl_1_rodata_CA8 * (lbl_1_rodata_C28 * -this->f48));
-        this->f88 = (f32)(this->f88 + lbl_1_rodata_C20 * (lbl_1_rodata_C28 * (lbl_1_rodata_CB0 - this->f88)));
-        fn_1_2A528((M745MODELREC *)((u8 *)this + 0x10), this->f88);
-        tmp.x = this->pos.x;
-        tmp.y = this->pos.y;
-        tmp.z = this->pos.z;
-        PSVECSubtract(&this->home, &tmp, &dv);
+        thisP->pos.x = thisP->pos.x + thisP->vC0.x;
+        thisP->pos.y = thisP->pos.y + thisP->vC0.y;
+        thisP->pos.z = thisP->pos.z + thisP->vC0.z;
+        thisP->f44 = (f32)(thisP->f44 + lbl_1_rodata_CA8 * (lbl_1_rodata_C28 * -thisP->f44));
+        thisP->f48 = (f32)(thisP->f48 + lbl_1_rodata_CA8 * (lbl_1_rodata_C28 * -thisP->f48));
+        thisP->f88 = (f32)(thisP->f88 + lbl_1_rodata_C20 * (lbl_1_rodata_C28 * (lbl_1_rodata_CB0 - thisP->f88)));
+        fn_1_2A528((M745MODELREC *)((u8 *)thisP + 0x10), thisP->f88);
+        tmp.x = thisP->pos.x;
+        tmp.y = thisP->pos.y;
+        tmp.z = thisP->pos.z;
+        PSVECSubtract(&thisP->home, &tmp, &dv);
         d = PSVECMag(&dv);
         dist = d;
         if (dist < lbl_1_rodata_CB4) {
-            idx = this->base + (this->flags & 2);
-            this->pos.x = lbl_1_rodata_C74[idx].x;
-            this->pos.y = lbl_1_rodata_C74[idx].y;
-            this->pos.z = lbl_1_rodata_C74[idx].z;
+            idx = thisP->base + (thisP->flags & 2);
+            thisP->pos.x = lbl_1_rodata_C74[idx].x;
+            thisP->pos.y = lbl_1_rodata_C74[idx].y;
+            thisP->pos.z = lbl_1_rodata_C74[idx].z;
             landed = 1;
         }
-        fn_1_338C(this->puff, &this->pos);
+        fn_1_338C(thisP->puff, &thisP->pos);
         if (!landed) {
             return;
         }
-        fn_1_20DCC(2, 2, (s32 *)&this->pos, lbl_1_rodata_AF4);
-        this->fB9 = 1;
-        fn_1_18528(lbl_1_data_8F0[this->f74]);
-        this->phase++;
+        fn_1_20DCC(2, 2, (s32 *)&thisP->pos, lbl_1_rodata_AF4);
+        thisP->fB9 = 1;
+        fn_1_18528(lbl_1_data_8F0[thisP->f74]);
+        thisP->phase++;
         /* fall through */
     case 2:
-        fn_1_35A4(this->puff);
+        fn_1_35A4(thisP->puff);
         dl = lbl_1_data_8F8;
-        this->state = dl;
-        this->phase++;
+        thisP->state = dl;
+        thisP->phase++;
         break;
     }
 }
@@ -10464,27 +10464,27 @@ extern M745DELEGATE lbl_1_data_930;
 
 /* Landing tick: while fA0 is set, falls the actor (vel, gravity on vel.y), and on touching the floor at lbl_1_data_88C
    stops it, runs the landing effect fn_1_2C24 and arms the state delegate. f44 eases toward C38 every tick. */
-void fn_1_16454(M745ACTOR *this)
+void fn_1_16454(M745ACTOR *thisP)
 {
     Vec start;
     Vec disp;
     M745DELEGATE dl;
 
-    if (this->fA0 != 0) {
-        start = this->pos;
-        disp = this->vel;
-        this->vel.y = this->vel.y + -lbl_1_bss_6C;
-        disp.y = lbl_1_rodata_AF0 * (disp.y + this->vel.y);
-        PSVECAdd(&disp, &this->pos, &this->pos);
-        this->f44 = (f32)(this->f44 + lbl_1_rodata_C30 * (lbl_1_rodata_C28 * (lbl_1_rodata_C38 - this->f44)));
-        if (!(this->pos.y >= lbl_1_data_88C)) {
-            this->pos.y = lbl_1_data_88C;
-            this->vel.x = lbl_1_rodata_AF4;
-            this->vel.y = lbl_1_rodata_AF4;
-            this->vel.z = lbl_1_rodata_AF4;
-            fn_1_2C24((M745FX *)this->fx, &this->pos);
+    if (thisP->fA0 != 0) {
+        start = thisP->pos;
+        disp = thisP->vel;
+        thisP->vel.y = thisP->vel.y + -lbl_1_bss_6C;
+        disp.y = lbl_1_rodata_AF0 * (disp.y + thisP->vel.y);
+        PSVECAdd(&disp, &thisP->pos, &thisP->pos);
+        thisP->f44 = (f32)(thisP->f44 + lbl_1_rodata_C30 * (lbl_1_rodata_C28 * (lbl_1_rodata_C38 - thisP->f44)));
+        if (!(thisP->pos.y >= lbl_1_data_88C)) {
+            thisP->pos.y = lbl_1_data_88C;
+            thisP->vel.x = lbl_1_rodata_AF4;
+            thisP->vel.y = lbl_1_rodata_AF4;
+            thisP->vel.z = lbl_1_rodata_AF4;
+            fn_1_2C24((M745FX *)thisP->fx, &thisP->pos);
             dl = lbl_1_data_930;
-            this->state = dl;
+            thisP->state = dl;
         }
     }
 }
@@ -10497,7 +10497,7 @@ extern f32 lbl_1_rodata_CD4;
 /* Gated throw: runs only when the key read through src+8 matches the key from f70. Then the same count-and-scale
    launch as fn_1_16B4C, arms fA0 and the model, sets f80/f84/f88, and arms the state delegate. The key is f70 % 16
    (the owner number without the +0x10 side flag). */
-void fn_1_16DEC(M745ACTOR *this, M745EVMSG *msg)
+void fn_1_16DEC(M745ACTOR *thisP, M745EVMSG *msg)
 {
     Vec r;
     M745DELEGATE dl;
@@ -10510,12 +10510,12 @@ void fn_1_16DEC(M745ACTOR *this, M745EVMSG *msg)
     s32 want;
 
     want = *msg->c;
-    if (this->f70 % 16 != want) {
+    if (thisP->f70 % 16 != want) {
         return;
     }
-    this->fB9 = 0;
+    thisP->fB9 = 0;
     vel = lbl_1_rodata_CCC;
-    p = this->pos;
+    p = thisP->pos;
     n = 0;
     while (p.y > lbl_1_rodata_AF4) {
         prev = vel;
@@ -10524,21 +10524,21 @@ void fn_1_16DEC(M745ACTOR *this, M745EVMSG *msg)
         p.y = p.y + prev;
         n++;
     }
-    PSVECSubtract(&this->home, &this->pos, &d);
+    PSVECSubtract(&thisP->home, &thisP->pos, &d);
     dist = lbl_1_rodata_AF8 / (f32)n;
     PSVECScale(&d, &d, dist);
     d.y = lbl_1_rodata_CCC;
     r = d;
-    this->vel.x = r.x;
-    this->vel.y = r.y;
-    this->vel.z = r.z;
-    this->fA0 = 1;
-    fn_1_2A24C((M745MODELREC *)((u8 *)this + 0x10), 1);
-    this->f88 = lbl_1_rodata_AF4;
-    this->f80 = lbl_1_rodata_AF4;
-    this->f84 = (this->f70 < 0x10) ? lbl_1_rodata_BF8 : lbl_1_rodata_CD4;
+    thisP->vel.x = r.x;
+    thisP->vel.y = r.y;
+    thisP->vel.z = r.z;
+    thisP->fA0 = 1;
+    fn_1_2A24C((M745MODELREC *)((u8 *)thisP + 0x10), 1);
+    thisP->f88 = lbl_1_rodata_AF4;
+    thisP->f80 = lbl_1_rodata_AF4;
+    thisP->f84 = (thisP->f70 < 0x10) ? lbl_1_rodata_BF8 : lbl_1_rodata_CD4;
     dl = lbl_1_data_990;
-    this->state = dl;
+    thisP->state = dl;
 }
 
 extern f32 lbl_1_bss_68;
@@ -10556,7 +10556,7 @@ extern f32 lbl_1_rodata_AF8;
 
 /* Rise and settle: while the actor is above the floor (pos.y > AF4) the vel.y decays and pos.y gets the summed step;
    the count of steps sets the spread of the vel vector, which is then scaled and written to vel, arming state. */
-void fn_1_16B4C(M745ACTOR *this)
+void fn_1_16B4C(M745ACTOR *thisP)
 {
     Vec r;
     M745DELEGATE dl;
@@ -10567,9 +10567,9 @@ void fn_1_16B4C(M745ACTOR *this)
     f32 dist;
     s32 n;
 
-    if (this->fA0 != 0) {
+    if (thisP->fA0 != 0) {
         vel = lbl_1_rodata_CCC;
-        p = this->pos;
+        p = thisP->pos;
         n = 0;
         while (p.y > lbl_1_rodata_AF4) {
             prev = vel;
@@ -10578,16 +10578,16 @@ void fn_1_16B4C(M745ACTOR *this)
             p.y = p.y + prev;
             n++;
         }
-        PSVECSubtract(&this->home, &this->pos, &d);
+        PSVECSubtract(&thisP->home, &thisP->pos, &d);
         dist = lbl_1_rodata_AF8 / (f32)n;
         PSVECScale(&d, &d, dist);
         d.y = lbl_1_rodata_CCC;
         r = d;
-        this->vel.x = r.x;
-        this->vel.y = r.y;
-        this->vel.z = r.z;
+        thisP->vel.x = r.x;
+        thisP->vel.y = r.y;
+        thisP->vel.z = r.z;
         dl = lbl_1_data_96C;
-        this->state = dl;
+        thisP->state = dl;
     }
 }
 extern M745DELEGATE lbl_1_data_918;
@@ -10598,7 +10598,7 @@ extern s32 lbl_1_data_910[];
    (fn_1_8218, fn_1_8710) and switches busy to lbl_1_data_918; otherwise the item is launched from its pos toward
    goal, the flight length is counted under gravity as in fn_1_165E8 (starting at lbl_1_rodata_CCC), it sets vel and
    the side's table entry is looked up (fn_1_18528), and busy is set to lbl_1_data_924. Only alive items are stepped. */
-void fn_1_161DC(M745ITEM *this, s32 volatile slot, u8 volatile claim)
+void fn_1_161DC(M745ITEM *thisP, s32 volatile slot, u8 volatile claim)
 {
     M745DELEGATE dl2;
     Vec vv;
@@ -10613,20 +10613,20 @@ void fn_1_161DC(M745ITEM *this, s32 volatile slot, u8 volatile claim)
     f32 scale;
     s32 count;
 
-    if (this->alive != 0) {
+    if (thisP->alive != 0) {
         if (claim == 1) {
-            this->f8D = 1;
-            this->slot98 = slot;
+            thisP->f8D = 1;
+            thisP->slot98 = slot;
             f0 = lbl_1_bss_4;
             f1 = f0;
             field = f1;
-            this->r9C = fn_1_8218(field, this->slot98 / 2);
-            fn_1_8710(field, this->side, this->owner, 0);
+            thisP->r9C = fn_1_8218(field, thisP->slot98 / 2);
+            fn_1_8710(field, thisP->side, thisP->owner, 0);
             dl2 = lbl_1_data_918;
-            this->busy = dl2;
+            thisP->busy = dl2;
         } else {
             v = lbl_1_rodata_CCC;
-            tmp = this->pos;
+            tmp = thisP->pos;
             count = 0;
             while (tmp.y > lbl_1_rodata_AF4) {
                 prev = v;
@@ -10635,26 +10635,26 @@ void fn_1_161DC(M745ITEM *this, s32 volatile slot, u8 volatile claim)
                 tmp.y = tmp.y + prev;
                 count++;
             }
-            PSVECSubtract(&this->goal, &this->pos, &d);
+            PSVECSubtract(&thisP->goal, &thisP->pos, &d);
             scale = lbl_1_rodata_AF8 / (f32)count;
             PSVECScale(&d, &d, scale);
             d.y = lbl_1_rodata_CCC;
             vv = d;
-            this->vel.x = vv.x;
-            this->vel.y = vv.y;
-            this->vel.z = vv.z;
-            fn_1_18528(lbl_1_data_910[this->side]);
+            thisP->vel.x = vv.x;
+            thisP->vel.y = vv.y;
+            thisP->vel.z = vv.z;
+            fn_1_18528(lbl_1_data_910[thisP->side]);
             dl = lbl_1_data_924;
-            this->busy = dl;
+            thisP->busy = dl;
         }
     }
 }
 
-void fn_1_161B0(void *this);
+void fn_1_161B0(void *thisP);
 
 /* fn_1_DC40 <- m737DLL:fn_1_AA20 */
 /* Release the panel: claim it (rumble, count it for the side) when the button was pressed and it is free. */
-void fn_1_DC40(M745UNIT *this)
+void fn_1_DC40(M745UNIT *thisP)
 {
     M745ACTOR *cell;
     u8 claimed;
@@ -10664,47 +10664,47 @@ void fn_1_DC40(M745UNIT *this)
     M745FIELD *f0;
     M745FIELD *f1;
 
-    fn_1_15A18((M745ITEM *)this->cell, 0, this->side);
-    cell = this->cell;
+    fn_1_15A18((M745ITEM *)thisP->cell, 0, thisP->side);
+    cell = thisP->cell;
     c0 = cell->f8D;
     c1 = c0;
     claimed = c1;
-    if (this->pressed == 1 && !claimed) {
-        fn_1_161DC((M745ITEM *)this->cell, this->slot, 1);
-        omVibrate(this->player, 20, 4, 4);
+    if (thisP->pressed == 1 && !claimed) {
+        fn_1_161DC((M745ITEM *)thisP->cell, thisP->slot, 1);
+        omVibrate(thisP->player, 20, 4, 4);
         f0 = lbl_1_bss_4;
         f1 = f0;
         field = f1;
-        fn_1_81C8(field, this->side);
+        fn_1_81C8(field, thisP->side);
     } else {
-        fn_1_161DC((M745ITEM *)this->cell, this->slot, 0);
+        fn_1_161DC((M745ITEM *)thisP->cell, thisP->slot, 0);
     }
-    fn_1_161B0(this->cell);
-    this->cell = 0;
+    fn_1_161B0(thisP->cell);
+    thisP->cell = 0;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_161B0(void *this)
+void fn_1_161B0(void *thisP)
 {
-    if (((u8 *)this)[0xA0] != 0 && ((u8 *)this)[0x8D] != 1) {
-        ((u8 *)this)[0x7C] = 0;
-        ((u8 *)this)[0xB8] = 0;
+    if (((u8 *)thisP)[0xA0] != 0 && ((u8 *)thisP)[0x8D] != 1) {
+        ((u8 *)thisP)[0x7C] = 0;
+        ((u8 *)thisP)[0xB8] = 0;
     }
 }
 
-M745VTBLOBJ *fn_1_170FC(M745VTBLOBJ *this, s16 del)
+M745VTBLOBJ *fn_1_170FC(M745VTBLOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_9AC;
-        if (this != 0) {
-            this->vtbl = &lbl_1_data_100;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_9AC;
+        if (thisP != 0) {
+            thisP->vtbl = &lbl_1_data_100;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 /* fn_1_1721C <- m777DLL fn_1_9330 */
@@ -12474,15 +12474,15 @@ void fn_1_1C154(SPRNODE *x, SPRNODE **root)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-GAMESHELL *fn_1_1C21C(GAMESHELL *this, s16 del)
+GAMESHELL *fn_1_1C21C(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_80 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -13147,15 +13147,15 @@ M745SOLVE *fn_1_1D3B0(M745SOLVE *s, s16 del)
 #pragma dont_inline on
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
-M745INTVEC *fn_1_1D47C(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_1D47C(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -13163,32 +13163,32 @@ M745INTVEC *fn_1_1D47C(M745INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745INTVEC *fn_1_1D510(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_1D510(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -13249,15 +13249,15 @@ f32 fn_1_1D59C(M745LOOK *look, void *b, void *target)
 #pragma dont_inline on
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
-M745INTVEC *fn_1_1D6D8(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_1D6D8(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -13265,32 +13265,32 @@ M745INTVEC *fn_1_1D6D8(M745INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745INTVEC *fn_1_1D76C(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_1D76C(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -13692,62 +13692,62 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma dont_inline off
 #pragma inline_depth (0)
 /* Camera motion ctor: loads motion data `dataNum`, binds it to camera `bit`. */
-M745CAMMOTION *fn_1_1E928(M745CAMMOTION *this, s32 dataNum, u16 bit)
+M745CAMMOTION *fn_1_1E928(M745CAMMOTION *thisP, s32 dataNum, u16 bit)
 {
-    this->model = -1;
-    fn_1_261A4((struct M745Obj_s *)this->base, 0x3EA);
-    this->vtbl2 = lbl_1_data_B60;
-    this->vtbl = lbl_1_data_B60 + 8;
-    this->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
-    fn_1_1EA50(this, bit);
-    fn_1_2A214((M745MODELREC *)this, 0x40000002);
-    return this;
+    thisP->model = -1;
+    fn_1_261A4((struct M745Obj_s *)thisP->base, 0x3EA);
+    thisP->vtbl2 = lbl_1_data_B60;
+    thisP->vtbl = lbl_1_data_B60 + 8;
+    thisP->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
+    fn_1_1EA50(thisP, bit);
+    fn_1_2A214((M745MODELREC *)thisP, 0x40000002);
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma inline_depth (smart)
 
 #pragma dont_inline off
 #pragma inline_depth (0)
-M745CAMMOTION *fn_1_1E9C0(M745CAMMOTION *this, s16 del)
+M745CAMMOTION *fn_1_1E9C0(M745CAMMOTION *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl2 = lbl_1_data_B60;
-        this->vtbl = lbl_1_data_B60 + 8;
-        Hu3DMotionKill(this->motion);
-        fn_1_26280(this->base, 0);
-        if (this != 0) {
-            fn_1_2A1CC((M745MODELREC *)this, -1);
+    if (thisP != 0) {
+        thisP->vtbl2 = lbl_1_data_B60;
+        thisP->vtbl = lbl_1_data_B60 + 8;
+        Hu3DMotionKill(thisP->motion);
+        fn_1_26280(thisP->base, 0);
+        if (thisP != 0) {
+            fn_1_2A1CC((M745MODELREC *)thisP, -1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma inline_depth (smart)
 
 #pragma dont_inline off
 #pragma inline_depth (0)
-void fn_1_1EA50(M745CAMMOTION *this, u16 bit)
+void fn_1_1EA50(M745CAMMOTION *thisP, u16 bit)
 {
     s16 m;
 
-    fn_1_2A1CC((M745MODELREC *)this, Hu3DModelCameraCreate(this->motion, bit));
-    m = (s16)(s32)this->model;
+    fn_1_2A1CC((M745MODELREC *)thisP, Hu3DModelCameraCreate(thisP->motion, bit));
+    m = (s16)(s32)thisP->model;
     Hu3DCameraMotionStart(m, bit);
-    fn_1_2A5A8((M745MODELREC *)this, 0);
-    fn_1_2B370((M745MODELREC *)this, lbl_1_rodata_E78, 1);
+    fn_1_2A5A8((M745MODELREC *)thisP, 0);
+    fn_1_2B370((M745MODELREC *)thisP, lbl_1_rodata_E78, 1);
 }
 #pragma dont_inline reset
 #pragma inline_depth (smart)
 
 #pragma dont_inline off
 #pragma dont_inline on
-void fn_1_1EADC(M745CAMMOTION *this, u16 bit)
+void fn_1_1EADC(M745CAMMOTION *thisP, u16 bit)
 {
-    if ((u8)fn_1_1EB8C(this)) {
-        s16 m = (s16)(s32)((M745MODELREC *)this)->model;
+    if ((u8)fn_1_1EB8C(thisP)) {
+        s16 m = (s16)(s32)((M745MODELREC *)thisP)->model;
 
         Hu3DCameraMotionOn(m, bit);
     }
@@ -13757,10 +13757,10 @@ void fn_1_1EADC(M745CAMMOTION *this, u16 bit)
 
 #pragma dont_inline off
 #pragma dont_inline on
-void fn_1_1EB38(M745CAMMOTION *this)
+void fn_1_1EB38(M745CAMMOTION *thisP)
 {
-    if ((u8)fn_1_1EB8C(this)) {
-        s16 m = (s16)(s32)((M745MODELREC *)this)->model;
+    if ((u8)fn_1_1EB8C(thisP)) {
+        s16 m = (s16)(s32)((M745MODELREC *)thisP)->model;
 
         Hu3DCameraMotionOff(m);
     }
@@ -13769,33 +13769,33 @@ void fn_1_1EB38(M745CAMMOTION *this)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-s32 fn_1_1EB8C(M745CAMMOTION *this)
+s32 fn_1_1EB8C(M745CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     return m != (s16)-1;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-f32 fn_1_1EBC0(M745CAMMOTION *this)
+f32 fn_1_1EBC0(M745CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     if (m == -1) {
         return lbl_1_rodata_E7C;
     }
-    return fn_1_2B1E8((M745MODELREC *)this) / fn_1_2B2D4((M745MODELREC *)this);
+    return fn_1_2B1E8((M745MODELREC *)thisP) / fn_1_2B2D4((M745MODELREC *)thisP);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_1EC38(M745CAMMOTION *this)
+void fn_1_1EC38(M745CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
-    if (m != -1 && fn_1_2B518((M745MODELREC *)this)) {
-        fn_1_2A1CC((M745MODELREC *)this, -1);
+    if (m != -1 && fn_1_2B518((M745MODELREC *)thisP)) {
+        fn_1_2A1CC((M745MODELREC *)thisP, -1);
     }
 }
 #pragma dont_inline reset
@@ -13819,15 +13819,15 @@ asm void fn_1_1ECA0(void)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-M745MODELREC *fn_1_1ECA8(M745MODELREC *this, s16 del)
+M745MODELREC *fn_1_1ECA8(M745MODELREC *thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_2A1CC((M745MODELREC *)this, -1);
+    if (thisP != 0) {
+        fn_1_2A1CC((M745MODELREC *)thisP, -1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -16406,15 +16406,15 @@ SPRCACHE *fn_1_24168(SPRCACHE *m, s16 del)
 #pragma inline_depth (smart)
 
 #pragma dont_inline on
-GAMESHELL *fn_1_241EC(GAMESHELL *this, s16 del)
+GAMESHELL *fn_1_241EC(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_C = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -17407,19 +17407,19 @@ void fn_1_261A0(SPRCACHE *m)
 
 #pragma dont_inline off
 /* Base object ctor: list node, vtable (data_1270), type; registers itself under its type. */
-void *fn_1_261A4(M745OBJ *this, s32 type)
+void *fn_1_261A4(M745OBJ *thisP, s32 type)
 {
-    M745OBJ *base = this;
+    M745OBJ *base = thisP;
     M745REG *tmp;
     M745REG *reg;
 
     fn_1_28738((LNODE *)base);
-    this->vtbl = (void **)lbl_1_data_1860;
-    this->type = type;
+    thisP->vtbl = (void **)lbl_1_data_1860;
+    thisP->type = type;
     tmp = lbl_1_bss_8;
     reg = tmp;
-    fn_1_26628(reg, this);
-    return this;
+    fn_1_26628(reg, thisP);
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -17455,7 +17455,7 @@ void *fn_1_26280(void *obj, s16 del)
 #pragma dont_inline on
 #pragma inline_depth (smart)
 /* Registry singleton (bss_64): type -> list head, type -> pre hook, type -> post hook. */
-M745REG *fn_1_262EC(M745REG *this)
+M745REG *fn_1_262EC(M745REG *thisP)
 {
     M745REG *self;
     REGMAP *pre;
@@ -17464,14 +17464,14 @@ M745REG *fn_1_262EC(M745REG *this)
     u8 preCmp[2];
     u8 postCmp[2];
 
-    lbl_1_bss_8 = this;
-    self = this;
+    lbl_1_bss_8 = thisP;
+    self = thisP;
     fn_1_27AE0((SPRCACHE *)&self->types, &types[0], &types[1]);
-    pre = &this->pre;
+    pre = &thisP->pre;
     fn_1_280E0((SPRCACHE *)pre, &preCmp[0], &preCmp[1]);
-    post = &this->post;
+    post = &thisP->post;
     fn_1_280E0((SPRCACHE *)post, &postCmp[0], &postCmp[1]);
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma inline_depth (smart)
@@ -18814,15 +18814,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma dont_inline reset
 
 #pragma dont_inline on
-GAMESHELL *fn_1_2852C(GAMESHELL *this, s16 del)
+GAMESHELL *fn_1_2852C(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_8 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -18979,20 +18979,20 @@ void fn_1_287FC(LNODE *n, LNODE *pos)
 #pragma dont_inline off
 #pragma inline_depth (smart)
 /* Splice the whole list `this` in front of `other` (leaves `this` empty). */
-void fn_1_2882C(LNODE *this, LNODE *other)
+void fn_1_2882C(LNODE *thisP, LNODE *other)
 {
     u8 empty = 0;
 
-    if (this->next == this && this->next == this->prev) {
+    if (thisP->next == thisP && thisP->next == thisP->prev) {
         empty = 1;
     }
     if (empty == 0) {
         LNODE *o = other;
-        LNODE *first = this->next;
-        LNODE *last = this->prev;
+        LNODE *first = thisP->next;
+        LNODE *last = thisP->prev;
 
-        this->next = this;
-        this->prev = this;
+        thisP->next = thisP;
+        thisP->prev = thisP;
         first->prev = o->prev;
         last->next = o;
         o->prev->next = first;
@@ -19004,28 +19004,28 @@ void fn_1_2882C(LNODE *this, LNODE *other)
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-void fn_1_288B4(LNODE *this, LSNCMP cmp)
+void fn_1_288B4(LNODE *thisP, LSNCMP cmp)
 {
     u8 empty = 0;
 
-    if (this->next == this && this->next == this->prev) {
+    if (thisP->next == thisP && thisP->next == thisP->prev) {
         empty = 1;
     }
     if (empty == 0) {
         LSN *n;
         LNODE *p;
 
-        this->prev->next = NULL;
-        n = fn_1_2896C(cmp, (LSN *)this->next);
-        this->next = (LNODE *)n;
-        p = this;
+        thisP->prev->next = NULL;
+        n = fn_1_2896C(cmp, (LSN *)thisP->next);
+        thisP->next = (LNODE *)n;
+        p = thisP;
         while (n != 0) {
             ((LNODE *)n)->prev = p;
             p = (LNODE *)n;
             n = n->next;
         }
-        this->prev = p;
-        p->next = this;
+        thisP->prev = p;
+        p->next = thisP;
     }
 }
 #pragma dont_inline reset
@@ -19106,19 +19106,19 @@ LSN *fn_1_29068(LSNCMP cmp, LSN *a, LSN *b)
 
 #pragma dont_inline on
 #pragma inline_depth (smart)
-GAMESHELL *GameShell_ctor(GAMESHELL *this)
+GAMESHELL *GameShell_ctor(GAMESHELL *thisP)
 {
     s32 i;
 
-    lbl_1_bss_34 = this;
-    this->vtbl = (GAMESHELLVTBL *)lbl_1_data_18D8;
-    this->mode = 0;
-    this->retHis = 1;
+    lbl_1_bss_34 = thisP;
+    thisP->vtbl = (GAMESHELLVTBL *)lbl_1_data_18D8;
+    thisP->mode = 0;
+    thisP->retHis = 1;
     fn_1_31F90();
     for (i = 0; i < 8; i++) {
-        this->winner[i] = -1;
+        thisP->winner[i] = -1;
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma inline_depth (smart)
@@ -19488,15 +19488,15 @@ void GameShell_FadeInWait(void *thread)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-GAMESHELL *fn_1_29B70(GAMESHELL *this, s16 del)
+GAMESHELL *fn_1_29B70(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_34 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -19517,59 +19517,59 @@ void fn_1_29C4C(void)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_29C50(M745MODELREC *this)
+void fn_1_29C50(M745MODELREC *thisP)
 {
     if (lbl_1_bss_B0 != 0) {
-        fn_1_2A214(this, 0x4000);
+        fn_1_2A214(thisP, 0x4000);
     }
     if (lbl_1_bss_B1 != 0) {
-        fn_1_2A214(this, 0x40000040);
-        fn_1_2A214(this, 0x40000001);
+        fn_1_2A214(thisP, 0x40000040);
+        fn_1_2A214(thisP, 0x40000001);
     }
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-M745MODELREC *fn_1_29CCC(M745MODELREC *this, void *data)
+M745MODELREC *fn_1_29CCC(M745MODELREC *thisP, void *data)
 {
     s16 id = Hu3DModelCreate(data);
 
-    this->model = id;
-    fn_1_29C50(this);
-    return this;
+    thisP->model = id;
+    fn_1_29C50(thisP);
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma inline_depth (smart)
 
 #pragma dont_inline off
-M745MODELREC *fn_1_29D68(M745MODELREC *this, s32 dataNum)
+M745MODELREC *fn_1_29D68(M745MODELREC *thisP, s32 dataNum)
 {
 
-    this->model = -1;
-    fn_1_29DAC(this, dataNum);
-    return this;
+    thisP->model = -1;
+    fn_1_29DAC(thisP, dataNum);
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_29DAC(M745MODELREC *this, s32 dataNum)
+void fn_1_29DAC(M745MODELREC *thisP, s32 dataNum)
 {
-    fn_1_2A1CC(this, Hu3DModelCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2)));
-    fn_1_29C50(this);
+    fn_1_2A1CC(thisP, Hu3DModelCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2)));
+    fn_1_29C50(thisP);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-M745MODELREC *fn_1_29E4C(M745MODELREC *this, void *data)
+M745MODELREC *fn_1_29E4C(M745MODELREC *thisP, void *data)
 {
     s16 id = Hu3DHookFuncCreate(data);
 
-    this->model = id;
-    fn_1_29C50(this);
-    return this;
+    thisP->model = id;
+    fn_1_29C50(thisP);
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma inline_depth (smart)
@@ -19603,84 +19603,84 @@ s32 fn_1_29EE8(s32 n)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-M745MODELREC *fn_1_29F54(M745MODELREC *this, s32 charNo, s32 kind)
+M745MODELREC *fn_1_29F54(M745MODELREC *thisP, s32 charNo, s32 kind)
 {
     s16 id = CharModelCreate(charNo, fn_1_29EE8(kind));
 
-    this->model = id;
-    fn_1_29C50(this);
-    return this;
+    thisP->model = id;
+    fn_1_29C50(thisP);
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-M745MODELREC *fn_1_2A068(M745MODELREC *this, M745MODELREC *volatile src)
+M745MODELREC *fn_1_2A068(M745MODELREC *thisP, M745MODELREC *volatile src)
 {
     s16 link;
     s16 id = (s16)src->model;
 
     link = Hu3DModelLink(id);
 
-    this->model = link;
-    fn_1_29C50(this);
-    return this;
+    thisP->model = link;
+    fn_1_29C50(thisP);
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma inline_depth (smart)
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-M745MODELREC *fn_1_2A118(M745MODELREC *this, M745MODELREC *src)
+M745MODELREC *fn_1_2A118(M745MODELREC *thisP, M745MODELREC *src)
 {
     s16 link;
     s16 id = (s16)src->model;
     link = Hu3DModelLink(id);
 
-    this->model = link;
-    fn_1_29C50(this);
-    return this;
+    thisP->model = link;
+    fn_1_29C50(thisP);
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma inline_depth (smart)
 
 #pragma dont_inline off
-s16 fn_1_2A1CC(M745MODELREC *this, s16 id)
+s16 fn_1_2A1CC(M745MODELREC *thisP, s16 id)
 {
-    if (this->model >= 0) {
-        Hu3DModelKill(this->model);
+    if (thisP->model >= 0) {
+        Hu3DModelKill(thisP->model);
     }
-    return this->model = id;
+    return thisP->model = id;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-void fn_1_2A214(M745MODELREC *this, s32 attr)
+void fn_1_2A214(M745MODELREC *thisP, s32 attr)
 {
 
-    Hu3DModelAttrSet(this->model, attr);
+    Hu3DModelAttrSet(thisP->model, attr);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A24C(M745MODELREC *this, s32 attr)
+void fn_1_2A24C(M745MODELREC *thisP, s32 attr)
 {
 
-    Hu3DModelAttrReset(this->model, attr);
+    Hu3DModelAttrReset(thisP->model, attr);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-u32 fn_1_2A284(M745MODELREC *this)
+u32 fn_1_2A284(M745MODELREC *thisP)
 {
-    return Hu3DModelAttrGet((s16)this->model);
+    return Hu3DModelAttrGet((s16)thisP->model);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A2B8(M745MODELREC *this, f32 *src)
+void fn_1_2A2B8(M745MODELREC *thisP, f32 *src)
 {
-    s16 id = this->model;
+    s16 id = thisP->model;
 
     Hu3DModelPosSet(id, src[6], src[7], src[8]);
     Hu3DModelRotSet(id, src[9], src[10], src[11]);
@@ -19689,123 +19689,123 @@ void fn_1_2A2B8(M745MODELREC *this, f32 *src)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A334(M745MODELREC *this, Vec *v)
+void fn_1_2A334(M745MODELREC *thisP, Vec *v)
 {
 
-    Hu3DModelPosSet(this->model, v->x, v->y, v->z);
+    Hu3DModelPosSet(thisP->model, v->x, v->y, v->z);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-Vec *fn_1_2A37C(M745MODELREC *this, Vec *v)
+Vec *fn_1_2A37C(M745MODELREC *thisP, Vec *v)
 {
-    Hu3DModelPosGet((s16)this->model, v);
+    Hu3DModelPosGet((s16)thisP->model, v);
     return v;
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-void fn_1_2A3C4(M745MODELREC *this, Vec *v)
+void fn_1_2A3C4(M745MODELREC *thisP, Vec *v)
 {
 
-    Hu3DModelRotSet(this->model, v->x, v->y, v->z);
+    Hu3DModelRotSet(thisP->model, v->x, v->y, v->z);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-Vec *fn_1_2A40C(M745MODELREC *this, Vec *v)
+Vec *fn_1_2A40C(M745MODELREC *thisP, Vec *v)
 {
-    Hu3DModelRotGet((s16)this->model, v);
+    Hu3DModelRotGet((s16)thisP->model, v);
     return v;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A454(M745MODELREC *this, f32 y)
+void fn_1_2A454(M745MODELREC *thisP, f32 y)
 {
-    Hu3DModelRotSet(this->model, 0.0f, y, 0.0f);
+    Hu3DModelRotSet(thisP->model, 0.0f, y, 0.0f);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-f32 fn_1_2A4A4(M745MODELREC *this)
+f32 fn_1_2A4A4(M745MODELREC *thisP)
 {
     Vec rot;
 
-    Hu3DModelRotGet((s16)this->model, &rot);
+    Hu3DModelRotGet((s16)thisP->model, &rot);
     return rot.y;
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-void fn_1_2A4E0(M745MODELREC *this, Vec *v)
+void fn_1_2A4E0(M745MODELREC *thisP, Vec *v)
 {
 
-    Hu3DModelScaleSet(this->model, v->x, v->y, v->z);
+    Hu3DModelScaleSet(thisP->model, v->x, v->y, v->z);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A528(M745MODELREC *this, f32 s)
+void fn_1_2A528(M745MODELREC *thisP, f32 s)
 {
-    Hu3DModelScaleSet(this->model, s, s, s);
+    Hu3DModelScaleSet(thisP->model, s, s, s);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A570(M745MODELREC *this, f32 lvl)
+void fn_1_2A570(M745MODELREC *thisP, f32 lvl)
 {
-    Hu3DModelTPLvlSet(this->model, lvl);
+    Hu3DModelTPLvlSet(thisP->model, lvl);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A5A8(M745MODELREC *this, s16 layer)
+void fn_1_2A5A8(M745MODELREC *thisP, s16 layer)
 {
 
-    Hu3DModelLayerSet(this->model, layer);
+    Hu3DModelLayerSet(thisP->model, layer);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A5E0(M745MODELREC *this, u16 bit)
+void fn_1_2A5E0(M745MODELREC *thisP, u16 bit)
 {
 
-    Hu3DModelCameraSet(this->model, bit);
+    Hu3DModelCameraSet(thisP->model, bit);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-u8 fn_1_2A618(M745MODELREC *this, u16 bit)
+u8 fn_1_2A618(M745MODELREC *thisP, u16 bit)
 {
-    return Hu3DModelCameraInfoSet((s16)this->model, bit) != 0;
+    return Hu3DModelCameraInfoSet((s16)thisP->model, bit) != 0;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A664(M745MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color)
+void fn_1_2A664(M745MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color)
 {
-    s16 light = Hu3DModelLightIdGet((s16)this->model, objName);
+    s16 light = Hu3DModelLightIdGet((s16)thisP->model, objName);
 
     Hu3DGLightParamGet((s16)light, pos, dir, color);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-s32 fn_1_2A6CC(M745MODELREC *this, u8 dynamicF)
+s32 fn_1_2A6CC(M745MODELREC *thisP, u8 dynamicF)
 {
 
-    return Hu3DModelLightInfoSet(this->model, (u8)!dynamicF);
+    return Hu3DModelLightInfoSet(thisP->model, (u8)!dynamicF);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A710(M745MODELREC *this, Vec *v)
+void fn_1_2A710(M745MODELREC *thisP, Vec *v)
 {
-    HU3D_MODEL *d = &Hu3DData[this->model];
+    HU3D_MODEL *d = &Hu3DData[thisP->model];
 
     d->ambR = v->x;
     d->ambG = v->y;
@@ -19814,25 +19814,25 @@ void fn_1_2A710(M745MODELREC *this, Vec *v)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A754(M745MODELREC *this, void *p)
+void fn_1_2A754(M745MODELREC *thisP, void *p)
 {
 
-    Hu3DData[this->model].hookData = p;
+    Hu3DData[thisP->model].hookData = p;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-Mtx *fn_1_2A774(M745MODELREC *this)
+Mtx *fn_1_2A774(M745MODELREC *thisP)
 {
-    return &Hu3DData[this->model].mtx;
+    return &Hu3DData[thisP->model].mtx;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A794(M745MODELREC *this, Mtx src)
+void fn_1_2A794(M745MODELREC *thisP, Mtx src)
 {
     Mtx *dst;
-    Mtx *d0 = &Hu3DData[this->model].mtx;
+    Mtx *d0 = &Hu3DData[thisP->model].mtx;
 
     dst = d0;
     PSMTXCopy(src, *dst);
@@ -19841,16 +19841,16 @@ void fn_1_2A794(M745MODELREC *this, Mtx src)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2A7FC(M745MODELREC *this, char *objName, Mtx mtx)
+void fn_1_2A7FC(M745MODELREC *thisP, char *objName, Mtx mtx)
 {
-    Hu3DModelObjMtxGet((s16)this->model, objName, mtx);
+    Hu3DModelObjMtxGet((s16)thisP->model, objName, mtx);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-M745NODE *fn_1_2A840(M745MODELREC *this, const char *name)
+M745NODE *fn_1_2A840(M745MODELREC *thisP, const char *name)
 {
-    M745NODE *obj = (M745NODE *)Hu3DModelObjPtrGet((s16)this->model, (char *)name);
+    M745NODE *obj = (M745NODE *)Hu3DModelObjPtrGet((s16)thisP->model, (char *)name);
 
     return obj;
 }
@@ -19858,11 +19858,11 @@ M745NODE *fn_1_2A840(M745MODELREC *this, const char *name)
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-void fn_1_2A88C(M745MODELREC *this, M745VEC *out)
+void fn_1_2A88C(M745MODELREC *thisP, M745VEC *out)
 {
     out->count = 0;
-    if (this->model >= 0) {
-        HSF_DATA *hsf = Hu3DData[this->model].hsf;
+    if (thisP->model >= 0) {
+        HSF_DATA *hsf = Hu3DData[thisP->model].hsf;
         HSF_OBJECT *obj = hsf->object;
         s32 i;
 
@@ -19879,7 +19879,7 @@ void fn_1_2A88C(M745MODELREC *this, M745VEC *out)
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-void fn_1_2A938(M745MODELREC *this, M745VEC *out, char *name)
+void fn_1_2A938(M745MODELREC *thisP, M745VEC *out, char *name)
 {
     M745VEC tmp;
     M745VEC *a = &tmp;
@@ -19889,7 +19889,7 @@ void fn_1_2A938(M745MODELREC *this, M745VEC *out, char *name)
     b->count = 0;
     b->data = NULL;
     fn_1_1E4D8(b, 1, (s32 *)&name);
-    fn_1_2AAF0(this, out, &tmp);
+    fn_1_2AAF0(thisP, out, &tmp);
     if (tmp.data != 0) {
         void *d = tmp.data;
 
@@ -19902,15 +19902,15 @@ void fn_1_2A938(M745MODELREC *this, M745VEC *out, char *name)
 #pragma dont_inline on
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
-M745INTVEC *fn_1_2A9D0(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_2A9D0(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -19918,32 +19918,32 @@ M745INTVEC *fn_1_2A9D0(M745INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745INTVEC *fn_1_2AA64(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_2AA64(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -20035,17 +20035,17 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma inline_depth (smart)
 
 #pragma dont_inline off
-void fn_1_2AC6C(M745MODELREC *this)
+void fn_1_2AC6C(M745MODELREC *thisP)
 {
 
-    Hu3DModelShadowSet(this->model);
+    Hu3DModelShadowSet(thisP->model);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2AC9C(M745MODELREC *this, char *objName)
+void fn_1_2AC9C(M745MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -20056,9 +20056,9 @@ void fn_1_2AC9C(M745MODELREC *this, char *objName)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2AD00(M745MODELREC *this, char *objName)
+void fn_1_2AD00(M745MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -20070,44 +20070,44 @@ void fn_1_2AD00(M745MODELREC *this, char *objName)
 
 
 #pragma dont_inline off
-void fn_1_2AD64(M745MODELREC *this)
+void fn_1_2AD64(M745MODELREC *thisP)
 {
 
-    Hu3DModelShadowReset(this->model);
+    Hu3DModelShadowReset(thisP->model);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-void fn_1_2AD94(M745MODELREC *this)
+void fn_1_2AD94(M745MODELREC *thisP)
 {
 
-    Hu3DModelShadowMapSet(this->model);
+    Hu3DModelShadowMapSet(thisP->model);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline on
-void fn_1_2ADC4(M745MODELREC *this, char *name)
+void fn_1_2ADC4(M745MODELREC *thisP, char *name)
 {
 
-    Hu3DModelShadowMapObjSet(this->model, name);
+    Hu3DModelShadowMapObjSet(thisP->model, name);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-void fn_1_2ADFC(M745MODELREC *this)
+void fn_1_2ADFC(M745MODELREC *thisP)
 {
 
-    Hu3DModelShadowMapReset(this->model);
+    Hu3DModelShadowMapReset(thisP->model);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2AE2C(M745MODELREC *this, char *objName)
+void fn_1_2AE2C(M745MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -20118,9 +20118,9 @@ void fn_1_2AE2C(M745MODELREC *this, char *objName)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2AE90(M745MODELREC *this, char *objName)
+void fn_1_2AE90(M745MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -20130,9 +20130,9 @@ void fn_1_2AE90(M745MODELREC *this, char *objName)
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2AEF0(M745MODELREC *this, char *objName)
+void fn_1_2AEF0(M745MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -20143,9 +20143,9 @@ void fn_1_2AEF0(M745MODELREC *this, char *objName)
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-void fn_1_2AF50(M745MODELREC *this, char *objName)
+void fn_1_2AF50(M745MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -20162,9 +20162,9 @@ void fn_1_2AF50(M745MODELREC *this, char *objName)
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-void fn_1_2AFE4(M745MODELREC *this, char *objName)
+void fn_1_2AFE4(M745MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -20180,59 +20180,59 @@ void fn_1_2AFE4(M745MODELREC *this, char *objName)
 #pragma inline_depth (smart)
 
 #pragma dont_inline off
-Vec *fn_1_2B078(M745MODELREC *this, char *objName, Vec *out)
+Vec *fn_1_2B078(M745MODELREC *thisP, char *objName, Vec *out)
 {
 
-    Hu3DModelObjPosGet((s16)this->model, objName, out);
+    Hu3DModelObjPosGet((s16)thisP->model, objName, out);
     return out;
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-void fn_1_2B0C8(M745MODELREC *this, f32 lvl)
+void fn_1_2B0C8(M745MODELREC *thisP, f32 lvl)
 {
-    Hu3DMotionTimeSet(this->model, lvl);
+    Hu3DMotionTimeSet(thisP->model, lvl);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-void fn_1_2B100(M745MODELREC *this, f32 lvl)
+void fn_1_2B100(M745MODELREC *thisP, f32 lvl)
 {
-    Hu3DMotionOverlayTimeSet(this->model, lvl);
+    Hu3DMotionOverlayTimeSet(thisP->model, lvl);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-void fn_1_2B138(M745MODELREC *this, f32 lvl)
+void fn_1_2B138(M745MODELREC *thisP, f32 lvl)
 {
-    Hu3DMotionShapeTimeSet(this->model, lvl);
+    Hu3DMotionShapeTimeSet(thisP->model, lvl);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2B170(M745MODELREC *this, f32 start, f32 end)
+void fn_1_2B170(M745MODELREC *thisP, f32 start, f32 end)
 {
-    if (Hu3DMotionShiftIDGet(this->model) < 0) {
-        Hu3DMotionStartEndSet(this->model, start, end);
+    if (Hu3DMotionShiftIDGet(thisP->model) < 0) {
+        Hu3DMotionStartEndSet(thisP->model, start, end);
     } else {
-        Hu3DMotionShiftStartEndSet(this->model, start, end);
+        Hu3DMotionShiftStartEndSet(thisP->model, start, end);
     }
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-f32 fn_1_2B1E8(M745MODELREC *this)
+f32 fn_1_2B1E8(M745MODELREC *thisP)
 {
     f32 t;
 
-    if (Hu3DMotionShiftIDGet((s16)this->model) < 0) {
-        t = Hu3DMotionTimeGet((s16)this->model);
+    if (Hu3DMotionShiftIDGet((s16)thisP->model) < 0) {
+        t = Hu3DMotionTimeGet((s16)thisP->model);
     } else {
-        t = Hu3DMotionShiftTimeGet((s16)this->model) - 1.0f;
+        t = Hu3DMotionShiftTimeGet((s16)thisP->model) - 1.0f;
     }
     return t;
 }
@@ -20241,46 +20241,46 @@ f32 fn_1_2B1E8(M745MODELREC *this)
 
 
 #pragma dont_inline off
-f32 fn_1_2B26C(M745MODELREC *this)
+f32 fn_1_2B26C(M745MODELREC *thisP)
 {
-    return Hu3DMotionOverlayTimeGet((s16)this->model);
+    return Hu3DMotionOverlayTimeGet((s16)thisP->model);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-f32 fn_1_2B2A0(M745MODELREC *this)
+f32 fn_1_2B2A0(M745MODELREC *thisP)
 {
-    return Hu3DMotionShapeTimeGet((s16)this->model);
+    return Hu3DMotionShapeTimeGet((s16)thisP->model);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-f32 fn_1_2B2D4(M745MODELREC *this)
+f32 fn_1_2B2D4(M745MODELREC *thisP)
 {
 
-    return Hu3DMotionMaxTimeGet((s16)this->model);
-}
-#pragma dont_inline reset
-
-
-#pragma dont_inline off
-f32 fn_1_2B308(M745MODELREC *this)
-{
-    return Hu3DMotionOverlayMaxTimeGet((s16)this->model);
+    return Hu3DMotionMaxTimeGet((s16)thisP->model);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-f32 fn_1_2B33C(M745MODELREC *this)
+f32 fn_1_2B308(M745MODELREC *thisP)
 {
-    return Hu3DMotionShapeMaxTimeGet((s16)this->model);
+    return Hu3DMotionOverlayMaxTimeGet((s16)thisP->model);
+}
+#pragma dont_inline reset
+
+
+#pragma dont_inline off
+f32 fn_1_2B33C(M745MODELREC *thisP)
+{
+    return Hu3DMotionShapeMaxTimeGet((s16)thisP->model);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2B370(M745MODELREC *this, f32 speed, u8 inFrames)
+void fn_1_2B370(M745MODELREC *thisP, f32 speed, u8 inFrames)
 {
     f64 s;
     f32 sf;
@@ -20292,11 +20292,11 @@ void fn_1_2B370(M745MODELREC *this, f32 speed, u8 inFrames)
         s = speed;
     }
     sf = s;
-    Hu3DMotionSpeedSet(this->model, sf);
-    Hu3DMotionShiftSpeedSet(this->model, sf);
+    Hu3DMotionSpeedSet(thisP->model, sf);
+    Hu3DMotionShiftSpeedSet(thisP->model, sf);
     for (i = 0; i < 4; i++) {
-        if (Hu3DData[this->model].motIdCluster[i] >= 0) {
-            Hu3DMotionClusterSpeedSet(this->model, i, sf);
+        if (Hu3DData[thisP->model].motIdCluster[i] >= 0) {
+            Hu3DMotionClusterSpeedSet(thisP->model, i, sf);
         }
     }
 }
@@ -20304,7 +20304,7 @@ void fn_1_2B370(M745MODELREC *this, f32 speed, u8 inFrames)
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-void fn_1_2B478(M745MODELREC *this, f32 speed, u8 inFrames)
+void fn_1_2B478(M745MODELREC *thisP, f32 speed, u8 inFrames)
 {
     f64 s;
 
@@ -20314,7 +20314,7 @@ void fn_1_2B478(M745MODELREC *this, f32 speed, u8 inFrames)
         s = speed;
     }
     {
-        s16 id = (s16)this->model;
+        s16 id = (s16)thisP->model;
 
         Hu3DMotionShapeSpeedSet(id, s);
     }
@@ -20323,11 +20323,11 @@ void fn_1_2B478(M745MODELREC *this, f32 speed, u8 inFrames)
 #pragma inline_depth (smart)
 
 #pragma dont_inline off
-u8 fn_1_2B518(M745MODELREC *this)
+u8 fn_1_2B518(M745MODELREC *thisP)
 {
     u8 r = 0;
 
-    if (Hu3DMotionShiftIDGet((s16)this->model) < 0 && Hu3DMotionEndCheck((s16)this->model) != 0) {
+    if (Hu3DMotionShiftIDGet((s16)thisP->model) < 0 && Hu3DMotionEndCheck((s16)thisP->model) != 0) {
         r = 1;
     }
     return r;
@@ -20336,7 +20336,7 @@ u8 fn_1_2B518(M745MODELREC *this)
 
 #pragma dont_inline off
 #pragma inline_depth (smart)
-s32 fn_1_2B580(M745MODELREC *this)
+s32 fn_1_2B580(M745MODELREC *thisP)
 {
     u32 attr;
     f32 mx;
@@ -20344,19 +20344,19 @@ s32 fn_1_2B580(M745MODELREC *this)
     f32 t;
     f32 mx0;
 
-    if (Hu3DMotionShapeIDGet((s16)this->model) < 0) {
+    if (Hu3DMotionShapeIDGet((s16)thisP->model) < 0) {
         return 1;
     }
-    attr = Hu3DModelMotionAttrGet((s16)this->model) & ~0x40000000;
+    attr = Hu3DModelMotionAttrGet((s16)thisP->model) & ~0x40000000;
     if (attr & 0x40000040) {
         return 0;
     }
-    t0 = Hu3DMotionShapeTimeGet((s16)this->model);
+    t0 = Hu3DMotionShapeTimeGet((s16)thisP->model);
     t = t0;
     if (attr & 0x40000100) {
         return t <= 0.0f;
     }
-    mx0 = Hu3DMotionShapeMaxTimeGet((s16)this->model);
+    mx0 = Hu3DMotionShapeMaxTimeGet((s16)thisP->model);
     mx = mx0;
     return t >= mx;
 }
@@ -20364,59 +20364,59 @@ s32 fn_1_2B580(M745MODELREC *this)
 #pragma inline_depth (smart)
 
 #pragma dont_inline off
-u8 fn_1_2B6A8(M745MODELREC *this)
+u8 fn_1_2B6A8(M745MODELREC *thisP)
 {
-    return Hu3DMotionOverlayEndCheck((s16)this->model) != 0;
+    return Hu3DMotionOverlayEndCheck((s16)thisP->model) != 0;
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-void fn_1_2B6EC(M745MODELREC *this)
+void fn_1_2B6EC(M745MODELREC *thisP)
 {
 
-    Hu3DMotionCalc(this->model);
+    Hu3DMotionCalc(thisP->model);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-void fn_1_2B71C(M745MODELREC *this)
+void fn_1_2B71C(M745MODELREC *thisP)
 {
 
-    Hu3DMotionOverlayReset(this->model);
+    Hu3DMotionOverlayReset(thisP->model);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2B74C(M745MODELREC *this, char *objName, u32 attr)
+void fn_1_2B74C(M745MODELREC *thisP, char *objName, u32 attr)
 {
-    Hu3DMotionNoMotSet(this->model, objName, attr);
+    Hu3DMotionNoMotSet(thisP->model, objName, attr);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2B78C(M745MODELREC *this, char *objName, s16 hookModel)
+void fn_1_2B78C(M745MODELREC *thisP, char *objName, s16 hookModel)
 {
-    Hu3DModelHookSet(this->model, objName, hookModel);
+    Hu3DModelHookSet(thisP->model, objName, hookModel);
 }
 #pragma dont_inline reset
 
 
 #pragma dont_inline off
-void fn_1_2B7CC(M745MODELREC *this)
+void fn_1_2B7CC(M745MODELREC *thisP)
 {
 
-    Hu3DModelHookReset(this->model);
+    Hu3DModelHookReset(thisP->model);
 }
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_2B7FC(M745MODELREC *this, char *objName, s16 dst)
+void fn_1_2B7FC(M745MODELREC *thisP, char *objName, s16 dst)
 {
     Vec pos;
 
-    Hu3DModelObjPosGet(this->model, objName, &pos);
+    Hu3DModelObjPosGet(thisP->model, objName, &pos);
     Hu3DModelPosSet(dst, pos.x, pos.y, pos.z);
 }
 #pragma dont_inline reset
@@ -21222,20 +21222,20 @@ M745PARTICLE *fn_1_2D904(M745PARTICLE *p, HU3D_PARTICLE_HOOK cb, ANIMDATA *anim,
 }
 
 /* Particle wrapper dtor: kills the particle model, then the base model wrapper. */
-M745PARTICLE *fn_1_2D9A0(M745PARTICLE *this, s16 del)
+M745PARTICLE *fn_1_2D9A0(M745PARTICLE *thisP, s16 del)
 {
-    if (this != 0) {
-        s16 id = (s16)(s32)this->model;
+    if (thisP != 0) {
+        s16 id = (s16)(s32)thisP->model;
 
         Hu3DModelKill(id);
-        if (this != 0) {
-            fn_1_2A1CC((M745MODELREC *)this, -1);
+        if (thisP != 0) {
+            fn_1_2A1CC((M745MODELREC *)thisP, -1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void *fn_1_2DA18(M745PARTICLE *p)
@@ -21454,15 +21454,15 @@ s32 fn_1_2DE84(void)
 #pragma dont_inline on
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
 /* AI target pick: the nearest row (player 0-3, not its own, not finished) to the character. */
-M745INTVEC *fn_1_2E03C(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_2E03C(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -21470,32 +21470,32 @@ M745INTVEC *fn_1_2E03C(M745INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745INTVEC *fn_1_2E0D0(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_2E0D0(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -21708,22 +21708,22 @@ void fn_1_2EBC8(u8 v)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M745INTVEC *fn_1_2EBD8(M745INTVEC *this, s16 del)
+M745INTVEC *fn_1_2EBD8(M745INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        s32 *const *p = &this->data;
+    if (thisP != 0) {
+        s32 *const *p = &thisP->data;
 
         if (*p != 0) {
-            s32 **q = &this->data;
+            s32 **q = &thisP->data;
             s32 *d = *q;
 
             OpDelete(d);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 

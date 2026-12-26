@@ -276,27 +276,27 @@ void fn_1_250DC(void);
 
 void fn_1_2811C(void);
 
-M784VIEW *fn_1_1094(M784VIEW *this, s16 del);
+M784VIEW *fn_1_1094(M784VIEW *thisP, s16 del);
 
-M784VIEW *fn_1_37BC(M784VIEW *this, s16 del);
+M784VIEW *fn_1_37BC(M784VIEW *thisP, s16 del);
 
-M784VIEW *fn_1_6B1C(M784VIEW *this, s16 del);
+M784VIEW *fn_1_6B1C(M784VIEW *thisP, s16 del);
 
-M784VIEW *fn_1_7E04(M784VIEW *this, s16 del);
+M784VIEW *fn_1_7E04(M784VIEW *thisP, s16 del);
 
-M784VIEW *fn_1_9684(M784VIEW *this, s16 del);
+M784VIEW *fn_1_9684(M784VIEW *thisP, s16 del);
 
-M784VIEW *fn_1_9E48(M784VIEW *this, s16 del);
+M784VIEW *fn_1_9E48(M784VIEW *thisP, s16 del);
 
-M784VIEW *fn_1_135BC(M784VIEW *this, s16 del);
+M784VIEW *fn_1_135BC(M784VIEW *thisP, s16 del);
 
-M784VIEW *fn_1_1B3D8(M784VIEW *this, s16 del);
+M784VIEW *fn_1_1B3D8(M784VIEW *thisP, s16 del);
 
-M784VIEW *fn_1_1EAA0(M784VIEW *this, s16 del);
+M784VIEW *fn_1_1EAA0(M784VIEW *thisP, s16 del);
 
-M784VIEW *fn_1_2050C(M784VIEW *this, s16 del);
+M784VIEW *fn_1_2050C(M784VIEW *thisP, s16 del);
 
-M784VIEW *fn_1_2956C(M784VIEW *this, s16 del);
+M784VIEW *fn_1_2956C(M784VIEW *thisP, s16 del);
 
 f32 SecToFramesF32(f32 sec);
 
@@ -348,27 +348,27 @@ struct M784Player_s;
 
 struct M784StateObj_s;
 
-M784INTVEC *fn_1_4EB0(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_4EB0(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_1481C(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_1481C(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_2136C(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_2136C(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_4F44(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_4F44(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_78D8(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_78D8(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_148B0(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_148B0(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_21400(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_21400(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_251D4(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_251D4(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_2A0E4(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_2A0E4(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_6B78(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_6B78(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_7E60(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_7E60(M784INTVEC *thisP, s16 del);
 
 typedef struct FileStub_s {
     u8 pad[0x50];
@@ -431,9 +431,9 @@ static inline GAMESHELL *ShellGet(void)
     return lbl_1_bss_44;
 }
 
-GAMESHELL *fn_1_1FAB0(GAMESHELL *this);
+GAMESHELL *fn_1_1FAB0(GAMESHELL *thisP);
 
-GAMESHELL *fn_1_1FB34(GAMESHELL *this, s16 del);
+GAMESHELL *fn_1_1FB34(GAMESHELL *thisP, s16 del);
 
 void fn_1_1FCC0(GAMESHELL *shell);
 
@@ -499,7 +499,7 @@ typedef struct M784StateObj_s {
 
 extern M784DELEGATE lbl_1_data_300;
 
-void fn_1_BE44(struct M779Actor_s *this);
+void fn_1_BE44(struct M779Actor_s *thisP);
 
 extern s32 lbl_1_bss_3A8;
 
@@ -1186,19 +1186,19 @@ static inline void M784_BlendLook(M784LOOK *out, M784POSE *a, M784POSE *b, f32 t
 
 void fn_1_16568(M784LOOK *out, M784LOOK *a, M784LOOK *b, f32 t);
 
-M784CAMMOTION *fn_1_16BFC(M784CAMMOTION *this, s32 dataNum, u16 bit);
+M784CAMMOTION *fn_1_16BFC(M784CAMMOTION *thisP, s32 dataNum, u16 bit);
 
-void fn_1_16D24(M784CAMMOTION *this, u16 bit);
+void fn_1_16D24(M784CAMMOTION *thisP, u16 bit);
 
-void fn_1_16DB0(M784CAMMOTION *this, u16 bit);
+void fn_1_16DB0(M784CAMMOTION *thisP, u16 bit);
 
-void fn_1_16E0C(M784CAMMOTION *this);
+void fn_1_16E0C(M784CAMMOTION *thisP);
 
-s32 fn_1_16E60(M784CAMMOTION *this);
+s32 fn_1_16E60(M784CAMMOTION *thisP);
 
-f32 fn_1_16E94(M784CAMMOTION *this);
+f32 fn_1_16E94(M784CAMMOTION *thisP);
 
-M784MODELREC *fn_1_16F7C(M784MODELREC *this, s16 del);
+M784MODELREC *fn_1_16F7C(M784MODELREC *thisP, s16 del);
 
 M784MODELREC *fn_1_110(M784MODELREC *r, s16 del);
 
@@ -1655,7 +1655,7 @@ void fn_1_1A51C(FNNODE *z, FNNODE *root);
 
 EVPAIR *fn_1_1B2FC(EVPAIR *out, s32 key, FNSET *set);
 
-void *fn_1_1B434(void **this, s16 del);
+void *fn_1_1B434(void **thisP, s16 del);
 
 f32 fn_1_1B48C(f32 x);
 
@@ -1830,7 +1830,7 @@ void fn_1_1ED74(HU3D_MODEL *model, Mtx *mtx);
 
 void fn_1_1EE4C(LNODE *n, LNODE *pos);
 
-void fn_1_1EEAC(LNODE *this, LNODE *other);
+void fn_1_1EEAC(LNODE *thisP, LNODE *other);
 
 /* Singly linked view of a list node (merge sort works on the next chain). */
 typedef struct M784Lsn_s {
@@ -1839,93 +1839,93 @@ typedef struct M784Lsn_s {
 
 typedef u8 (*LSNCMP)(LSN *, LSN *);
 
-void fn_1_1EF34(LNODE *this, LSNCMP cmp);
+void fn_1_1EF34(LNODE *thisP, LSNCMP cmp);
 
 LSN *fn_1_1F694(LSN *a);
 
 LSN *fn_1_1F6E8(LSNCMP cmp, LSN *a, LSN *b);
 
-void fn_1_205EC(M784MODELREC *this);
+void fn_1_205EC(M784MODELREC *thisP);
 
-M784MODELREC *fn_1_20668(M784MODELREC *this, void *data);
+M784MODELREC *fn_1_20668(M784MODELREC *thisP, void *data);
 
-void fn_1_20748(M784MODELREC *this, s32 dataNum);
+void fn_1_20748(M784MODELREC *thisP, s32 dataNum);
 
-M784MODELREC *fn_1_20AB4(M784MODELREC *this, M784MODELREC *src);
+M784MODELREC *fn_1_20AB4(M784MODELREC *thisP, M784MODELREC *src);
 
-f32 fn_1_21C08(M784MODELREC *this);
+f32 fn_1_21C08(M784MODELREC *thisP);
 
-f32 fn_1_21C3C(M784MODELREC *this);
+f32 fn_1_21C3C(M784MODELREC *thisP);
 
-f32 fn_1_21CA4(M784MODELREC *this);
+f32 fn_1_21CA4(M784MODELREC *thisP);
 
-f32 fn_1_21CD8(M784MODELREC *this);
+f32 fn_1_21CD8(M784MODELREC *thisP);
 
-void fn_1_20C54(M784MODELREC *this, f32 *src);
+void fn_1_20C54(M784MODELREC *thisP, f32 *src);
 
-Vec *fn_1_20D18(M784MODELREC *this, Vec *v);
+Vec *fn_1_20D18(M784MODELREC *thisP, Vec *v);
 
-Vec *fn_1_20DA8(M784MODELREC *this, Vec *v);
+Vec *fn_1_20DA8(M784MODELREC *thisP, Vec *v);
 
-void fn_1_20DF0(M784MODELREC *this, f32 y);
+void fn_1_20DF0(M784MODELREC *thisP, f32 y);
 
-f32 fn_1_20E40(M784MODELREC *this);
+f32 fn_1_20E40(M784MODELREC *thisP);
 
-void fn_1_20EC4(M784MODELREC *this, f32 s);
+void fn_1_20EC4(M784MODELREC *thisP, f32 s);
 
-void fn_1_20F0C(M784MODELREC *this, f32 lvl);
+void fn_1_20F0C(M784MODELREC *thisP, f32 lvl);
 
-void fn_1_21A64(M784MODELREC *this, f32 lvl);
+void fn_1_21A64(M784MODELREC *thisP, f32 lvl);
 
-void fn_1_21A9C(M784MODELREC *this, f32 lvl);
+void fn_1_21A9C(M784MODELREC *thisP, f32 lvl);
 
-void fn_1_21AD4(M784MODELREC *this, f32 lvl);
+void fn_1_21AD4(M784MODELREC *thisP, f32 lvl);
 
-u8 fn_1_20FB4(M784MODELREC *this, u16 bit);
+u8 fn_1_20FB4(M784MODELREC *thisP, u16 bit);
 
-void fn_1_210AC(M784MODELREC *this, Vec *v);
+void fn_1_210AC(M784MODELREC *thisP, Vec *v);
 
-void fn_1_210F0(M784MODELREC *this, void *p);
+void fn_1_210F0(M784MODELREC *thisP, void *p);
 
-Mtx *fn_1_21110(M784MODELREC *this);
+Mtx *fn_1_21110(M784MODELREC *thisP);
 
-void fn_1_21130(M784MODELREC *this, Mtx src);
+void fn_1_21130(M784MODELREC *thisP, Mtx src);
 
-void fn_1_21198(M784MODELREC *this, char *objName, Mtx mtx);
+void fn_1_21198(M784MODELREC *thisP, char *objName, Mtx mtx);
 
-void fn_1_21228(M784MODELREC *this, M784VEC *out);
+void fn_1_21228(M784MODELREC *thisP, M784VEC *out);
 
-void fn_1_212D4(M784MODELREC *this, M784VEC *out, char *name);
+void fn_1_212D4(M784MODELREC *thisP, M784VEC *out, char *name);
 
-void fn_1_2148C(M784MODELREC *this, M784VEC *out, M784VEC *names);
+void fn_1_2148C(M784MODELREC *thisP, M784VEC *out, M784VEC *names);
 
-void fn_1_21638(M784MODELREC *this, char *objName);
+void fn_1_21638(M784MODELREC *thisP, char *objName);
 
-void fn_1_2169C(M784MODELREC *this, char *objName);
+void fn_1_2169C(M784MODELREC *thisP, char *objName);
 
-void fn_1_217C8(M784MODELREC *this, char *objName);
+void fn_1_217C8(M784MODELREC *thisP, char *objName);
 
-void fn_1_2182C(M784MODELREC *this, char *objName);
+void fn_1_2182C(M784MODELREC *thisP, char *objName);
 
-void fn_1_2188C(M784MODELREC *this, char *objName);
+void fn_1_2188C(M784MODELREC *thisP, char *objName);
 
-void fn_1_218EC(M784MODELREC *this, char *objName);
+void fn_1_218EC(M784MODELREC *thisP, char *objName);
 
-void fn_1_21980(M784MODELREC *this, char *objName);
+void fn_1_21980(M784MODELREC *thisP, char *objName);
 
-void fn_1_21B0C(M784MODELREC *this, f32 start, f32 end);
+void fn_1_21B0C(M784MODELREC *thisP, f32 start, f32 end);
 
-void fn_1_21E14(M784MODELREC *this, f32 speed, u8 inFrames);
+void fn_1_21E14(M784MODELREC *thisP, f32 speed, u8 inFrames);
 
-s32 fn_1_21F1C(M784MODELREC *this);
+s32 fn_1_21F1C(M784MODELREC *thisP);
 
-u8 fn_1_22044(M784MODELREC *this);
+u8 fn_1_22044(M784MODELREC *thisP);
 
-void fn_1_220E8(M784MODELREC *this, char *objName, u32 attr);
+void fn_1_220E8(M784MODELREC *thisP, char *objName, u32 attr);
 
-void fn_1_22128(M784MODELREC *this, char *objName, s16 hookModel);
+void fn_1_22128(M784MODELREC *thisP, char *objName, s16 hookModel);
 
-void fn_1_22198(M784MODELREC *this, char *objName, s16 dst);
+void fn_1_22198(M784MODELREC *thisP, char *objName, s16 dst);
 
 void **fn_1_22214(M784VEC *v, void **it);
 
@@ -2053,11 +2053,11 @@ void fn_1_16BD4(M777FLAGS *p);
 
 void fn_1_16BE8(M777FLAGS *p);
 
-void fn_1_34F0(struct M779Shot_s *this, Mtx *mtx);
-void fn_1_3520(struct M779Shot_s *this, Mtx *volatile mtx);
+void fn_1_34F0(struct M779Shot_s *thisP, Mtx *mtx);
+void fn_1_3520(struct M779Shot_s *thisP, Mtx *volatile mtx);
 
-void fn_1_6860(struct M779ItemBox_s *this, Mtx *mtx);
-void fn_1_6890(struct M779ItemBox_s *this, Mtx *volatile mtx);
+void fn_1_6860(struct M779ItemBox_s *thisP, Mtx *mtx);
+void fn_1_6890(struct M779ItemBox_s *thisP, Mtx *volatile mtx);
 
 typedef struct M777Model_s {
     /* 0x0 */ s16 id;
@@ -2764,11 +2764,11 @@ extern u8 lbl_1_data_18[];
 
 extern u8 lbl_1_data_288[];
 
-struct M779Shot_s *fn_1_2720(struct M779Shot_s *this, M784MODELREC *volatile src, Vec *pos, f32 rotY);
+struct M779Shot_s *fn_1_2720(struct M779Shot_s *thisP, M784MODELREC *volatile src, Vec *pos, f32 rotY);
 extern s16 lbl_1_bss_48;
 extern M784DELEGATE lbl_1_data_78;
 void fn_1_34A8(HU3D_MODEL *model, Mtx *volatile mtx);
-void fn_1_2C54(struct M779Shot_s *this);
+void fn_1_2C54(struct M779Shot_s *thisP);
 
 
 void fn_1_11E0(LNODE *list, void (*func)(M725SHOT2 *));
@@ -2967,11 +2967,11 @@ extern M784DELEGATE lbl_1_data_11C;
 extern M784DELEGATE lbl_1_data_128;
 extern M784DELEGATE lbl_1_data_134;
 u8 fn_1_BB14(Vec *out, Vec *pos);
-void fn_1_580C(struct M779ItemBox_s *this);
+void fn_1_580C(struct M779ItemBox_s *thisP);
 extern char lbl_1_data_BC[];
 extern char lbl_1_data_C7[];
 void fn_1_6818(HU3D_MODEL *model, Mtx *volatile mtx);
-void fn_1_55B8(struct M779MotObj_s *this, s32 motIdx, u8 loop);
+void fn_1_55B8(struct M779MotObj_s *thisP, s32 motIdx, u8 loop);
 
 extern void *lbl_1_data_9C[];
 
@@ -3073,11 +3073,11 @@ extern void *lbl_1_bss_48C[3];
 
 extern M784DELEGATE lbl_1_data_360;
 
-struct M779Actor_s *fn_1_B318(struct M779Actor_s *this, s16 del);
+struct M779Actor_s *fn_1_B318(struct M779Actor_s *thisP, s16 del);
 
 s32 fn_1_B594(u8 mode);
 
-void fn_1_B544(void *volatile this);
+void fn_1_B544(void *volatile thisP);
 
 /* Item box on one of the seven spots: picked up by driving through it (then plays its open motion and is deleted). */
 typedef struct M725Item_s {
@@ -3097,7 +3097,7 @@ extern void *lbl_1_bss_1DC[3];
 
 extern void *lbl_1_bss_4D0[3];
 
-void fn_1_53CC(struct M779ItemBox_s *this);
+void fn_1_53CC(struct M779ItemBox_s *thisP);
 
 extern s32 lbl_1_data_378[4][16];
 
@@ -3124,7 +3124,7 @@ static inline f32 M781_FixToAng(s32 w)
 }
 #pragma dont_inline reset
 
-struct M779Shot_s *fn_1_2A04(struct M779Shot_s *this, s16 del);
+struct M779Shot_s *fn_1_2A04(struct M779Shot_s *thisP, s16 del);
 
 void fn_1_2A90(void);
 
@@ -3140,7 +3140,7 @@ void fn_1_8D20(void);
 
 void fn_1_92FC(void);
 
-void fn_1_2FBC(M725SHOT *this);
+void fn_1_2FBC(M725SHOT *thisP);
 
 void fn_1_3400(void);
 
@@ -3160,59 +3160,59 @@ f64 fn_1_159C(Vec *a, Vec *b, Vec *p, Vec *out);
 
 f64 fn_1_18DC(Vec *a, Vec *volatile b, Vec *p, Vec *out);
 
-M725GAME *fn_1_1D40(M725GAME *this);
+M725GAME *fn_1_1D40(M725GAME *thisP);
 
-M725GAME *Game_Run(M725GAME *this, s16 del);
+M725GAME *Game_Run(M725GAME *thisP, s16 del);
 
-void fn_1_1FD8(struct M725Game_s *this);
+void fn_1_1FD8(struct M725Game_s *thisP);
 
-u8 fn_1_2238(M725GAME *volatile this);
+u8 fn_1_2238(M725GAME *volatile thisP);
 
 void fn_1_22C8(void);
 
 void ObjectSetup(void);
 
-struct M779HookObj_s *fn_1_9AD8(struct M779HookObj_s *this);
+struct M779HookObj_s *fn_1_9AD8(struct M779HookObj_s *thisP);
 
-M725CAMERA *fn_1_7428(M725CAMERA *this);
+M725CAMERA *fn_1_7428(M725CAMERA *thisP);
 
-M725CAMERA *fn_1_755C(M725CAMERA *this, s16 del);
+M725CAMERA *fn_1_755C(M725CAMERA *thisP, s16 del);
 
-void fn_1_7628(M725CAMERA *this);
+void fn_1_7628(M725CAMERA *thisP);
 
-void fn_1_76E8(M725CAMERA *this);
+void fn_1_76E8(M725CAMERA *thisP);
 
-void fn_1_796C(M725CAMERA *this);
+void fn_1_796C(M725CAMERA *thisP);
 
-void fn_1_7A64(struct M725Camera_s *this);
+void fn_1_7A64(struct M725Camera_s *thisP);
 
-void fn_1_7AA8(M725CAMERA *this, s32 phase);
+void fn_1_7AA8(M725CAMERA *thisP, s32 phase);
 
-void fn_1_7BE0(register M725CAMERA *this);
+void fn_1_7BE0(register M725CAMERA *thisP);
 
-void fn_1_7D58(M725CAMERA *this);
+void fn_1_7D58(M725CAMERA *thisP);
 
-void fn_1_7DCC(M725CAMERA *this);
+void fn_1_7DCC(M725CAMERA *thisP);
 
 void fn_1_829C(void);
 
-M725FXRES *fn_1_82DC(M725FXRES *this);
+M725FXRES *fn_1_82DC(M725FXRES *thisP);
 
-M725FXRES *fn_1_83C0(M725FXRES *this, s16 del);
+M725FXRES *fn_1_83C0(M725FXRES *thisP, s16 del);
 
 ANIMDATA *fn_1_8494(s32 idx);
 
-void fn_1_84CC(M725LISTENER *this, s32 phase);
+void fn_1_84CC(M725LISTENER *thisP, s32 phase);
 
-M725FX *fn_1_850C(M725FX *this, Vec *pos);
+M725FX *fn_1_850C(M725FX *thisP, Vec *pos);
 
-M725FX *fn_1_8A9C(M725FX *this, Vec *pos);
+M725FX *fn_1_8A9C(M725FX *thisP, Vec *pos);
 
-M725FX *fn_1_8658(M725FX *this, s16 del);
+M725FX *fn_1_8658(M725FX *thisP, s16 del);
 
-M725FX *fn_1_8BE8(M725FX *this, s16 del);
+M725FX *fn_1_8BE8(M725FX *thisP, s16 del);
 
-M725FX *fn_1_91C4(M725FX *this, s16 del);
+M725FX *fn_1_91C4(M725FX *thisP, s16 del);
 
 void fn_1_86C0(void);
 
@@ -3220,7 +3220,7 @@ void fn_1_8C50(void);
 
 void fn_1_922C(void);
 
-M725FX *fn_1_9074(M725FX *this, Vec *volatile pos);
+M725FX *fn_1_9074(M725FX *thisP, Vec *volatile pos);
 
 void fn_1_8844(HU3D_MODEL *model, HU3D_PARTICLE *part, Mtx mtx);
 
@@ -3228,41 +3228,41 @@ void fn_1_8DD4(HU3D_MODEL *model, HU3D_PARTICLE *part, Mtx mtx);
 
 void fn_1_93B0(HU3D_MODEL *model, HU3D_PARTICLE *part, Mtx mtx);
 
-struct M779Walls_s *fn_1_170(struct M779Walls_s *this, s16 del);
+struct M779Walls_s *fn_1_170(struct M779Walls_s *thisP, s16 del);
 
-struct M779ItemBox_s *fn_1_4FD0(struct M779ItemBox_s *this, s16 del);
+struct M779ItemBox_s *fn_1_4FD0(struct M779ItemBox_s *thisP, s16 del);
 
-void fn_1_378(M725FIELD *this, s32 phase);
+void fn_1_378(M725FIELD *thisP, s32 phase);
 
-void fn_1_4B24(M725FIELD *this, s32 phase);
+void fn_1_4B24(M725FIELD *thisP, s32 phase);
 
-void fn_1_9E20(M725FIELD *this, s32 phase);
+void fn_1_9E20(M725FIELD *thisP, s32 phase);
 
 void fn_1_3D6C(Vec *volatile out);
 
-struct M779Ring_s *fn_1_2564(struct M779Ring_s *this, s16 del);
+struct M779Ring_s *fn_1_2564(struct M779Ring_s *thisP, s16 del);
 
-struct M779Pool_s *fn_1_3CA8(struct M779Pool_s *this, s16 del);
+struct M779Pool_s *fn_1_3CA8(struct M779Pool_s *thisP, s16 del);
 
-struct M779HookObj_s *fn_1_9C08(struct M779HookObj_s *this, s16 del);
+struct M779HookObj_s *fn_1_9C08(struct M779HookObj_s *thisP, s16 del);
 
-void fn_1_26B8(M725ITEMS *this, s32 phase);
+void fn_1_26B8(M725ITEMS *thisP, s32 phase);
 
 void fn_1_AEB4(void);
 
-s16 fn_1_B41C(struct M779Actor_s *this, s32 volatile dataNum);
+s16 fn_1_B41C(struct M779Actor_s *thisP, s32 volatile dataNum);
 
 void fn_1_B498(void);
 
 u8 fn_1_BEC0(void);
 
-void fn_1_C4CC(struct M779Actor_s *this, s32 motIdx, u8 loop);
+void fn_1_C4CC(struct M779Actor_s *thisP, s32 motIdx, u8 loop);
 
-void fn_1_D1F8(struct M779Actor_s *this);
+void fn_1_D1F8(struct M779Actor_s *thisP);
 
-CTRLHOLDER *fn_1_E344(register CTRLHOLDER *this, s16 del);
+CTRLHOLDER *fn_1_E344(register CTRLHOLDER *thisP, s16 del);
 
-s16 *fn_1_6C54(M784S16VEC *this, u32 idx);
+s16 *fn_1_6C54(M784S16VEC *thisP, u32 idx);
 
 void fn_1_707C(M784S16VEC *v, u32 n);
 
@@ -3270,14 +3270,14 @@ void fn_1_72BC(void);
 
 void fn_1_E418(void);
 
-void fn_1_D890(struct M779Actor_s *this);
-u8 fn_1_D9CC(struct M779Actor_s *this, Vec *out);
-u8 fn_1_D4D8(struct M779Actor_s *this, Vec *stick);
-void fn_1_D71C(struct M779Actor_s *this, Vec *out);
+void fn_1_D890(struct M779Actor_s *thisP);
+u8 fn_1_D9CC(struct M779Actor_s *thisP, Vec *out);
+u8 fn_1_D4D8(struct M779Actor_s *thisP, Vec *stick);
+void fn_1_D71C(struct M779Actor_s *thisP, Vec *out);
 
 void fn_1_640(void);
 
-void fn_1_C13C(struct M779Player_s *this);
+void fn_1_C13C(struct M779Player_s *thisP);
 
 void fn_1_12A0(void);
 
@@ -3579,9 +3579,9 @@ void fn_1_24B60(M781SHADOW *s, M781INTVEC *src, u16 mask);
 
 void fn_1_24D00(M781SHADOW *s);
 
-void fn_1_250E0(M741INTVEC *this);
+void fn_1_250E0(M741INTVEC *thisP);
 
-void fn_1_251A4(M741INTVEC *this);
+void fn_1_251A4(M741INTVEC *thisP);
 
 void fn_1_25260(M781INTVEC *v, s32 *pos, M781IT *first, M781IT *last, u8 *tag);
 
@@ -3591,57 +3591,57 @@ INTVEC *fn_1_25C50(INTVEC *v, INTVEC *src);
 
 void fn_1_25CCC(INTVEC *v, s32 *first, s32 *last, u8 *tag);
 
-M741SCOREBOX *fn_1_25E68(M741SCOREBOX *this, s32 w, s32 h);
+M741SCOREBOX *fn_1_25E68(M741SCOREBOX *thisP, s32 w, s32 h);
 
-M708SBOX *fn_1_25F24(M708SBOX *this, s32 n, s32 unused, s32 charNo);
+M708SBOX *fn_1_25F24(M708SBOX *thisP, s32 n, s32 unused, s32 charNo);
 
-M741SCOREBOX *fn_1_25FD8(M741SCOREBOX *this, s32 w, s32 unused, u8 *volatile chars, s32 n);
+M741SCOREBOX *fn_1_25FD8(M741SCOREBOX *thisP, s32 w, s32 unused, u8 *volatile chars, s32 n);
 
-void fn_1_260BC(M741SCOREBOX *this);
+void fn_1_260BC(M741SCOREBOX *thisP);
 
-M741SCOREBOX *fn_1_26154(M741SCOREBOX *this, s16 del);
+M741SCOREBOX *fn_1_26154(M741SCOREBOX *thisP, s16 del);
 
-f32 fn_1_261B8(M741SCOREBOX *this);
+f32 fn_1_261B8(M741SCOREBOX *thisP);
 
-f32 fn_1_261C0(M741SCOREBOX *this);
+f32 fn_1_261C0(M741SCOREBOX *thisP);
 
-f32 fn_1_2628C(M741SCOREBOX *this);
+f32 fn_1_2628C(M741SCOREBOX *thisP);
 
-s32 fn_1_262E4(M741SCOREBOX *this);
+s32 fn_1_262E4(M741SCOREBOX *thisP);
 
-void fn_1_26354(M741SCOREBOX *this, f32 x, f32 y);
+void fn_1_26354(M741SCOREBOX *thisP, f32 x, f32 y);
 
-void fn_1_265A8(M741SCOREBOX *this, s32 a, s32 b, s32 c, s32 d);
+void fn_1_265A8(M741SCOREBOX *thisP, s32 a, s32 b, s32 c, s32 d);
 
-void fn_1_26610(M741SCOREBOX *this, s32 x);
+void fn_1_26610(M741SCOREBOX *thisP, s32 x);
 
-void fn_1_2664C(M741SCOREBOX *this, s32 x);
+void fn_1_2664C(M741SCOREBOX *thisP, s32 x);
 
-void fn_1_2668C(M741SCOREBOX *this, s32 x);
+void fn_1_2668C(M741SCOREBOX *thisP, s32 x);
 
-void fn_1_266CC(M741SCOREBOX *this, s32 x);
+void fn_1_266CC(M741SCOREBOX *thisP, s32 x);
 
-void fn_1_2670C(M741SCOREBOX *this, s32 color);
+void fn_1_2670C(M741SCOREBOX *thisP, s32 color);
 
-void fn_1_2674C(M741SCOREBOX *this, f32 level);
+void fn_1_2674C(M741SCOREBOX *thisP, f32 level);
 
-M725LIFEBOX *fn_1_267C0(M725LIFEBOX *this, s32 n, const u32 *volatile ids);
+M725LIFEBOX *fn_1_267C0(M725LIFEBOX *thisP, s32 n, const u32 *volatile ids);
 
-M725LIFEBOX *fn_1_26930(M725LIFEBOX *this, s32 n, s32 volatile charNo, const u32 *volatile ids);
+M725LIFEBOX *fn_1_26930(M725LIFEBOX *thisP, s32 n, s32 volatile charNo, const u32 *volatile ids);
 
-M725LIFEBOX *fn_1_269F0(M725LIFEBOX *this, s32 n, s32 volatile unused, u8 *volatile chars, const u32 *volatile ids);
+M725LIFEBOX *fn_1_269F0(M725LIFEBOX *thisP, s32 n, s32 volatile unused, u8 *volatile chars, const u32 *volatile ids);
 
-void fn_1_26AB8(M725LIFEBOX *this, s32 n, const u32 *ids);
+void fn_1_26AB8(M725LIFEBOX *thisP, s32 n, const u32 *ids);
 
-s32 fn_1_26CF0(M725LIFEBOX *this);
+s32 fn_1_26CF0(M725LIFEBOX *thisP);
 
-s32 fn_1_26CF8(M725LIFEBOX *this, s32 n);
+s32 fn_1_26CF8(M725LIFEBOX *thisP, s32 n);
 
-s32 fn_1_26E24(M725LIFEBOX *this);
+s32 fn_1_26E24(M725LIFEBOX *thisP);
 
-s32 fn_1_26F54(M725LIFEBOX *this);
+s32 fn_1_26F54(M725LIFEBOX *thisP);
 
-void fn_1_27084(M725LIFEBOX *this, f32 volatile x, f32 volatile y);
+void fn_1_27084(M725LIFEBOX *thisP, f32 volatile x, f32 volatile y);
 
 void fn_1_27244(void);
 
@@ -3653,7 +3653,7 @@ static inline f32 fn_1_Lerp(f64 a, f64 b, f32 t)
 }
 #pragma dont_inline reset
 
-void fn_1_272B4(M725LIFEBOX *this);
+void fn_1_272B4(M725LIFEBOX *thisP);
 
 void fn_1_273A0(M725ICONVEC *v, M725ICON *pos, u32 n, M725ICON *volatile value);
 
@@ -3819,43 +3819,43 @@ u8 fn_1_28224(THREADOBJ *obj);
 
 void *fn_1_28350(void *arg);
 
-M745OVL *fn_1_283AC(M745OVL *this);
+M745OVL *fn_1_283AC(M745OVL *thisP);
 
-M745OVL *fn_1_28458(M745OVL *this, s16 del);
+M745OVL *fn_1_28458(M745OVL *thisP, s16 del);
 
-void fn_1_284F8(M745OVL *this);
+void fn_1_284F8(M745OVL *thisP);
 
 void fn_1_28610(void);
 
-M745SPRQ *fn_1_28870(M745SPRQ *this, GXColor *color, f32 w, f32 h, s32 arg);
+M745SPRQ *fn_1_28870(M745SPRQ *thisP, GXColor *color, f32 w, f32 h, s32 arg);
 
 void fn_1_28A7C(M745SPRQ *item);
 
-f32 fn_1_28CCC(M745SPRQ *this);
+f32 fn_1_28CCC(M745SPRQ *thisP);
 
-f32 fn_1_28CDC(M745SPRQ *this);
+f32 fn_1_28CDC(M745SPRQ *thisP);
 
-s32 fn_1_28CF4(M745SPRQ *this);
+s32 fn_1_28CF4(M745SPRQ *thisP);
 
-void fn_1_28CFC(M745SPRQ *this, s32 dataNum, u8 flag);
+void fn_1_28CFC(M745SPRQ *thisP, s32 dataNum, u8 flag);
 
-void fn_1_28E0C(M745SPRQ *this, s32 v);
+void fn_1_28E0C(M745SPRQ *thisP, s32 v);
 
-void fn_1_28E28(M745SPRQ *this, GXColor *color);
+void fn_1_28E28(M745SPRQ *thisP, GXColor *color);
 
-void fn_1_28E84(M745SPRQ *this, f32 sx, f32 sy);
+void fn_1_28E84(M745SPRQ *thisP, f32 sx, f32 sy);
 
 void fn_1_28F48(f32 target, f32 sec);
 
 f32 fn_1_28FFC(void);
 
-void fn_1_2900C(M745SPRQ *this);
+void fn_1_2900C(M745SPRQ *thisP);
 
 s32 fn_1_29038(M745SPRQ *a, M745SPRQ *b);
 
 void fn_1_29058(void);
 
-void fn_1_29188(M745SPRQ *this);
+void fn_1_29188(M745SPRQ *thisP);
 
 void fn_1_29720(M745SPRQVEC *v);
 
@@ -3897,9 +3897,9 @@ void fn_1_2AA78(MGTIMER **t, s32 recordTime);
 
 void fn_1_2AAC4(MGTIMER **t, u8 r, u8 g, u8 b);
 
-void fn_1_B56C(M784MARK *this);
+void fn_1_B56C(M784MARK *thisP);
 
-M784MARK *fn_1_AD80(M784MARK *this, s16 del);
+M784MARK *fn_1_AD80(M784MARK *thisP, s16 del);
 
 
 extern void *fn_1_12E40(void *a);
@@ -3944,17 +3944,17 @@ extern void fn_1_1EC7C(void *alloc, void *p);
 
 extern void fn_1_1ECA8(void *alloc, void *p);
 
-void fn_1_BF54(struct M779Actor_s *this);
+void fn_1_BF54(struct M779Actor_s *thisP);
 
-void fn_1_BF98(struct M779Actor_s *this);
+void fn_1_BF98(struct M779Actor_s *thisP);
 
-struct M779Stage_s *fn_1_A0F4(struct M779Stage_s *this, s16 del);
+struct M779Stage_s *fn_1_A0F4(struct M779Stage_s *thisP, s16 del);
 
-M784INTVEC *fn_1_7844(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_7844(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_25110(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_25110(M784INTVEC *thisP, s16 del);
 
-M784INTVEC *fn_1_2A050(M784INTVEC *this, s16 del);
+M784INTVEC *fn_1_2A050(M784INTVEC *thisP, s16 del);
 
 extern int fprintf(FILESTUB *file, const char *fmt, ...);
 
@@ -4044,9 +4044,9 @@ M784VEC *fn_1_162B0(M784VEC *v, s16 del);
 
 void fn_1_16354(M784LOOK *look, M784POSE *pose);
 
-M784CAMMOTION *fn_1_16C94(M784CAMMOTION *this, s16 del);
+M784CAMMOTION *fn_1_16C94(M784CAMMOTION *thisP, s16 del);
 
-void fn_1_16F0C(M784CAMMOTION *this);
+void fn_1_16F0C(M784CAMMOTION *thisP);
 
 M784VEC *fn_1_1B6AC(M784VEC *v, s16 del);
 
@@ -4084,11 +4084,11 @@ void fn_1_1B914(M784VEC *v, M784QENT *pos, u32 n, M784QENT *val);
 
 void fn_1_1C09C(M784VEC *qv, M784QENT *volatile ent);
 
-struct M784Obj_s *fn_1_1C718(struct M784Obj_s *this, s32 volatile type);
+struct M784Obj_s *fn_1_1C718(struct M784Obj_s *thisP, s32 volatile type);
 
 void *fn_1_1C7F4(void *obj, s16 del);
 
-void *fn_1_1C860(struct M784Reg_s *this);
+void *fn_1_1C860(struct M784Reg_s *thisP);
 
 void *fn_1_1C970(void *obj, s16 del);
 
@@ -4098,9 +4098,9 @@ void fn_1_1D364(s32 key, M784INTVEC *out);
 
 void fn_1_1E964(REGMAP *m, REGNODE **it);
 
-void *fn_1_1ECAC(M784HOOK *this);
+void *fn_1_1ECAC(M784HOOK *thisP);
 
-void *fn_1_1ED00(M784HOOK *this, s16 del);
+void *fn_1_1ED00(M784HOOK *thisP, s16 del);
 
 void fn_1_1EDB8(LNODE *n);
 
@@ -4112,65 +4112,65 @@ void fn_1_1EE7C(LNODE *n, LNODE *pos);
 
 LSN *fn_1_1EFEC(LSNCMP cmp, LSN *head);
 
-M784MODELREC *fn_1_207E8(M784MODELREC *this, void *data);
+M784MODELREC *fn_1_207E8(M784MODELREC *thisP, void *data);
 
-M784MODELREC *fn_1_20704(M784MODELREC *this, s32 dataNum);
+M784MODELREC *fn_1_20704(M784MODELREC *thisP, s32 dataNum);
 
 s32 fn_1_20884(s32 n);
 
-M784MODELREC *fn_1_208F0(M784MODELREC *this, s32 charNo, s32 kind);
+M784MODELREC *fn_1_208F0(M784MODELREC *thisP, s32 charNo, s32 kind);
 
-M784MODELREC *fn_1_20A04(M784MODELREC *this, M784MODELREC *volatile src);
+M784MODELREC *fn_1_20A04(M784MODELREC *thisP, M784MODELREC *volatile src);
 
-s16 fn_1_20B68(M784MODELREC *this, s16 id);
+s16 fn_1_20B68(M784MODELREC *thisP, s16 id);
 
-void fn_1_20BB0(M784MODELREC *this, s32 attr);
+void fn_1_20BB0(M784MODELREC *thisP, s32 attr);
 
-void fn_1_20BE8(M784MODELREC *this, s32 attr);
+void fn_1_20BE8(M784MODELREC *thisP, s32 attr);
 
-void fn_1_21760(M784MODELREC *this, char *objName);
+void fn_1_21760(M784MODELREC *thisP, char *objName);
 
-u32 fn_1_20C20(M784MODELREC *this);
+u32 fn_1_20C20(M784MODELREC *thisP);
 
-f32 fn_1_21C70(M784MODELREC *this);
+f32 fn_1_21C70(M784MODELREC *thisP);
 
-void fn_1_20CD0(M784MODELREC *this, Vec *v);
+void fn_1_20CD0(M784MODELREC *thisP, Vec *v);
 
-void fn_1_20D60(M784MODELREC *this, Vec *v);
+void fn_1_20D60(M784MODELREC *thisP, Vec *v);
 
-void fn_1_20E7C(M784MODELREC *this, Vec *v);
+void fn_1_20E7C(M784MODELREC *thisP, Vec *v);
 
-void fn_1_20F44(M784MODELREC *this, s16 layer);
+void fn_1_20F44(M784MODELREC *thisP, s16 layer);
 
-void fn_1_20F7C(M784MODELREC *this, u16 bit);
+void fn_1_20F7C(M784MODELREC *thisP, u16 bit);
 
-void fn_1_21000(M784MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color);
+void fn_1_21000(M784MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color);
 
-void fn_1_21068(M784MODELREC *this, u8 dynamicF);
+void fn_1_21068(M784MODELREC *thisP, u8 dynamicF);
 
-M784NODE *fn_1_211DC(M784MODELREC *this, const char *name);
+M784NODE *fn_1_211DC(M784MODELREC *thisP, const char *name);
 
-void fn_1_21608(M784MODELREC *this);
+void fn_1_21608(M784MODELREC *thisP);
 
-void fn_1_21700(M784MODELREC *this);
+void fn_1_21700(M784MODELREC *thisP);
 
-void fn_1_21730(M784MODELREC *this);
+void fn_1_21730(M784MODELREC *thisP);
 
-void fn_1_21798(M784MODELREC *this);
+void fn_1_21798(M784MODELREC *thisP);
 
-void fn_1_22088(M784MODELREC *this);
+void fn_1_22088(M784MODELREC *thisP);
 
-void fn_1_220B8(M784MODELREC *this);
+void fn_1_220B8(M784MODELREC *thisP);
 
-void fn_1_22168(M784MODELREC *this);
+void fn_1_22168(M784MODELREC *thisP);
 
-Vec *fn_1_21A14(M784MODELREC *this, char *objName, Vec *out);
+Vec *fn_1_21A14(M784MODELREC *thisP, char *objName, Vec *out);
 
-f32 fn_1_21B84(M784MODELREC *this);
+f32 fn_1_21B84(M784MODELREC *thisP);
 
-void fn_1_21D0C(M784MODELREC *this, f32 speed, u8 inFrames);
+void fn_1_21D0C(M784MODELREC *thisP, f32 speed, u8 inFrames);
 
-u8 fn_1_21EB4(M784MODELREC *this);
+u8 fn_1_21EB4(M784MODELREC *thisP);
 
 f32 fn_1_23380(f32 scale);
 
@@ -4193,13 +4193,13 @@ void fn_1_169C0(M777VEC *list, s32 idx);
 
 void fn_1_16A80(M777VEC *list, s32 idx);
 
-void *fn_1_5BC(struct M779Shot_s *this, s16 del);
+void *fn_1_5BC(struct M779Shot_s *thisP, s16 del);
 
 extern void *__construct_array(void *ptr, void *ctor, void *dtor, u32 count, u32 size);
 
-void fn_1_75C(register struct M779Shot_s *this);
+void fn_1_75C(register struct M779Shot_s *thisP);
 
-void fn_1_2BB4(register struct M779Shot_s *this);
+void fn_1_2BB4(register struct M779Shot_s *thisP);
 
 void fn_1_11E0(LNODE *list, void (*volatile func)(M725SHOT2 *));
 
@@ -4229,19 +4229,19 @@ void fn_1_98C0(LNODE *it, LNODE *end, void (*volatile func)(M725SHOT *));
 
 void fn_1_E55C(LNODE *it, LNODE *end, void (*volatile func)(M725SHOT *));
 
-void fn_1_2014(M725GAME *this);
+void fn_1_2014(M725GAME *thisP);
 
-struct M779Walls_s *fn_1_0(struct M779Walls_s *this);
+struct M779Walls_s *fn_1_0(struct M779Walls_s *thisP);
 
 void fn_1_2658(M725STAGE *volatile stage, Vec *volatile pos, f32 volatile rotY);
 
-void fn_1_87C0(M725FX *this);
+void fn_1_87C0(M725FX *thisP);
 
-void fn_1_8D50(M725FX *this);
+void fn_1_8D50(M725FX *thisP);
 
-void fn_1_932C(M725FX *this);
+void fn_1_932C(M725FX *thisP);
 
-void fn_1_5380(register M779ITEMBOX *this);
+void fn_1_5380(register M779ITEMBOX *thisP);
 
 void fn_1_1F794(s32 bit);
 
@@ -4253,7 +4253,7 @@ void fn_1_246E8(M781SHADOW *s, M781INTVEC *src, u16 mask);
 
 M725ICON *fn_1_26BE8(M725ICON *p, s16 del);
 
-M725LIFEBOX *fn_1_26C4C(M725LIFEBOX *this, s16 del);
+M725LIFEBOX *fn_1_26C4C(M725LIFEBOX *thisP, s16 del);
 
 M725ICONVEC *fn_1_27FAC(M725ICONVEC *v, s16 del);
 
@@ -4265,29 +4265,29 @@ s32 fn_1_2826C(THREADOBJ *obj, s32 arg);
 
 s32 fn_1_282F0(THREADOBJ *obj, s32 arg);
 
-M745SPRQ *__ct__10M745SpriteFll(M745SPRQ *this, s32 dataNum, s32 arg);
+M745SPRQ *__ct__10M745SpriteFll(M745SPRQ *thisP, s32 dataNum, s32 arg);
 
-M745SPRQ *__ct__10M745SpriteFRC10M745Sprite(M745SPRQ *this, M745SPRQ *src);
+M745SPRQ *__ct__10M745SpriteFRC10M745Sprite(M745SPRQ *thisP, M745SPRQ *src);
 
-M745SPRQ *__dt__10M745SpriteFv(M745SPRQ *this, s16 del);
+M745SPRQ *__dt__10M745SpriteFv(M745SPRQ *thisP, s16 del);
 
-f32 fn_1_28CEC(M745SPRQ *this);
+f32 fn_1_28CEC(M745SPRQ *thisP);
 
-void fn_1_28E14(M745SPRQ *this, f32 u0, f32 u1, f32 v0, f32 v1);
+void fn_1_28E14(M745SPRQ *thisP, f32 u0, f32 u1, f32 v0, f32 v1);
 
-void fn_1_28E4C(M745SPRQ *this, u8 r, u8 g, u8 b, u8 a);
+void fn_1_28E4C(M745SPRQ *thisP, u8 r, u8 g, u8 b, u8 a);
 
-void fn_1_28E60(M745SPRQ *this, f32 x, f32 y);
+void fn_1_28E60(M745SPRQ *thisP, f32 x, f32 y);
 
-void fn_1_28E6C(M745SPRQ *this, f32 w, f32 h);
+void fn_1_28E6C(M745SPRQ *thisP, f32 w, f32 h);
 
-void fn_1_28E78(M745SPRQ *this, f32 scale);
+void fn_1_28E78(M745SPRQ *thisP, f32 scale);
 
-void fn_1_28E90(M745SPRQ *this, f32 target, f32 sec);
+void fn_1_28E90(M745SPRQ *thisP, f32 target, f32 sec);
 
 MGTIMER **fn_1_2A658(MGTIMER **t, s32 kind);
 
-MGTIMER **fn_1_2A6F0(MGTIMER **this, s16 del);
+MGTIMER **fn_1_2A6F0(MGTIMER **thisP, s16 del);
 
 void fn_1_2A744(MGTIMER **t, s32 maxTime, s32 endTime, s32 recordTime);
 
@@ -4329,7 +4329,7 @@ extern M784DELEGATE lbl_1_data_C;
 
 void fn_1_2D0(u8 *holder, Vec *pos, u8 type);
 void fn_1_3E24(void);
-void fn_1_43B4(struct M779Pool_s *this);
+void fn_1_43B4(struct M779Pool_s *thisP);
 
 static inline f32 M779Absf(f32 x)
 {
@@ -4340,9 +4340,9 @@ static inline f32 M779Absf(f32 x)
 }
 
 void fn_1_2A0(void);
-M779SHOT *fn_1_3A0(M779SHOT *this, M784MODELREC *volatile src, void *unused, Vec *pos, u8 type);
-void fn_1_91C(M779SHOT *this);
-void fn_1_AE0(M779SHOT *this);
+M779SHOT *fn_1_3A0(M779SHOT *thisP, M784MODELREC *volatile src, void *unused, Vec *pos, u8 type);
+void fn_1_91C(M779SHOT *thisP);
+void fn_1_AE0(M779SHOT *thisP);
 typedef struct M779Timer_s {
     /* 0x00 */ u8 pad0[0x10];
     /* 0x10 */ M784MODELREC modelA;
@@ -4350,7 +4350,7 @@ typedef struct M779Timer_s {
     /* 0x14 */ s32 frames;
 } M779TIMER;
 
-void fn_1_9CEC(M779TIMER *this);
+void fn_1_9CEC(M779TIMER *thisP);
 
 asm void fn_1_13890(void);
 asm void fn_1_138C4(void);
@@ -4378,16 +4378,16 @@ typedef struct M779Player_s {
 void fn_1_B9D8(void);
 void fn_1_BA60(Vec *out);
 
-void fn_1_7F4(M779SHOT *this);
+void fn_1_7F4(M779SHOT *thisP);
 
 u8 fn_1_CB0(Vec *pos, Vec *out);
 u8 fn_1_F78(Vec *from, Vec *out);
 
 u8 fn_1_32E4(Vec *from, Vec *out);
 
-void fn_1_2F1C(M779SHOT *this);
-void fn_1_3008(M779SHOT *this);
-void fn_1_9D34(M779TIMER *this);
+void fn_1_2F1C(M779SHOT *thisP);
+void fn_1_3008(M779SHOT *thisP);
+void fn_1_9D34(M779TIMER *thisP);
 
 extern M784DELEGATE lbl_1_data_84;
 
@@ -4429,7 +4429,7 @@ typedef struct M779Actor_s {
 
 typedef struct M779CtrlVtbl_s {
     /* 0x00 */ void *rtti[2];
-    /* 0x08 */ struct M779Ctrl_s *(*dtor)(struct M779Ctrl_s *this, s16 del);
+    /* 0x08 */ struct M779Ctrl_s *(*dtor)(struct M779Ctrl_s *thisP, s16 del);
 } M779CTRLVTBL;
 
 /* Controller base object: vtable at +8. */
@@ -4438,19 +4438,19 @@ typedef struct M779Ctrl_s {
     /* 0x08 */ M779CTRLVTBL *vtbl;
 } M779CTRL;
 
-void fn_1_2C54(M779SHOT *this);
-void fn_1_C094(M779ACTOR *this);
+void fn_1_2C54(M779SHOT *thisP);
+void fn_1_C094(M779ACTOR *thisP);
 
 extern char lbl_1_data_40[];
-struct M779Pool_s *fn_1_3988(struct M779Pool_s *this);
-struct M779ItemBox_s *fn_1_4B4C(struct M779ItemBox_s *this, M784MODELREC *src, const Vec *pos, s32 idx);
+struct M779Pool_s *fn_1_3988(struct M779Pool_s *thisP);
+struct M779ItemBox_s *fn_1_4B4C(struct M779ItemBox_s *thisP, M784MODELREC *src, const Vec *pos, s32 idx);
 void fn_1_51BC(void);
-struct M779Ring_s *fn_1_2354(struct M779Ring_s *this);
-struct M779Actor_s *fn_1_AF58(struct M779Actor_s *this, u32 player, s32 volatile side, s32 mainStick);
+struct M779Ring_s *fn_1_2354(struct M779Ring_s *thisP);
+struct M779Actor_s *fn_1_AF58(struct M779Actor_s *thisP, u32 player, s32 volatile side, s32 mainStick);
 void fn_1_B6E0(u8 solo);
-void fn_1_1E4C(M725GAME *this);
+void fn_1_1E4C(M725GAME *thisP);
 
-void fn_1_2174(M725GAME *this);
+void fn_1_2174(M725GAME *thisP);
 
 /* Stage object (size 0xF80+): light/wind vectors at +0x1C, 18x18 vertex grid at +0x40, grid scale at +0xF70/+0xF78. */
 typedef struct M779Stage_s {
@@ -4477,16 +4477,16 @@ typedef struct M779Stage_s {
     /* 0xF98 */ f32 fF98;
 } M779STAGE;
 
-void fn_1_AC4C(M779STAGE *this, Vec *a, Vec *b);
-void fn_1_A598(M779STAGE *this);
+void fn_1_AC4C(M779STAGE *thisP, Vec *a, Vec *b);
+void fn_1_A598(M779STAGE *thisP);
 
 extern s32 lbl_1_rodata_480[];
-M779STAGE *fn_1_9EA4(M779STAGE *this, s32 volatile arg);
+M779STAGE *fn_1_9EA4(M779STAGE *thisP, s32 volatile arg);
 
-void fn_1_BD3C(M779ACTOR *this);
-void fn_1_A1AC(M779STAGE *this);
+void fn_1_BD3C(M779ACTOR *thisP);
+void fn_1_A1AC(M779STAGE *thisP);
 
-void fn_1_B74(M779SHOT *this);
+void fn_1_B74(M779SHOT *thisP);
 
 void fn_1_AE00(Vec *out, s32 idx);
 
@@ -4502,6 +4502,6 @@ typedef struct M779Char_s {
     /* 0x94 */ M784S16VEC charMotions; /* motion ids loaded for the character */
 } M779CHAR;
 
-s16 fn_1_5124(M779CHAR *this, s32 volatile dataNum);
+s16 fn_1_5124(M779CHAR *thisP, s32 volatile dataNum);
 
 #endif

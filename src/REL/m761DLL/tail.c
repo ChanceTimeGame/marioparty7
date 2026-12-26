@@ -8,7 +8,7 @@ typedef struct M783Timer_s {
 } M783TIMER;
 
 M783TIMER *fn_1_2CE20(M783TIMER *t, s32 kind);
-MGTIMER **fn_1_2CEB8(MGTIMER **this, s16 volatile del);
+MGTIMER **fn_1_2CEB8(MGTIMER **self, s16 volatile del);
 void fn_1_2CF0C(M783TIMER *t, s32 volatile maxTime, s32 volatile endTime, s32 volatile recordTime);
 s32 fn_1_2CF54(M783TIMER *t);
 void fn_1_2CF84(M783TIMER *t, f32 x, f32 y);
@@ -64,15 +64,15 @@ M783TIMER *fn_1_2CE20(M783TIMER *t, s32 kind)
 
 /* fn_1_2CEB8 <- m783DLL:fn_1_27094 (100%) */
 /* MgTimer wrapper destructor: kills the wrapped timer. */
-MGTIMER **fn_1_2CEB8(MGTIMER **this, s16 volatile del)
+MGTIMER **fn_1_2CEB8(MGTIMER **self, s16 volatile del)
 {
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (self != 0) {
+        MgTimerKill(*self);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 /* fn_1_2CF0C <- m783DLL:fn_1_270E8 (100%) */

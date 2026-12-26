@@ -11774,15 +11774,15 @@ void *fn_1_17150(void *sv, s16 del)
 #pragma dont_inline on
 
 /* Release of the holder: clears the singleton. */
-void *fn_1_171D4(void *this, s16 del)
+void *fn_1_171D4(void *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_4 = NULL;
         if (del > 0) {
-            fn_1_F210(this);
+            fn_1_F210(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Frames to seconds (x * 1/60). */
@@ -16360,7 +16360,7 @@ void fn_1_20F58(void)
 }
 
 /* Data of the thread and score box wrappers (defined here, used by thread.c). */
-extern void *fn_1_21CB4(void *this, s16 del);
+extern void *fn_1_21CB4(void *thisP, s16 del);
 
 u8 lbl_1_bss_A68;
 

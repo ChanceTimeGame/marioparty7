@@ -44,20 +44,20 @@ f32 fn_1_1F9E0(Vec *out, Vec *dir, Vec *target, f32 extent, f32 fov)
     return dist;
 }
 #pragma dont_inline reset
-M708SBOX *fn_1_21B00(M708SBOX *this, s16 del)
+M708SBOX *fn_1_21B00(M708SBOX *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_1450;
-        MgScoreBoxKill((s16)this->gid);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_1450;
+        MgScoreBoxKill((s16)thisP->gid);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
-f32 fn_1_21B64(M708SBOX *this)
+f32 fn_1_21B64(M708SBOX *thisP)
 {
-    return this->posY;
+    return thisP->posY;
 }
 #pragma dont_inline off
 /* Width of the face column: n faces of 0x22 pixels plus a 5 pixel margin. */
@@ -65,18 +65,18 @@ static inline s32 M708SBoxFaceW(s32 n)
 {
     return (n <= 0) ? 0 : n * 0x22 + 5;
 }
-f32 fn_1_21B6C(M708SBOX *this)
+f32 fn_1_21B6C(M708SBOX *thisP)
 {
-    return (this->posX - (f32)(this->w / 2)) + (f32)((this->visible <= 0) ? 8 : M708SBoxFaceW(this->visible));
+    return (thisP->posX - (f32)(thisP->w / 2)) + (f32)((thisP->visible <= 0) ? 8 : M708SBoxFaceW(thisP->visible));
 }
 #pragma dont_inline reset
 /* Right end of the content: box x plus half the width minus 8. */
-f32 fn_1_21C38(M708SBOX *this)
+f32 fn_1_21C38(M708SBOX *thisP)
 {
-    return this->posX + (this->w / 2) - lbl_1_rodata_888;
+    return thisP->posX + (thisP->w / 2) - lbl_1_rodata_888;
 }
 /* Width left for rows after the header: w minus (16 if no rows, else 8 + 34 per row + 5). */
-s32 fn_1_21C90(M708SBOX *this)
+s32 fn_1_21C90(M708SBOX *thisP)
 {
     s32 n;
     s32 off;
@@ -84,10 +84,10 @@ s32 fn_1_21C90(M708SBOX *this)
     s32 t2;
     s32 t3;
 
-    if (this->visible <= 0) {
+    if (thisP->visible <= 0) {
         off = 0x10;
     } else {
-        n = this->visible;
+        n = thisP->visible;
         if (n <= 0) {
             t = 0;
         } else {
@@ -97,10 +97,10 @@ s32 fn_1_21C90(M708SBOX *this)
         t3 = t2;
         off = t3 + 8;
     }
-    return this->w - off;
+    return thisP->w - off;
 }
 /* Moves the box to (x, y), clamped to the four pixel limits (a limit < 0 means unbounded). */
-void fn_1_21D00(M708SBOX *this, f32 x, f32 y)
+void fn_1_21D00(M708SBOX *thisP, f32 x, f32 y)
 {
     f32 minX;
     f32 maxX;
@@ -113,28 +113,28 @@ void fn_1_21D00(M708SBOX *this, f32 x, f32 y)
     f32 nx;
     f32 ny;
 
-    if (this->ax < 0) {
+    if (thisP->ax < 0) {
         a = x;
     } else {
-        a = (f32)this->ax;
+        a = (f32)thisP->ax;
     }
     minX = a;
-    if (this->bx < 0) {
+    if (thisP->bx < 0) {
         b = x;
     } else {
-        b = (f32)this->bx;
+        b = (f32)thisP->bx;
     }
     maxX = b;
-    if (this->ay < 0) {
+    if (thisP->ay < 0) {
         c = y;
     } else {
-        c = (f32)this->ay;
+        c = (f32)thisP->ay;
     }
     minY = c;
-    if (this->by < 0) {
+    if (thisP->by < 0) {
         d = y;
     } else {
-        d = (f32)this->by;
+        d = (f32)thisP->by;
     }
     maxY = d;
     if (x < minX) {
@@ -144,7 +144,7 @@ void fn_1_21D00(M708SBOX *this, f32 x, f32 y)
     } else {
         nx = x;
     }
-    this->posX = nx;
+    thisP->posX = nx;
     if (y < minY) {
         ny = minY;
     } else if (y > maxY) {
@@ -152,124 +152,124 @@ void fn_1_21D00(M708SBOX *this, f32 x, f32 y)
     } else {
         ny = y;
     }
-    this->posY = ny;
-    MgScoreBoxPosSet((s16)this->gid, this->posX, this->posY);
+    thisP->posY = ny;
+    MgScoreBoxPosSet((s16)thisP->gid, thisP->posX, thisP->posY);
 }
-void fn_1_220B8(M708SBOX *this, s32 color)
+void fn_1_220B8(M708SBOX *thisP, s32 color)
 {
-    MgScoreBoxCharColorSet((s16)this->gid, (s16)*(s32 volatile *)&color);
+    MgScoreBoxCharColorSet((s16)thisP->gid, (s16)*(s32 volatile *)&color);
 }
 #pragma dont_inline on
-void fn_1_220F8(M708SBOX *this, f32 level)
+void fn_1_220F8(M708SBOX *thisP, f32 level)
 {
-    MgScoreBoxTPLvlSet((s16)(s32)this->gid, level);
-    MgScoreBoxDispSet((s16)(s32)this->gid, (u8)(level > lbl_1_rodata_878));
+    MgScoreBoxTPLvlSet((s16)(s32)thisP->gid, level);
+    MgScoreBoxDispSet((s16)(s32)thisP->gid, (u8)(level > lbl_1_rodata_878));
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-void fn_1_21FBC(M708SBOX *this, s32 v)
+void fn_1_21FBC(M708SBOX *thisP, s32 v)
 {
     s32 r;
 
     if (v < 0) {
         r = -1;
     } else {
-        r = v + this->w / 2;
+        r = v + thisP->w / 2;
     }
-    this->ax = r;
+    thisP->ax = r;
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-void fn_1_21FF8(M708SBOX *this, s32 v)
+void fn_1_21FF8(M708SBOX *thisP, s32 v)
 {
     s32 r;
 
     if (v < 0) {
         r = -1;
     } else {
-        r = v - this->w / 2 + 2;
+        r = v - thisP->w / 2 + 2;
     }
-    this->bx = r;
+    thisP->bx = r;
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-void fn_1_22038(M708SBOX *this, s32 v)
+void fn_1_22038(M708SBOX *thisP, s32 v)
 {
     s32 r;
 
     if (v < 0) {
         r = -1;
     } else {
-        r = this->h / 2 - 4;
+        r = thisP->h / 2 - 4;
         r = v + r;
     }
-    this->ay = r;
+    thisP->ay = r;
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-void fn_1_22078(M708SBOX *this, s32 v)
+void fn_1_22078(M708SBOX *thisP, s32 v)
 {
     s32 r;
 
     if (v < 0) {
         r = -1;
     } else {
-        r = v - this->h / 2 + 5;
+        r = v - thisP->h / 2 + 5;
     }
-    this->by = r;
+    thisP->by = r;
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-void fn_1_21F54(M708SBOX *this, s32 a, s32 b, s32 c, s32 d)
+void fn_1_21F54(M708SBOX *thisP, s32 a, s32 b, s32 c, s32 d)
 {
-    fn_1_21FBC(this, a);
-    fn_1_21FF8(this, b);
-    fn_1_22038(this, c);
-    fn_1_22078(this, d);
+    fn_1_21FBC(thisP, a);
+    fn_1_21FF8(thisP, b);
+    fn_1_22038(thisP, c);
+    fn_1_22078(thisP, d);
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-void fn_1_21A68(M708SBOX *this)
+void fn_1_21A68(M708SBOX *thisP)
 {
-    fn_1_220F8(this, lbl_1_rodata_878);
-    fn_1_21F54(this, 0x10, 0x230, 0x28, 0x1B8);
-    this->posX = lbl_1_rodata_878;
-    this->posY = lbl_1_rodata_878;
-    MgScoreBoxPosSet((s16)(s32)this->gid, lbl_1_rodata_878, lbl_1_rodata_878);
+    fn_1_220F8(thisP, lbl_1_rodata_878);
+    fn_1_21F54(thisP, 0x10, 0x230, 0x28, 0x1B8);
+    thisP->posX = lbl_1_rodata_878;
+    thisP->posY = lbl_1_rodata_878;
+    MgScoreBoxPosSet((s16)(s32)thisP->gid, lbl_1_rodata_878, lbl_1_rodata_878);
 }
 #pragma dont_inline reset
 #pragma dont_inline on
 /* Score box ctor: the box is 0x10 wider than asked; size is rounded up to 16 with a 0x30 minimum. */
-M708SBOX *fn_1_21814(M708SBOX *this, s32 w, s32 h)
+M708SBOX *fn_1_21814(M708SBOX *thisP, s32 w, s32 h)
 {
     u32 w3;
     u32 h3;
 
-    this->vtbl = lbl_1_data_1450;
-    this->gid = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
-    this->visible = 0;
+    thisP->vtbl = lbl_1_data_1450;
+    thisP->gid = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
+    thisP->visible = 0;
     w3 = ((u32)((w + 0x1F) & ~0xF) < 0x30) ? 0x30 : ((w + 0x1F) & ~0xF);
-    this->w = w3;
+    thisP->w = w3;
     h3 = ((u32)((h + 0xF) & ~0xF) < 0x30) ? 0x30 : ((h + 0xF) & ~0xF);
-    this->h = h3;
-    fn_1_21A68(this);
-    return this;
+    thisP->h = h3;
+    fn_1_21A68(thisP);
+    return thisP;
 }
-M708SBOX *fn_1_218D0(M708SBOX *this, s32 n, s32 unused, s32 charNo)
+M708SBOX *fn_1_218D0(M708SBOX *thisP, s32 n, s32 unused, s32 charNo)
 {
     u32 w;
 
-    this->vtbl = lbl_1_data_1450;
-    this->gid = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
-    this->visible = 1;
+    thisP->vtbl = lbl_1_data_1450;
+    thisP->gid = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
+    thisP->visible = 1;
     w = ((u32)((n + 0x3E) & ~0xF) < 0x30) ? 0x30 : ((n + 0x3E) & ~0xF);
-    this->w = w;
-    this->h = 0x30;
-    fn_1_21A68(this);
-    return this;
+    thisP->w = w;
+    thisP->h = 0x30;
+    fn_1_21A68(thisP);
+    return thisP;
 }
 /* Score box ctor with several character faces (n faces of 0x22 pixels plus a 5 pixel margin before the content). */
-M708SBOX *fn_1_21984(M708SBOX *this, s32 w, s32 unused, u8 *volatile chars, s32 n)
+M708SBOX *fn_1_21984(M708SBOX *thisP, s32 w, s32 unused, u8 *volatile chars, s32 n)
 {
     s32 f2;
     s32 f3;
@@ -277,39 +277,39 @@ M708SBOX *fn_1_21984(M708SBOX *this, s32 w, s32 unused, u8 *volatile chars, s32 
     u32 bw3;
     u32 bw4;
 
-    this->vtbl = lbl_1_data_1450;
+    thisP->vtbl = lbl_1_data_1450;
     f2 = (n <= 0) ? 0 : n * 0x22 + 5;
-    this->gid = MgScoreBoxCreateCharMulti(w + f2 + 8, 0x30, (s16)n, chars);
-    this->visible = n;
+    thisP->gid = MgScoreBoxCreateCharMulti(w + f2 + 8, 0x30, (s16)n, chars);
+    thisP->visible = n;
     f3 = (n <= 0) ? 0 : n * 0x22 + 5;
     bw = (w + f3 + 0x17) & ~0xF;
     bw3 = (bw < 0x30) ? 0x30 : bw;
     bw4 = bw3;
-    this->w = bw4;
-    this->h = 0x30;
-    fn_1_21A68(this);
-    return this;
+    thisP->w = bw4;
+    thisP->h = 0x30;
+    fn_1_21A68(thisP);
+    return thisP;
 }
-M708SBROW *fn_1_222DC(M708SBROW *this, s32 n, s32 charNo, s32 *ids)
+M708SBROW *fn_1_222DC(M708SBROW *thisP, s32 n, s32 charNo, s32 *ids)
 {
     M708PAIRVEC *pv;
     M708PAIRVEC *pv2;
 
-    fn_1_1619C(&this->base, 0x3EC);
-    fn_1_218D0(&this->box, n * 0x18, 0x30, charNo);
-    this->base.vtbl = (void **)lbl_1_data_1460;
-    this->box.vtbl = lbl_1_data_1460 + 0x10;
-    pv2 = &this->pairs;
+    fn_1_1619C(&thisP->base, 0x3EC);
+    fn_1_218D0(&thisP->box, n * 0x18, 0x30, charNo);
+    thisP->base.vtbl = (void **)lbl_1_data_1460;
+    thisP->box.vtbl = lbl_1_data_1460 + 0x10;
+    pv2 = &thisP->pairs;
     pv = pv2;
     pv->cap = 0;
     pv->count = 0;
     pv->data = NULL;
-    this->n = n;
-    fn_1_22464(this, n, ids);
-    return this;
+    thisP->n = n;
+    fn_1_22464(thisP, n, ids);
+    return thisP;
 }
 /* Builds the row: two prototype records (ids from the table or 0xBA000E/F), reserve, clear, then n copies. */
-void fn_1_22464(M708SBROW *this, s32 n, s32 *ids)
+void fn_1_22464(M708SBROW *thisP, s32 n, s32 *ids)
 {
     M708SPRPAIR proto;
     M708SPRPAIR *p;
@@ -317,7 +317,7 @@ void fn_1_22464(M708SBROW *this, s32 n, s32 *ids)
     s32 idB;
     s32 i;
 
-    this->f4C = 0;
+    thisP->f4C = 0;
     p = &proto;
     if (ids == 0) {
         idA = 0xBA000E;
@@ -333,19 +333,19 @@ void fn_1_22464(M708SBROW *this, s32 n, s32 *ids)
     fn_1_24168(&p->b, idB, 1);
     fn_1_24824(&proto.a, lbl_1_rodata_890);
     fn_1_2483C(&proto.a, lbl_1_rodata_894, lbl_1_rodata_894);
-    fn_1_2368C(&this->pairs, n);
-    fn_1_238D8(&this->pairs);
+    fn_1_2368C(&thisP->pairs, n);
+    fn_1_238D8(&thisP->pairs);
     for (i = 0; i < n; i++) {
-        M708SPRPAIR **pd = &this->pairs.data;
-        M708SPRPAIR *pos = *pd + this->pairs.count;
+        M708SPRPAIR **pd = &thisP->pairs.data;
+        M708SPRPAIR *pos = *pd + thisP->pairs.count;
 
-        fn_1_22D4C(&this->pairs, pos, 1, &proto);
+        fn_1_22D4C(&thisP->pairs, pos, 1, &proto);
     }
     fn_1_24544(&proto.b, -1);
     fn_1_24544(&proto.a, -1);
 }
 /* Lays the row out at (x, y): moves the box, then spaces the record pairs along it. */
-void fn_1_22A30(M708SBROW *this, f32 volatile x, f32 volatile y)
+void fn_1_22A30(M708SBROW *thisP, f32 volatile x, f32 volatile y)
 {
     f32 top;
     f32 half;
@@ -357,16 +357,16 @@ void fn_1_22A30(M708SBROW *this, f32 volatile x, f32 volatile y)
     M708SPRPAIR **pd;
     M708SPRPAIR **pd2;
 
-    fn_1_21D00(&this->box, x, y);
-    top = fn_1_21B64(&this->box);
-    half = (f32)((fn_1_21C90(&this->box) - this->n * 0x18) / 2.0);
-    pd = &this->pairs.data;
+    fn_1_21D00(&thisP->box, x, y);
+    top = fn_1_21B64(&thisP->box);
+    half = (f32)((fn_1_21C90(&thisP->box) - thisP->n * 0x18) / 2.0);
+    pd = &thisP->pairs.data;
     begin = *pd;
     it = begin;
-    pd2 = &this->pairs.data;
-    end2 = *pd2 + this->pairs.count;
+    pd2 = &thisP->pairs.data;
+    end2 = *pd2 + thisP->pairs.count;
     end = end2;
-    cur = lbl_1_rodata_8A8 + (half + fn_1_21B6C(&this->box));
+    cur = lbl_1_rodata_8A8 + (half + fn_1_21B6C(&thisP->box));
     while (it != end) {
         fn_1_2480C(&it->a, cur, top);
         fn_1_2480C(&it->b, cur, top);
@@ -485,16 +485,16 @@ void fn_1_2368C(M708PAIRVEC *v, u32 n)
     }
 }
 #pragma dont_inline off
-static inline M708SPRPAIR *M708SprPair_dtor(M708SPRPAIR *this, s16 del)
+static inline M708SPRPAIR *M708SprPair_dtor(M708SPRPAIR *thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_24544(&this->b, -1);
-        fn_1_24544(&this->a, -1);
+    if (thisP != 0) {
+        fn_1_24544(&thisP->b, -1);
+        fn_1_24544(&thisP->a, -1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 /* vector<pair of records>::clear: destroys the elements back to front. */
 void fn_1_238D8(M708PAIRVEC *v)
@@ -1918,42 +1918,42 @@ s32 fn_1_227D0(M708SBROW *row)
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-M708SBROW *fn_1_2216C(M708SBROW *this, s32 n, s32 *volatile ids)
+M708SBROW *fn_1_2216C(M708SBROW *thisP, s32 n, s32 *volatile ids)
 {
     M708PAIRVEC *v;
     M708PAIRVEC *v2;
 
-    fn_1_1619C(&this->base, 0x3EC);
-    fn_1_21814(&this->box, n * 0x18, 0x30);
-    this->base.vtbl = (void **)lbl_1_data_1460;
-    this->box.vtbl = lbl_1_data_1460 + 0x10;
-    v = &this->pairs;
+    fn_1_1619C(&thisP->base, 0x3EC);
+    fn_1_21814(&thisP->box, n * 0x18, 0x30);
+    thisP->base.vtbl = (void **)lbl_1_data_1460;
+    thisP->box.vtbl = lbl_1_data_1460 + 0x10;
+    v = &thisP->pairs;
     v2 = v;
     v2->cap = 0;
     v2->count = 0;
     v2->data = NULL;
-    this->n = n;
-    fn_1_22464(this, n, ids);
-    return this;
+    thisP->n = n;
+    fn_1_22464(thisP, n, ids);
+    return thisP;
 }
 /* Score row ctor with several character faces. */
-M708SBROW *fn_1_2239C(M708SBROW *this, s32 n, s32 volatile unused, u8 *volatile chars, s32 *volatile ids)
+M708SBROW *fn_1_2239C(M708SBROW *thisP, s32 n, s32 volatile unused, u8 *volatile chars, s32 *volatile ids)
 {
     M708PAIRVEC *v;
     M708PAIRVEC *v2;
 
-    fn_1_1619C(&this->base, 0x3EC);
-    fn_1_21984(&this->box, n * 0x18, 0x30, (u8 *)unused, (s32)chars);
-    this->base.vtbl = (void **)lbl_1_data_1460;
-    this->box.vtbl = lbl_1_data_1460 + 0x10;
-    v = &this->pairs;
+    fn_1_1619C(&thisP->base, 0x3EC);
+    fn_1_21984(&thisP->box, n * 0x18, 0x30, (u8 *)unused, (s32)chars);
+    thisP->base.vtbl = (void **)lbl_1_data_1460;
+    thisP->box.vtbl = lbl_1_data_1460 + 0x10;
+    v = &thisP->pairs;
     v2 = v;
     v2->cap = 0;
     v2->count = 0;
     v2->data = NULL;
-    this->n = n;
-    fn_1_22464(this, n, ids);
-    return this;
+    thisP->n = n;
+    fn_1_22464(thisP, n, ids);
+    return thisP;
 }
 /* Pair dtor: its two sprite records (b is destroyed first). */
 M708SPRPAIR *fn_1_22594(M708SPRPAIR *p, s16 del)
@@ -1968,30 +1968,30 @@ M708SPRPAIR *fn_1_22594(M708SPRPAIR *p, s16 del)
     return p;
 }
 /* Score row dtor. */
-M708SBROW *fn_1_225F8(M708SBROW *this, s16 del)
+M708SBROW *fn_1_225F8(M708SBROW *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (void **)lbl_1_data_1460;
-        this->box.vtbl = lbl_1_data_1460 + 0x10;
-        if (&this->pairs != 0) {
-            if (&this->pairs != 0) {
-                fn_1_23958(&this->pairs, 0);
+    if (thisP != 0) {
+        thisP->base.vtbl = (void **)lbl_1_data_1460;
+        thisP->box.vtbl = lbl_1_data_1460 + 0x10;
+        if (&thisP->pairs != 0) {
+            if (&thisP->pairs != 0) {
+                fn_1_23958(&thisP->pairs, 0);
             }
         }
-        fn_1_21B00(&this->box, 0);
-        fn_1_16278(&this->base, 0);
+        fn_1_21B00(&thisP->box, 0);
+        fn_1_16278(&thisP->base, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma dont_inline off
 /* Sets the lit count (clamped to 0..n): newly lit pairs fade in, removed ones fade out, over half a second. Returns the new count. */
-s32 fn_1_226A4(M708SBROW *this, s32 want)
+s32 fn_1_226A4(M708SBROW *thisP, s32 want)
 {
-    s32 max = this->n;
+    s32 max = thisP->n;
     s32 v;
     s32 d;
     s32 i;
@@ -2004,24 +2004,24 @@ s32 fn_1_226A4(M708SBROW *this, s32 want)
     } else {
         v = want;
     }
-    d = v - this->f4C;
+    d = v - thisP->f4C;
     if (d > 0) {
         for (i = 0; i < d; i++) {
-            fn_1_2483C(&M708PairAt(&this->pairs, this->f4C + i)->a, lbl_1_rodata_898, lbl_1_rodata_89C);
+            fn_1_2483C(&M708PairAt(&thisP->pairs, thisP->f4C + i)->a, lbl_1_rodata_898, lbl_1_rodata_89C);
         }
     } else if (d < 0) {
         for (j = 1; j <= -d; j++) {
-            fn_1_2483C(&M708PairAt(&this->pairs, this->f4C - j)->a, lbl_1_rodata_894, lbl_1_rodata_89C);
+            fn_1_2483C(&M708PairAt(&thisP->pairs, thisP->f4C - j)->a, lbl_1_rodata_894, lbl_1_rodata_89C);
         }
     }
-    this->f4C += d;
-    return this->f4C;
+    thisP->f4C += d;
+    return thisP->f4C;
 }
 /* One pair less lit (fn_1_226A4 with f4C - 1, spelled out). */
-s32 fn_1_22900(M708SBROW *this)
+s32 fn_1_22900(M708SBROW *thisP)
 {
-    s32 want = this->f4C - 1;
-    s32 max = this->n;
+    s32 want = thisP->f4C - 1;
+    s32 max = thisP->n;
     s32 v;
     s32 d;
     s32 j;
@@ -2034,23 +2034,23 @@ s32 fn_1_22900(M708SBROW *this)
     } else {
         v = want;
     }
-    d = v - this->f4C;
+    d = v - thisP->f4C;
     if (d > 0) {
         for (i = 0; i < d; i++) {
-            fn_1_2483C(&M708PairAt(&this->pairs, this->f4C + i)->a, lbl_1_rodata_898, lbl_1_rodata_89C);
+            fn_1_2483C(&M708PairAt(&thisP->pairs, thisP->f4C + i)->a, lbl_1_rodata_898, lbl_1_rodata_89C);
         }
     } else if (d < 0) {
         for (j = 1; j <= -d; j++) {
-            fn_1_2483C(&M708PairAt(&this->pairs, this->f4C - j)->a, lbl_1_rodata_894, lbl_1_rodata_89C);
+            fn_1_2483C(&M708PairAt(&thisP->pairs, thisP->f4C - j)->a, lbl_1_rodata_894, lbl_1_rodata_89C);
         }
     }
-    this->f4C += d;
-    return this->f4C;
+    thisP->f4C += d;
+    return thisP->f4C;
 }
 #pragma dont_inline reset
-s32 fn_1_22BDC(M708SBROW *this)
+s32 fn_1_22BDC(M708SBROW *thisP)
 {
-    return this->f4C <= 0;
+    return thisP->f4C <= 0;
 }
 void fn_1_22BF0(void)
 {
@@ -2062,12 +2062,12 @@ void fn_1_22C28(void)
 }
 #pragma dont_inline reset
 /* Score row update (vtable): box opacity follows the global sprite fade; each lit pair shrinks from scale 4 to 1 as it fades in. */
-void fn_1_22C60(M708SBROW *this)
+void fn_1_22C60(M708SBROW *thisP)
 {
     s32 i;
 
-    fn_1_220F8(&this->box, fn_1_249A8());
-    for (i = 0; i < this->n; i++) {
+    fn_1_220F8(&thisP->box, fn_1_249A8());
+    for (i = 0; i < thisP->n; i++) {
         M708SPRPAIR *pair;
         M708SPRQ *rec;
         M708SPRPAIR **pd;
@@ -2075,7 +2075,7 @@ void fn_1_22C60(M708SBROW *this)
         f32 sc;
         f32 sc2;
 
-        pd = &this->pairs.data;
+        pd = &thisP->pairs.data;
         pair = *pd + i;
         rec = &pair->a;
         t = fn_1_24698(rec);

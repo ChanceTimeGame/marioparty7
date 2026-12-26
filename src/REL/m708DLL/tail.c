@@ -89,27 +89,27 @@ extern "C" void *ThreadEntry(THREADOBJ *volatile arg)
 }
 #pragma cplusplus reset
 /* Draw record constructor: no sprite yet (id -1), full uv rect, size (w, h), unit scale, white-ish color copy. */
-M708SPRQ *fn_1_2421C(M708SPRQ *this, GXColor *color, f32 w, f32 h, s32 order)
+M708SPRQ *fn_1_2421C(M708SPRQ *thisP, GXColor *color, f32 w, f32 h, s32 order)
 {
-    this->id = -1;
-    this->f4 = order;
-    this->bmpNum = 0;
-    this->f0C = 0;
-    this->u0 = lbl_1_rodata_948;
-    this->u1 = lbl_1_rodata_950;
-    this->v0 = lbl_1_rodata_948;
-    this->v1 = lbl_1_rodata_950;
-    this->w = w;
-    this->h = h;
-    this->sx = lbl_1_rodata_950;
-    this->sy = lbl_1_rodata_950;
-    this->color = *color;
-    fn_1_D44(&this->tween, lbl_1_rodata_950, 0);
-    fn_1_24428(this);
-    return this;
+    thisP->id = -1;
+    thisP->f4 = order;
+    thisP->bmpNum = 0;
+    thisP->f0C = 0;
+    thisP->u0 = lbl_1_rodata_948;
+    thisP->u1 = lbl_1_rodata_950;
+    thisP->v0 = lbl_1_rodata_948;
+    thisP->v1 = lbl_1_rodata_950;
+    thisP->w = w;
+    thisP->h = h;
+    thisP->sx = lbl_1_rodata_950;
+    thisP->sy = lbl_1_rodata_950;
+    thisP->color = *color;
+    fn_1_D44(&thisP->tween, lbl_1_rodata_950, 0);
+    fn_1_24428(thisP);
+    return thisP;
 }
 /* Record destructor: removes the record from the draw queue (find, remove_copy, erase), then frees it if del > 0. */
-void *fn_1_24544(M708SPRQ *this, s16 del)
+void *fn_1_24544(M708SPRQ *thisP, s16 del)
 {
     M708SPRQ **it;
     M708SPRQ **first;
@@ -127,7 +127,7 @@ void *fn_1_24544(M708SPRQ *this, s16 del)
     M708SPRQ **e2;
     M708SPRQ **b0;
 
-    if (this != 0) {
+    if (thisP != 0) {
         e1 = lbl_1_bss_AE0.data + lbl_1_bss_AE0.count;
         q1 = e1;
         qend = q1;
@@ -138,7 +138,7 @@ void *fn_1_24544(M708SPRQ *this, s16 del)
         b1 = b0;
         first = b1;
         it = first;
-        for (; it != last && *it != this; it++) {
+        for (; it != last && *it != thisP; it++) {
         }
         f = it;
         first = f;
@@ -147,53 +147,53 @@ void *fn_1_24544(M708SPRQ *this, s16 del)
             res = first;
         } else {
             i++;
-            res = fn_1_25178(i, last, first, &this);
+            res = fn_1_25178(i, last, first, &thisP);
         }
         res2 = res;
         res3 = res2;
         fn_1_259C4(&lbl_1_bss_AE0, res3, qend);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
-f32 fn_1_24678(M708SPRQ *this)
+f32 fn_1_24678(M708SPRQ *thisP)
 {
-    return this->w * this->sx;
+    return thisP->w * thisP->sx;
 }
-f32 fn_1_24688(M708SPRQ *this)
+f32 fn_1_24688(M708SPRQ *thisP)
 {
-    return this->h * this->sy;
+    return thisP->h * thisP->sy;
 }
-f32 fn_1_24698(M708SPRQ *this)
+f32 fn_1_24698(M708SPRQ *thisP)
 {
-    return this->tween.cur;
+    return thisP->tween.cur;
 }
-s32 fn_1_246A0(M708SPRQ *this)
+s32 fn_1_246A0(M708SPRQ *thisP)
 {
-    return this->bmpNum;
+    return thisP->bmpNum;
 }
-void fn_1_247B8(M708SPRQ *this, s32 v)
+void fn_1_247B8(M708SPRQ *thisP, s32 v)
 {
-    this->f0C = v;
+    thisP->f0C = v;
 }
-void fn_1_247C0(M708SPRQ *this, f32 u0, f32 u1, f32 v0, f32 v1)
+void fn_1_247C0(M708SPRQ *thisP, f32 u0, f32 u1, f32 v0, f32 v1)
 {
-    this->u0 = u0;
-    this->u1 = u1;
-    this->v0 = v0;
-    this->v1 = v1;
+    thisP->u0 = u0;
+    thisP->u1 = u1;
+    thisP->v0 = v0;
+    thisP->v1 = v1;
 }
-void fn_1_2480C(M708SPRQ *this, f32 a, f32 b)
+void fn_1_2480C(M708SPRQ *thisP, f32 a, f32 b)
 {
-    this->f28 = a;
-    this->f2C = b;
+    thisP->f28 = a;
+    thisP->f2C = b;
 }
-void fn_1_24818(M708SPRQ *this, f32 a, f32 b)
+void fn_1_24818(M708SPRQ *thisP, f32 a, f32 b)
 {
-    this->w = a;
-    this->h = b;
+    thisP->w = a;
+    thisP->h = b;
 }
 /* OS thread with a heap-allocated stack. */
 M708OSTHREAD *fn_1_25A6C(M708OSTHREAD *os, void *(*func)(void *), void *arg, u32 stackSize, s32 prio, u16 attr)
@@ -296,15 +296,15 @@ void fn_1_25E60(u32 *stack, s32 words)
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-void *fn_1_25F44(MGTIMER **this, s16 del)
+void *fn_1_25F44(MGTIMER **thisP, s16 del)
 {
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (thisP != 0) {
+        MgTimerKill(*thisP);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 extern void __ptmf_scall(void);
@@ -381,43 +381,43 @@ extern "C" void fn_1_23FBC(void)
 }
 #pragma cplusplus reset
 #pragma dont_inline on
-M708SPRQ *fn_1_24168(M708SPRQ *this, s32 dataNum, s32 arg)
+M708SPRQ *fn_1_24168(M708SPRQ *thisP, s32 dataNum, s32 arg)
 {
-    this->f4 = arg;
-    this->sx = lbl_1_rodata_950;
-    this->sy = lbl_1_rodata_950;
-    this->color = lbl_1_rodata_94C;
-    fn_1_D44(&this->tween, lbl_1_rodata_950, 0);
-    fn_1_24428(this);
-    fn_1_246A8(this, dataNum, 1);
-    return this;
+    thisP->f4 = arg;
+    thisP->sx = lbl_1_rodata_950;
+    thisP->sy = lbl_1_rodata_950;
+    thisP->color = lbl_1_rodata_94C;
+    fn_1_D44(&thisP->tween, lbl_1_rodata_950, 0);
+    fn_1_24428(thisP);
+    fn_1_246A8(thisP, dataNum, 1);
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-M708SPRQ *fn_1_24330(M708SPRQ *this, M708SPRQ *src)
+M708SPRQ *fn_1_24330(M708SPRQ *thisP, M708SPRQ *src)
 {
-    this->id = src->id;
-    this->f4 = src->f4;
-    this->bmpNum = src->bmpNum;
-    this->f0C = src->f0C;
-    this->u0 = src->u0;
-    this->u1 = src->u1;
-    this->v0 = src->v0;
-    this->v1 = src->v1;
-    this->w = src->w;
-    this->h = src->h;
-    this->f28 = src->f28;
-    this->f2C = src->f2C;
-    this->sx = src->sx;
-    this->sy = src->sy;
-    this->color = src->color;
-    this->tween.total = src->tween.total;
-    this->tween.frame = src->tween.frame;
-    this->tween.cur = src->tween.cur;
-    this->tween.a = src->tween.a;
-    this->tween.b = src->tween.b;
-    fn_1_24428(this);
-    return this;
+    thisP->id = src->id;
+    thisP->f4 = src->f4;
+    thisP->bmpNum = src->bmpNum;
+    thisP->f0C = src->f0C;
+    thisP->u0 = src->u0;
+    thisP->u1 = src->u1;
+    thisP->v0 = src->v0;
+    thisP->v1 = src->v1;
+    thisP->w = src->w;
+    thisP->h = src->h;
+    thisP->f28 = src->f28;
+    thisP->f2C = src->f2C;
+    thisP->sx = src->sx;
+    thisP->sy = src->sy;
+    thisP->color = src->color;
+    thisP->tween.total = src->tween.total;
+    thisP->tween.frame = src->tween.frame;
+    thisP->tween.cur = src->tween.cur;
+    thisP->tween.a = src->tween.a;
+    thisP->tween.b = src->tween.b;
+    fn_1_24428(thisP);
+    return thisP;
 }
 #pragma dont_inline reset
 #pragma dont_inline on
@@ -453,30 +453,30 @@ void fn_1_24428(M708SPRQ *item)
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-void fn_1_246A8(M708SPRQ *this, s32 dataNum, u8 volatile flag) // MATCH HACK
+void fn_1_246A8(M708SPRQ *thisP, s32 dataNum, u8 volatile flag) // MATCH HACK
 {
-    this->id = dataNum;
-    this->bmpNum = fn_1_AEDC(dataNum)->bmpNum;
-    this->f0C = 0;
-    this->u0 = lbl_1_rodata_948;
-    this->u1 = lbl_1_rodata_950;
-    this->v0 = lbl_1_rodata_948;
-    this->v1 = lbl_1_rodata_950;
+    thisP->id = dataNum;
+    thisP->bmpNum = fn_1_AEDC(dataNum)->bmpNum;
+    thisP->f0C = 0;
+    thisP->u0 = lbl_1_rodata_948;
+    thisP->u1 = lbl_1_rodata_950;
+    thisP->v0 = lbl_1_rodata_948;
+    thisP->v1 = lbl_1_rodata_950;
     if (flag != 0) {
-        this->w = fn_1_AEDC(dataNum)->bmp->sizeX;
-        this->h = fn_1_AEDC(dataNum)->bmp->sizeY;
+        thisP->w = fn_1_AEDC(dataNum)->bmp->sizeX;
+        thisP->h = fn_1_AEDC(dataNum)->bmp->sizeY;
     }
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-void fn_1_24824(M708SPRQ *this, f32 scale)
+void fn_1_24824(M708SPRQ *thisP, f32 scale)
 {
-    this->sx = scale;
-    this->sy = scale;
+    thisP->sx = scale;
+    thisP->sy = scale;
 }
 #pragma dont_inline reset
 #pragma dont_inline on
-void fn_1_2483C(M708SPRQ *this, f32 target, f32 sec)
+void fn_1_2483C(M708SPRQ *thisP, f32 target, f32 sec)
 {
     f32 v;
 
@@ -487,7 +487,7 @@ void fn_1_2483C(M708SPRQ *this, f32 target, f32 sec)
     } else {
         v = target;
     }
-    fn_1_D44(&this->tween, v, (s32)SecToFramesF32(sec));
+    fn_1_D44(&thisP->tween, v, (s32)SecToFramesF32(sec));
 }
 #pragma dont_inline reset
 #pragma dont_inline on
@@ -793,38 +793,38 @@ void fn_1_26050(M708TIMER *t, s32 volatile xIdx, s32 volatile yIdx)
     MgTimerPosSet(t->timer, x, y);
 }
 /* Overlay constructor: registers the singleton, creates the sprite group with the draw callback. */
-M708OVL *fn_1_23D58(M708OVL *this)
+M708OVL *fn_1_23D58(M708OVL *thisP)
 {
-    lbl_1_bss_AEC = this;
-    fn_1_1619C(&this->base, 0x3EB);
-    this->base.vtbl = (void **)lbl_1_data_1500;
-    this->grp = HuSprGrpCreate(1);
-    HuSprGrpMemberSet(this->grp, 0, HuSprFuncCreate((HUSPR_FUNC)fn_1_23FBC, 0x63));
+    lbl_1_bss_AEC = thisP;
+    fn_1_1619C(&thisP->base, 0x3EB);
+    thisP->base.vtbl = (void **)lbl_1_data_1500;
+    thisP->grp = HuSprGrpCreate(1);
+    HuSprGrpMemberSet(thisP->grp, 0, HuSprFuncCreate((HUSPR_FUNC)fn_1_23FBC, 0x63));
     fn_1_ACD0();
     lbl_1_bss_AE0.count = 0;
     fn_1_248F4(lbl_1_rodata_948, lbl_1_rodata_948);
-    return this;
+    return thisP;
 }
 /* Overlay destructor: frees the queued records, the sprite group and the sprite cache. */
-M708OVL *fn_1_23E04(M708OVL *this, s16 del)
+M708OVL *fn_1_23E04(M708OVL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         M708SPRQVEC *q;
 
-        this->base.vtbl = (void **)lbl_1_data_1500;
+        thisP->base.vtbl = (void **)lbl_1_data_1500;
         q = &lbl_1_bss_AE0;
         fn_1_24F74(q);
-        HuSprGrpKill(this->grp);
+        HuSprGrpKill(thisP->grp);
         fn_1_AD50();
-        fn_1_16278(&this->base, 0);
-        if (this != 0) {
+        fn_1_16278(&thisP->base, 0);
+        if (thisP != 0) {
             lbl_1_bss_AEC = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 /* Overlay update (vtbl data_1500): steps the fade tween, then updates every queued record. */
 #pragma cplusplus on
@@ -860,32 +860,32 @@ extern "C" void fn_1_23EA4(M708OVL *self)
 }
 #pragma cplusplus reset
 /* Sets the record color (rgba). */
-void fn_1_247D4(M708SPRQ *this, GXColor *color)
+void fn_1_247D4(M708SPRQ *thisP, GXColor *color)
 {
-    this->color.r = color->r;
-    this->color.g = color->g;
-    this->color.b = color->b;
-    this->color.a = color->a;
+    thisP->color.r = color->r;
+    thisP->color.g = color->g;
+    thisP->color.b = color->b;
+    thisP->color.a = color->a;
 }
-void fn_1_247F8(M708SPRQ *this, u8 r, u8 g, u8 b, u8 a)
+void fn_1_247F8(M708SPRQ *thisP, u8 r, u8 g, u8 b, u8 a)
 {
-    this->color.r = r;
-    this->color.g = g;
-    this->color.b = b;
-    this->color.a = a;
+    thisP->color.r = r;
+    thisP->color.g = g;
+    thisP->color.b = b;
+    thisP->color.a = a;
 }
-void fn_1_24830(M708SPRQ *this, f32 sx, f32 sy)
+void fn_1_24830(M708SPRQ *thisP, f32 sx, f32 sy)
 {
-    this->sx = sx;
-    this->sy = sy;
+    thisP->sx = sx;
+    thisP->sy = sy;
 }
 /* Record update (delegate data_14E8): steps the record's alpha tween. */
-void fn_1_249B8(M708SPRQ *this)
+void fn_1_249B8(M708SPRQ *thisP)
 {
-    fn_1_DBC(&this->tween);
+    fn_1_DBC(&thisP->tween);
 }
 /* Record draw (delegate data_14F4): sets the TEV color from the record and the overlay fade, draws one textured quad. */
-void fn_1_24B34(M708SPRQ *this)
+void fn_1_24B34(M708SPRQ *thisP)
 {
     GXColor c;
     f32 hw;
@@ -895,49 +895,49 @@ void fn_1_24B34(M708SPRQ *this)
     f32 y0;
     f32 y1;
 
-    if (lbl_1_rodata_948 == this->sx || lbl_1_rodata_948 == this->sy || Tween_Get(&this->tween) <= lbl_1_rodata_9B0 || this->color.a == 0) {
+    if (lbl_1_rodata_948 == thisP->sx || lbl_1_rodata_948 == thisP->sy || Tween_Get(&thisP->tween) <= lbl_1_rodata_9B0 || thisP->color.a == 0) {
         return;
     }
     c = lbl_1_rodata_9A8;
-    c.r = (s32)this->color.r;
-    c.g = (s32)this->color.g;
-    c.b = (s32)this->color.b;
-    c.a = (f64)this->color.a * Tween_Get(&this->tween) * Tween_Get(&lbl_1_bss_AC0);
+    c.r = (s32)thisP->color.r;
+    c.g = (s32)thisP->color.g;
+    c.b = (s32)thisP->color.b;
+    c.a = (f64)thisP->color.a * Tween_Get(&thisP->tween) * Tween_Get(&lbl_1_bss_AC0);
     GXSetTevColor(GX_TEVREG0, c);
-    if (this->bmpNum > 0) {
-        fn_1_AFB8(this->id, this->f0C, 0, 0, 0);
+    if (thisP->bmpNum > 0) {
+        fn_1_AFB8(thisP->id, thisP->f0C, 0, 0, 0);
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_C0, GX_CC_ZERO);
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_A0, GX_CA_ZERO);
     } else {
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
     }
-    hw = lbl_1_rodata_9B8 * (this->w * this->sx);
-    hh = lbl_1_rodata_9B8 * (this->h * this->sy);
-    x0 = this->f28 - hw;
-    x1 = this->f28 + hw;
-    y0 = this->f2C - hh;
-    y1 = this->f2C + hh;
+    hw = lbl_1_rodata_9B8 * (thisP->w * thisP->sx);
+    hh = lbl_1_rodata_9B8 * (thisP->h * thisP->sy);
+    x0 = thisP->f28 - hw;
+    x1 = thisP->f28 + hw;
+    y0 = thisP->f2C - hh;
+    y1 = thisP->f2C + hh;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     GXPosition2f32(x0, y0);
-    GXTexCoord2f32(this->u0, this->v0);
+    GXTexCoord2f32(thisP->u0, thisP->v0);
     GXPosition2f32(x1, y0);
-    GXTexCoord2f32(this->u1, this->v0);
+    GXTexCoord2f32(thisP->u1, thisP->v0);
     GXPosition2f32(x1, y1);
-    GXTexCoord2f32(this->u1, this->v1);
+    GXTexCoord2f32(thisP->u1, thisP->v1);
     GXPosition2f32(x0, y1);
-    GXTexCoord2f32(this->u0, this->v1);
+    GXTexCoord2f32(thisP->u0, thisP->v1);
 }
 /* Destructor of a second class: clears the overlay singleton pointer. */
-void *fn_1_24F18(void *this, s16 del)
+void *fn_1_24F18(void *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_AEC = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 /* Frees every record in the vector (removing it from the draw queue first) and empties the vector. */
 void fn_1_24F74(M708SPRQVEC *v)
@@ -1060,15 +1060,15 @@ void fn_1_257AC(void)
     (void)old; // MATCH HACK
 }
 /* Queue vector destructor: frees the data block. */
-M708SPRQVEC *fn_1_258A4(M708SPRQVEC *this, s16 del)
+M708SPRQVEC *fn_1_258A4(M708SPRQVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                M708SPRQ ***const p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                M708SPRQ ***const p = &thisP->data;
 
                 if (*p != 0) {
-                    M708SPRQ ***q = &this->data;
+                    M708SPRQ ***q = &thisP->data;
                     M708SPRQ **d = *q;
 
                     OpDelete(d);
@@ -1076,29 +1076,29 @@ M708SPRQVEC *fn_1_258A4(M708SPRQVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
-M708SPRQVEC *fn_1_25938(M708SPRQVEC *this, s16 del)
+M708SPRQVEC *fn_1_25938(M708SPRQVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            M708SPRQ ***const p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            M708SPRQ ***const p = &thisP->data;
 
             if (*p != 0) {
-                M708SPRQ ***q = &this->data;
+                M708SPRQ ***q = &thisP->data;
                 M708SPRQ **d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline on
 /* Thread wrapper constructor: no stack yet, then fills the guard and creates the thread. */

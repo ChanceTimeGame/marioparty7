@@ -338,21 +338,21 @@ const char TimerRcsId[] ATTRIBUTE_ALIGN(8) = "$Id: timer.cpp,v 1.22 2005/09/05 1
 const f32 TimerPosX[3][3] = { { 50.0f, 526.0f, 288.0f }, { 100.0f, 493.0f, 296.75f }, { 100.0f, 493.0f, 296.75f } };
 const f32 TimerPosY[3][2] = { { 61.0f, 419.0f }, { 75.0f, 421.0f }, { 75.0f, 421.0f } };
 
-M726TIMER *Timer_ctor(M726TIMER *this, s32 type); /* 0x299F4 */
-M726TIMER *Timer_dtor(M726TIMER *this, s16 del); /* 0x29A8C */
-void Timer_ParamSet(M726TIMER *this, s32 maxTime, s32 endTime, s32 recordTime); /* 0x29AE0 */
-s32 Timer_ValueGet(M726TIMER *this); /* 0x29B28 */
-void Timer_PosSet(M726TIMER *this, f32 x, f32 y); /* 0x29B58 */
-void Timer_PosPreset(M726TIMER *this, s32 xi, s32 yi); /* 0x29B98 */
-void Timer_PosGet(M726TIMER *this, f32 *x, f32 *y); /* 0x29C48 */
-void Timer_ModeOn(M726TIMER *this, s32 offType); /* 0x29C88 */
-void Timer_ModeOff(M726TIMER *this); /* 0x29D0C */
-void Timer_Start(M726TIMER *this); /* 0x29D3C */
-void Timer_RecordDispOn(M726TIMER *this); /* 0x29D68 */
-void Timer_Recreate(M726TIMER *this); /* 0x29D98 */
-u8 Timer_DoneCheck(M726TIMER *this); /* 0x29DD4 */
-void Timer_RecordSet(M726TIMER *this, s32 recordTime); /* 0x29E14 */
-void Timer_BackColorSet(M726TIMER *this, u8 r, u8 g, u8 b); /* 0x29E60 */
+M726TIMER *Timer_ctor(M726TIMER *self, s32 type); /* 0x299F4 */
+M726TIMER *Timer_dtor(M726TIMER *self, s16 del); /* 0x29A8C */
+void Timer_ParamSet(M726TIMER *self, s32 maxTime, s32 endTime, s32 recordTime); /* 0x29AE0 */
+s32 Timer_ValueGet(M726TIMER *self); /* 0x29B28 */
+void Timer_PosSet(M726TIMER *self, f32 x, f32 y); /* 0x29B58 */
+void Timer_PosPreset(M726TIMER *self, s32 xi, s32 yi); /* 0x29B98 */
+void Timer_PosGet(M726TIMER *self, f32 *x, f32 *y); /* 0x29C48 */
+void Timer_ModeOn(M726TIMER *self, s32 offType); /* 0x29C88 */
+void Timer_ModeOff(M726TIMER *self); /* 0x29D0C */
+void Timer_Start(M726TIMER *self); /* 0x29D3C */
+void Timer_RecordDispOn(M726TIMER *self); /* 0x29D68 */
+void Timer_Recreate(M726TIMER *self); /* 0x29D98 */
+u8 Timer_DoneCheck(M726TIMER *self); /* 0x29DD4 */
+void Timer_RecordSet(M726TIMER *self, s32 recordTime); /* 0x29E14 */
+void Timer_BackColorSet(M726TIMER *self, u8 r, u8 g, u8 b); /* 0x29E60 */
 
 /* 0x299F4: creates the MgTimer of the given type (0 to 2; others leave it empty). */
 #pragma cplusplus on
@@ -393,110 +393,110 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 /* 0x29A8C */
-M726TIMER *Timer_dtor(M726TIMER *this, s16 del)
+M726TIMER *Timer_dtor(M726TIMER *self, s16 del)
 {
-    if (this != 0) {
-        MgTimerKill(this->timer);
+    if (self != 0) {
+        MgTimerKill(self->timer);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 /* 0x29AE0 */
-void Timer_ParamSet(M726TIMER *this, s32 maxTime, s32 endTime, s32 recordTime)
+void Timer_ParamSet(M726TIMER *self, s32 maxTime, s32 endTime, s32 recordTime)
 {
-    MgTimerParamSet(this->timer, maxTime, endTime, recordTime);
+    MgTimerParamSet(self->timer, maxTime, endTime, recordTime);
 }
 
 /* 0x29B28 */
-s32 Timer_ValueGet(M726TIMER *this)
+s32 Timer_ValueGet(M726TIMER *self)
 {
-    return MgTimerValueGet(this->timer);
+    return MgTimerValueGet(self->timer);
 }
 
 /* 0x29B58 */
-void Timer_PosSet(M726TIMER *this, f32 x, f32 y)
+void Timer_PosSet(M726TIMER *self, f32 x, f32 y)
 {
-    MgTimerPosSet(this->timer, x, y);
+    MgTimerPosSet(self->timer, x, y);
 }
 
 /* 0x29B98: positions the timer at preset column xi (0 to 2) and row yi (0 or 1) of its type. */
-void Timer_PosPreset(M726TIMER *this, s32 xi, s32 yi)
+void Timer_PosPreset(M726TIMER *self, s32 xi, s32 yi)
 {
-    f32 x = TimerPosX[this->timer->type][xi];
-    f32 y = TimerPosY[this->timer->type][yi];
+    f32 x = TimerPosX[self->timer->type][xi];
+    f32 y = TimerPosY[self->timer->type][yi];
 
-    MgTimerPosSet(this->timer, x, y);
+    MgTimerPosSet(self->timer, x, y);
 }
 
 /* 0x29C48 */
-void Timer_PosGet(M726TIMER *this, f32 *x, f32 *y)
+void Timer_PosGet(M726TIMER *self, f32 *x, f32 *y)
 {
-    MgTimerPosGet(this->timer, x, y);
+    MgTimerPosGet(self->timer, x, y);
 }
 
 /* 0x29C88 */
-void Timer_ModeOn(M726TIMER *this, s32 offType)
+void Timer_ModeOn(M726TIMER *self, s32 offType)
 {
     switch (offType) {
         case 0:
-            MgTimerModeOnSet(this->timer, 0);
+            MgTimerModeOnSet(self->timer, 0);
             break;
         case 1:
-            MgTimerModeOnSet(this->timer, 1);
+            MgTimerModeOnSet(self->timer, 1);
             break;
         case 2:
-            MgTimerModeOnSet(this->timer, 2);
+            MgTimerModeOnSet(self->timer, 2);
             return;
     }
 }
 
 /* 0x29D0C */
-void Timer_ModeOff(M726TIMER *this)
+void Timer_ModeOff(M726TIMER *self)
 {
-    MgTimerModeOffSet(this->timer);
+    MgTimerModeOffSet(self->timer);
 }
 
 /* 0x29D3C: starts the timer once (stopF doubles as the started flag). */
-void Timer_Start(M726TIMER *this)
+void Timer_Start(M726TIMER *self)
 {
-    if (this->timer->stopF == 0) {
-        this->timer->stopF = 1;
-        this->timer->mode = 1;
+    if (self->timer->stopF == 0) {
+        self->timer->stopF = 1;
+        self->timer->mode = 1;
     }
 }
 
 /* 0x29D68 */
-void Timer_RecordDispOn(M726TIMER *this)
+void Timer_RecordDispOn(M726TIMER *self)
 {
-    MgTimerRecordDispOn(this->timer);
+    MgTimerRecordDispOn(self->timer);
 }
 
 /* 0x29D98 */
-void Timer_Recreate(M726TIMER *this)
+void Timer_Recreate(M726TIMER *self)
 {
-    MgTimerKill(this->timer);
-    this->timer = MgTimerCreate(0);
+    MgTimerKill(self->timer);
+    self->timer = MgTimerCreate(0);
 }
 
 /* 0x29DD4 */
-u8 Timer_DoneCheck(M726TIMER *this)
+u8 Timer_DoneCheck(M726TIMER *self)
 {
-    return MgTimerDoneCheck(this->timer) != 0;
+    return MgTimerDoneCheck(self->timer) != 0;
 }
 
 /* 0x29E14 */
-void Timer_RecordSet(M726TIMER *this, s32 recordTime)
+void Timer_RecordSet(M726TIMER *self, s32 recordTime)
 {
     if (!_CheckFlag(GAME_FLAG_BATTLE_MG)) {
-        MgTimerRecordSet(this->timer, recordTime);
+        MgTimerRecordSet(self->timer, recordTime);
     }
 }
 
 /* 0x29E60 */
-void Timer_BackColorSet(M726TIMER *this, u8 r, u8 g, u8 b)
+void Timer_BackColorSet(M726TIMER *self, u8 r, u8 g, u8 b)
 {
-    MgTimerBackColorSet(this->timer, r, g, b);
+    MgTimerBackColorSet(self->timer, r, g, b);
 }

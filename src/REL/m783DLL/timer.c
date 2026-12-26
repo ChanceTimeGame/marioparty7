@@ -53,15 +53,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 /* MgTimer wrapper destructor: kills the wrapped timer. */
-MGTIMER **fn_1_27094(MGTIMER **this, s16 volatile del)
+MGTIMER **fn_1_27094(MGTIMER **self, s16 volatile del)
 {
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (self != 0) {
+        MgTimerKill(*self);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 void fn_1_270E8(M783TIMER *t, s32 volatile maxTime, s32 volatile endTime, s32 volatile recordTime)

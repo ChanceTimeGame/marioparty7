@@ -612,24 +612,24 @@ void fn_1_2C5F0(void)
 {
 }
 
-void fn_1_2C5F4(M781PTR3 *this)
+void fn_1_2C5F4(M781PTR3 *thisP)
 {
-    M781PTR3 *self = this;
+    M781PTR3 *self = thisP;
 
     self->a = 0;
     self->b = 0;
     self->c = 0;
 }
 
-M781INTVEC *fn_1_2C624(M781INTVEC *this, s16 del)
+M781INTVEC *fn_1_2C624(M781INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -637,39 +637,39 @@ M781INTVEC *fn_1_2C624(M781INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_2C6B8(M781PTR3 *this)
+void fn_1_2C6B8(M781PTR3 *thisP)
 {
-    M781PTR3 *self = this;
+    M781PTR3 *self = thisP;
 
     self->a = 0;
     self->b = 0;
     self->c = 0;
 }
 
-M784INTVEC *fn_1_2C6E8(M784INTVEC *this, s16 del)
+M784INTVEC *fn_1_2C6E8(M784INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma cplusplus on
@@ -1015,16 +1015,16 @@ class __done; /* instantiates the templates above, while C++ is on */
 }
 #pragma cplusplus reset
 
-u8 *fn_1_2B950(u8 *this, s16 del)
+u8 *fn_1_2B950(u8 *thisP, s16 del)
 {
-    if (this != 0) {
-        *(void **)(this + 8) = lbl_1_data_1474;
-        __destroy_arr(this + 0x104, fn_1_147A8, 0xC, 0x10);
-        __destroy_arr(this + 0x44, fn_1_2C624, 0xC, 0x10);
-        fn_1_1D408(this, 0);
+    if (thisP != 0) {
+        *(void **)(thisP + 8) = lbl_1_data_1474;
+        __destroy_arr(thisP + 0x104, fn_1_147A8, 0xC, 0x10);
+        __destroy_arr(thisP + 0x44, fn_1_2C624, 0xC, 0x10);
+        fn_1_1D408(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }

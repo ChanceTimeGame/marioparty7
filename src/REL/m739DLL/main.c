@@ -1399,7 +1399,7 @@ extern void fn_1_1D8B0(M739SVEC *v, u32 n);
 extern void fn_1_2F1B4(M739MODEL *m, s16 layer);
 /* dup: extern void fn_1_2FF7C(M739MODEL *m, f32 v, u8 n); */
 struct M739CamMotion_s;
-extern void fn_1_1E5D8(struct M739CamMotion_s *this, u16 bit);
+extern void fn_1_1E5D8(struct M739CamMotion_s *thisP, u16 bit);
 struct M739CamMotion_s;
 extern s32 fn_1_1E714(struct M739CamMotion_s *m);
 
@@ -1643,7 +1643,7 @@ typedef struct M739EvIns_s {
 
 extern struct M739Model_s *fn_1_2EB60(struct M739Model_s *c, s32 id, s32 arg);
 extern f32 fn_1_2FDF4(void *obj);
-u8 fn_1_30124(M739MODELREC *this);
+u8 fn_1_30124(M739MODELREC *thisP);
 extern void fn_1_257F8(EVMAP *m, EVNODE *node);
 extern void fn_1_2612C(void *self, u8 *a, u8 *b);
 typedef struct M784EvMsg_s {
@@ -1795,10 +1795,10 @@ static u8 FnLessR(u8 *self, M739FUNCTOR **a, M739FUNCTOR **b)
     }
 
 /* forward declarations for the slice */
-extern void fn_1_1E6C0(M739CAMMOTION *this);
+extern void fn_1_1E6C0(M739CAMMOTION *thisP);
 /* dup: extern s32 fn_1_1E714(M739CAMMOTION *this); */
-extern f32 fn_1_1E748(M739CAMMOTION *this);
-extern void fn_1_1E7C0(M739CAMMOTION *this);
+extern f32 fn_1_1E748(M739CAMMOTION *thisP);
+extern void fn_1_1E7C0(M739CAMMOTION *thisP);
 extern M739CHAR *fn_1_1E830(M739CHAR *c, s32 id, s32 arg);
 extern M739CHAR *fn_1_1E974(M739CHAR *c);
 extern M739CHAR *fn_1_1E9CC(M739CHAR *c, s16 del);
@@ -3452,10 +3452,10 @@ void fn_1_4980(M739SVEC *v, Vec *pos, u32 n, Vec *val);
 M739VECV *fn_1_4F30(M739VECV *v, s16 del);
 void fn_1_4FBC(M739SVEC *v);
 void fn_1_5018(M739VEC *v);
-M739VEC *fn_1_5048(M739VEC *this, s16 del);
-M739VEC *fn_1_50D4(M739VEC *this, s16 del);
-M739VEC *fn_1_5168(M739VEC *this, s16 del);
-M739VEC *fn_1_51F4(M739VEC *this, s16 del);
+M739VEC *fn_1_5048(M739VEC *thisP, s16 del);
+M739VEC *fn_1_50D4(M739VEC *thisP, s16 del);
+M739VEC *fn_1_5168(M739VEC *thisP, s16 del);
+M739VEC *fn_1_51F4(M739VEC *thisP, s16 del);
 void *fn_1_5278(M739MODEL *p, s16 del);
 void *fn_1_52D0(void *p, s16 del);
 void fn_1_5328(M739DEQUE *d, void **value);
@@ -3529,8 +3529,8 @@ void fn_1_AC0C(M739RACER *r);
 void fn_1_ACD0(M739RACER *r, f32 t);
 void fn_1_AD2C(void);
 void fn_1_AD88(void);
-M739VEC *fn_1_AE64(M739VEC *this, s16 del);
-M739VEC *fn_1_AEF8(M739VEC *this, s16 del);
+M739VEC *fn_1_AE64(M739VEC *thisP, s16 del);
+M739VEC *fn_1_AEF8(M739VEC *thisP, s16 del);
 char *fn_1_AF84(M739RACER *r);
 void fn_1_AFDC(void);
 #pragma cplusplus on
@@ -3598,8 +3598,8 @@ M739CAMOBJ *fn_1_EAA8(M739CAMOBJ *c);
 M739CAMOBJ *fn_1_EB7C(M739CAMOBJ *c, s16 del);
 void fn_1_EBFC(M739CAMOBJ *c);
 void fn_1_EC54(M739CAMOBJ *c);
-M739VEC *fn_1_ED24(M739VEC *this, s16 del);
-M739VEC *fn_1_EDB8(M739VEC *this, s16 del);
+M739VEC *fn_1_ED24(M739VEC *thisP, s16 del);
+M739VEC *fn_1_EDB8(M739VEC *thisP, s16 del);
 void *fn_1_EE44(void *p, s16 del);
 M739ITEM *fn_1_EEA0(M739ITEMH h);
 M739ITEM *fn_1_EEE4(M739ITEMH h);
@@ -3636,9 +3636,9 @@ void fn_1_115A8(s32 sector, M739SVEC *out, u32 n, f32 minDist);
 f32 fn_1_11AD0(f32 x);
 f64 fn_1_11AE8(f64 sec);
 void fn_1_11AFC(M739S16VEC *v, u16 *pos, u32 n, u16 *val);
-M739VEC *fn_1_11EAC(M739VEC *this, s16 del);
-M739VEC *fn_1_11F30(M739VEC *this, s16 del);
-M739VEC *fn_1_11FC4(M739VEC *this, s16 del);
+M739VEC *fn_1_11EAC(M739VEC *thisP, s16 del);
+M739VEC *fn_1_11F30(M739VEC *thisP, s16 del);
+M739VEC *fn_1_11FC4(M739VEC *thisP, s16 del);
 void fn_1_12050(M739HTABLE *t, M739ITEMH *h);
 void fn_1_120C8(M739HTABLE *t, M739ITEMH *h, void *obj);
 M739HTABLE *fn_1_1221C(M739HTABLE *t, s16 del);
@@ -3657,8 +3657,8 @@ M739DEQUE *fn_1_136F8(M739DEQUE *d, M739DEQUE *src);
 void fn_1_13A28(M739DEQUE *d);
 M739DEQUE *fn_1_13CBC(M739DEQUE *d);
 M739DEQUE *fn_1_13D14(M739DEQUE *d, s16 del);
-M739VEC *fn_1_13DA0(M739VEC *this, s16 del);
-M739VEC *fn_1_13E34(M739VEC *this, s16 del);
+M739VEC *fn_1_13DA0(M739VEC *thisP, s16 del);
+M739VEC *fn_1_13E34(M739VEC *thisP, s16 del);
 M739DEQUEIT16 *fn_1_13EC0(M739DEQUEIT16 *it, M739DEQUE *d, u32 i);
 M739DEQUEIT16 *fn_1_14018(M739DEQUEIT16 *it, M739DEQUE *d, u32 i);
 void fn_1_14170(M739DEQUE *d, M739DEQUEIT16 *first, M739DEQUEIT16 *last);
@@ -3800,8 +3800,8 @@ void fn_1_1C62C(M739CAM *cam, u16 cameraBit);
 void fn_1_1C6AC(M739CAM *cam);
 f32 fn_1_1C6E4(M739CAM *look, M739VIEW *b, M739VEC *list);
 M739SOLVE *fn_1_1C7B0(M739SOLVE *s, s16 del);
-M739VEC *fn_1_1C87C(M739VEC *this, s16 del);
-M739VEC *fn_1_1C910(M739VEC *this, s16 del);
+M739VEC *fn_1_1C87C(M739VEC *thisP, s16 del);
+M739VEC *fn_1_1C910(M739VEC *thisP, s16 del);
 f32 fn_1_1C99C(M739CAM *look, M739VIEW *b, void *target);
 void fn_1_1CAD8(M739SOLVE *s, M739CAM *look, void *b, M739SVEC *arr);
 s32 fn_1_1CB68(M739SOLVE *s, M739CAM *look, M739SVEC *arr);
@@ -3813,7 +3813,7 @@ void fn_1_1D58C(M739SOLVE *s, M739CAM *look);
 void fn_1_1D654(M739VIEW *v);
 void fn_1_1D6E8(M739VIEW *v, u16 bit);
 void fn_1_1D760(M739VIEW *v, u16 bit);
-void fn_1_1D7B8(M739VEC *this, u32 n, void **val);
+void fn_1_1D7B8(M739VEC *thisP, u32 n, void **val);
 void fn_1_1D8B0(M739SVEC *v, u32 n);
 void fn_1_1D9E4(M739SVEC *v, u32 n);
 void fn_1_1DC08(M739CAM *look, M739POSE *pose);
@@ -3837,14 +3837,14 @@ void fn_1_1E460(M739FLAGS *p);
 void fn_1_1E474(M739FLAGS *p);
 void fn_1_1E488(M739FLAGS *p);
 void fn_1_1E49C(M739FLAGS *p);
-M739CAMMOTION *fn_1_1E4B0(M739CAMMOTION *this, s32 dataNum, u16 bit);
-M739CAMMOTION *fn_1_1E548(M739CAMMOTION *this, s16 del);
-void fn_1_1E5D8(M739CAMMOTION *this, u16 bit);
-void fn_1_1E664(M739CAMMOTION *this, u16 bit);
-void fn_1_1E6C0(M739CAMMOTION *this);
-s32 fn_1_1E714(M739CAMMOTION *this);
-f32 fn_1_1E748(M739CAMMOTION *this);
-void fn_1_1E7C0(M739CAMMOTION *this);
+M739CAMMOTION *fn_1_1E4B0(M739CAMMOTION *thisP, s32 dataNum, u16 bit);
+M739CAMMOTION *fn_1_1E548(M739CAMMOTION *thisP, s16 del);
+void fn_1_1E5D8(M739CAMMOTION *thisP, u16 bit);
+void fn_1_1E664(M739CAMMOTION *thisP, u16 bit);
+void fn_1_1E6C0(M739CAMMOTION *thisP);
+s32 fn_1_1E714(M739CAMMOTION *thisP);
+f32 fn_1_1E748(M739CAMMOTION *thisP);
+void fn_1_1E7C0(M739CAMMOTION *thisP);
 void fn_1_1E820(void);
 void fn_1_1E828(void);
 M739CHAR *fn_1_1E830(M739CHAR *c, s32 id, s32 arg);
@@ -4172,8 +4172,8 @@ void fn_1_2F408(M739MODEL *m, char *objName, Mtx mtx);
 HSF_OBJECT *fn_1_2F44C(M739MODEL *m, char *objName);
 void fn_1_2F498(M739MODEL *m, M739VEC *v);
 void fn_1_2F544(M739MODEL *m, M739VEC *out, char *name);
-M739VEC *fn_1_2F5DC(M739VEC *this, s16 del);
-M739VEC *fn_1_2F670(M739VEC *this, s16 del);
+M739VEC *fn_1_2F5DC(M739VEC *thisP, s16 del);
+M739VEC *fn_1_2F670(M739VEC *thisP, s16 del);
 void fn_1_2F6FC(M739MODEL *m, M739VEC *out, M739VEC *names);
 void fn_1_2F878(M739MODEL *m);
 void fn_1_2F8A8(M739MODEL *m, char *objName);
@@ -4200,7 +4200,7 @@ f32 fn_1_2FF14(M739MODEL *m);
 f32 fn_1_2FF48(M739MODEL *m);
 void fn_1_2FF7C(M739MODEL *m, f32 speed, u8 flag);
 void fn_1_30084(M739MODEL *m, f32 speed, u8 flag);
-u8 fn_1_30124(M739MODELREC *this);
+u8 fn_1_30124(M739MODELREC *thisP);
 s32 fn_1_3018C(M739MODEL *m);
 u8 fn_1_302B4(M739MODEL *m);
 void fn_1_302F8(M739MODEL *m);
@@ -4229,7 +4229,7 @@ void fn_1_30984(M737CHAR *c, u32 key, f32 a, f32 b, u32 flags);
 void fn_1_30A98(M739MODEL2 *c, u32 key);
 void fn_1_30B10(M739MODEL2 *c, u32 key, u32 attr);
 void fn_1_30BE0(M739MODEL *model, u32 key, u16 attr);
-s32 fn_1_30C1C(MODELREC *volatile this);
+s32 fn_1_30C1C(MODELREC *volatile thisP);
 
 s32 fn_1_30C60(s32 *p, s32 v);
 s16 fn_1_30C74(M739MODEL2 *c, u32 key);
@@ -4278,8 +4278,8 @@ s32 fn_1_33818(s32 *p);
 s32 fn_1_33844(s32 *p);
 void fn_1_33860(s32 *self, s32 type, s32 time);
 s32 fn_1_33930(void);
-M739VEC *fn_1_33AE8(M739VEC *this, s16 del);
-M739VEC *fn_1_33B7C(M739VEC *this, s16 del);
+M739VEC *fn_1_33AE8(M739VEC *thisP, s16 del);
+M739VEC *fn_1_33B7C(M739VEC *thisP, s16 del);
 u16 fn_1_33C08(M739CHROBJ *o);
 s32 fn_1_33CB8(M739CHROBJ *o);
 u16 fn_1_33D68(M739CHROBJ *o);
@@ -6210,35 +6210,35 @@ void fn_1_5018(M739VEC *v)
 }
 
 #pragma dont_inline on
-M739VEC *fn_1_5048(M739VEC *this, s16 del)
+M739VEC *fn_1_5048(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_1BACC(d);
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_50D4(M739VEC *this, s16 del)
+M739VEC *fn_1_50D4(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_1BACC(d);
@@ -6246,48 +6246,48 @@ M739VEC *fn_1_50D4(M739VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_5168(M739VEC *this, s16 del)
+M739VEC *fn_1_5168(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_1BACC(d);
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_51F4(M739VEC *this, s16 del)
+M739VEC *fn_1_51F4(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        void **const *p = &this->data;
+    if (thisP != 0) {
+        void **const *p = &thisP->data;
 
         if (*p != 0) {
-            void ***q = &this->data;
+            void ***q = &thisP->data;
             void **d = *q;
 
             fn_1_1BACC(d);
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -8091,15 +8091,15 @@ extern "C" void fn_1_AD88(void)
 #pragma dont_inline reset
 
 #pragma dont_inline on
-M739VEC *fn_1_AE64(M739VEC *this, s16 del)
+M739VEC *fn_1_AE64(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_1BACC(d);
@@ -8107,30 +8107,30 @@ M739VEC *fn_1_AE64(M739VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_AEF8(M739VEC *this, s16 del)
+M739VEC *fn_1_AEF8(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_1BACC(d);
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -9619,15 +9619,15 @@ void fn_1_EC54(M739CAMOBJ *c)
 }
 
 #pragma dont_inline on
-M739VEC *fn_1_ED24(M739VEC *this, s16 del)
+M739VEC *fn_1_ED24(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_1BACC(d);
@@ -9635,30 +9635,30 @@ M739VEC *fn_1_ED24(M739VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_EDB8(M739VEC *this, s16 del)
+M739VEC *fn_1_EDB8(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_1BACC(d);
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -10516,33 +10516,33 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 #pragma dont_inline on
-M739VEC *fn_1_11EAC(M739VEC *this, s16 del)
+M739VEC *fn_1_11EAC(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        void **const *p = &this->data;
+    if (thisP != 0) {
+        void **const *p = &thisP->data;
 
         if (*p != 0) {
-            void ***q = &this->data;
+            void ***q = &thisP->data;
             void **d = *q;
 
             fn_1_1BACC(d);
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_11F30(M739VEC *this, s16 del)
+M739VEC *fn_1_11F30(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_1BACC(d);
@@ -10550,30 +10550,30 @@ M739VEC *fn_1_11F30(M739VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_11FC4(M739VEC *this, s16 del)
+M739VEC *fn_1_11FC4(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_1BACC(d);
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Frees a handle: its slot's generation is cleared and the slot queued for reuse. */
@@ -11376,15 +11376,15 @@ M739DEQUE *fn_1_13D14(M739DEQUE *d, s16 del)
     return d;
 }
 
-M739VEC *fn_1_13DA0(M739VEC *this, s16 del)
+M739VEC *fn_1_13DA0(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_1BACC(d);
@@ -11392,30 +11392,30 @@ M739VEC *fn_1_13DA0(M739VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_13E34(M739VEC *this, s16 del)
+M739VEC *fn_1_13E34(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_1BACC(d);
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -14919,15 +14919,15 @@ M739SOLVE *fn_1_1C7B0(M739SOLVE *s, s16 del)
     return s;
 }
 
-M739VEC *fn_1_1C87C(M739VEC *this, s16 del)
+M739VEC *fn_1_1C87C(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_1BACC(d);
@@ -14935,30 +14935,30 @@ M739VEC *fn_1_1C87C(M739VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_1C910(M739VEC *this, s16 del)
+M739VEC *fn_1_1C910(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_1BACC(d);
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Single target version of fn_1_1C6E4. */
@@ -15673,73 +15673,73 @@ void fn_1_1E49C(M739FLAGS *p)
 #pragma dont_inline on
 /* Camera motion ctor: loads motion data `dataNum`, binds it to camera `bit`. */
 
-M739CAMMOTION *fn_1_1E4B0(M739CAMMOTION *this, s32 dataNum, u16 bit)
+M739CAMMOTION *fn_1_1E4B0(M739CAMMOTION *thisP, s32 dataNum, u16 bit)
 {
-    this->model = -1;
-    fn_1_2966C(this->base, 0x3EA);
-    this->vtbl2 = lbl_1_data_7A8;
-    this->vtbl = lbl_1_data_7A8 + 8;
-    this->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
-    fn_1_1E5D8(this, bit);
-    fn_1_2EE20((M739MODEL *)this, 0x40000002);
-    return this;
+    thisP->model = -1;
+    fn_1_2966C(thisP->base, 0x3EA);
+    thisP->vtbl2 = lbl_1_data_7A8;
+    thisP->vtbl = lbl_1_data_7A8 + 8;
+    thisP->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
+    fn_1_1E5D8(thisP, bit);
+    fn_1_2EE20((M739MODEL *)thisP, 0x40000002);
+    return thisP;
 }
 
-M739CAMMOTION *fn_1_1E548(M739CAMMOTION *this, s16 del)
+M739CAMMOTION *fn_1_1E548(M739CAMMOTION *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl2 = lbl_1_data_7A8;
-        this->vtbl = lbl_1_data_7A8 + 8;
-        Hu3DMotionKill(this->motion);
-        fn_1_29748(this->base, 0);
-        if (this != 0) {
-            fn_1_2EDD8((M739MODEL *)this, -1);
+    if (thisP != 0) {
+        thisP->vtbl2 = lbl_1_data_7A8;
+        thisP->vtbl = lbl_1_data_7A8 + 8;
+        Hu3DMotionKill(thisP->motion);
+        fn_1_29748(thisP->base, 0);
+        if (thisP != 0) {
+            fn_1_2EDD8((M739MODEL *)thisP, -1);
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_1E5D8(M739CAMMOTION *this, u16 bit)
+void fn_1_1E5D8(M739CAMMOTION *thisP, u16 bit)
 {
     s16 m;
 
-    fn_1_2EDD8((M739MODEL *)this, Hu3DModelCameraCreate(this->motion, bit));
-    m = (s16)(s32)this->model;
+    fn_1_2EDD8((M739MODEL *)thisP, Hu3DModelCameraCreate(thisP->motion, bit));
+    m = (s16)(s32)thisP->model;
     Hu3DCameraMotionStart(m, bit);
-    fn_1_2F1B4((M739MODEL *)this, 0);
-    fn_1_2FF7C((M739MODEL *)this, lbl_1_rodata_7B8, 1);
+    fn_1_2F1B4((M739MODEL *)thisP, 0);
+    fn_1_2FF7C((M739MODEL *)thisP, lbl_1_rodata_7B8, 1);
 }
 
-void fn_1_1E664(M739CAMMOTION *this, u16 bit)
+void fn_1_1E664(M739CAMMOTION *thisP, u16 bit)
 {
     s16 m;
 
-    if ((u8)fn_1_1E714(this)) {
-        m = (s16)(s32)((M739MODELREC *)this)->model;
+    if ((u8)fn_1_1E714(thisP)) {
+        m = (s16)(s32)((M739MODELREC *)thisP)->model;
         Hu3DCameraMotionOn(m, bit);
     }
 }
 
 /*11A88*/
 
-void fn_1_1E6C0(M739CAMMOTION *this)
+void fn_1_1E6C0(M739CAMMOTION *thisP)
 {
     s16 m;
 
-    if ((u8)fn_1_1E714(this)) {
-        m = (s16)(s32)((M739MODELREC *)this)->model;
+    if ((u8)fn_1_1E714(thisP)) {
+        m = (s16)(s32)((M739MODELREC *)thisP)->model;
         Hu3DCameraMotionOff(m);
     }
 }
 
 /*11ADC*/
 
-s32 fn_1_1E714(M739CAMMOTION *this)
+s32 fn_1_1E714(M739CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     return m != (s16)-1;
 }
@@ -15747,25 +15747,25 @@ s32 fn_1_1E714(M739CAMMOTION *this)
 /*11B10*/
 /* Progress of the camera motion (time / length), 0 when there is none. */
 
-f32 fn_1_1E748(M739CAMMOTION *this)
+f32 fn_1_1E748(M739CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     if (m == -1) {
         return lbl_1_rodata_7BC;
     }
-    return fn_1_2FDF4(this) / fn_1_2FEE0((M739MODEL *)this);
+    return fn_1_2FDF4(thisP) / fn_1_2FEE0((M739MODEL *)thisP);
 }
 
 /*11B88*/
 /* Releases the model once the motion is done. */
 
-void fn_1_1E7C0(M739CAMMOTION *this)
+void fn_1_1E7C0(M739CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
-    if (m != -1 && fn_1_30124(this)) {
-        fn_1_2EDD8((M739MODEL *)this, -1);
+    if (m != -1 && fn_1_30124(thisP)) {
+        fn_1_2EDD8((M739MODEL *)thisP, -1);
     }
 }
 
@@ -24127,15 +24127,15 @@ void fn_1_2F544(M739MODEL *m, M739VEC *out, char *name)
     }
 }
 
-M739VEC *fn_1_2F5DC(M739VEC *this, s16 del)
+M739VEC *fn_1_2F5DC(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_1BACC(d);
@@ -24143,30 +24143,30 @@ M739VEC *fn_1_2F5DC(M739VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_2F670(M739VEC *this, s16 del)
+M739VEC *fn_1_2F670(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_1BACC(d);
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Names of all objects of the model except those listed in `names` (strcmp). */
@@ -24486,11 +24486,11 @@ void fn_1_30084(M739MODEL *m, f32 speed, u8 flag)
 /* Normal motion finished (no shift motion playing). */
 
 #pragma dont_inline off
-u8 fn_1_30124(M739MODELREC *this)
+u8 fn_1_30124(M739MODELREC *thisP)
 {
     u8 r = 0;
 
-    if (Hu3DMotionShiftIDGet((s16)this->model) < 0 && Hu3DMotionEndCheck((s16)this->model) != 0) {
+    if (Hu3DMotionShiftIDGet((s16)thisP->model) < 0 && Hu3DMotionEndCheck((s16)thisP->model) != 0) {
         r = 1;
     }
     return r;
@@ -24846,9 +24846,9 @@ void fn_1_30BE0(M739MODEL *model, u32 key, u16 attr)
 
 /* True while no shift motion is playing (shift id < 0 is the sign bit test). */
 
-s32 fn_1_30C1C(MODELREC *volatile this)
+s32 fn_1_30C1C(MODELREC *volatile thisP)
 {
-    s16 id = (s16)this->model;
+    s16 id = (s16)thisP->model;
 
     return Hu3DMotionShiftIDGet(id) < 0;
 }
@@ -26002,15 +26002,15 @@ s32 fn_1_33930(void)
     return allOk;
 }
 
-M739VEC *fn_1_33AE8(M739VEC *this, s16 del)
+M739VEC *fn_1_33AE8(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_1BACC(d);
@@ -26018,30 +26018,30 @@ M739VEC *fn_1_33AE8(M739VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M739VEC *fn_1_33B7C(M739VEC *this, s16 del)
+M739VEC *fn_1_33B7C(M739VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_1BACC(d);
             }
         }
         if (del > 0) {
-            fn_1_1BACC(this);
+            fn_1_1BACC(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off

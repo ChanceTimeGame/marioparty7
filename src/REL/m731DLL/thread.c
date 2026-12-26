@@ -59,7 +59,7 @@ s32 fn_1_2522C(M731OSTHREAD *os);
 s32 fn_1_252CC(u32 *stack, s32 mode);
 void fn_1_25340(u32 *stack, s32 words);
 MGTIMER **fn_1_2538C(MGTIMER **t, s32 kind);
-MGTIMER **fn_1_25424(MGTIMER **this, s16 del);
+MGTIMER **fn_1_25424(MGTIMER **self, s16 del);
 void fn_1_25478(MGTIMER **t, s32 maxTime, s32 endTime, s32 recordTime);
 s32 fn_1_254C0(MGTIMER **t);
 void fn_1_254F0(MGTIMER **t, f32 x, f32 y);
@@ -320,16 +320,16 @@ MGTIMER **fn_1_2538C(MGTIMER **t, s32 kind)
 
 
 /* MgTimer wrapper destructor: kills the wrapped timer. */
-MGTIMER **fn_1_25424(MGTIMER **this, s16 del)
+MGTIMER **fn_1_25424(MGTIMER **self, s16 del)
 {
 
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (self != 0) {
+        MgTimerKill(*self);
         if (del > 0) {
-            fn_1_1393C(this);
+            fn_1_1393C(self);
         }
     }
-    return this;
+    return self;
 }
 
 

@@ -563,24 +563,24 @@ void fn_1_24DCC(s32 unused)
 {
 }
 
-void fn_1_24DD0(M781PTR3 *this)
+void fn_1_24DD0(M781PTR3 *thisP)
 {
-    M781PTR3 *self = this;
+    M781PTR3 *self = thisP;
 
     self->a = 0;
     self->b = 0;
     self->c = 0;
 }
 
-M781INTVEC *fn_1_24E00(M781INTVEC *this, s16 del)
+M781INTVEC *fn_1_24E00(M781INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -588,39 +588,39 @@ M781INTVEC *fn_1_24E00(M781INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_24E94(M781PTR3 *this)
+void fn_1_24E94(M781PTR3 *thisP)
 {
-    M781PTR3 *self = this;
+    M781PTR3 *self = thisP;
 
     self->a = 0;
     self->b = 0;
     self->c = 0;
 }
 
-M781INTVEC *fn_1_24EC4(M781INTVEC *this, s16 del)
+M781INTVEC *fn_1_24EC4(M781INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* vector<s32>::insert(pos, first, last) with iterator objects (pointer first). */

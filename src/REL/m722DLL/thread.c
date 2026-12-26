@@ -334,15 +334,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 }
 #pragma cplusplus reset
 
-MGTIMER **fn_1_2E0B0(MGTIMER **this, s16 volatile del)
+MGTIMER **fn_1_2E0B0(MGTIMER **self, s16 volatile del)
 {
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (self != 0) {
+        MgTimerKill(*self);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 void fn_1_2E104(M783TIMER *t, s32 volatile maxTime, s32 volatile endTime, s32 volatile recordTime)

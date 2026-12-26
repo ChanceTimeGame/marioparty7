@@ -21,63 +21,63 @@ typedef struct M701ScoreBox_s {
 
 typedef struct M701ScoreBoxVtbl_s {
     /* 0x0 */ void *rtti[2];
-    /* 0x8 */ M701SCOREBOX *(*dtor)(M701SCOREBOX *this, s16 del);
+    /* 0x8 */ M701SCOREBOX *(*dtor)(M701SCOREBOX *self, s16 del);
     /* 0xC */ void *unkC;
 } M701SCOREBOXVTBL;
 
 extern void fn_1_186F0(void *ptr); /* operator delete (main.c) */
 
-M701SCOREBOX *fn_1_298E4(M701SCOREBOX *this, s32 w, s32 h);
-M701SCOREBOX *fn_1_299A0(M701SCOREBOX *this, s32 n, s32 unused, s32 charNo);
-M701SCOREBOX *fn_1_29A54(M701SCOREBOX *this, s32 n, s32 unused, u8 *charNo, s32 num);
-void fn_1_29B38(M701SCOREBOX *this);
-M701SCOREBOX *fn_1_29BD0(M701SCOREBOX *this, s16 del);
-f32 fn_1_29C34(M701SCOREBOX *this);
-f32 fn_1_29C3C(M701SCOREBOX *this);
-f32 fn_1_29D08(M701SCOREBOX *this);
-s32 fn_1_29D60(M701SCOREBOX *this);
-void fn_1_29DD0(M701SCOREBOX *this, f32 x, f32 y);
-void fn_1_2A024(M701SCOREBOX *this, s32 a, s32 b, s32 c, s32 d);
-void fn_1_2A08C(M701SCOREBOX *this, s32 v);
-void fn_1_2A0C8(M701SCOREBOX *this, s32 v);
-void fn_1_2A108(M701SCOREBOX *this, s32 v);
-void fn_1_2A148(M701SCOREBOX *this, s32 v);
-void fn_1_2A188(M701SCOREBOX *this, s32 color);
-void fn_1_2A1C8(M701SCOREBOX *this, f32 level);
+M701SCOREBOX *fn_1_298E4(M701SCOREBOX *self, s32 w, s32 h);
+M701SCOREBOX *fn_1_299A0(M701SCOREBOX *self, s32 n, s32 unused, s32 charNo);
+M701SCOREBOX *fn_1_29A54(M701SCOREBOX *self, s32 n, s32 unused, u8 *charNo, s32 num);
+void fn_1_29B38(M701SCOREBOX *self);
+M701SCOREBOX *fn_1_29BD0(M701SCOREBOX *self, s16 del);
+f32 fn_1_29C34(M701SCOREBOX *self);
+f32 fn_1_29C3C(M701SCOREBOX *self);
+f32 fn_1_29D08(M701SCOREBOX *self);
+s32 fn_1_29D60(M701SCOREBOX *self);
+void fn_1_29DD0(M701SCOREBOX *self, f32 x, f32 y);
+void fn_1_2A024(M701SCOREBOX *self, s32 a, s32 b, s32 c, s32 d);
+void fn_1_2A08C(M701SCOREBOX *self, s32 v);
+void fn_1_2A0C8(M701SCOREBOX *self, s32 v);
+void fn_1_2A108(M701SCOREBOX *self, s32 v);
+void fn_1_2A148(M701SCOREBOX *self, s32 v);
+void fn_1_2A188(M701SCOREBOX *self, s32 color);
+void fn_1_2A1C8(M701SCOREBOX *self, f32 level);
 
 M701SCOREBOXVTBL lbl_1_data_12B8 = { { 0, 0 }, fn_1_29BD0, 0 };
 
 
 /* Plain box: the box is 0x10 wider than asked; the stored size is rounded up to 16 with a 0x30 minimum. */
-M701SCOREBOX *fn_1_298E4(M701SCOREBOX *this, s32 w, s32 h)
+M701SCOREBOX *fn_1_298E4(M701SCOREBOX *self, s32 w, s32 h)
 {
     u32 w3;
     u32 h3;
 
-    this->vtbl = &lbl_1_data_12B8;
-    this->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
-    this->rows = 0;
+    self->vtbl = &lbl_1_data_12B8;
+    self->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
+    self->rows = 0;
     w3 = ((u32)((w + 0x1F) & ~0xF) < 0x30) ? 0x30 : ((w + 0x1F) & ~0xF);
-    this->w = w3;
+    self->w = w3;
     h3 = ((u32)((h + 0xF) & ~0xF) < 0x30) ? 0x30 : ((h + 0xF) & ~0xF);
-    this->h = h3;
-    fn_1_29B38(this);
-    return this;
+    self->h = h3;
+    fn_1_29B38(self);
+    return self;
 }
 
 /* Stored width of a one-character box: n plus the face, rounded up to 16, at least 0x30. */
 static inline s32 CharBoxWidth(s32 n) { return (u32)((n + 0x3E) & ~0xF) < 0x30 ? 0x30 : (n + 0x3E) & ~0xF; }
 
 /* Box with one character face on the left. */
-M701SCOREBOX *fn_1_299A0(M701SCOREBOX *this, s32 n, s32 unused, s32 charNo)
+M701SCOREBOX *fn_1_299A0(M701SCOREBOX *self, s32 n, s32 unused, s32 charNo)
 {
-    this->vtbl = &lbl_1_data_12B8;
-    this->box = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
-    this->rows = 1;
-    this->w = CharBoxWidth(n);
-    this->h = 0x30;
-    fn_1_29B38(this);
-    return this;
+    self->vtbl = &lbl_1_data_12B8;
+    self->box = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
+    self->rows = 1;
+    self->w = CharBoxWidth(n);
+    self->h = 0x30;
+    fn_1_29B38(self);
+    return self;
 }
 
 /* Box with num character faces. */
@@ -103,30 +103,30 @@ class __done;
 #pragma cplusplus reset
 
 /* Default layout: hidden, margins 0x10/0x230/0x28/0x1B8, at the origin. */
-void fn_1_29B38(M701SCOREBOX *this)
+void fn_1_29B38(M701SCOREBOX *self)
 {
-    fn_1_2A1C8(this, 0.0f);
-    fn_1_2A024(this, 0x10, 0x230, 0x28, 0x1B8);
-    this->x = 0.0f;
-    this->y = 0.0f;
-    MgScoreBoxPosSet((s16)this->box, 0.0f, 0.0f);
+    fn_1_2A1C8(self, 0.0f);
+    fn_1_2A024(self, 0x10, 0x230, 0x28, 0x1B8);
+    self->x = 0.0f;
+    self->y = 0.0f;
+    MgScoreBoxPosSet((s16)self->box, 0.0f, 0.0f);
 }
 
-M701SCOREBOX *fn_1_29BD0(M701SCOREBOX *this, s16 del)
+M701SCOREBOX *fn_1_29BD0(M701SCOREBOX *self, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = &lbl_1_data_12B8;
-        MgScoreBoxKill((s16)this->box);
+    if (self != 0) {
+        self->vtbl = &lbl_1_data_12B8;
+        MgScoreBoxKill((s16)self->box);
         if (del > 0) {
-            fn_1_186F0(this);
+            fn_1_186F0(self);
         }
     }
-    return this;
+    return self;
 }
 
-f32 fn_1_29C34(M701SCOREBOX *this)
+f32 fn_1_29C34(M701SCOREBOX *self)
 {
-    return this->y;
+    return self->y;
 }
 
 /* X of the text area: left edge plus the character faces (8 if none). */
@@ -154,9 +154,9 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 /* Right edge of the text area. */
-f32 fn_1_29D08(M701SCOREBOX *this)
+f32 fn_1_29D08(M701SCOREBOX *self)
 {
-    return (this->x + (f32)(this->w / 2)) - 8.0f;
+    return (self->x + (f32)(self->w / 2)) - 8.0f;
 }
 
 /* Width of the text area. */
@@ -185,7 +185,7 @@ class __done; /* instantiates the templates above, while C++ is on */
 
 /* Move the box, clamped to the margins. */
 #pragma dont_inline on
-void fn_1_29DD0(M701SCOREBOX *this, f32 x, f32 y)
+void fn_1_29DD0(M701SCOREBOX *self, f32 x, f32 y)
 {
     f32 minX;
     f32 maxX;
@@ -198,28 +198,28 @@ void fn_1_29DD0(M701SCOREBOX *this, f32 x, f32 y)
     f32 nx;
     f32 ny;
 
-    if (this->lim[0] < 0) {
+    if (self->lim[0] < 0) {
         a = x;
     } else {
-        a = (f32)this->lim[0];
+        a = (f32)self->lim[0];
     }
     minX = a;
-    if (this->lim[1] < 0) {
+    if (self->lim[1] < 0) {
         b = x;
     } else {
-        b = (f32)this->lim[1];
+        b = (f32)self->lim[1];
     }
     maxX = b;
-    if (this->lim[2] < 0) {
+    if (self->lim[2] < 0) {
         c = y;
     } else {
-        c = (f32)this->lim[2];
+        c = (f32)self->lim[2];
     }
     minY = c;
-    if (this->lim[3] < 0) {
+    if (self->lim[3] < 0) {
         d = y;
     } else {
-        d = (f32)this->lim[3];
+        d = (f32)self->lim[3];
     }
     maxY = d;
     if (x < minX) {
@@ -229,7 +229,7 @@ void fn_1_29DD0(M701SCOREBOX *this, f32 x, f32 y)
     } else {
         nx = x;
     }
-    this->x = nx;
+    self->x = nx;
     if (y < minY) {
         ny = minY;
     } else if (y > maxY) {
@@ -237,78 +237,78 @@ void fn_1_29DD0(M701SCOREBOX *this, f32 x, f32 y)
     } else {
         ny = y;
     }
-    this->y = ny;
-    MgScoreBoxPosSet((s16)this->box, this->x, this->y);
+    self->y = ny;
+    MgScoreBoxPosSet((s16)self->box, self->x, self->y);
 }
 #pragma dont_inline off
 
 /* Margins: left/right/top/bottom screen limits for the box centre. */
-void fn_1_2A024(M701SCOREBOX *this, s32 a, s32 b, s32 c, s32 d)
+void fn_1_2A024(M701SCOREBOX *self, s32 a, s32 b, s32 c, s32 d)
 {
-    fn_1_2A08C(this, *(s32 volatile *)&a);
-    fn_1_2A0C8(this, *(s32 volatile *)&b);
-    fn_1_2A108(this, *(s32 volatile *)&c);
-    fn_1_2A148(this, *(s32 volatile *)&d);
+    fn_1_2A08C(self, *(s32 volatile *)&a);
+    fn_1_2A0C8(self, *(s32 volatile *)&b);
+    fn_1_2A108(self, *(s32 volatile *)&c);
+    fn_1_2A148(self, *(s32 volatile *)&d);
 }
 
-void fn_1_2A08C(M701SCOREBOX *this, s32 v)
+void fn_1_2A08C(M701SCOREBOX *self, s32 v)
 {
     s32 r;
 
     if (v < 0) {
         r = -1;
     } else {
-        r = v + this->w / 2;
+        r = v + self->w / 2;
     }
-    this->lim[0] = r;
+    self->lim[0] = r;
 }
 
-void fn_1_2A0C8(M701SCOREBOX *this, s32 v)
+void fn_1_2A0C8(M701SCOREBOX *self, s32 v)
 {
     s32 r;
 
     if (v < 0) {
         r = -1;
     } else {
-        r = v - this->w / 2 + 2;
+        r = v - self->w / 2 + 2;
     }
-    this->lim[1] = r;
+    self->lim[1] = r;
 }
 
-void fn_1_2A108(M701SCOREBOX *this, s32 v)
+void fn_1_2A108(M701SCOREBOX *self, s32 v)
 {
     s32 r;
 
     if (v < 0) {
         r = -1;
     } else {
-        r = this->h / 2 - 4;
+        r = self->h / 2 - 4;
         r = v + r;
     }
-    this->lim[2] = r;
+    self->lim[2] = r;
 }
 
-void fn_1_2A148(M701SCOREBOX *this, s32 v)
+void fn_1_2A148(M701SCOREBOX *self, s32 v)
 {
     s32 r;
 
     if (v < 0) {
         r = -1;
     } else {
-        r = v - this->h / 2 + 5;
+        r = v - self->h / 2 + 5;
     }
-    this->lim[3] = r;
+    self->lim[3] = r;
 }
 
-void fn_1_2A188(M701SCOREBOX *this, s32 color)
+void fn_1_2A188(M701SCOREBOX *self, s32 color)
 {
-    MgScoreBoxCharColorSet((s16)this->box, (s16)*(s32 volatile *)&color);
+    MgScoreBoxCharColorSet((s16)self->box, (s16)*(s32 volatile *)&color);
 }
 
-void fn_1_2A1C8(M701SCOREBOX *this, f32 level)
+void fn_1_2A1C8(M701SCOREBOX *self, f32 level)
 {
-    MgScoreBoxTPLvlSet((s16)this->box, level);
-    MgScoreBoxDispSet((s16)this->box, (u8)(level > 0.0f));
+    MgScoreBoxTPLvlSet((s16)self->box, level);
+    MgScoreBoxDispSet((s16)self->box, (u8)(level > 0.0f));
 }
 
 const char lbl_1_rodata_F60[] ATTRIBUTE_ALIGN(8) = "$Id: startup.cpp,v 1.22 2005/09/05 12:04:36 shino Exp $";

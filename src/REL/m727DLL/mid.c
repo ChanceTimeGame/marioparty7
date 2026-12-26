@@ -34,15 +34,15 @@ typedef struct M727Vec_s {
 } M727VEC;
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M727INTVEC *fn_1_2343C(M727INTVEC *this, s16 del)
+M727INTVEC *fn_1_2343C(M727INTVEC *self, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (self != 0) {
+        if (self != 0) {
+            if (self != 0) {
+                s32 *const *p = &self->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &self->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -50,45 +50,45 @@ M727INTVEC *fn_1_2343C(M727INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
-M727INTVEC *fn_1_23500(M727INTVEC *this, s16 del)
+M727INTVEC *fn_1_23500(M727INTVEC *self, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (self != 0) {
+        if (self != 0) {
+            s32 *const *p = &self->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &self->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 #pragma dont_inline off
-void fn_1_2340C(M727VEC *this)
+void fn_1_2340C(M727VEC *self)
 {
-    M727VEC *s = this;
+    M727VEC *s = self;
 
     s->unk0 = 0;
     s->count = 0;
     s->data = 0;
 }
 
-void fn_1_234D0(M727VEC *this)
+void fn_1_234D0(M727VEC *self)
 {
-    M727VEC *s = this;
+    M727VEC *s = self;
 
     s->unk0 = 0;
     s->count = 0;
@@ -316,7 +316,7 @@ extern void fn_1_1009C(void *p);
 extern void __construct_array(void *array, void *ctor, void *dtor, u32 size, u32 count);
 extern u8 lbl_1_data_13EC[16];
 extern s32 lbl_1_data_13E8;
-M741INTVEC *fn_1_F400(M741INTVEC *this, s16 del);
+M741INTVEC *fn_1_F400(M741INTVEC *self, s16 del);
 void VecInsert(M741INTVEC *vec, s32 *pos, s32 n, s32 *val);
 
 static inline void M727IntVecClear(M781INTVEC *v)
@@ -768,8 +768,8 @@ void fn_1_22DC8(M781SHADOW *s, s32 val, u16 mask)
 }
 
 extern u8 lbl_1_data_13EC[16];
-M741INTVEC *fn_1_F400(M741INTVEC *this, s16 del);
-void *fn_1_184A0(M781OBJ *this, s16 del);
+M741INTVEC *fn_1_F400(M741INTVEC *self, s16 del);
+void *fn_1_184A0(M781OBJ *self, s16 del);
 void __destroy_arr(void *ptr, void *dtor, u32 size, u32 count);
 M781SHADOW * fn_1_22768(M781SHADOW *s, s16 del)
 {
@@ -1442,17 +1442,17 @@ typedef struct M741ScoreBox_s {
 } M741SCOREBOX;
 
 #pragma dont_inline off
-void fn_1_249B8(M741SCOREBOX *this, s32 x)
+void fn_1_249B8(M741SCOREBOX *self, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = this->h / 2 - 4;
+        r = self->h / 2 - 4;
         r = x + r;
     }
-    this->lim[2] = r;
+    self->lim[2] = r;
 }
 #pragma dont_inline on
 
@@ -1537,7 +1537,7 @@ M727SCOREBOX *fn_1_24250(M727SCOREBOX *b, s32 w, s32 volatile unused, s32 volati
     return b;
 }
 
-M741SCOREBOX *fn_1_24304(M741SCOREBOX *this, s32 w, s32 unused, u8 *volatile chars, s32 n)
+M741SCOREBOX *fn_1_24304(M741SCOREBOX *self, s32 w, s32 unused, u8 *volatile chars, s32 n)
 {
     s32 f2;
     s32 f3;
@@ -1545,18 +1545,18 @@ M741SCOREBOX *fn_1_24304(M741SCOREBOX *this, s32 w, s32 unused, u8 *volatile cha
     u32 bw3;
     u32 bw4;
 
-    this->vtbl = lbl_1_data_1450;
+    self->vtbl = lbl_1_data_1450;
     f2 = (n <= 0) ? 0 : n * 0x22 + 5;
-    this->box = MgScoreBoxCreateCharMulti(w + f2 + 8, 0x30, (s16)n, chars);
-    this->f8 = n;
+    self->box = MgScoreBoxCreateCharMulti(w + f2 + 8, 0x30, (s16)n, chars);
+    self->f8 = n;
     f3 = (n <= 0) ? 0 : n * 0x22 + 5;
     bw = (w + f3 + 0x17) & ~0xF;
     bw3 = (bw < 0x30) ? 0x30 : bw;
     bw4 = bw3;
-    this->w = bw4;
-    this->h = 0x30;
-    fn_1_243E8((M727SCOREBOX *)this);
-    return this;
+    self->w = bw4;
+    self->h = 0x30;
+    fn_1_243E8((M727SCOREBOX *)self);
+    return self;
 }
 
 M727SCOREBOX *fn_1_24480(M727SCOREBOX *b, s16 volatile del)
@@ -1600,9 +1600,9 @@ extern "C" s32 fn_1_24610(ScoreBox *self)
 }
 #pragma cplusplus reset
 
-f32 fn_1_245B8(M741SCOREBOX *this)
+f32 fn_1_245B8(M741SCOREBOX *self)
 {
-    return this->x + (this->w / 2) - 8.0f;
+    return self->x + (self->w / 2) - 8.0f;
 }typedef struct M727SBox_s M727SBOX;
 
 struct M727SBox_s {
@@ -1620,7 +1620,7 @@ struct M727SBox_s {
 };
 
 
-void fn_1_24680(M727SBOX *this, f32 x, f32 y)
+void fn_1_24680(M727SBOX *self, f32 x, f32 y)
 {
     f32 minX;
     f32 maxX;
@@ -1633,28 +1633,28 @@ void fn_1_24680(M727SBOX *this, f32 x, f32 y)
     f32 nx;
     f32 ny;
 
-    if (this->ax < 0) {
+    if (self->ax < 0) {
         a = x;
     } else {
-        a = (f32)this->ax;
+        a = (f32)self->ax;
     }
     minX = a;
-    if (this->bx < 0) {
+    if (self->bx < 0) {
         b = x;
     } else {
-        b = (f32)this->bx;
+        b = (f32)self->bx;
     }
     maxX = b;
-    if (this->ay < 0) {
+    if (self->ay < 0) {
         c = y;
     } else {
-        c = (f32)this->ay;
+        c = (f32)self->ay;
     }
     minY = c;
-    if (this->by < 0) {
+    if (self->by < 0) {
         d = y;
     } else {
-        d = (f32)this->by;
+        d = (f32)self->by;
     }
     maxY = d;
     if (x < minX) {
@@ -1664,7 +1664,7 @@ void fn_1_24680(M727SBOX *this, f32 x, f32 y)
     } else {
         nx = x;
     }
-    this->posX = nx;
+    self->posX = nx;
     if (y < minY) {
         ny = minY;
     } else if (y > maxY) {
@@ -1672,6 +1672,6 @@ void fn_1_24680(M727SBOX *this, f32 x, f32 y)
     } else {
         ny = y;
     }
-    this->posY = ny;
-    MgScoreBoxPosSet((s16)this->gid, this->posX, this->posY);
+    self->posY = ny;
+    MgScoreBoxPosSet((s16)self->gid, self->posX, self->posY);
 }

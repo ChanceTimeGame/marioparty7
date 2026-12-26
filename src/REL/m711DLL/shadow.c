@@ -982,10 +982,10 @@ typedef struct M711Shadow_s_m779 {
     /* 0x104 */ M711INTVEC slotB[16];
 } M711SHADOW_m779;
 /* @@DECLS-END */
-M711GAME_m779 *fn_1_0(M711GAME_m779 *this);
+M711GAME_m779 *fn_1_0(M711GAME_m779 *thisP);
 extern void fn_1_68(M711GAME *game);
 void fn_1_F4(); /* @@PROTO fn_1_F4 */
-void fn_1_244(GAMEOBJ *this);
+void fn_1_244(GAMEOBJ *thisP);
 extern void fn_1_280(M711GAME *game);
 void fn_1_3B8(s32 id);
 u8 fn_1_4E4(GAME *game);
@@ -997,22 +997,22 @@ f64 SecToFramesF(f64 sec);
 s32 SecToFrames();
 void fn_1_608(); /* @@PROTO fn_1_608 */
 M711MODELREC *fn_1_904(M711MODELREC *r, s16 del);
-M711INTVEC *fn_1_964(M711INTVEC *this, s16 del);
-M711INTVEC *fn_1_9F8(M711INTVEC *this, s16 del);
+M711INTVEC *fn_1_964(M711INTVEC *thisP, s16 del);
+M711INTVEC *fn_1_9F8(M711INTVEC *thisP, s16 del);
 void fn_1_A84(); /* @@PROTO fn_1_A84 */
-M711FIELD *fn_1_B1C(M711FIELD *this, s16 del);
+M711FIELD *fn_1_B1C(M711FIELD *thisP, s16 del);
 void fn_1_C60(void);
 void fn_1_C80(); /* @@PROTO fn_1_C80 */
-void fn_1_CE0(M711FIELD *this, s32 phase);
+void fn_1_CE0(M711FIELD *thisP, s32 phase);
 void fn_1_D08(); /* @@PROTO fn_1_D08 */
 void *fn_1_F3C(M711VEC *v, s16 del);
 void fn_1_F94(); /* @@PROTO fn_1_F94 */
 void fn_1_1020(void);
 void fn_1_1034(void);
 void fn_1_1128(void);
-void fn_1_1158(register M711SHOT *this);
+void fn_1_1158(register M711SHOT *thisP);
 void fn_1_11A4(); /* @@PROTO fn_1_11A4 */
-void fn_1_1204(M711PLAYER_m779 *this, s32 motIdx, u8 volatile loop);
+void fn_1_1204(M711PLAYER_m779 *thisP, s32 motIdx, u8 volatile loop);
 void fn_1_12D4(); /* @@PROTO fn_1_12D4 */
 void fn_1_1694(); /* @@PROTO fn_1_1694 */
 void fn_1_1A68(); /* @@PROTO fn_1_1A68 */
@@ -1021,8 +1021,8 @@ void fn_1_222C(); /* @@PROTO fn_1_222C */
 void fn_1_22E8(HU3D_MODEL *model, Mtx *volatile mtx);
 void fn_1_2330(GXTexObj *obj, GXTexMapID id);
 void fn_1_2360(); /* @@PROTO fn_1_2360 */
-M711INTVEC *fn_1_25EC(M711INTVEC *this, s16 del);
-s16 *fn_1_2670(M711S16VEC *this, u32 idx);
+M711INTVEC *fn_1_25EC(M711INTVEC *thisP, s16 del);
+s16 *fn_1_2670(M711S16VEC *thisP, u32 idx);
 void fn_1_26E8(
     M711S16VEC *v,
     u16 *pos,
@@ -1030,7 +1030,7 @@ void fn_1_26E8(
     u16 *val
 );
 void fn_1_2A98(M711S16VEC *v, u32 n);
-M711VIEW *fn_1_2BC0(M711VIEW *this, s16 del);
+M711VIEW *fn_1_2BC0(M711VIEW *thisP, s16 del);
 void *fn_1_2C1C(void *obj, s16 del);
 void *fn_1_2C88(M711VEC *v, s16 del);
 void *fn_1_2CE0();
@@ -1040,26 +1040,26 @@ void fn_1_2D9C(LNODE *it, LNODE *end, void (*volatile func)(M711SHOT *));
 void fn_1_2DFC();   /* @@PROTO fn_1_2DFC */
 void ObjectSetup(); /* @@PROTO ObjectSetup */
 void fn_1_2F14(void);
-M711CAMERA *fn_1_2F94(M711CAMERA *this);
-M711CAMERA *fn_1_30F0(M711CAMERA *this, s16 del);
+M711CAMERA *fn_1_2F94(M711CAMERA *thisP);
+M711CAMERA *fn_1_30F0(M711CAMERA *thisP, s16 del);
 void fn_1_31D8(); /* @@PROTO fn_1_31D8 */
 void fn_1_3254(); /* @@PROTO fn_1_3254 */
 void fn_1_32D0(); /* @@PROTO fn_1_32D0 */
 void *fn_1_34F8();
-void fn_1_34FC(M711CAMERA *this);
-M711INTVEC *fn_1_3634(M711INTVEC *this, s16 del);
-M711INTVEC *fn_1_36C8(M711INTVEC *this, s16 del);
+void fn_1_34FC(M711CAMERA *thisP);
+M711INTVEC *fn_1_3634(M711INTVEC *thisP, s16 del);
+M711INTVEC *fn_1_36C8(M711INTVEC *thisP, s16 del);
 void *fn_1_3754();
 void fn_1_3758(); /* @@PROTO fn_1_3758 */
-void fn_1_392C(M711CAMERA *this, s32 phase);
-void fn_1_3AF8(M711CAMERA *this);
+void fn_1_392C(M711CAMERA *thisP, s32 phase);
+void fn_1_3AF8(M711CAMERA *thisP);
 void fn_1_3C4C(); /* @@PROTO fn_1_3C4C */
 void fn_1_3DA0(); /* @@PROTO fn_1_3DA0 */
 void fn_1_3E38(); /* @@PROTO fn_1_3E38 */
-void fn_1_3EB4(M711CAMERA *this);
+void fn_1_3EB4(M711CAMERA *thisP);
 void fn_1_3FD4(); /* @@PROTO fn_1_3FD4 */
-M711VIEW *fn_1_400C(M711VIEW *this, s16 del);
-M711INTVEC *fn_1_4068(M711INTVEC *this, s16 del);
+M711VIEW *fn_1_400C(M711VIEW *thisP, s16 del);
+M711INTVEC *fn_1_4068(M711INTVEC *thisP, s16 del);
 void VecInsert(
     M711INTVEC *vec,
     s32 *pos,
@@ -1068,28 +1068,28 @@ void VecInsert(
 );
 void fn_1_44A4(void);
 void *fn_1_44E0();
-M711FXRES *fn_1_44E4(M711FXRES *this);
-M711FXRES *fn_1_45C8(M711FXRES *this, s16 del);
+M711FXRES *fn_1_44E4(M711FXRES *thisP);
+M711FXRES *fn_1_45C8(M711FXRES *thisP, s16 del);
 ANIMDATA *fn_1_46A0(s32 idx);
-void fn_1_46D8(M711LISTENER *this, s32 phase);
+void fn_1_46D8(M711LISTENER *thisP, s32 phase);
 void fn_1_46F0(); /* @@PROTO fn_1_46F0 */
-PAR *fn_1_471C(PAR *this, Vec *pos);
+PAR *fn_1_471C(PAR *thisP, Vec *pos);
 void *fn_1_47FC(M711VEC *v, s16 del);
-M711FX *fn_1_4854(M711FX *this, s16 del);
+M711FX *fn_1_4854(M711FX *thisP, s16 del);
 void fn_1_48BC(void);
 void fn_1_498C(void);
 void fn_1_49BC(void *);
 void fn_1_4A40(HU3D_MODEL *model, HU3D_PARTICLE *p, Mtx mtx);
-PAR *fn_1_4C48(PAR *this, Vec *pos);
+PAR *fn_1_4C48(PAR *thisP, Vec *pos);
 void *fn_1_4D28(M711VEC *v, s16 del);
-M711FX *fn_1_4D80(M711FX *this, s16 del);
+M711FX *fn_1_4D80(M711FX *thisP, s16 del);
 void fn_1_4DE8(void);
 void fn_1_4EB8(void);
 void fn_1_4EE8(void *);
 void fn_1_4F6C(HU3D_MODEL *model, HU3D_PARTICLE *p, Mtx mtx);
 void fn_1_51D4(); /* @@PROTO fn_1_51D4 */
 void *fn_1_52CC(M711VEC *v, s16 del);
-M711FX *fn_1_5324(M711FX *this, s16 del);
+M711FX *fn_1_5324(M711FX *thisP, s16 del);
 void fn_1_538C(void);
 void fn_1_545C(void);
 void fn_1_548C(void *);
@@ -1100,10 +1100,10 @@ void fn_1_58EC(); /* @@PROTO fn_1_58EC */
 void fn_1_5970(); /* @@PROTO fn_1_5970 */
 void fn_1_59B4(void);
 void fn_1_5AA0(void);
-void fn_1_5AD0(M711MARK *this);
-void fn_1_5AF8(M711MARK *this);
+void fn_1_5AD0(M711MARK *thisP);
+void fn_1_5AF8(M711MARK *thisP);
 void fn_1_5BB0(); /* @@PROTO fn_1_5BB0 */
-M711VIEW *fn_1_5EA8(M711VIEW *this, s16 del);
+M711VIEW *fn_1_5EA8(M711VIEW *thisP, s16 del);
 void fn_1_5F04(LNODE *list, void (*volatile func)(M711SHOT2 *));
 void fn_1_5F64(LNODE *list, void (*volatile func)(M711SHOT2 *));
 void fn_1_5FC4(LNODE *list, void (*volatile func)(M711SHOT2 *));
@@ -1119,34 +1119,34 @@ void *fn_1_6418(M711VEC *v, s16 del);
 void fn_1_6470(); /* @@PROTO fn_1_6470 */
 void fn_1_6520(); /* @@PROTO fn_1_6520 */
 void fn_1_65CC(); /* @@PROTO fn_1_65CC */
-WORLD *fn_1_68AC(WORLD *this, s16 del);
+WORLD *fn_1_68AC(WORLD *thisP, s16 del);
 void fn_1_6A68(); /* @@PROTO fn_1_6A68 */
 void fn_1_6B0C(); /* @@PROTO fn_1_6B0C */
-void fn_1_6B84(M711STAGE *this, s32 phase);
-M711VIEW *fn_1_6C14(M711VIEW *this, s16 del);
+void fn_1_6B84(M711STAGE *thisP, s32 phase);
+M711VIEW *fn_1_6C14(M711VIEW *thisP, s16 del);
 u8 fn_1_6C70();
 void fn_1_6C80(); /* @@PROTO fn_1_6C80 */
 void fn_1_6CF8(void);
 void fn_1_6D9C(); /* @@PROTO fn_1_6D9C */
-M711PLAYER *fn_1_7260(M711PLAYER *this, s16 del);
+M711PLAYER *fn_1_7260(M711PLAYER *thisP, s16 del);
 void fn_1_7340(); /* @@PROTO fn_1_7340 */
 void fn_1_73BC(void);
 s32 fn_1_7460(void);
 void fn_1_7734(void);
-void fn_1_7798(M711PLAYER *this);
+void fn_1_7798(M711PLAYER *thisP);
 void fn_1_78A0(); /* @@PROTO fn_1_78A0 */
 void fn_1_78D0(); /* @@PROTO fn_1_78D0 */
 u8 fn_1_7AE0(void);
 void fn_1_7B88(); /* @@PROTO fn_1_7B88 */
-void fn_1_7CF0(PLAYER *this);
-void fn_1_7D34(M711PLAYER *volatile this);
-void fn_1_7D64(PLAYER *this);
-void fn_1_7DA8(M711PLAYER *volatile this);
+void fn_1_7CF0(PLAYER *thisP);
+void fn_1_7D34(M711PLAYER *volatile thisP);
+void fn_1_7D64(PLAYER *thisP);
+void fn_1_7DA8(M711PLAYER *volatile thisP);
 void fn_1_7DD8(); /* @@PROTO fn_1_7DD8 */
-void fn_1_7E68(M711MARK *this);
+void fn_1_7E68(M711MARK *thisP);
 void fn_1_7E90(); /* @@PROTO fn_1_7E90 */
-void fn_1_7F3C(M711PLAYER *this);
-void fn_1_7FE8(M711PLAYER *this, s32 motIdx, u8 volatile loop);
+void fn_1_7F3C(M711PLAYER *thisP);
+void fn_1_7FE8(M711PLAYER *thisP, s32 motIdx, u8 volatile loop);
 void fn_1_809C(); /* @@PROTO fn_1_809C */
 void fn_1_8158(); /* @@PROTO fn_1_8158 */
 void fn_1_8354(); /* @@PROTO fn_1_8354 */
@@ -1160,7 +1160,7 @@ u8 fn_1_9140(
     Vec *outA,
     Vec *outB
 );
-void fn_1_952C(M711MARK *this);
+void fn_1_952C(M711MARK *thisP);
 void fn_1_9B38(Vec *pos);
 void fn_1_9BC8(); /* @@PROTO fn_1_9BC8 */
 void fn_1_9DE0(); /* @@PROTO fn_1_9DE0 */
@@ -1174,7 +1174,7 @@ void fn_1_AD08(void);
 void *fn_1_ADAC(M711VEC *v, s16 del);
 void fn_1_AE04(LNODE *list, void (*volatile func)(M711SHOT2 *));
 void fn_1_AE64(LNODE *it, LNODE *end, void (*volatile func)(M711SHOT *));
-HUD *fn_1_AEC4(HUD *this);
+HUD *fn_1_AEC4(HUD *thisP);
 void fn_1_AF80(
     HUD *hud,
     int idx,
@@ -1190,13 +1190,13 @@ void fn_1_B4DC(); /* @@PROTO fn_1_B4DC */
 void fn_1_B4F0(HUD *hud, HUDPANEL *p);
 void fn_1_B5A0(); /* @@PROTO fn_1_B5A0 */
 void fn_1_B68C(); /* @@PROTO fn_1_B68C */
-CAM *fn_1_B6C8(CAM *this, s16 del);
-M711VIEW *fn_1_B764(M711VIEW *this, s16 del);
+CAM *fn_1_B6C8(CAM *thisP, s16 del);
+M711VIEW *fn_1_B764(M711VIEW *thisP, s16 del);
 void fn_1_B7C0(); /* @@PROTO fn_1_B7C0 */
-M711INTVEC *fn_1_B9D0(M711INTVEC *this, s16 del);
-M711INTVEC *fn_1_BA64(M711INTVEC *this, s16 del);
-PLAYER *fn_1_BAF0(PLAYER *this, s16 del);
-void fn_1_BC0C(M711LISTENER *this, s32 phase);
+M711INTVEC *fn_1_B9D0(M711INTVEC *thisP, s16 del);
+M711INTVEC *fn_1_BA64(M711INTVEC *thisP, s16 del);
+PLAYER *fn_1_BAF0(PLAYER *thisP, s16 del);
+void fn_1_BC0C(M711LISTENER *thisP, s32 phase);
 void fn_1_BC24(Vec *position, f32 *farPlane);
 void fn_1_BC94(M711FX *fx);
 void fn_1_BF4C(); /* @@PROTO fn_1_BF4C */
@@ -1211,18 +1211,18 @@ void fn_1_C148(
 );
 void fn_1_C198(M711FX *fx, Mtx mtx);
 void fn_1_C754(M711FX *fx);
-M711INTVEC *fn_1_C7DC(M711INTVEC *this, s16 del);
+M711INTVEC *fn_1_C7DC(M711INTVEC *thisP, s16 del);
 void fn_1_C860(M711VEC *v, u32 n, void *valp);
-M711VIEW *fn_1_C958(M711VIEW *this, s16 del);
-GLOW *fn_1_C9B4(GLOW *this);
-M711FIELD *fn_1_CAF0(M711FIELD *this, s16 del);
+M711VIEW *fn_1_C958(M711VIEW *thisP, s16 del);
+GLOW *fn_1_C9B4(GLOW *thisP);
+M711FIELD *fn_1_CAF0(M711FIELD *thisP, s16 del);
 s32 fn_1_CC44(); /* @@PROTO fn_1_CC44 */
 void fn_1_CC84(); /* @@PROTO fn_1_CC84 */
-void fn_1_CE00(GLOW *this);
+void fn_1_CE00(GLOW *thisP);
 void fn_1_D26C(); /* @@PROTO fn_1_D26C */
 void fn_1_D2DC(); /* @@PROTO fn_1_D2DC */
 TGT *fn_1_D328(
-    TGT *this,
+    TGT *thisP,
     M711MODELREC *src,
     Vec *pos,
     s32 kind,
@@ -1232,18 +1232,18 @@ void *fn_1_D4AC(M711VEC *v, s16 del);
 void fn_1_D504(); /* @@PROTO fn_1_D504 */
 void fn_1_D588(); /* @@PROTO fn_1_D588 */
 void fn_1_D674(void);
-void fn_1_D6A4(register M711SHOT *this);
+void fn_1_D6A4(register M711SHOT *thisP);
 void fn_1_D6E4(); /* @@PROTO fn_1_D6E4 */
 void fn_1_D7F0(); /* @@PROTO fn_1_D7F0 */
 void fn_1_D954(); /* @@PROTO fn_1_D954 */
 void fn_1_DB30(); /* @@PROTO fn_1_DB30 */
 void fn_1_DBCC(); /* @@PROTO fn_1_DBCC */
-void fn_1_E1F8(TGT *this);
+void fn_1_E1F8(TGT *thisP);
 void fn_1_E2A0(); /* @@PROTO fn_1_E2A0 */
 void fn_1_E490(); /* @@PROTO fn_1_E490 */
 void fn_1_E510(); /* @@PROTO fn_1_E510 */
-void fn_1_E540(DEB *this);
-M711VIEW *fn_1_E584(M711VIEW *this, s16 del);
+void fn_1_E540(DEB *thisP);
+M711VIEW *fn_1_E584(M711VIEW *thisP, s16 del);
 void fn_1_E5E0(LNODE *list, void (*volatile func)(M711SHOT2 *));
 void fn_1_E640(LNODE *it, LNODE *end, void (*volatile func)(M711SHOT *));
 void fn_1_E6A0(void);
@@ -1334,7 +1334,7 @@ SPRNODE *fn_1_1210C(
 void fn_1_12274(SPRNODE *x, SPRNODE *root);
 void fn_1_126B4(SPRNODE *x, SPRNODE **root);
 void fn_1_1277C(SPRNODE *x, SPRNODE **root);
-M711VIEW *fn_1_12844(M711VIEW *this, s16 del);
+M711VIEW *fn_1_12844(M711VIEW *thisP, s16 del);
 void fn_1_128A0();
 void fn_1_128A4();
 void fn_1_128A8(void *alloc, void *p, s32 n);
@@ -1384,8 +1384,8 @@ void fn_1_13894(M711CAMENT *e, u16 bit);
 void fn_1_138D4(M711LOOK *look);
 f32 fn_1_1390C(M711LOOK *look, void *b, M711VEC *list);
 M711SOLVE *fn_1_139D8(M711SOLVE *s, s16 del);
-M711INTVEC *fn_1_13AA4(M711INTVEC *this, s16 del);
-M711INTVEC *fn_1_13B38(M711INTVEC *this, s16 del);
+M711INTVEC *fn_1_13AA4(M711INTVEC *thisP, s16 del);
+M711INTVEC *fn_1_13B38(M711INTVEC *thisP, s16 del);
 f32 fn_1_13BC4(M711LOOK *look, void *b, void *target);
 void fn_1_13D00(
     M711SOLVE *s,
@@ -1446,15 +1446,15 @@ void fn_1_15E34(M711FLAGS *p);
 void fn_1_15E48(M711FLAGS *p);
 void fn_1_15E5C(M711FLAGS *p);
 void fn_1_15E70(M711FLAGS *p);
-M711CAMMOTION *fn_1_15E84(M711CAMMOTION *this, s32 dataNum, u16 bit);
-M711CAMMOTION *fn_1_15F1C(M711CAMMOTION *this, s16 del);
-void fn_1_15FAC(M711CAMMOTION *this, u16 bit);
-void fn_1_16038(M711CAMMOTION *this, u16 bit);
-void fn_1_16094(M711CAMMOTION *this);
-s32 fn_1_160E8(M711CAMMOTION *this);
-f32 fn_1_1611C(M711CAMMOTION *this);
+M711CAMMOTION *fn_1_15E84(M711CAMMOTION *thisP, s32 dataNum, u16 bit);
+M711CAMMOTION *fn_1_15F1C(M711CAMMOTION *thisP, s16 del);
+void fn_1_15FAC(M711CAMMOTION *thisP, u16 bit);
+void fn_1_16038(M711CAMMOTION *thisP, u16 bit);
+void fn_1_16094(M711CAMMOTION *thisP);
+s32 fn_1_160E8(M711CAMMOTION *thisP);
+f32 fn_1_1611C(M711CAMMOTION *thisP);
 void fn_1_16194(void *);
-M711MODELREC *fn_1_16204(M711MODELREC *this, s16 del);
+M711MODELREC *fn_1_16204(M711MODELREC *thisP, s16 del);
 void *fn_1_1625C();
 void *fn_1_16260();
 void *fn_1_16264(void *p);
@@ -1526,8 +1526,8 @@ void fn_1_19668(FNSET *s, FNNODE **it);
 void fn_1_197A4(FNNODE *z, FNNODE *root);
 EVPAIR *fn_1_1A584(EVPAIR *out, s32 key, FNSET *set);
 void *fn_1_1A5DC(void *sv, s16 del);
-M711VIEW *fn_1_1A660(M711VIEW *this, s16 del);
-void *fn_1_1A6BC(void **this, s16 del);
+M711VIEW *fn_1_1A660(M711VIEW *thisP, s16 del);
+void *fn_1_1A6BC(void **thisP, s16 del);
 f32 fn_1_1A714(f32 x);
 void fn_1_1A72C();
 void fn_1_1A730();
@@ -1618,7 +1618,7 @@ SPRNODE *fn_1_1DA84(
     void *
 );
 void fn_1_1DBEC(REGMAP *m, REGNODE **it);
-M711VIEW *fn_1_1DD28(M711VIEW *this, s16 del);
+M711VIEW *fn_1_1DD28(M711VIEW *thisP, s16 del);
 void fn_1_1DD84(LNODE *list, void (*fn)(void *obj));
 void *fn_1_1DE74(M711VEC *v, s16 del);
 void fn_1_1DECC();
@@ -1634,8 +1634,8 @@ void *fn_1_1DF40(void *, s16 del);
 void fn_1_1DFA4(LNODE *n);
 void fn_1_1DFC8(LNODE *n, LNODE *pos);
 void fn_1_1DFF8(LNODE *n, LNODE *pos);
-void fn_1_1E028(LNODE *this, LNODE *other);
-void fn_1_1E0B0(LNODE *this, LSNCMP cmp);
+void fn_1_1E028(LNODE *thisP, LNODE *other);
+void fn_1_1E0B0(LNODE *thisP, LSNCMP cmp);
 LSN *fn_1_1E168(LSNCMP cmp, LSN *volatile head);
 LSN *fn_1_1E810(LSN *a);
 LSN *fn_1_1E864(LSNCMP cmp, LSN *a, LSN *b);
@@ -1646,8 +1646,8 @@ void fn_1_1EAA4(void);
 s32 fn_1_1EB6C();
 void fn_1_1EB7C(void);
 void *fn_1_1EBD4(M711VEC *v, s16 del);
-GAMESHELL *GameShell_ctor(GAMESHELL *this);
-GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del);
+GAMESHELL *GameShell_ctor(GAMESHELL *thisP);
+GAMESHELL *GameShell_dtor(GAMESHELL *thisP, s16 del);
 void GameShell_Start(GAMESHELL *shell, s16 objMax, s32 prio);
 void GameShell_StartActor(GAMESHELL *shell);
 void fn_1_1EEA4(void);
@@ -1667,88 +1667,88 @@ void GameShell_Finish(void);
 void *fn_1_1F5C4();
 void GameShell_FadeOutWait(void *thread);
 void GameShell_FadeInWait(void *thread);
-M711VIEW *fn_1_1F688(M711VIEW *this, s16 del);
+M711VIEW *fn_1_1F688(M711VIEW *thisP, s16 del);
 void fn_1_1F6E4(void);
 void *fn_1_1F764();
-void fn_1_1F768(M711MODELREC *this);
-M711MODELREC *fn_1_1F7E4(M711MODELREC *this, void *data);
-M711MODELREC *fn_1_1F880(M711MODELREC *this, s32 dataNum);
-void fn_1_1F8C4(M711MODELREC *this, s32 dataNum);
-void *fn_1_1F964(M711MODELREC *this, void *fn);
+void fn_1_1F768(M711MODELREC *thisP);
+M711MODELREC *fn_1_1F7E4(M711MODELREC *thisP, void *data);
+M711MODELREC *fn_1_1F880(M711MODELREC *thisP, s32 dataNum);
+void fn_1_1F8C4(M711MODELREC *thisP, s32 dataNum);
+void *fn_1_1F964(M711MODELREC *thisP, void *fn);
 s32 fn_1_1FA00(s32 n);
-M711MODELREC *fn_1_1FA6C(M711MODELREC *this, s32 charNo, s32 kind);
-M711MODELREC *fn_1_1FB80(M711MODELREC *this, M711MODELREC *volatile src);
-M711MODELREC *fn_1_1FC30(M711MODELREC *this, M711MODELREC *src);
-void fn_1_1FCE4(M711MODELREC *this, s16 id);
-void fn_1_1FD2C(M711MODELREC *this, s32 attr);
-void fn_1_1FD64(M711MODELREC *this, s32 attr);
-u32 fn_1_1FD9C(M711MODELREC *this);
-void fn_1_1FDD0(M711MODELREC *this, f32 *src);
-void fn_1_1FE4C(M711MODELREC *this, Vec *v);
-Vec *fn_1_1FE94(M711MODELREC *this, Vec *v);
-void fn_1_1FEDC(M711MODELREC *this, Vec *v);
-Vec *fn_1_1FF24(M711MODELREC *this, Vec *v);
-void fn_1_1FF6C(M711MODELREC *this, f32 y);
-f32 fn_1_1FFBC(M711MODELREC *this);
-void fn_1_1FFF8(M711MODELREC *this, Vec *v);
-void fn_1_20040(M711MODELREC *this, f32 s);
-void fn_1_20088(M711MODELREC *this, f32 lvl);
+M711MODELREC *fn_1_1FA6C(M711MODELREC *thisP, s32 charNo, s32 kind);
+M711MODELREC *fn_1_1FB80(M711MODELREC *thisP, M711MODELREC *volatile src);
+M711MODELREC *fn_1_1FC30(M711MODELREC *thisP, M711MODELREC *src);
+void fn_1_1FCE4(M711MODELREC *thisP, s16 id);
+void fn_1_1FD2C(M711MODELREC *thisP, s32 attr);
+void fn_1_1FD64(M711MODELREC *thisP, s32 attr);
+u32 fn_1_1FD9C(M711MODELREC *thisP);
+void fn_1_1FDD0(M711MODELREC *thisP, f32 *src);
+void fn_1_1FE4C(M711MODELREC *thisP, Vec *v);
+Vec *fn_1_1FE94(M711MODELREC *thisP, Vec *v);
+void fn_1_1FEDC(M711MODELREC *thisP, Vec *v);
+Vec *fn_1_1FF24(M711MODELREC *thisP, Vec *v);
+void fn_1_1FF6C(M711MODELREC *thisP, f32 y);
+f32 fn_1_1FFBC(M711MODELREC *thisP);
+void fn_1_1FFF8(M711MODELREC *thisP, Vec *v);
+void fn_1_20040(M711MODELREC *thisP, f32 s);
+void fn_1_20088(M711MODELREC *thisP, f32 lvl);
 void fn_1_200C0(void *, s16 layer);
-void fn_1_200F8(M711MODELREC *this, u16 bit);
-u8 fn_1_20130(M711MODELREC *this, u16 bit);
+void fn_1_200F8(M711MODELREC *thisP, u16 bit);
+u8 fn_1_20130(M711MODELREC *thisP, u16 bit);
 void fn_1_2017C(
-    M711MODELREC *this,
+    M711MODELREC *thisP,
     char *objName,
     Vec *pos,
     Vec *dir,
     GXColor *color
 );
-void fn_1_201E4(M711MODELREC *this, u8 dynamicF);
-void fn_1_20228(M711MODELREC *this, Vec *v);
-void fn_1_2026C(M711MODELREC *this, void *p);
-Mtx *fn_1_2028C(M711MODELREC *this);
-void fn_1_202AC(M711MODELREC *this, Mtx src);
-void fn_1_20314(M711MODELREC *this, char *objName, Mtx mtx);
-M711NODE *fn_1_20358(M711MODELREC *this, const char *name);
-void fn_1_203A4(M711MODELREC *this, M711VEC *out);
-void fn_1_20450(M711MODELREC *this, M711VEC *out, char *name);
-M711INTVEC *fn_1_204E8(M711INTVEC *this, s16 del);
-M711INTVEC *fn_1_2057C(M711INTVEC *this, s16 del);
-void fn_1_20608(M711MODELREC *this, M711VEC *out, M711VEC *names);
-void fn_1_20784(M711MODELREC *this);
-void fn_1_207B4(M711MODELREC *this, char *objName);
-void fn_1_20818(M711MODELREC *this, char *objName);
-void fn_1_2087C(M711MODELREC *this);
-void fn_1_208AC(M711MODELREC *this);
-void fn_1_208DC(M711MODELREC *this, char *objName);
-void fn_1_20914(M711MODELREC *this);
-void fn_1_20944(M711MODELREC *this, char *objName);
-void fn_1_209A8(M711MODELREC *this, char *objName);
-void fn_1_20A08(M711MODELREC *this, char *objName);
-void fn_1_20A68(M711MODELREC *this, char *objName);
-void fn_1_20AFC(M711MODELREC *this, char *objName);
-Vec *fn_1_20B90(M711MODELREC *this, char *objName, Vec *out);
-void fn_1_20BE0(M711MODELREC *this, f32 t);
-void fn_1_20C18(M711MODELREC *this, f32 t);
-void fn_1_20C50(M711MODELREC *this, f32 t);
-void fn_1_20C88(M711MODELREC *this, f32 start, f32 end);
-f32 fn_1_20D00(M711MODELREC *this);
-f32 fn_1_20D84(M711MODELREC *this);
-f32 fn_1_20DB8(M711MODELREC *this);
-f32 fn_1_20DEC(M711MODELREC *this);
-f32 fn_1_20E20(M711MODELREC *this);
-f32 fn_1_20E54(M711MODELREC *this);
-void fn_1_20E88(M711MODELREC *this, f32 speed, u8 inFrames);
-void fn_1_20F90(M711MODELREC *this, f32 speed, u8 inFrames);
+void fn_1_201E4(M711MODELREC *thisP, u8 dynamicF);
+void fn_1_20228(M711MODELREC *thisP, Vec *v);
+void fn_1_2026C(M711MODELREC *thisP, void *p);
+Mtx *fn_1_2028C(M711MODELREC *thisP);
+void fn_1_202AC(M711MODELREC *thisP, Mtx src);
+void fn_1_20314(M711MODELREC *thisP, char *objName, Mtx mtx);
+M711NODE *fn_1_20358(M711MODELREC *thisP, const char *name);
+void fn_1_203A4(M711MODELREC *thisP, M711VEC *out);
+void fn_1_20450(M711MODELREC *thisP, M711VEC *out, char *name);
+M711INTVEC *fn_1_204E8(M711INTVEC *thisP, s16 del);
+M711INTVEC *fn_1_2057C(M711INTVEC *thisP, s16 del);
+void fn_1_20608(M711MODELREC *thisP, M711VEC *out, M711VEC *names);
+void fn_1_20784(M711MODELREC *thisP);
+void fn_1_207B4(M711MODELREC *thisP, char *objName);
+void fn_1_20818(M711MODELREC *thisP, char *objName);
+void fn_1_2087C(M711MODELREC *thisP);
+void fn_1_208AC(M711MODELREC *thisP);
+void fn_1_208DC(M711MODELREC *thisP, char *objName);
+void fn_1_20914(M711MODELREC *thisP);
+void fn_1_20944(M711MODELREC *thisP, char *objName);
+void fn_1_209A8(M711MODELREC *thisP, char *objName);
+void fn_1_20A08(M711MODELREC *thisP, char *objName);
+void fn_1_20A68(M711MODELREC *thisP, char *objName);
+void fn_1_20AFC(M711MODELREC *thisP, char *objName);
+Vec *fn_1_20B90(M711MODELREC *thisP, char *objName, Vec *out);
+void fn_1_20BE0(M711MODELREC *thisP, f32 t);
+void fn_1_20C18(M711MODELREC *thisP, f32 t);
+void fn_1_20C50(M711MODELREC *thisP, f32 t);
+void fn_1_20C88(M711MODELREC *thisP, f32 start, f32 end);
+f32 fn_1_20D00(M711MODELREC *thisP);
+f32 fn_1_20D84(M711MODELREC *thisP);
+f32 fn_1_20DB8(M711MODELREC *thisP);
+f32 fn_1_20DEC(M711MODELREC *thisP);
+f32 fn_1_20E20(M711MODELREC *thisP);
+f32 fn_1_20E54(M711MODELREC *thisP);
+void fn_1_20E88(M711MODELREC *thisP, f32 speed, u8 inFrames);
+void fn_1_20F90(M711MODELREC *thisP, f32 speed, u8 inFrames);
 u8 fn_1_21030(void *);
-s32 fn_1_21098(M711MODELREC *this);
-u8 fn_1_211C0(M711MODELREC *this);
-void fn_1_21204(M711MODELREC *this);
-void fn_1_21234(M711MODELREC *this);
-void fn_1_21264(M711MODELREC *this, char *objName, u32 attr);
-void fn_1_212A4(M711MODELREC *this, char *objName, s16 hookModel);
-void fn_1_212E4(M711MODELREC *this);
-void fn_1_21314(M711MODELREC *this, char *objName, s16 dst);
+s32 fn_1_21098(M711MODELREC *thisP);
+u8 fn_1_211C0(M711MODELREC *thisP);
+void fn_1_21204(M711MODELREC *thisP);
+void fn_1_21234(M711MODELREC *thisP);
+void fn_1_21264(M711MODELREC *thisP, char *objName, u32 attr);
+void fn_1_212A4(M711MODELREC *thisP, char *objName, s16 hookModel);
+void fn_1_212E4(M711MODELREC *thisP);
+void fn_1_21314(M711MODELREC *thisP, char *objName, s16 dst);
 void fn_1_21368(void);
 void fn_1_2137C(void);
 void **fn_1_21390(M711VEC *v, void **it);
@@ -1812,10 +1812,10 @@ void fn_1_23C18(M711SHADOW *s, s32 val, u16 mask);
 void fn_1_23CDC(M711SHADOW *s, M711INTVEC *src, u16 mask);
 void fn_1_23E7C(M711SHADOW_m779 *s);
 void *fn_1_24258();
-void fn_1_2425C(M711INTVEC *this);
-M711INTVEC *fn_1_2428C(M711INTVEC *this, s16 del);
-void fn_1_24320(M711INTVEC *this);
-M711INTVEC *fn_1_24350(M711INTVEC *this, s16 del);
+void fn_1_2425C(M711INTVEC *thisP);
+M711INTVEC *fn_1_2428C(M711INTVEC *thisP, s16 del);
+void fn_1_24320(M711INTVEC *thisP);
+M711INTVEC *fn_1_24350(M711INTVEC *thisP, s16 del);
 void fn_1_243DC(
     M711INTVEC *v,
     s32 *pos,
@@ -2486,9 +2486,9 @@ void *fn_1_24258(void *a)
 #pragma dont_inline reset
 
 /* fn_1_250E0 <- m741DLL:fn_1_263A8 (100%) */
-void fn_1_2425C(M711INTVEC *this)
+void fn_1_2425C(M711INTVEC *thisP)
 {
-    M711INTVEC *self = this;
+    M711INTVEC *self = thisP;
 
     self->unk0 = 0;
     self->count = 0;
@@ -2496,15 +2496,15 @@ void fn_1_2425C(M711INTVEC *this)
 }
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M711INTVEC *fn_1_2428C(M711INTVEC *this, s16 del)
+M711INTVEC *fn_1_2428C(M711INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     fn_1_12CF4(d);
@@ -2512,40 +2512,40 @@ M711INTVEC *fn_1_2428C(M711INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_12CF4(this);
+            fn_1_12CF4(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_251A4 <- m741DLL:fn_1_263A8 (100%) */
-void fn_1_24320(M711INTVEC *this)
+void fn_1_24320(M711INTVEC *thisP)
 {
-    M711INTVEC *self = this;
+    M711INTVEC *self = thisP;
 
     self->unk0 = 0;
     self->count = 0;
     self->data = NULL;
 }
 
-M711INTVEC *fn_1_24350(M711INTVEC *this, s16 del)
+M711INTVEC *fn_1_24350(M711INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 fn_1_12CF4(d);
             }
         }
         if (del > 0) {
-            fn_1_12CF4(this);
+            fn_1_12CF4(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_25260 <- m781DLL:fn_1_24F50 (42%) */

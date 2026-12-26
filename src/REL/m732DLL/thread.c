@@ -191,16 +191,16 @@ void *fn_1_2761C(OSThread *t, s16 del)
     return t;
 }
 
-void *fn_1_27268(void **this, s16 del)
+void *fn_1_27268(void **self, s16 del)
 {
-    if (this != 0) {
-        *this = lbl_1_data_1700;
-        fn_1_2761C((OSThread *)(this + 2), -1);
+    if (self != 0) {
+        *self = lbl_1_data_1700;
+        fn_1_2761C((OSThread *)(self + 2), -1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 /* OS thread with a heap-allocated stack. */
@@ -278,15 +278,15 @@ MTWRAP *fn_1_27894(MTWRAP *t, s32 kind)
     return t;
 }
 
-void *fn_1_2792C(MGTIMER **this, s16 del)
+void *fn_1_2792C(MGTIMER **self, s16 del)
 {
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (self != 0) {
+        MgTimerKill(*self);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 /* MgTimer wrapper methods used by the sequencer. */

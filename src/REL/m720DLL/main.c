@@ -176,7 +176,7 @@ void fn_1_14AC8(SPRNODE *x, SPRNODE **root);
 void fn_1_14B90(SPRNODE *x, SPRNODE **root);
 void fn_1_19ECC(EVMAP *m, s32 key, M720FUNCTOR *f);
 void fn_1_1AA64(M720FUNCTOR *f, s32 key);
-void fn_1_1A95C(void *this);
+void fn_1_1A95C(void *thisP);
 EVNODE *fn_1_1B1C8(EVNODE **out, EVMAP *m, s32 *key);
 void fn_1_1B2D4(void *itp);
 EVINS *fn_1_1BB6C(EVINS *out, EVMAP *m, EVPAIR *pair);
@@ -212,18 +212,18 @@ typedef struct M720Listeners_s M720LISTENERS;
 typedef struct M720PlayerRef_s M720PLAYERREF;
 typedef struct M720Ctrl_s M720CTRL;
 typedef struct M720Com_s M720COM;
-M720INTVEC *fn_1_7F0(M720INTVEC *this, s16 del);
-M720INTVEC *fn_1_884(M720INTVEC *this, s16 del);
+M720INTVEC *fn_1_7F0(M720INTVEC *thisP, s16 del);
+M720INTVEC *fn_1_884(M720INTVEC *thisP, s16 del);
 void fn_1_1F5C8(void *alloc, void *p, s32 n);
-f32 *fn_1_15BCC(f32 *this, f32 a, f32 b, f32 v);
-M720HEAD *fn_1_1548C(M720HEAD *this, u16 id, f32 v);
+f32 *fn_1_15BCC(f32 *thisP, f32 a, f32 b, f32 v);
+M720HEAD *fn_1_1548C(M720HEAD *thisP, u16 id, f32 v);
 void fn_1_1FC0C(SPRNODE **out, SPRCACHE *m, SPRPAIR *pair);
-void fn_1_1F394(M720LISTENERS *this, M720FUNCTOR *f, s32 key);
-void fn_1_56CC(M720LISTENERS *this, M720BOUND *b, s32 key);
-M720LISTENERS *fn_1_1F1C0(M720LISTENERS *this, s32 key);
+void fn_1_1F394(M720LISTENERS *thisP, M720FUNCTOR *f, s32 key);
+void fn_1_56CC(M720LISTENERS *thisP, M720BOUND *b, s32 key);
+M720LISTENERS *fn_1_1F1C0(M720LISTENERS *thisP, s32 key);
 s32 fn_1_4F68(Vec *pos);
-M720CTRL *fn_1_3B68(M720CTRL *this, M720PLAYERREF *parent);
-M720COM *fn_1_3E68(M720COM *this, M720PLAYERREF *parent, s32 dif);
+M720CTRL *fn_1_3B68(M720CTRL *thisP, M720PLAYERREF *parent);
+M720COM *fn_1_3E68(M720COM *thisP, M720PLAYERREF *parent, s32 dif);
 void *fn_1_0(M720PLAYERREF *parent, s32 plIdx);
 SPRNODE *fn_1_1FD20(SPRCACHE *m, SPRNODE *parent, u8 left, u8 upd, SPRPAIR *pair);
 
@@ -642,10 +642,10 @@ extern u8 lbl_1_bss_A8[0x9C8]; /* 0xA8 */
 extern u8 lbl_1_bss_A70; /* 0xA70 */
 
 /* ===== Prototypes, address order ===== */
-M720GAME *fn_1_69A8(M720GAME *this); /* 0x69A8, derived ctor */
+M720GAME *fn_1_69A8(M720GAME *thisP); /* 0x69A8, derived ctor */
 void ObjectSetup(void); /* 0x9C40 */
-GAMESHELL *GameShell_ctor(GAMESHELL *this); /* 0x22F0C */
-GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del); /* 0x22F90 */
+GAMESHELL *GameShell_ctor(GAMESHELL *thisP); /* 0x22F0C */
+GAMESHELL *GameShell_dtor(GAMESHELL *thisP, s16 del); /* 0x22F90 */
 void GameShell_Start(GAMESHELL *shell, s16 objMax, s32 prio); /* 0x23098 */
 void GameShell_StartActor(GAMESHELL *shell); /* 0x2311C */
 void GameShell_SetNoFade(void); /* 0x23184 */
@@ -664,7 +664,7 @@ void WipeFadeOut(void); /* 0x23854 */
 void GameShell_Finish(void); /* 0x23880 */
 void GameShell_FadeOutWait(void *thread); /* 0x238A8 */
 void GameShell_FadeInWait(void *thread); /* 0x23908 */
-GAMESHELL *GameShell_Release(GAMESHELL *this, s16 del); /* 0x23968 */
+GAMESHELL *GameShell_Release(GAMESHELL *thisP, s16 del); /* 0x23968 */
 void GameShell_InitTimes(void); /* 0x239C4 */
 void fn_1_DE8(void); /* 0xDE8, 0x4 bytes */
 void fn_1_2E44(void); /* 0x2E44, 0x4 bytes */
@@ -787,8 +787,8 @@ void fn_1_15354(OPHEAP *h, void *base0, s32 size);
 void *fn_1_153CC(OPHEAP *h, s32 n);
 HEAPBLK *fn_1_15434(OPHEAP *h, s32 size);
 f32 fn_1_15BC4(u8 *a0); /* 0x15BC4, 0x8 bytes */
-struct M720CamMotion_s *fn_1_185DC(struct M720CamMotion_s *this, s16 del);
-void fn_1_18854(struct M720CamMotion_s *this);
+struct M720CamMotion_s *fn_1_185DC(struct M720CamMotion_s *thisP, s16 del);
+void fn_1_18854(struct M720CamMotion_s *thisP);
 void fn_1_188B4(u8 *a0); /* 0x188B4, 0x8 bytes */
 void fn_1_188BC(u8 *a0); /* 0x188BC, 0x8 bytes */
 void fn_1_19AD4(void); /* 0x19AD4, 0x4 bytes */
@@ -823,7 +823,7 @@ void *fn_1_1FC08(void *a);
 void fn_1_1FE88(void *a);
 void fn_1_1FE8C(void *a);
 void *fn_1_1FE90(void *a0, s32 a1); /* 0x1FE90, 0x84 bytes */
-M720REG *fn_1_1FFD8(M720REG *this);
+M720REG *fn_1_1FFD8(M720REG *thisP);
 void *fn_1_200E8(M720REG *a0, s16 a1); /* 0x200E8, 0x22C bytes */
 void fn_1_20314(M720REG *a0, struct M720BaseObj_s *a1); /* 0x20314, 0xE8 bytes */
 void fn_1_20854(s32 key, void (*fn)(void)); /* 0x20854 */
@@ -842,8 +842,8 @@ void * fn_1_21C6C(u8 *a0); /* 0x21C6C, 0x8 bytes */
 void *fn_1_21C74(void *a0); /* 0x21C74, 0x4 bytes */
 void fn_1_21DCC(SPRCACHE *m, u8 *cmp, u8 *cmp2);
 SPRNODE *fn_1_21E0C(SPRCACHE *a0, SPRNODE *a1, u8 a2, u8 a3, SPRPAIR *a4); /* 0x21E0C, 0x168 bytes */
-void *fn_1_22218(void *this, s16 del);
-void *fn_1_22364(M720LNODE *this, s16 del);
+void *fn_1_22218(void *thisP, s16 del);
+void *fn_1_22364(M720LNODE *thisP, s16 del);
 void fn_1_223BC(void *a0); /* 0x223BC, 0x4 bytes */
 void fn_1_223C0(void *a0); /* 0x223C0, 0x4 bytes */
 void fn_1_223C4(void *a0); /* 0x223C4, 0x4 bytes */
@@ -853,84 +853,84 @@ void fn_1_223F4(void *a0, void *a1); /* 0x223F4, 0x4 bytes */
 void fn_1_223F8(void *a0, void *a1, s32 a2); /* 0x223F8, 0x28 bytes */
 void fn_1_22420(void *a0, void *a1); /* 0x22420, 0x4 bytes */
 void fn_1_22530(void **a0); /* 0x22530, 0xC bytes */
-void fn_1_225C4(M720LNODE *this, M720LNODE *other);
+void fn_1_225C4(M720LNODE *thisP, M720LNODE *other);
 void fn_1_225F4(M720LNODE *a0, M720LNODE *a1); /* 0x225F4, 0x30 bytes */
 typedef struct M720Lsn_s M720LSN;
 typedef u8 (*M720LSNCMP)(M720LSN *, M720LSN *);
-void fn_1_226AC(M720LNODE *this, M720LSNCMP cmp);
+void fn_1_226AC(M720LNODE *thisP, M720LSNCMP cmp);
 M720LSN *fn_1_22764(M720LSNCMP cmp, M720LSN *head);
 M720LSN *fn_1_22E0C(M720LSN *a);
 M720LSN *fn_1_22E60(M720LSNCMP cmp, M720LSN *a, M720LSN *b);
 void fn_1_23A44(void); /* 0x23A44, 0x4 bytes */
-void fn_1_23A48(M720MODELREC *this);
-M720MODELREC *fn_1_23AC4(M720MODELREC *this, void *data);
+void fn_1_23A48(M720MODELREC *thisP);
+M720MODELREC *fn_1_23AC4(M720MODELREC *thisP, void *data);
 M720MODELREC *fn_1_23B60(M720MODELREC *a0, s32 a1); /* 0x23B60, 0x44 bytes */
 void fn_1_23BA4(M720MODELREC *a0, s32 a1); /* 0x23BA4, 0xA0 bytes */
 u8 fn_1_23CE0(s32 n);
-M720MODELREC *fn_1_23E60(M720MODELREC *this, M720MODELREC *volatile src);
-M720MODELREC *fn_1_23F10(M720MODELREC *this, M720MODELREC *src);
-u32 fn_1_2407C(M720MODELREC *this);
-void fn_1_240B0(M720MODELREC *this, f32 *src);
-Vec *fn_1_24174(M720MODELREC *this, Vec *v);
-Vec *fn_1_24204(M720MODELREC *this, Vec *v);
-f32 fn_1_2429C(M720MODELREC *this);
-void fn_1_24320(M720MODELREC *this, f32 s);
+M720MODELREC *fn_1_23E60(M720MODELREC *thisP, M720MODELREC *volatile src);
+M720MODELREC *fn_1_23F10(M720MODELREC *thisP, M720MODELREC *src);
+u32 fn_1_2407C(M720MODELREC *thisP);
+void fn_1_240B0(M720MODELREC *thisP, f32 *src);
+Vec *fn_1_24174(M720MODELREC *thisP, Vec *v);
+Vec *fn_1_24204(M720MODELREC *thisP, Vec *v);
+f32 fn_1_2429C(M720MODELREC *thisP);
+void fn_1_24320(M720MODELREC *thisP, f32 s);
 void fn_1_243A0(M720MODELREC *a0, s16 a1); /* 0x243A0, 0x38 bytes */
 void fn_1_243D8(M720MODELREC *a0, u16 a1); /* 0x243D8, 0x38 bytes */
-u8 fn_1_24410(M720MODELREC *this, u16 bit);
-void fn_1_2445C(M720MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color);
+u8 fn_1_24410(M720MODELREC *thisP, u16 bit);
+void fn_1_2445C(M720MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color);
 void fn_1_244C4(M720MODELREC *a0, u8 a1); /* 0x244C4, 0x44 bytes */
-void fn_1_24508(M720MODELREC *this, Vec *v);
-Mtx *fn_1_2456C(M720MODELREC *this);
-void fn_1_2458C(M720MODELREC *this, Mtx src);
-void fn_1_245F4(M720MODELREC *this, char *objName, Mtx mtx);
-HSF_OBJECT *fn_1_24638(M720MODELREC *this, const char *name);
-void fn_1_24684(M720MODELREC *this, M720INTVEC *out);
-void fn_1_24730(M720MODELREC *this, M720INTVEC *out, char *name);
-M720INTVEC *fn_1_247C8(M720INTVEC *this, s16 del);
-M720INTVEC *fn_1_2485C(M720INTVEC *this, s16 del);
-void fn_1_248E8(M720MODELREC *this, M720INTVEC *out, M720VEC *names);
-void fn_1_24A94(M720MODELREC *this, char *objName);
-void fn_1_24AF8(M720MODELREC *this, char *objName);
-void fn_1_24B5C(M720MODELREC *this);
-void fn_1_24B8C(M720MODELREC *this);
-void fn_1_24BBC(M720MODELREC *this, char *objName);
-void fn_1_24BF4(M720MODELREC *this);
-void fn_1_24C24(M720MODELREC *this, char *objName);
-void fn_1_24C88(M720MODELREC *this, char *objName);
-void fn_1_24CE8(M720MODELREC *this, char *objName);
-void fn_1_24D48(M720MODELREC *this, char *objName);
-void fn_1_24DDC(M720MODELREC *this, char *objName);
-Vec *fn_1_24E70(M720MODELREC *this, char *objName, Vec *out);
-void fn_1_24EC0(M720MODELREC *this, f32 t);
-void fn_1_24EF8(M720MODELREC *this, f32 t);
-void fn_1_24F30(M720MODELREC *this, f32 t);
-void fn_1_24F68(M720MODELREC *this, f32 start, f32 end);
-f32 fn_1_25064(M720MODELREC *this);
-f32 fn_1_25098(M720MODELREC *this);
-f32 fn_1_25100(M720MODELREC *this);
-f32 fn_1_25134(M720MODELREC *this);
-void fn_1_25270(M720MODELREC *this, f32 speed, u8 inFrames);
-s32 fn_1_25378(M720MODELREC *this);
-u8 fn_1_254A0(M720MODELREC *this);
-void fn_1_254E4(M720MODELREC *this);
-void fn_1_25514(M720MODELREC *this);
-void fn_1_25544(M720MODELREC *this, char *objName, u32 attr);
-void fn_1_25584(M720MODELREC *this, char *objName, s16 hookModel);
-void fn_1_255C4(M720MODELREC *this);
-void fn_1_255F4(M720MODELREC *this, char *objName, s16 dst);
+void fn_1_24508(M720MODELREC *thisP, Vec *v);
+Mtx *fn_1_2456C(M720MODELREC *thisP);
+void fn_1_2458C(M720MODELREC *thisP, Mtx src);
+void fn_1_245F4(M720MODELREC *thisP, char *objName, Mtx mtx);
+HSF_OBJECT *fn_1_24638(M720MODELREC *thisP, const char *name);
+void fn_1_24684(M720MODELREC *thisP, M720INTVEC *out);
+void fn_1_24730(M720MODELREC *thisP, M720INTVEC *out, char *name);
+M720INTVEC *fn_1_247C8(M720INTVEC *thisP, s16 del);
+M720INTVEC *fn_1_2485C(M720INTVEC *thisP, s16 del);
+void fn_1_248E8(M720MODELREC *thisP, M720INTVEC *out, M720VEC *names);
+void fn_1_24A94(M720MODELREC *thisP, char *objName);
+void fn_1_24AF8(M720MODELREC *thisP, char *objName);
+void fn_1_24B5C(M720MODELREC *thisP);
+void fn_1_24B8C(M720MODELREC *thisP);
+void fn_1_24BBC(M720MODELREC *thisP, char *objName);
+void fn_1_24BF4(M720MODELREC *thisP);
+void fn_1_24C24(M720MODELREC *thisP, char *objName);
+void fn_1_24C88(M720MODELREC *thisP, char *objName);
+void fn_1_24CE8(M720MODELREC *thisP, char *objName);
+void fn_1_24D48(M720MODELREC *thisP, char *objName);
+void fn_1_24DDC(M720MODELREC *thisP, char *objName);
+Vec *fn_1_24E70(M720MODELREC *thisP, char *objName, Vec *out);
+void fn_1_24EC0(M720MODELREC *thisP, f32 t);
+void fn_1_24EF8(M720MODELREC *thisP, f32 t);
+void fn_1_24F30(M720MODELREC *thisP, f32 t);
+void fn_1_24F68(M720MODELREC *thisP, f32 start, f32 end);
+f32 fn_1_25064(M720MODELREC *thisP);
+f32 fn_1_25098(M720MODELREC *thisP);
+f32 fn_1_25100(M720MODELREC *thisP);
+f32 fn_1_25134(M720MODELREC *thisP);
+void fn_1_25270(M720MODELREC *thisP, f32 speed, u8 inFrames);
+s32 fn_1_25378(M720MODELREC *thisP);
+u8 fn_1_254A0(M720MODELREC *thisP);
+void fn_1_254E4(M720MODELREC *thisP);
+void fn_1_25514(M720MODELREC *thisP);
+void fn_1_25544(M720MODELREC *thisP, char *objName, u32 attr);
+void fn_1_25584(M720MODELREC *thisP, char *objName, s16 hookModel);
+void fn_1_255C4(M720MODELREC *thisP);
+void fn_1_255F4(M720MODELREC *thisP, char *objName, s16 dst);
 void fn_1_25648(void);
 void fn_1_2565C(void);
 s32 **fn_1_25670(M720INTVEC *v, s32 **it);
-M720MOTVEC *fn_1_2576C(M720MOTVEC *this, s16 del);
-M720MOTVEC *fn_1_257CC(M720MOTVEC *this, s16 del);
-M720MODELREC *fn_1_25824(M720MODELREC *this, M720MODELREC *src);
-void fn_1_2591C(M720MODELREC *this, s32 dataNum);
-void fn_1_25A7C(M720MODELREC *this, s32 key, s32 attr);
-void fn_1_25C84(M720MODELREC *this, s32 key);
-void fn_1_25CFC(M720MODELREC *this, s32 key, u32 attr);
-void fn_1_25DCC(M720MODELREC *this, s32 key, u16 attr);
-s32 fn_1_25E08(M720MODELREC *volatile this);
+M720MOTVEC *fn_1_2576C(M720MOTVEC *thisP, s16 del);
+M720MOTVEC *fn_1_257CC(M720MOTVEC *thisP, s16 del);
+M720MODELREC *fn_1_25824(M720MODELREC *thisP, M720MODELREC *src);
+void fn_1_2591C(M720MODELREC *thisP, s32 dataNum);
+void fn_1_25A7C(M720MODELREC *thisP, s32 key, s32 attr);
+void fn_1_25C84(M720MODELREC *thisP, s32 key);
+void fn_1_25CFC(M720MODELREC *thisP, s32 key, u32 attr);
+void fn_1_25DCC(M720MODELREC *thisP, s32 key, u16 attr);
+s32 fn_1_25E08(M720MODELREC *volatile thisP);
 void fn_1_25FDC(void *vec, void *pos, u32 n, void *val); /* 0x25FDC, motion vector insert */
 void fn_1_266FC(M720MT *r, u32 seed);
 void fn_1_26770(M720MT *r, u32 *key, u32 len);
@@ -1338,25 +1338,25 @@ GAMESHELL *ShellGet(void)
     return ShellInst;
 }
 
-GAMESHELL *GameShell_ctor(GAMESHELL *this)
+GAMESHELL *GameShell_ctor(GAMESHELL *thisP)
 {
     s32 i;
 
-    ShellInst = this;
-    this->vtbl = &ShellBaseVtbl;
-    this->mode = 0;
-    this->retHis = 1;
+    ShellInst = thisP;
+    thisP->vtbl = &ShellBaseVtbl;
+    thisP->mode = 0;
+    thisP->retHis = 1;
     ThreadBaseNop();
     for (i = 0; i < 8; i++) {
-        this->winner[i] = -1;
+        thisP->winner[i] = -1;
     }
-    return this;
+    return thisP;
 }
 
-GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del)
+GAMESHELL *GameShell_dtor(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = &ShellBaseVtbl;
+    if (thisP != 0) {
+        thisP->vtbl = &ShellBaseVtbl;
         if (MgDataTbl[GwSystem.mgNo].type != MG_TYPE_BATTLE) {
             GAMESHELL *s = ShellInst;
             GAMESHELL *s2 = s;
@@ -1371,14 +1371,14 @@ GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del)
                 }
             }
         }
-        if (this != 0) {
+        if (thisP != 0) {
             ShellInst = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void GameShell_ObjFunc(OMOBJ *obj);
@@ -1623,15 +1623,15 @@ void GameShell_FadeInWait(void *thread)
     }
 }
 
-GAMESHELL *GameShell_Release(GAMESHELL *this, s16 del)
+GAMESHELL *GameShell_Release(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         ShellInst = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void GameShell_InitTimes(void)
@@ -2142,10 +2142,10 @@ void fn_1_1C3A0(FNSET *s, u8 *a, u8 *b)
 }
 
 /* Vtable pointer assignments of the base class constructor. */
-void fn_1_1A95C(void *this)
+void fn_1_1A95C(void *thisP)
 {
-    *(void **)this = lbl_1_data_160;
-    *(void **)this = lbl_1_data_1568;
+    *(void **)thisP = lbl_1_data_160;
+    *(void **)thisP = lbl_1_data_1568;
 }
 
 #pragma dont_inline on
@@ -2969,15 +2969,15 @@ struct M720IntVec_s {
     /* 0x08 */ s32 *data;
 };
 
-M720INTVEC *fn_1_7F0(M720INTVEC *this, s16 del)
+M720INTVEC *fn_1_7F0(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -2985,30 +2985,30 @@ M720INTVEC *fn_1_7F0(M720INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M720INTVEC *fn_1_884(M720INTVEC *this, s16 del)
+M720INTVEC *fn_1_884(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_1F5C8(void *alloc, void *p, s32 n)
@@ -3017,7 +3017,7 @@ void fn_1_1F5C8(void *alloc, void *p, s32 n)
 }
 
 /* Angle range: min, max, span and the value wrapped into [min, max). */
-f32 *fn_1_15BCC(f32 *this, f32 a, f32 b, f32 v)
+f32 *fn_1_15BCC(f32 *thisP, f32 a, f32 b, f32 v)
 {
     f32 lo;
     f32 hi;
@@ -3033,7 +3033,7 @@ f32 *fn_1_15BCC(f32 *this, f32 a, f32 b, f32 v)
         }
         lo = t;
     }
-    this[0] = lo;
+    thisP[0] = lo;
     {
         f32 t;
 
@@ -3044,17 +3044,17 @@ f32 *fn_1_15BCC(f32 *this, f32 a, f32 b, f32 v)
         }
         hi = t;
     }
-    this[1] = hi;
-    this[2] = this[1] - this[0];
-    if (v < this[0]) {
-        r = this[1] - (f32)fmod(this[0] - v, this[2]);
-    } else if (v >= this[1]) {
-        r = this[0] + (f32)fmod(v - this[1], this[2]);
+    thisP[1] = hi;
+    thisP[2] = thisP[1] - thisP[0];
+    if (v < thisP[0]) {
+        r = thisP[1] - (f32)fmod(thisP[0] - v, thisP[2]);
+    } else if (v >= thisP[1]) {
+        r = thisP[0] + (f32)fmod(v - thisP[1], thisP[2]);
     } else {
         r = v;
     }
-    this[3] = r;
-    return this;
+    thisP[3] = r;
+    return thisP;
 }
 
 /* Heading state: id, wrapped angle range (-pi..pi), two floats and two words. */
@@ -3067,15 +3067,15 @@ struct M720Head_s {
     /* 0x20 */ s32 btn;
 };
 
-M720HEAD *fn_1_1548C(M720HEAD *this, u16 id, f32 v)
+M720HEAD *fn_1_1548C(M720HEAD *thisP, u16 id, f32 v)
 {
-    this->id = (u16)id;
-    fn_1_15BCC(this->ang, -3.1415927f, 3.1415927f, v);
-    this->stkX = 0.0f;
-    this->stkY = 0.0f;
-    this->btnDown = 0;
-    this->btn = 0;
-    return this;
+    thisP->id = (u16)id;
+    fn_1_15BCC(thisP->ang, -3.1415927f, 3.1415927f, v);
+    thisP->stkX = 0.0f;
+    thisP->stkY = 0.0f;
+    thisP->btnDown = 0;
+    thisP->btn = 0;
+    return thisP;
 }
 
 /* Pointer to member function: {this adjust, vtable index or -1, function}. */
@@ -3137,7 +3137,7 @@ void fn_1_1FC0C(SPRNODE **out, SPRCACHE *m, SPRPAIR *pair)
 #pragma dont_inline on
 
 /* Adds functor f under key to the listener map. */
-void fn_1_1F394(M720LISTENERS *this, M720FUNCTOR *f, s32 key)
+void fn_1_1F394(M720LISTENERS *thisP, M720FUNCTOR *f, s32 key)
 {
     SPRPAIR pair;
     SPRNODE *res;
@@ -3145,12 +3145,12 @@ void fn_1_1F394(M720LISTENERS *this, M720FUNCTOR *f, s32 key)
 
     pair.key = key;
     pair.val = f;
-    m = this->map;
+    m = thisP->map;
     fn_1_1FC0C(&res, m, &pair);
 }
 
 /* Wraps a bound member function in a functor and registers it for key. */
-void fn_1_56CC(M720LISTENERS *this, M720BOUND *b, s32 key)
+void fn_1_56CC(M720LISTENERS *thisP, M720BOUND *b, s32 key)
 {
     M720FUNCTOR *f = OpNew(0x14);
 
@@ -3165,18 +3165,18 @@ void fn_1_56CC(M720LISTENERS *this, M720BOUND *b, s32 key)
         h = g;
         f = h;
     }
-    fn_1_1F394(this, f, key);
+    fn_1_1F394(thisP, f, key);
 }
 
 /* Listener holder constructor: builds the map and registers itself with the event hub for key. */
-M720LISTENERS *fn_1_1F1C0(M720LISTENERS *this, s32 key)
+M720LISTENERS *fn_1_1F1C0(M720LISTENERS *thisP, s32 key)
 {
     SPRCACHE *map;
     u8 c2;
     u8 c1;
 
-    fn_1_1A95C(this);
-    this->vtbl = lbl_1_data_15E8;
+    fn_1_1A95C(thisP);
+    thisP->vtbl = lbl_1_data_15E8;
     map = OpNew(0x10);
     if (map != 0) {
         SPRCACHE *m2 = map;
@@ -3184,9 +3184,9 @@ M720LISTENERS *fn_1_1F1C0(M720LISTENERS *this, s32 key)
         fn_1_1FCE0(m2, &c1, &c2);
         map = m2;
     }
-    this->map = map;
-    fn_1_1AA64((M720FUNCTOR *)this, key);
-    return this;
+    thisP->map = map;
+    fn_1_1AA64((M720FUNCTOR *)thisP, key);
+    return thisP;
 }
 
 extern Vec lbl_1_rodata_2B8[9];
@@ -3264,58 +3264,58 @@ extern s32 lbl_1_rodata_368[4];
 extern s32 lbl_1_rodata_378[4];
 
 /* Pad controller constructor. */
-M720CTRL *fn_1_3B68(M720CTRL *this, M720PLAYERREF *parent)
+M720CTRL *fn_1_3B68(M720CTRL *thisP, M720PLAYERREF *parent)
 {
-    M720CTRL *self = this;
+    M720CTRL *self = thisP;
 
     self->vtbl = lbl_1_data_2FC;
     self->parent = parent;
     fn_1_1548C(&self->head, 1, 0.0f);
-    this->vtbl = lbl_1_data_2D8;
+    thisP->vtbl = lbl_1_data_2D8;
     {
         s32 idx = parent->plIdx;
 
-        this->val44 = GwPlayerConf[idx].padNo;
+        thisP->val44 = GwPlayerConf[idx].padNo;
     }
-    return this;
+    return thisP;
 }
 
 /* COM controller constructor. */
-M720COM *fn_1_3E68(M720COM *this, M720PLAYERREF *parent, s32 dif)
+M720COM *fn_1_3E68(M720COM *thisP, M720PLAYERREF *parent, s32 dif)
 {
-    M720COM *self = this;
+    M720COM *self = thisP;
     M720BOUND b1;
     M720BOUND b2;
 
     self->base.vtbl = lbl_1_data_2FC;
     self->base.parent = parent;
     fn_1_1548C(&self->base.head, 1, 0.0f);
-    this->base.vtbl = lbl_1_data_2C4;
-    this->base.val44 = dif;
-    this->timer = 0x708;
-    fn_1_1F1C0(&this->listeners, 0);
+    thisP->base.vtbl = lbl_1_data_2C4;
+    thisP->base.val44 = dif;
+    thisP->timer = 0x708;
+    fn_1_1F1C0(&thisP->listeners, 0);
     b1.mfn = *(M720PTMF *)lbl_1_data_230;
-    b1.obj = this;
-    fn_1_56CC(&this->listeners, &b1, 1);
+    b1.obj = thisP;
+    fn_1_56CC(&thisP->listeners, &b1, 1);
     b2.mfn = *(M720PTMF *)lbl_1_data_23C;
-    b2.obj = this;
-    fn_1_56CC(&this->listeners, &b2, 4);
+    b2.obj = thisP;
+    fn_1_56CC(&thisP->listeners, &b2, 4);
     {
-        M720PLAYERREF *p = this->base.parent;
+        M720PLAYERREF *p = thisP->base.parent;
 
-        this->pos = p->pos;
+        thisP->pos = p->pos;
     }
-    this->vel.x = 0.0f;
-    this->vel.y = 0.0f;
-    this->vel.z = 0.0f;
-    this->target = this->pos;
-    this->nearIdx = fn_1_4F68(&this->pos);
-    this->unk70 = 0;
-    this->delay = fn_1_28704(lbl_1_rodata_368[this->base.val44] - lbl_1_rodata_378[this->base.val44]);
-    this->delay += lbl_1_rodata_378[this->base.val44];
-    this->unk78 = (s32)fn_1_287C0(30.0f, 120.0f);
-    this->state = *(M720PTMF *)lbl_1_data_248;
-    return this;
+    thisP->vel.x = 0.0f;
+    thisP->vel.y = 0.0f;
+    thisP->vel.z = 0.0f;
+    thisP->target = thisP->pos;
+    thisP->nearIdx = fn_1_4F68(&thisP->pos);
+    thisP->unk70 = 0;
+    thisP->delay = fn_1_28704(lbl_1_rodata_368[thisP->base.val44] - lbl_1_rodata_378[thisP->base.val44]);
+    thisP->delay += lbl_1_rodata_378[thisP->base.val44];
+    thisP->unk78 = (s32)fn_1_287C0(30.0f, 120.0f);
+    thisP->state = *(M720PTMF *)lbl_1_data_248;
+    return thisP;
 }
 
 /* Creates the controller for player plIdx: COM controller for CPU players, pad controller otherwise. */
@@ -3371,10 +3371,10 @@ FNNODE **fn_1_1C3E0(FNNODE **out, FNSET *s, M720FUNCTOR **key);
 void fn_1_1CEE0(FNSET *s, FNNODE **it);
 u8 fn_1_1B12C(FNSET *s, M720FUNCTOR **key);
 void *fn_1_1A978(void *p, s16 del);
-void *fn_1_1F254(M720LISTENERS *this, s16 del);
+void *fn_1_1F254(M720LISTENERS *thisP, s16 del);
 void *fn_1_2253C(M720LNODE *n, s16 del);
-void *fn_1_1FF6C(M720OBJ *this, s16 del);
-void *fn_1_910(M720PLAYEROBJ *this, s16 del);
+void *fn_1_1FF6C(M720OBJ *thisP, s16 del);
+void *fn_1_910(M720PLAYEROBJ *thisP, s16 del);
 
 #pragma dont_inline on
 #undef SPR_ERASE1
@@ -3845,9 +3845,9 @@ void *fn_1_1A978(void *p, s16 del)
 }
 
 /* Listener holder destructor: destroys every registered functor, frees the map, then the base. */
-void *fn_1_1F254(M720LISTENERS *this, s16 del)
+void *fn_1_1F254(M720LISTENERS *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         SPRCACHE *mp;
         SPRNODE *it;
         SPRNODE *volatile b;
@@ -3855,8 +3855,8 @@ void *fn_1_1F254(M720LISTENERS *this, s16 del)
         SPRNODE *b0;
         SPRNODE *e0;
 
-        this->vtbl = lbl_1_data_15E8;
-        mp = this->map;
+        thisP->vtbl = lbl_1_data_15E8;
+        mp = thisP->map;
         b0 = mp->begin;
         b = b0;
         it = b;
@@ -3871,8 +3871,8 @@ void *fn_1_1F254(M720LISTENERS *this, s16 del)
             }
             fn_1_1B2D4(&it);
         }
-        if (&this->map != 0) {
-            SPRCACHE *m = this->map;
+        if (&thisP->map != 0) {
+            SPRCACHE *m = thisP->map;
 
             if (m != 0) {
                 if (m != 0) {
@@ -3885,12 +3885,12 @@ void *fn_1_1F254(M720LISTENERS *this, s16 del)
                 }
             }
         }
-        fn_1_1A978(this, 0);
+        fn_1_1A978(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Unlinks an engine object from the object list. */
@@ -3907,18 +3907,18 @@ void *fn_1_2253C(M720LNODE *n, s16 del)
 }
 
 /* Engine object base destructor. */
-void *fn_1_1FF6C(M720OBJ *this, s16 del)
+void *fn_1_1FF6C(M720OBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = (M720VOBJVTBL *)lbl_1_data_1630;
-        if (this != 0) {
-            fn_1_2253C(&this->node, 0);
+    if (thisP != 0) {
+        thisP->vtbl = (M720VOBJVTBL *)lbl_1_data_1630;
+        if (thisP != 0) {
+            fn_1_2253C(&thisP->node, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* ===== Job r1p2: player object (state functions, motion vector) ===== */
@@ -4011,25 +4011,25 @@ extern void *memcpy(void *dst, const void *src, u32 n);
 
 s16 *fn_1_1F60(M720S16VEC *v, u32 idx);
 void fn_1_1FD8(M720S16VEC *v, s16 *pos, u32 n, s16 *val);
-void fn_1_A68(M720PLAYEROBJ *this);
-void fn_1_A80(M720PLAYEROBJ *this, u32 idx, u8 loop, f32 time);
-void fn_1_B2C(M720PLAYEROBJ *this, u32 dataNum);
-void fn_1_3838(M720CTRL *this);
+void fn_1_A68(M720PLAYEROBJ *thisP);
+void fn_1_A80(M720PLAYEROBJ *thisP, u32 idx, u8 loop, f32 time);
+void fn_1_B2C(M720PLAYEROBJ *thisP, u32 dataNum);
+void fn_1_3838(M720CTRL *thisP);
 s32 fn_1_14E38(M720PTMF *cb);
 void fn_1_14F0C(void);
-void fn_1_D80(M720PLAYEROBJ *this);
-void fn_1_DEC(M720PLAYEROBJ *this);
-u8 fn_1_1BC8(M720PLAYEROBJ *this, Vec *pos);
-void fn_1_EDC(M720PLAYEROBJ *this);
-void fn_1_1174(M720PLAYEROBJ *this);
-void fn_1_DABC(M720SUB *this, Vec *a, Vec *b);
-void fn_1_1264(M720PLAYEROBJ *this);
+void fn_1_D80(M720PLAYEROBJ *thisP);
+void fn_1_DEC(M720PLAYEROBJ *thisP);
+u8 fn_1_1BC8(M720PLAYEROBJ *thisP, Vec *pos);
+void fn_1_EDC(M720PLAYEROBJ *thisP);
+void fn_1_1174(M720PLAYEROBJ *thisP);
+void fn_1_DABC(M720SUB *thisP, Vec *a, Vec *b);
+void fn_1_1264(M720PLAYEROBJ *thisP);
 
 /* Entry hook: flags the object and counts up. */
-void fn_1_A68(M720PLAYEROBJ *this)
+void fn_1_A68(M720PLAYEROBJ *thisP)
 {
-    this->unk50 = 1;
-    this->unk54++;
+    thisP->unk50 = 1;
+    thisP->unk54++;
 }
 
 /* Checked vector<s16>::operator[]. */
@@ -4046,21 +4046,21 @@ s16 *fn_1_1F60(M720S16VEC *v, u32 idx)
 }
 
 /* Switches to motion idx (blended over time frames, looping when loop is set). */
-void fn_1_A80(M720PLAYEROBJ *this, u32 idx, u8 loop, f32 time)
+void fn_1_A80(M720PLAYEROBJ *thisP, u32 idx, u8 loop, f32 time)
 {
-    if (this->motCur != idx) {
-        s16 *p = fn_1_1F60(&this->motions, idx);
+    if (thisP->motCur != idx) {
+        s16 *p = fn_1_1F60(&thisP->motions, idx);
         s16 mot = *p;
         u32 attr;
 
-        CharModelAttrSet(this->charModel, 0x40000002);
+        CharModelAttrSet(thisP->charModel, 0x40000002);
         if (loop != 0) {
             attr = 0x40000001;
         } else {
             attr = 0;
         }
-        CharMotionShiftSet(this->charModel, mot, 0.0f, time, attr);
-        this->motCur = idx;
+        CharMotionShiftSet(thisP->charModel, mot, 0.0f, time, attr);
+        thisP->motCur = idx;
     }
 }
 
@@ -4205,23 +4205,23 @@ void fn_1_1FD8(M720S16VEC *v, s16 *pos, u32 n, s16 *val)
 }
 
 /* Creates the motion for data entry dataNum and appends it to the motion vector. */
-void fn_1_B2C(M720PLAYEROBJ *this, u32 dataNum)
+void fn_1_B2C(M720PLAYEROBJ *thisP, u32 dataNum)
 {
-    s16 mot = CharMotionCreate(this->charModel, dataNum);
-    s16 **pd = &this->motions.data;
-    s16 *end = *pd + this->motions.count;
+    s16 mot = CharMotionCreate(thisP->charModel, dataNum);
+    s16 **pd = &thisP->motions.data;
+    s16 *end = *pd + thisP->motions.count;
 
-    fn_1_1FD8(&this->motions, end, 1, &mot);
+    fn_1_1FD8(&thisP->motions, end, 1, &mot);
 }
 
 /* Clears the controller input and lets it refresh. */
-void fn_1_3838(M720CTRL *this)
+void fn_1_3838(M720CTRL *thisP)
 {
-    this->inX = 0.0f;
-    this->inY = 0.0f;
-    this->buttons = 0;
-    this->inZ = 0.0f;
-    ((M720CTRLVTBL *)this->vtbl)->update(this, &this->inX);
+    thisP->inX = 0.0f;
+    thisP->inY = 0.0f;
+    thisP->buttons = 0;
+    thisP->inZ = 0.0f;
+    ((M720CTRLVTBL *)thisP->vtbl)->update(thisP, &thisP->inX);
 }
 
 #pragma optimization_level 4
@@ -4257,16 +4257,16 @@ skip:
 #pragma optimization_level reset
 
 /* Refreshes the controller, then runs the current state callback. */
-void fn_1_D80(register M720PLAYEROBJ *this)
+void fn_1_D80(register M720PLAYEROBJ *thisP)
 {
-    M720CTRL *c = this->ctrl;
+    M720CTRL *c = thisP->ctrl;
     M720CTRL *c2 = c;
 
     fn_1_3838(c2);
-    if (fn_1_14E38(&this->cb)) {
+    if (fn_1_14E38(&thisP->cb)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x7C
+            mr r3, thisP
+            addi r12, thisP, 0x7C
             bl fn_1_14F0C
             nop
         }
@@ -4274,25 +4274,25 @@ void fn_1_D80(register M720PLAYEROBJ *this)
 }
 
 /* State: waiting for the motion to end, then back to the idle motion. */
-void fn_1_DEC(M720PLAYEROBJ *this)
+void fn_1_DEC(M720PLAYEROBJ *thisP)
 {
-    if (this->motCur == 2 && CharMotionEndCheck(this->charModel) != 0) {
-        if (this->motCur != 0) {
-            s16 *p = fn_1_1F60(&this->motions, 0);
+    if (thisP->motCur == 2 && CharMotionEndCheck(thisP->charModel) != 0) {
+        if (thisP->motCur != 0) {
+            s16 *p = fn_1_1F60(&thisP->motions, 0);
             s16 mot = *p;
             u32 attr;
 
-            CharModelAttrSet(this->charModel, 0x40000002);
+            CharModelAttrSet(thisP->charModel, 0x40000002);
             attr = 0x40000001;
-            CharMotionShiftSet(this->charModel, mot, 0.0f, 8.0f, attr);
-            this->motCur = 0;
+            CharMotionShiftSet(thisP->charModel, mot, 0.0f, 8.0f, attr);
+            thisP->motCur = 0;
         }
-        M720_SET_CB(this->cb, lbl_1_data_48);
+        M720_SET_CB(thisP->cb, lbl_1_data_48);
     }
 }
 
 /* Is pos inside one of the fallen cells (state 2)? */
-u8 fn_1_1BC8(M720PLAYEROBJ *this, Vec *pos)
+u8 fn_1_1BC8(M720PLAYEROBJ *thisP, Vec *pos)
 {
     M720STAGE *st = lbl_1_bss_14;
     M720STAGE *st2 = st;
@@ -4311,7 +4311,7 @@ u8 fn_1_1BC8(M720PLAYEROBJ *this, Vec *pos)
                 && c.y >= pos->y
                 && c.y <= pos->y + lbl_1_rodata_10C.y) {
                 hit = 1;
-                this->cell = i;
+                thisP->cell = i;
             }
         }
     }
@@ -4319,102 +4319,102 @@ u8 fn_1_1BC8(M720PLAYEROBJ *this, Vec *pos)
 }
 
 /* State: playing. Falls out below -500 or into a fallen cell, then despawns. */
-void fn_1_EDC(M720PLAYEROBJ *this)
+void fn_1_EDC(M720PLAYEROBJ *thisP)
 {
     Vec pos;
     f32 rotY;
 
-    MgActorPosGet(this->player->actor, &pos);
-    MgActorRotYGet(this->player->actor, &rotY);
+    MgActorPosGet(thisP->player->actor, &pos);
+    MgActorRotYGet(thisP->player->actor, &rotY);
     if (pos.y <= -500.0f) {
-        this->alive = 0;
-        this->out = 1;
-        MgPlayerVibrateKill(this->player);
-        omVibrate((s16)this->plIdx, 45, 20, 0);
-        MgPlayerDespawn(this->player);
-        Hu3DModelAttrReset(this->model, 1);
-        if (this->motCur != 3) {
-            s16 *p = fn_1_1F60(&this->motions, 3);
+        thisP->alive = 0;
+        thisP->out = 1;
+        MgPlayerVibrateKill(thisP->player);
+        omVibrate((s16)thisP->plIdx, 45, 20, 0);
+        MgPlayerDespawn(thisP->player);
+        Hu3DModelAttrReset(thisP->model, 1);
+        if (thisP->motCur != 3) {
+            s16 *p = fn_1_1F60(&thisP->motions, 3);
             s16 mot = *p;
 
-            CharModelAttrSet(this->charModel, 0x40000002);
-            CharMotionShiftSet(this->charModel, mot, 0.0f, 8.0f, 0x40000001);
-            this->motCur = 3;
+            CharModelAttrSet(thisP->charModel, 0x40000002);
+            CharMotionShiftSet(thisP->charModel, mot, 0.0f, 8.0f, 0x40000001);
+            thisP->motCur = 3;
         }
-        M720_SET_CB(this->cb, lbl_1_data_54);
-    } else if (fn_1_1BC8(this, &pos) != 0) {
-        this->alive = 0;
-        this->out = 1;
-        MgPlayerVibrateKill(this->player);
-        omVibrate((s16)this->plIdx, 45, 20, 0);
-        MgPlayerDespawn(this->player);
-        if (this->motCur != 4) {
-            s16 *p = fn_1_1F60(&this->motions, 4);
+        M720_SET_CB(thisP->cb, lbl_1_data_54);
+    } else if (fn_1_1BC8(thisP, &pos) != 0) {
+        thisP->alive = 0;
+        thisP->out = 1;
+        MgPlayerVibrateKill(thisP->player);
+        omVibrate((s16)thisP->plIdx, 45, 20, 0);
+        MgPlayerDespawn(thisP->player);
+        if (thisP->motCur != 4) {
+            s16 *p = fn_1_1F60(&thisP->motions, 4);
             s16 mot = *p;
 
-            CharModelAttrSet(this->charModel, 0x40000002);
-            CharMotionShiftSet(this->charModel, mot, 0.0f, 0.0f, 0);
-            this->motCur = 4;
+            CharModelAttrSet(thisP->charModel, 0x40000002);
+            CharMotionShiftSet(thisP->charModel, mot, 0.0f, 0.0f, 0);
+            thisP->motCur = 4;
         }
-        Hu3DMotionShiftSpeedSet(this->model, 7.0f);
-        Hu3DModelAttrReset(this->model, 1);
-        M720_SET_CB(this->cb, lbl_1_data_60);
+        Hu3DMotionShiftSpeedSet(thisP->model, 7.0f);
+        Hu3DModelAttrReset(thisP->model, 1);
+        M720_SET_CB(thisP->cb, lbl_1_data_60);
     }
-    this->pos.x = pos.x;
-    this->pos.y = pos.y;
-    this->pos.z = pos.z;
-    this->rotY = rotY;
-    MgActorPosSetRaw(this->player->actor, &pos);
-    MgActorRotYSet(this->player->actor, rotY);
+    thisP->pos.x = pos.x;
+    thisP->pos.y = pos.y;
+    thisP->pos.z = pos.z;
+    thisP->rotY = rotY;
+    MgActorPosSetRaw(thisP->player->actor, &pos);
+    MgActorRotYSet(thisP->player->actor, rotY);
 }
 
 /* State: falling out of the world; rises/sinks until it leaves the screen. */
-void fn_1_1174(M720PLAYEROBJ *this)
+void fn_1_1174(M720PLAYEROBJ *thisP)
 {
     Vec p;
 
-    Hu3DModelPosGet(this->model, &p);
+    Hu3DModelPosGet(thisP->model, &p);
     if (p.y < 2000.0f) {
         p.y = p.y + 33.333333333333336;
     } else {
-        Hu3DModelAttrSet(this->model, 1);
-        CharModelVoiceFlagSet(this->charModel, 0);
-        M720_SET_CB(this->cb, lbl_1_data_6C);
+        Hu3DModelAttrSet(thisP->model, 1);
+        CharModelVoiceFlagSet(thisP->charModel, 0);
+        M720_SET_CB(thisP->cb, lbl_1_data_6C);
     }
-    this->pos.x = p.x;
-    this->pos.y = p.y;
-    this->pos.z = p.z;
-    Hu3DModelPosSetV(this->model, &p);
-    MgActorPosSetRaw(this->player->actor, &p);
+    thisP->pos.x = p.x;
+    thisP->pos.y = p.y;
+    thisP->pos.z = p.z;
+    Hu3DModelPosSetV(thisP->model, &p);
+    MgActorPosSetRaw(thisP->player->actor, &p);
 }
 
 /* Records where the player went down and picks the push direction (toward -x or +x). */
-void fn_1_DABC(M720SUB *this, Vec *a, Vec *b)
+void fn_1_DABC(M720SUB *thisP, Vec *a, Vec *b)
 {
-    if (this->init != 1) {
-        this->posA.x = a->x;
-        this->posA.y = a->y;
-        this->posA.z = a->z;
-        this->posB.x = b->x;
-        this->posB.y = b->y;
-        this->posB.z = b->z;
-        this->init = 1;
-        this->posA.y = 0.0f;
-        if (this->posA.x > 0.0) {
-            this->dir.x = 0.7f;
-            this->dir.y = 0.3f;
-            this->dir.z = 0.0f;
+    if (thisP->init != 1) {
+        thisP->posA.x = a->x;
+        thisP->posA.y = a->y;
+        thisP->posA.z = a->z;
+        thisP->posB.x = b->x;
+        thisP->posB.y = b->y;
+        thisP->posB.z = b->z;
+        thisP->init = 1;
+        thisP->posA.y = 0.0f;
+        if (thisP->posA.x > 0.0) {
+            thisP->dir.x = 0.7f;
+            thisP->dir.y = 0.3f;
+            thisP->dir.z = 0.0f;
         } else {
-            this->dir.x = -0.7f;
-            this->dir.y = 0.3f;
-            this->dir.z = 0.0f;
+            thisP->dir.x = -0.7f;
+            thisP->dir.y = 0.3f;
+            thisP->dir.z = 0.0f;
         }
-        PSVECNormalize(&this->dir, &this->dir);
+        PSVECNormalize(&thisP->dir, &thisP->dir);
     }
 }
 
 /* State: motion played out (time >= 10); lands on a fallen cell if above one. */
-void fn_1_1264(M720PLAYEROBJ *this)
+void fn_1_1264(M720PLAYEROBJ *thisP)
 {
     Vec pos;
     Vec cell;
@@ -4426,51 +4426,51 @@ void fn_1_1264(M720PLAYEROBJ *this)
     s32 state;
     s32 unusedState;
 
-    Hu3DModelPosGet(this->model, &pos);
-    if (Hu3DMotionTimeGet(this->model) >= 10.0f) {
-        Hu3DModelAttrSet(this->model, 0x40000002);
-        Hu3DModelAttrSet(this->model, 1);
-        Hu3DModelRotGet(this->model, &this->rot);
-        rot = this->rot;
+    Hu3DModelPosGet(thisP->model, &pos);
+    if (Hu3DMotionTimeGet(thisP->model) >= 10.0f) {
+        Hu3DModelAttrSet(thisP->model, 0x40000002);
+        Hu3DModelAttrSet(thisP->model, 1);
+        Hu3DModelRotGet(thisP->model, &thisP->rot);
+        rot = thisP->rot;
         pos2 = pos;
-        fn_1_DABC(this->sub, &pos2, &rot);
+        fn_1_DABC(thisP->sub, &pos2, &rot);
     }
     st = lbl_1_bss_14;
     st2 = st;
     st3 = st2;
-    state = st3->state[this->cell];
+    state = st3->state[thisP->cell];
     if (state == 2) {
-        cell = st3->cell[this->cell];
+        cell = st3->cell[thisP->cell];
         if (pos.y > cell.y) {
             pos.y = cell.y;
         } else {
             pos.y = 0.1f;
         }
     }
-    unusedState = st3->state[this->cell];
+    unusedState = st3->state[thisP->cell];
     if (unusedState == 4) {
-        M720_SET_CB(this->cb, lbl_1_data_78);
+        M720_SET_CB(thisP->cb, lbl_1_data_78);
     }
-    this->pos.x = pos.x;
-    this->pos.y = pos.y;
-    this->pos.z = pos.z;
-    Hu3DModelPosSetV(this->model, &pos);
-    MgActorPosSetRaw(this->player->actor, &pos);
+    thisP->pos.x = pos.x;
+    thisP->pos.y = pos.y;
+    thisP->pos.z = pos.z;
+    Hu3DModelPosSetV(thisP->model, &pos);
+    MgActorPosSetRaw(thisP->player->actor, &pos);
 }
 
 /* Player actor object destructor. */
-void *fn_1_910(M720PLAYEROBJ *this, s16 del)
+void *fn_1_910(M720PLAYEROBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_E8;
-        MgPlayerColDisable(this->player->actor);
-        if (&this->motions != 0) {
-            if (&this->motions != 0) {
-                if (&this->motions != 0) {
-                    s16 *const *p = &this->motions.data;
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_E8;
+        MgPlayerColDisable(thisP->player->actor);
+        if (&thisP->motions != 0) {
+            if (&thisP->motions != 0) {
+                if (&thisP->motions != 0) {
+                    s16 *const *p = &thisP->motions.data;
 
                     if (*p != 0) {
-                        s16 **q = &this->motions.data;
+                        s16 **q = &thisP->motions.data;
                         s16 *d = *q;
 
                         OpDelete(d);
@@ -4478,28 +4478,28 @@ void *fn_1_910(M720PLAYEROBJ *this, s16 del)
                 }
             }
         }
-        fn_1_1F254(&this->lsnB, -1);
-        fn_1_1F254(&this->lsnA, -1);
-        if (&this->ctrl != 0) {
-            M720VOBJ *c = (M720VOBJ *)this->ctrl;
+        fn_1_1F254(&thisP->lsnB, -1);
+        fn_1_1F254(&thisP->lsnA, -1);
+        if (&thisP->ctrl != 0) {
+            M720VOBJ *c = (M720VOBJ *)thisP->ctrl;
 
             if (c != 0) {
                 c = c->vtbl->dtor(c, 1);
             }
         }
-        if (&this->sub != 0) {
-            M720OBJ *s = &this->sub->base;
+        if (&thisP->sub != 0) {
+            M720OBJ *s = &thisP->sub->base;
 
             if (s != 0) {
                 s = (M720OBJ *)s->vtbl->dtor((M720VOBJ *)s, 1);
             }
         }
-        fn_1_1FF6C(&this->base, 0);
+        fn_1_1FF6C(&thisP->base, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* ===== Job r1p2: remaining player states, small destructors, entity class ===== */
@@ -4569,29 +4569,29 @@ struct M720Entity_s {
 void fn_1_A2A8(Vec *out, M720PLAYEROBJ *obj);
 f32 fn_1_EB94(Vec *v);
 s32 fn_1_EBEC(f32 *cur, f32 *tgt, f32 *rate);
-void fn_1_17A4(M720PLAYEROBJ *this);
-void fn_1_1914(M720PLAYEROBJ *this);
-void fn_1_1958(M720PLAYEROBJ *this);
-void fn_1_19C4(M720PLAYEROBJ *this);
-void fn_1_1A3C(M720PLAYEROBJ *this, M720STATEMSG *msg);
+void fn_1_17A4(M720PLAYEROBJ *thisP);
+void fn_1_1914(M720PLAYEROBJ *thisP);
+void fn_1_1958(M720PLAYEROBJ *thisP);
+void fn_1_19C4(M720PLAYEROBJ *thisP);
+void fn_1_1A3C(M720PLAYEROBJ *thisP, M720STATEMSG *msg);
 s32 fn_1_14E68(M720PTMF *a, M720PTMF *b);
-void fn_1_1AF4(M720PLAYEROBJ *this);
-void fn_1_1448(M720PLAYEROBJ *this);
+void fn_1_1AF4(M720PLAYEROBJ *thisP);
+void fn_1_1448(M720PLAYEROBJ *thisP);
 void fn_1_1D54(Vec *out, f32 *ang);
-M720INTVEC *fn_1_1EDC(M720INTVEC *this, s16 del);
-void *fn_1_2388(void **this, s16 del);
-M720VHOLDER *fn_1_23F4(M720VHOLDER *this, s16 del);
-M720OHOLDER *fn_1_2470(M720OHOLDER *this, s16 del);
-void *fn_1_259C(void **this, s16 del);
-void fn_1_25F4(M720FUNCTOR *this, s32 a1);
+M720INTVEC *fn_1_1EDC(M720INTVEC *thisP, s16 del);
+void *fn_1_2388(void **thisP, s16 del);
+M720VHOLDER *fn_1_23F4(M720VHOLDER *thisP, s16 del);
+M720OHOLDER *fn_1_2470(M720OHOLDER *thisP, s16 del);
+void *fn_1_259C(void **thisP, s16 del);
+void fn_1_25F4(M720FUNCTOR *thisP, s32 a1);
 void fn_1_2640(void);
 void fn_1_266A0(M720MOTVEC *v);
 M720MOTVEC *fn_1_26614(M720MOTVEC *v, s16 del);
-void fn_1_23FC4(M720MODELREC *this, s16 id);
-void *fn_1_25890(M720MODELREC *this, s16 del);
-void *fn_1_2CC8(M720ENTITY *this, s16 del);
-void fn_1_24368(M720MODELREC *this, f32 lvl);
-void fn_1_2DF0(M720ENTITY *this);
+void fn_1_23FC4(M720MODELREC *thisP, s16 id);
+void *fn_1_25890(M720MODELREC *thisP, s16 del);
+void *fn_1_2CC8(M720ENTITY *thisP, s16 del);
+void fn_1_24368(M720MODELREC *thisP, f32 lvl);
+void fn_1_2DF0(M720ENTITY *thisP);
 
 /* Copies the position of a player object. */
 void fn_1_A2A8(Vec *out, M720PLAYEROBJ *obj)
@@ -4659,7 +4659,7 @@ s32 fn_1_EBEC(f32 *cur, f32 *tgt, f32 *rate)
 #pragma dont_inline on
 
 /* State: turn toward the target player; once facing it, go back to idle. */
-void fn_1_17A4(M720PLAYEROBJ *this)
+void fn_1_17A4(M720PLAYEROBJ *thisP)
 {
     f32 rotY;
     Vec tmp;
@@ -4670,7 +4670,7 @@ void fn_1_17A4(M720PLAYEROBJ *this)
     M720PLAYEROBJ *obj2;
     M720PLAYEROBJ *obj3;
 
-    MgActorRotYGet(this->player->actor, &rotY);
+    MgActorRotYGet(thisP->player->actor, &rotY);
     obj = lbl_1_bss_10;
     obj2 = obj;
     obj3 = obj2;
@@ -4678,58 +4678,58 @@ void fn_1_17A4(M720PLAYEROBJ *this)
     target.x = tmp.x;
     target.y = tmp.y;
     target.z = tmp.z;
-    PSVECSubtract(&target, &this->pos, &diff);
+    PSVECSubtract(&target, &thisP->pos, &diff);
     yaw = fn_1_EB94(&diff);
     if ((u8)fn_1_EBEC(&rotY, &yaw, &lbl_1_data_A8)) {
-        this->out = 1;
-        M720_SET_CB(this->cb, lbl_1_data_AC);
-        if (this->motCur != 0) {
-            s16 *p = fn_1_1F60(&this->motions, 0);
+        thisP->out = 1;
+        M720_SET_CB(thisP->cb, lbl_1_data_AC);
+        if (thisP->motCur != 0) {
+            s16 *p = fn_1_1F60(&thisP->motions, 0);
             s16 mot = *p;
 
-            CharModelAttrSet(this->charModel, 0x40000002);
-            CharMotionShiftSet(this->charModel, mot, 0.0f, 8.0f, 0x40000001);
-            this->motCur = 0;
+            CharModelAttrSet(thisP->charModel, 0x40000002);
+            CharMotionShiftSet(thisP->charModel, mot, 0.0f, 8.0f, 0x40000001);
+            thisP->motCur = 0;
         }
     }
-    this->rotY = rotY;
-    MgActorRotYSet(this->player->actor, rotY);
+    thisP->rotY = rotY;
+    MgActorRotYSet(thisP->player->actor, rotY);
 }
 
-void fn_1_1914(M720PLAYEROBJ *this)
+void fn_1_1914(M720PLAYEROBJ *thisP)
 {
-    M720_SET_CB(this->cb, lbl_1_data_B8);
+    M720_SET_CB(thisP->cb, lbl_1_data_B8);
 }
 
-void fn_1_1958(M720PLAYEROBJ *this)
+void fn_1_1958(M720PLAYEROBJ *thisP)
 {
-    MgPlayerAttrReset(this->player, 1);
-    M720_SET_CB(this->cb, lbl_1_data_C4);
+    MgPlayerAttrReset(thisP->player, 1);
+    M720_SET_CB(thisP->cb, lbl_1_data_C4);
 }
 
-void fn_1_19C4(M720PLAYEROBJ *this)
+void fn_1_19C4(M720PLAYEROBJ *thisP)
 {
-    if (this->alive != 0) {
-        MgPlayerAttrSet(this->player, 1);
-        M720_SET_CB(this->cb, lbl_1_data_D0);
+    if (thisP->alive != 0) {
+        MgPlayerAttrSet(thisP->player, 1);
+        M720_SET_CB(thisP->cb, lbl_1_data_D0);
     }
 }
 
 /* Message: the game is over for this player when its place is within the top three. */
-void fn_1_1A3C(M720PLAYEROBJ *this, M720STATEMSG *msg)
+void fn_1_1A3C(M720PLAYEROBJ *thisP, M720STATEMSG *msg)
 {
     s32 slot = *msg->arg;
 
     if (slot < 3) {
-        if (this->alive != 0 && this->motCur != 5) {
-            s16 *p = fn_1_1F60(&this->motions, 5);
+        if (thisP->alive != 0 && thisP->motCur != 5) {
+            s16 *p = fn_1_1F60(&thisP->motions, 5);
             s16 mot = *p;
 
-            CharModelAttrSet(this->charModel, 0x40000002);
-            CharMotionShiftSet(this->charModel, mot, 0.0f, 8.0f, 0);
-            this->motCur = 5;
+            CharModelAttrSet(thisP->charModel, 0x40000002);
+            CharMotionShiftSet(thisP->charModel, mot, 0.0f, 8.0f, 0);
+            thisP->motCur = 5;
         }
-        GameShell_WinnerAdd(this->plIdx);
+        GameShell_WinnerAdd(thisP->plIdx);
     }
 }
 
@@ -4753,83 +4753,83 @@ s32 fn_1_14E68(M720PTMF *a, M720PTMF *b)
 #pragma optimization_level reset
 
 /* State: hit reaction; plays the hurt motion and rumbles while the player is alive. */
-void fn_1_1AF4(M720PLAYEROBJ *this)
+void fn_1_1AF4(M720PLAYEROBJ *thisP)
 {
-    if (fn_1_14E68(&this->cb, (M720PTMF *)lbl_1_data_DC) == 0 && this->motCur != 2) {
-        s16 *p = fn_1_1F60(&this->motions, 2);
+    if (fn_1_14E68(&thisP->cb, (M720PTMF *)lbl_1_data_DC) == 0 && thisP->motCur != 2) {
+        s16 *p = fn_1_1F60(&thisP->motions, 2);
         s16 mot = *p;
 
-        CharModelAttrSet(this->charModel, 0x40000002);
-        CharMotionShiftSet(this->charModel, mot, 0.0f, 8.0f, 0);
-        this->motCur = 2;
+        CharModelAttrSet(thisP->charModel, 0x40000002);
+        CharMotionShiftSet(thisP->charModel, mot, 0.0f, 8.0f, 0);
+        thisP->motCur = 2;
     }
-    if (this->alive != 0) {
-        omVibrate((s16)this->plIdx, 45, 7, 3);
+    if (thisP->alive != 0) {
+        omVibrate((s16)thisP->plIdx, 45, 7, 3);
     }
 }
 
 /* State: like fn_1_EDC, with a countdown (unk38) before the idle motion starts. */
-void fn_1_1448(M720PLAYEROBJ *this)
+void fn_1_1448(M720PLAYEROBJ *thisP)
 {
     Vec pos;
     f32 rotY;
 
-    MgActorPosGet(this->player->actor, &pos);
-    MgActorRotYGet(this->player->actor, &rotY);
-    if (MgPlayerModeAttrCheck(this->player, 0x10) == 0) {
-        if (this->unk38 > 0) {
-            this->unk38--;
+    MgActorPosGet(thisP->player->actor, &pos);
+    MgActorRotYGet(thisP->player->actor, &rotY);
+    if (MgPlayerModeAttrCheck(thisP->player, 0x10) == 0) {
+        if (thisP->unk38 > 0) {
+            thisP->unk38--;
         } else {
-            if (this->motCur != 1) {
-                s16 *p = fn_1_1F60(&this->motions, 1);
+            if (thisP->motCur != 1) {
+                s16 *p = fn_1_1F60(&thisP->motions, 1);
                 s16 mot = *p;
 
-                CharModelAttrSet(this->charModel, 0x40000002);
-                CharMotionShiftSet(this->charModel, mot, 0.0f, 8.0f, 0x40000001);
-                this->motCur = 1;
+                CharModelAttrSet(thisP->charModel, 0x40000002);
+                CharMotionShiftSet(thisP->charModel, mot, 0.0f, 8.0f, 0x40000001);
+                thisP->motCur = 1;
             }
-            M720_SET_CB(this->cb, lbl_1_data_84);
+            M720_SET_CB(thisP->cb, lbl_1_data_84);
         }
     }
     if (pos.y <= -500.0f) {
-        this->alive = 0;
-        this->out = 1;
-        MgPlayerVibrateKill(this->player);
-        omVibrate((s16)this->plIdx, 45, 20, 0);
-        MgPlayerDespawn(this->player);
-        Hu3DModelAttrReset(this->model, 1);
-        if (this->motCur != 3) {
-            s16 *p = fn_1_1F60(&this->motions, 3);
+        thisP->alive = 0;
+        thisP->out = 1;
+        MgPlayerVibrateKill(thisP->player);
+        omVibrate((s16)thisP->plIdx, 45, 20, 0);
+        MgPlayerDespawn(thisP->player);
+        Hu3DModelAttrReset(thisP->model, 1);
+        if (thisP->motCur != 3) {
+            s16 *p = fn_1_1F60(&thisP->motions, 3);
             s16 mot = *p;
 
-            CharModelAttrSet(this->charModel, 0x40000002);
-            CharMotionShiftSet(this->charModel, mot, 0.0f, 8.0f, 0x40000001);
-            this->motCur = 3;
+            CharModelAttrSet(thisP->charModel, 0x40000002);
+            CharMotionShiftSet(thisP->charModel, mot, 0.0f, 8.0f, 0x40000001);
+            thisP->motCur = 3;
         }
-        M720_SET_CB(this->cb, lbl_1_data_90);
-    } else if (fn_1_1BC8(this, &pos) != 0) {
-        this->alive = 0;
-        this->out = 1;
-        MgPlayerVibrateKill(this->player);
-        omVibrate((s16)this->plIdx, 45, 20, 0);
-        MgPlayerDespawn(this->player);
-        if (this->motCur != 4) {
-            s16 *p = fn_1_1F60(&this->motions, 4);
+        M720_SET_CB(thisP->cb, lbl_1_data_90);
+    } else if (fn_1_1BC8(thisP, &pos) != 0) {
+        thisP->alive = 0;
+        thisP->out = 1;
+        MgPlayerVibrateKill(thisP->player);
+        omVibrate((s16)thisP->plIdx, 45, 20, 0);
+        MgPlayerDespawn(thisP->player);
+        if (thisP->motCur != 4) {
+            s16 *p = fn_1_1F60(&thisP->motions, 4);
             s16 mot = *p;
 
-            CharModelAttrSet(this->charModel, 0x40000002);
-            CharMotionShiftSet(this->charModel, mot, 0.0f, 8.0f, 0);
-            this->motCur = 4;
+            CharModelAttrSet(thisP->charModel, 0x40000002);
+            CharMotionShiftSet(thisP->charModel, mot, 0.0f, 8.0f, 0);
+            thisP->motCur = 4;
         }
-        Hu3DMotionShiftSpeedSet(this->model, 7.0f);
-        M720_SET_CB(this->cb, lbl_1_data_9C);
+        Hu3DMotionShiftSpeedSet(thisP->model, 7.0f);
+        M720_SET_CB(thisP->cb, lbl_1_data_9C);
     }
-    this->pos.x = pos.x;
-    this->pos.y = pos.y;
-    this->pos.z = pos.z;
-    this->rotY = rotY;
-    MgActorPosSetRaw(this->player->actor, &pos);
-    MgActorRotYSet(this->player->actor, rotY);
+    thisP->pos.x = pos.x;
+    thisP->pos.y = pos.y;
+    thisP->pos.z = pos.z;
+    thisP->rotY = rotY;
+    MgActorPosSetRaw(thisP->player->actor, &pos);
+    MgActorRotYSet(thisP->player->actor, rotY);
 }
 
 #pragma dont_inline off
@@ -4855,90 +4855,90 @@ void fn_1_1D54(Vec *out, f32 *ang)
 #pragma dont_inline on
 
 /* Int vector destructor (data only). */
-M720INTVEC *fn_1_1EDC(M720INTVEC *this, s16 del)
+M720INTVEC *fn_1_1EDC(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        s32 *const *p = &this->data;
+    if (thisP != 0) {
+        s32 *const *p = &thisP->data;
 
         if (*p != 0) {
-            s32 **q = &this->data;
+            s32 **q = &thisP->data;
             s32 *d = *q;
 
             OpDelete(d);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Class destructor chain (two vtable stores). */
-void *fn_1_2388(void **this, s16 del)
+void *fn_1_2388(void **thisP, s16 del)
 {
-    if (this != 0) {
-        *this = lbl_1_data_150;
-        if (this != 0) {
-            *this = lbl_1_data_160;
+    if (thisP != 0) {
+        *thisP = lbl_1_data_150;
+        if (thisP != 0) {
+            *thisP = lbl_1_data_160;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M720VHOLDER *fn_1_23F4(M720VHOLDER *this, s16 del)
+M720VHOLDER *fn_1_23F4(M720VHOLDER *thisP, s16 del)
 {
-    if (this != 0) {
-        M720VOBJ *c = this->obj;
+    if (thisP != 0) {
+        M720VOBJ *c = thisP->obj;
 
         if (c != 0) {
             c = c->vtbl->dtor(c, 1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M720OHOLDER *fn_1_2470(M720OHOLDER *this, s16 del)
+M720OHOLDER *fn_1_2470(M720OHOLDER *thisP, s16 del)
 {
-    if (this != 0) {
-        M720OBJ *c = this->obj;
+    if (thisP != 0) {
+        M720OBJ *c = thisP->obj;
 
         if (c != 0) {
             c = (M720OBJ *)c->vtbl->dtor((M720VOBJ *)c, 1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Base class destructor: restores the base vtable. */
-void *fn_1_259C(void **this, s16 del)
+void *fn_1_259C(void **thisP, s16 del)
 {
-    if (this != 0) {
-        *this = lbl_1_data_160;
+    if (thisP != 0) {
+        *thisP = lbl_1_data_160;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Invokes the bound member function of a functor with one argument. */
-void fn_1_25F4(register M720FUNCTOR *this, register s32 a1)
+void fn_1_25F4(register M720FUNCTOR *thisP, register s32 a1)
 {
-    register void *obj = this->bound.obj;
+    register void *obj = thisP->bound.obj;
 
     asm {
         mr r3, obj
         mr r4, a1
-        addi r12, this, 4
+        addi r12, thisP, 4
         bl fn_1_14F0C
         nop
     }
@@ -5001,69 +5001,69 @@ M720MOTVEC *fn_1_26614(M720MOTVEC *v, s16 del)
 }
 
 /* Kills the current model (if any) and stores id. */
-void fn_1_23FC4(M720MODELREC *this, s16 id)
+void fn_1_23FC4(M720MODELREC *thisP, s16 id)
 {
-    if (this->model >= 0) {
-        Hu3DModelKill(this->model);
+    if (thisP->model >= 0) {
+        Hu3DModelKill(thisP->model);
     }
-    this->model = id;
+    thisP->model = id;
 }
 
 /* Model record destructor. */
-void *fn_1_25890(M720MODELREC *this, s16 del)
+void *fn_1_25890(M720MODELREC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (&this->mots != 0) {
-            if (&this->mots != 0) {
-                fn_1_26614(&this->mots, 0);
+    if (thisP != 0) {
+        if (&thisP->mots != 0) {
+            if (&thisP->mots != 0) {
+                fn_1_26614(&thisP->mots, 0);
             }
         }
-        if (this != 0) {
-            if (this != 0) {
-                fn_1_23FC4(this, -1);
+        if (thisP != 0) {
+            if (thisP != 0) {
+                fn_1_23FC4(thisP, -1);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Effect entity destructor. */
-void *fn_1_2CC8(M720ENTITY *this, s16 del)
+void *fn_1_2CC8(M720ENTITY *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_200;
-        this->base.vtbl = (M720VOBJVTBL *)(lbl_1_data_200 + 8);
-        fn_1_1F254(&this->lsnA, -1);
-        fn_1_1F254(&this->lsnB, -1);
-        fn_1_1FF6C(&this->base, 0);
-        fn_1_25890(&this->rec, 0);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_200;
+        thisP->base.vtbl = (M720VOBJVTBL *)(lbl_1_data_200 + 8);
+        fn_1_1F254(&thisP->lsnA, -1);
+        fn_1_1F254(&thisP->lsnB, -1);
+        fn_1_1FF6C(&thisP->base, 0);
+        fn_1_25890(&thisP->rec, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_24368(M720MODELREC *this, f32 lvl)
+void fn_1_24368(M720MODELREC *thisP, f32 lvl)
 {
-    Hu3DModelTPLvlSet(this->model, lvl);
+    Hu3DModelTPLvlSet(thisP->model, lvl);
 }
 
 /* Entity update: runs the callback (if set), then applies the transparency level. */
-void fn_1_2DF0(register M720ENTITY *this)
+void fn_1_2DF0(register M720ENTITY *thisP)
 {
-    if (fn_1_14E38(&this->cb)) {
+    if (fn_1_14E38(&thisP->cb)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x84
+            mr r3, thisP
+            addi r12, thisP, 0x84
             bl fn_1_14F0C
             nop
         }
     }
-    fn_1_24368(&this->rec, this->level);
+    fn_1_24368(&thisP->rec, thisP->level);
 }
 
 #pragma dont_inline on
@@ -5102,20 +5102,20 @@ typedef struct M720Caller_s {
 
 
 /* Motion time of the model (the shift time minus one frame while a shift is running). */
-f32 fn_1_24FE0(M720MODELREC *this)
+f32 fn_1_24FE0(M720MODELREC *thisP)
 {
     f32 t;
 
-    if (Hu3DMotionShiftIDGet((s16)this->model) < 0) {
-        t = Hu3DMotionTimeGet((s16)this->model);
+    if (Hu3DMotionShiftIDGet((s16)thisP->model) < 0) {
+        t = Hu3DMotionTimeGet((s16)thisP->model);
     } else {
-        t = Hu3DMotionShiftTimeGet((s16)this->model) - 1.0f;
+        t = Hu3DMotionShiftTimeGet((s16)thisP->model) - 1.0f;
     }
     return t;
 }
 
 /* Motion speed (flag: value is in frames, convert to the engine unit) for main, shift and cluster motions. */
-void fn_1_25168(M720MODELREC *this, f32 speed, u8 inFrames)
+void fn_1_25168(M720MODELREC *thisP, f32 speed, u8 inFrames)
 {
     f64 s;
     f32 sf;
@@ -5127,11 +5127,11 @@ void fn_1_25168(M720MODELREC *this, f32 speed, u8 inFrames)
         s = speed;
     }
     sf = s;
-    Hu3DMotionSpeedSet(this->model, sf);
-    Hu3DMotionShiftSpeedSet(this->model, sf);
+    Hu3DMotionSpeedSet(thisP->model, sf);
+    Hu3DMotionShiftSpeedSet(thisP->model, sf);
     for (i = 0; i < 4; i++) {
-        if (Hu3DData[this->model].motIdCluster[i] >= 0) {
-            Hu3DMotionClusterSpeedSet(this->model, i, sf);
+        if (Hu3DData[thisP->model].motIdCluster[i] >= 0) {
+            Hu3DMotionClusterSpeedSet(thisP->model, i, sf);
         }
     }
 }
@@ -5552,14 +5552,14 @@ s16 fn_1_25E60(M720MODELREC *c, s32 volatile key)
     return found2->mot;
 }
 
-void fn_1_2400C(M720MODELREC *this, s32 attr)
+void fn_1_2400C(M720MODELREC *thisP, s32 attr)
 {
-    Hu3DModelAttrSet(this->model, attr);
+    Hu3DModelAttrSet(thisP->model, attr);
 }
 
-void fn_1_2412C(M720MODELREC *this, Vec *v)
+void fn_1_2412C(M720MODELREC *thisP, Vec *v)
 {
-    Hu3DModelPosSet(this->model, v->x, v->y, v->z);
+    Hu3DModelPosSet(thisP->model, v->x, v->y, v->z);
 }
 
 /* Blends into the cached motion for key unless it is already current or being shifted to. */
@@ -5613,105 +5613,105 @@ static const s32 CellTbl[2][9] = {
 };
 
 /* Entity state: 1 fade in and play the intro motion, 2 fall, 3 land, 4 rise, 5 fade out and hold. */
-void fn_1_2E4C(M720ENTITY *this)
+void fn_1_2E4C(M720ENTITY *thisP)
 {
-    Vec *pos = &this->pos;
+    Vec *pos = &thisP->pos;
 
-    this->frame++;
-    switch (this->state) {
+    thisP->frame++;
+    switch (thisP->state) {
         case 1:
-            if (this->level < 1.0f) {
-                this->level += 0.03333333333333333;
-                if (this->level > 1.0f) {
-                    this->level = 1.0f;
+            if (thisP->level < 1.0f) {
+                thisP->level += 0.03333333333333333;
+                if (thisP->level > 1.0f) {
+                    thisP->level = 1.0f;
                 }
             }
-            if (fn_1_24FE0(&this->rec) < 88.0f) {
+            if (fn_1_24FE0(&thisP->rec) < 88.0f) {
                 return;
             }
-            fn_1_25168(&this->rec, this->speed, 1);
-            if (this->loop == 1) {
-                M720_SET_CB(this->cb, lbl_1_data_1B8);
+            fn_1_25168(&thisP->rec, thisP->speed, 1);
+            if (thisP->loop == 1) {
+                M720_SET_CB(thisP->cb, lbl_1_data_1B8);
                 return;
             }
-            this->state = 2;
+            thisP->state = 2;
             break;
         case 2: {
-            f32 old = this->fallSpeed;
+            f32 old = thisP->fallSpeed;
             f32 dy;
             Vec d = { 0.0f, 0.0f, 0.0f };
 
-            this->fallSpeed += -1.0896277f;
-            dy = 0.5f * (old + this->fallSpeed);
+            thisP->fallSpeed += -1.0896277f;
+            dy = 0.5f * (old + thisP->fallSpeed);
             d.y = dy;
             PSVECAdd(pos, &d, pos);
             if (pos->y < 0.0f) {
                 pos->y = 0.0f;
                 fn_1_1AD7C(1, 1, 0.0f);
-                this->state = 3;
-                fn_1_25168(&this->rec, 1.0f, 1);
+                thisP->state = 3;
+                fn_1_25168(&thisP->rec, 1.0f, 1);
                 HuAudFXPlay(0x591);
             }
             break;
         }
         case 3:
-            if (--this->holdTimer <= 0) {
-                this->state = 4;
+            if (--thisP->holdTimer <= 0) {
+                thisP->state = 4;
             }
             break;
         case 4: {
             Vec d = { 0.0f, 0.0f, 0.0f };
 
-            d.y = this->riseSpeed;
+            d.y = thisP->riseSpeed;
             PSVECAdd(pos, &d, pos);
-            if (pos->y > 666.6667f && this->level > 0.0f) {
-                this->level -= 0.06666666666666667;
-                if (this->level < 0.0f) {
-                    this->level = 0.0f;
+            if (pos->y > 666.6667f && thisP->level > 0.0f) {
+                thisP->level -= 0.06666666666666667;
+                if (thisP->level < 0.0f) {
+                    thisP->level = 0.0f;
                 }
             }
             if (pos->y > 800.0f) {
                 pos->y = 800.0f;
-                this->unk4C = -1;
-                this->state = 5;
-                fn_1_25168(&this->rec, 1.0f, 1);
-                if (this->motKey != 0x620004) {
-                    fn_1_25B70(&this->rec, 0x620004, 0.0f, 8.0f, 0x40000001);
-                    this->motKey = 0x620004;
+                thisP->unk4C = -1;
+                thisP->state = 5;
+                fn_1_25168(&thisP->rec, 1.0f, 1);
+                if (thisP->motKey != 0x620004) {
+                    fn_1_25B70(&thisP->rec, 0x620004, 0.0f, 8.0f, 0x40000001);
+                    thisP->motKey = 0x620004;
                 }
             }
             break;
         }
         case 5:
-            if (this->level > 0.0f) {
-                this->level -= 0.06666666666666667;
-                if (this->level < 0.0f) {
-                    this->level = 0.0f;
+            if (thisP->level > 0.0f) {
+                thisP->level -= 0.06666666666666667;
+                if (thisP->level < 0.0f) {
+                    thisP->level = 0.0f;
                 }
             }
-            if (--this->fadeTimer <= 0) {
-                this->state = 0;
-                M720_SET_CB(this->cb, lbl_1_data_1C4);
+            if (--thisP->fadeTimer <= 0) {
+                thisP->state = 0;
+                M720_SET_CB(thisP->cb, lbl_1_data_1C4);
             }
             break;
     }
-    fn_1_2412C(&this->rec, pos);
+    fn_1_2412C(&thisP->rec, pos);
 }
 
-void fn_1_32B8(M720ENTITY *this)
+void fn_1_32B8(M720ENTITY *thisP)
 {
-    M720_SET_CB(this->cb, lbl_1_data_1D0);
+    M720_SET_CB(thisP->cb, lbl_1_data_1D0);
 }
 
-void fn_1_3308(M720ENTITY *this)
+void fn_1_3308(M720ENTITY *thisP)
 {
-    if (fn_1_14E68(&this->cb, (M720PTMF *)lbl_1_data_1DC) != 0 || this->state < 2) {
-        M720_SET_CB(this->cb, lbl_1_data_1E8);
+    if (fn_1_14E68(&thisP->cb, (M720PTMF *)lbl_1_data_1DC) != 0 || thisP->state < 2) {
+        M720_SET_CB(thisP->cb, lbl_1_data_1E8);
     }
 }
 
 /* Cell event: when the event row / column matches this entity's cell and no stage cell is fallen, start it. */
-void fn_1_338C(M720ENTITY *this, M720STATEMSG *msg)
+void fn_1_338C(M720ENTITY *thisP, M720STATEMSG *msg)
 {
     s32 a = *msg->arg;
     M720STAGE *st;
@@ -5721,11 +5721,11 @@ void fn_1_338C(M720ENTITY *this, M720STATEMSG *msg)
     s32 s;
 
     if (a < 3) {
-        if (a != CellTbl[0][this->cell]) {
+        if (a != CellTbl[0][thisP->cell]) {
             return;
         }
     } else {
-        if (CellTbl[1][this->cell] != a - 3) {
+        if (CellTbl[1][thisP->cell] != a - 3) {
             return;
         }
     }
@@ -5738,38 +5738,38 @@ void fn_1_338C(M720ENTITY *this, M720STATEMSG *msg)
             return;
         }
     }
-    this->holdTimer = 30;
-    this->fadeTimer = 6;
-    this->frame = 0;
-    fn_1_25168(&this->rec, 9.0f, 1);
-    if (this->motKey != 0x620005) {
-        fn_1_25B70(&this->rec, 0x620005, 0.0f, 8.0f, 0);
-        this->motKey = 0x620005;
+    thisP->holdTimer = 30;
+    thisP->fadeTimer = 6;
+    thisP->frame = 0;
+    fn_1_25168(&thisP->rec, 9.0f, 1);
+    if (thisP->motKey != 0x620005) {
+        fn_1_25B70(&thisP->rec, 0x620005, 0.0f, 8.0f, 0);
+        thisP->motKey = 0x620005;
     }
-    this->state = 1;
-    this->fallSpeed = 0.0f;
-    M720_SET_CB(this->cb, lbl_1_data_1F4);
+    thisP->state = 1;
+    thisP->fallSpeed = 0.0f;
+    M720_SET_CB(thisP->cb, lbl_1_data_1F4);
 }
 
 /* Functor destructor (derived vtable data_220, then the base vtable). */
-void *fn_1_35CC(M720FUNCTOR *this, s16 del)
+void *fn_1_35CC(M720FUNCTOR *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_220;
-        if (this != 0) {
-            this->vtbl = lbl_1_data_160;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_220;
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_160;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Functor call: invokes the bound member function with one argument. */
-void fn_1_3638(M720FUNCTOR *this, s32 volatile a1)
+void fn_1_3638(M720FUNCTOR *thisP, s32 volatile a1)
 {
-    register M720FUNCTOR *self = this;
+    register M720FUNCTOR *self = thisP;
     register void *obj = self->bound.obj;
 
     asm {
@@ -5782,52 +5782,52 @@ void fn_1_3638(M720FUNCTOR *this, s32 volatile a1)
 }
 
 /* Controller base constructor. */
-void fn_1_3694(M720CTRL *this, M720PLAYERREF *parent)
+void fn_1_3694(M720CTRL *thisP, M720PLAYERREF *parent)
 {
-    this->vtbl = lbl_1_data_310;
-    this->parent = parent;
+    thisP->vtbl = lbl_1_data_310;
+    thisP->parent = parent;
 }
 
-void *fn_1_36A8(M720CTRL *this, s16 del)
+void *fn_1_36A8(M720CTRL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_310;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_310;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Controller with heading: sets the parent and resets the heading. */
-M720CTRL *fn_1_3778(M720CTRL *this, M720PLAYERREF *parent)
+M720CTRL *fn_1_3778(M720CTRL *thisP, M720PLAYERREF *parent)
 {
-    this->vtbl = lbl_1_data_2FC;
-    this->parent = parent;
-    fn_1_1548C(&this->head, 1, 0.0f);
-    return this;
+    thisP->vtbl = lbl_1_data_2FC;
+    thisP->parent = parent;
+    fn_1_1548C(&thisP->head, 1, 0.0f);
+    return thisP;
 }
 
-M720HEAD *fn_1_15520(M720HEAD *this, s16 del)
+M720HEAD *fn_1_15520(M720HEAD *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_37D4(M720CTRL *this, s16 del)
+void *fn_1_37D4(M720CTRL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_2FC;
-        fn_1_15520(&this->head, -1);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_2FC;
+        fn_1_15520(&thisP->head, -1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* ===== Controller input ===== */
@@ -5866,9 +5866,9 @@ s32 fn_1_277C4(M720PLSLOT *p)
 
 /* Samples the stick (sub stick Y) and buttons of the controlled player. */
 #pragma dont_inline off
-void fn_1_38D0(M720CTRL *this, M720PADIN *out)
+void fn_1_38D0(M720CTRL *thisP, M720PADIN *out)
 {
-    s32 pad = fn_1_277C4((M720PLSLOT *)((u8 *)this->parent + 0x10));
+    s32 pad = fn_1_277C4((M720PLSLOT *)((u8 *)thisP->parent + 0x10));
     f32 x = HuPadStkXf[pad];
     f32 y = HuPadSubStkYf[pad];
     f64 len = sqrt(x * x + y * y);
@@ -5881,9 +5881,9 @@ void fn_1_38D0(M720CTRL *this, M720PADIN *out)
 }
 
 /* Samples the main stick and buttons of the pad stored in the controller. */
-void fn_1_3C04(M720CTRL *this, M720PADIN *out)
+void fn_1_3C04(M720CTRL *thisP, M720PADIN *out)
 {
-    s32 pad = this->val44;
+    s32 pad = thisP->val44;
     f32 x = HuPadStkXf[pad];
     f32 y = HuPadStkYf[pad];
     f64 len = sqrt(x * x + y * y);
@@ -5897,20 +5897,20 @@ void fn_1_3C04(M720CTRL *this, M720PADIN *out)
 #pragma dont_inline on
 
 /* COM controller destructor. */
-void *fn_1_416C(M720COM *this, s16 del)
+void *fn_1_416C(M720COM *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = lbl_1_data_2C4;
-        fn_1_1F254(&this->listeners, -1);
-        if (&this->base != 0) {
-            this->base.vtbl = lbl_1_data_2FC;
-            fn_1_15520(&this->base.head, -1);
+    if (thisP != 0) {
+        thisP->base.vtbl = lbl_1_data_2C4;
+        fn_1_1F254(&thisP->listeners, -1);
+        if (&thisP->base != 0) {
+            thisP->base.vtbl = lbl_1_data_2FC;
+            fn_1_15520(&thisP->base.head, -1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* COM controller update: runs the state callback, and resets it once the player is gone. */
@@ -5988,50 +5988,50 @@ u32 fn_1_286DC(void)
 }
 
 /* vector<s32>::at with the range check (prints and aborts when out of range). */
-s32 *fn_1_8208(M720INTVEC *this, u32 idx)
+s32 *fn_1_8208(M720INTVEC *thisP, u32 idx)
 {
-    if (idx >= this->count) {
+    if (idx >= thisP->count) {
         fprintf(&__files[2], lbl_1_data_3C8);
         fn_800F6464();
     }
     {
-        s32 **dp = &this->data;
+        s32 **dp = &thisP->data;
 
         return *dp + idx;
     }
 }
 
 /* Element idx (0..3) of the int vector at +0x12C, 0 when idx is above 3. */
-s32 fn_1_81A8(void *volatile this, s32 volatile n)
+s32 fn_1_81A8(void *volatile thisP, s32 volatile n)
 {
     s32 idx = n;
 
     if (idx > 3) {
         return 0;
     } else {
-        s32 *pp = fn_1_8208((M720INTVEC *)((u8 *)this + 0x12C), idx);
+        s32 *pp = fn_1_8208((M720INTVEC *)((u8 *)thisP + 0x12C), idx);
 
         return *pp;
     }
 }
 
 
-void fn_1_4838(M720COM *this);
+void fn_1_4838(M720COM *thisP);
 
-void fn_1_4BEC(M720COM *this)
+void fn_1_4BEC(M720COM *thisP)
 {
-    fn_1_4838(this);
+    fn_1_4838(thisP);
 }
 
 /* COM state setters (pointer to member function copies). */
-void fn_1_4EE0(M720COM *this)
+void fn_1_4EE0(M720COM *thisP)
 {
-    M720_SET_CB(this->state, lbl_1_data_260);
+    M720_SET_CB(thisP->state, lbl_1_data_260);
 }
 
-void fn_1_4F24(M720COM *this)
+void fn_1_4F24(M720COM *thisP)
 {
-    M720_SET_CB(this->state, lbl_1_data_26C);
+    M720_SET_CB(thisP->state, lbl_1_data_26C);
 }
 
 /* ===== Wrapped angle (range min..max, length len, current value) ===== */
@@ -6205,10 +6205,10 @@ void fn_1_15624(M720HEAD *o, Vec *dir, f32 speed)
     } while (0)
 
 /* Is another living player on the COM player's cell and below it (returns 1)? Walks the stage player list. */
-u8 fn_1_470C(M720COM *this)
+u8 fn_1_470C(M720COM *thisP)
 {
     u8 found = 0;
-    s32 myIdx = fn_1_4F68(&this->pos);
+    s32 myIdx = fn_1_4F68(&thisP->pos);
     M720STAGE *st0 = lbl_1_bss_14;
     M720STAGE *st1 = st0;
     M720STAGE *stage = st1;
@@ -6216,7 +6216,7 @@ u8 fn_1_470C(M720COM *this)
 
     for (i = 0; i < 3; i++) {
         M720PLAYEROBJ *other = (M720PLAYEROBJ *)fn_1_81A8(stage, i);
-        M720PLAYEROBJ *par = COM_PARENT(this);
+        M720PLAYEROBJ *par = COM_PARENT(thisP);
         s32 t = par->plIdx;
         s32 myPl = t;
         s32 otherPl = other->plIdx;
@@ -6231,7 +6231,7 @@ u8 fn_1_470C(M720COM *this)
                 Vec d;
 
                 if (myIdx == oi) {
-                    PSVECSubtract(&q, &this->pos, &d);
+                    PSVECSubtract(&q, &thisP->pos, &d);
                     if (d.y < 0.0f) {
                         found = 1;
                     }
@@ -6244,9 +6244,9 @@ u8 fn_1_470C(M720COM *this)
 
 /* Picks the next cell to walk to: tries the directions in random order, takes the first that stays on the stage
  * and is not a fallen cell. */
-void fn_1_447C(M720COM *this)
+void fn_1_447C(M720COM *thisP)
 {
-    s32 idx = fn_1_4F68(&this->pos);
+    s32 idx = fn_1_4F68(&thisP->pos);
     s32 col = idx % 3;
     s32 row = idx / 3;
     M720STAGE *s0 = lbl_1_bss_14;
@@ -6254,7 +6254,7 @@ void fn_1_447C(M720COM *this)
     M720STAGE *stage = s1;
     s32 timer = stage->timer[idx];
 
-    if (this->delay <= timer && timer <= 180) {
+    if (thisP->delay <= timer && timer <= 180) {
         s32 dirs[4] = { 0, 1, 2, 3 };
         s32 cell;
         s32 i;
@@ -6273,26 +6273,26 @@ void fn_1_447C(M720COM *this)
                 break;
             }
         }
-        this->nearIdx = cell;
+        thisP->nearIdx = cell;
         {
-            Vec *p = &lbl_1_rodata_2B8[this->nearIdx];
+            Vec *p = &lbl_1_rodata_2B8[thisP->nearIdx];
 
-            this->target.x = p->x;
-            this->target.y = p->y;
-            this->target.z = p->z;
+            thisP->target.x = p->x;
+            thisP->target.y = p->y;
+            thisP->target.z = p->z;
         }
-        this->unk70 = 1;
+        thisP->unk70 = 1;
     }
 }
 
 /* Picks a destination cell that no other player stands on (and, on the harder levels late in the round,
  * avoids cells about to fall). */
-void fn_1_4838(M720COM *this)
+void fn_1_4838(M720COM *thisP)
 {
     M720STAGE *s0 = lbl_1_bss_14;
     M720STAGE *s1 = s0;
     M720STAGE *stage = s1;
-    s32 idx = fn_1_4F68(&this->pos);
+    s32 idx = fn_1_4F68(&thisP->pos);
     s32 col = idx % 3;
     s32 row = idx / 3;
     s32 dirs[4] = { 0, 1, 2, 3 };
@@ -6311,7 +6311,7 @@ void fn_1_4838(M720COM *this)
         taken = 0;
         for (j = 0; j < 3; j++) {
             M720PLAYEROBJ *other = (M720PLAYEROBJ *)fn_1_81A8(stage, j);
-            M720PLAYEROBJ *par = COM_PARENT(this);
+            M720PLAYEROBJ *par = COM_PARENT(thisP);
             s32 t = par->plIdx;
             s32 myPl = t;
             s32 otherPl = other->plIdx;
@@ -6334,8 +6334,8 @@ void fn_1_4838(M720COM *this)
         if (taken) {
             continue;
         }
-        if (this->timer > 600) {
-            if (this->base.val44 == 2 || this->base.val44 == 3) {
+        if (thisP->timer > 600) {
+            if (thisP->base.val44 == 2 || thisP->base.val44 == 3) {
                 s32 state = stage->state[cell];
                 s32 cellTimer = stage->timer[cell];
 
@@ -6347,25 +6347,25 @@ void fn_1_4838(M720COM *this)
         break;
     }
     if (i == 4) {
-        this->nearIdx = idx;
+        thisP->nearIdx = idx;
     } else {
-        this->nearIdx = cell;
+        thisP->nearIdx = cell;
     }
     {
-        Vec *p = &lbl_1_rodata_2B8[this->nearIdx];
+        Vec *p = &lbl_1_rodata_2B8[thisP->nearIdx];
 
-        this->target.x = p->x;
-        this->target.y = p->y;
-        this->target.z = p->z;
+        thisP->target.x = p->x;
+        thisP->target.y = p->y;
+        thisP->target.z = p->z;
     }
-    this->unk70 = 1;
+    thisP->unk70 = 1;
 }
 
 /* Walks towards the target cell: jumps now and then (button A), steers along the heading, and picks the next
  * wait time when it arrives. */
-void fn_1_4C14(M720COM *this)
+void fn_1_4C14(M720COM *thisP)
 {
-    s32 idx = fn_1_4F68(&this->pos);
+    s32 idx = fn_1_4F68(&thisP->pos);
     Vec cellPos = lbl_1_rodata_2B8[idx];
     Vec d;
     f32 dist;
@@ -6374,52 +6374,52 @@ void fn_1_4C14(M720COM *this)
     Vec dir;
     f32 len;
 
-    PSVECSubtract(&cellPos, &this->pos, &d);
+    PSVECSubtract(&cellPos, &thisP->pos, &d);
     d.y = 0.0f;
     dist = PSVECMag(&d);
     if (dist > 60.000004f) {
-        fn_1_15604(&this->base.head);
+        fn_1_15604(&thisP->base.head);
     }
     thr = (s32)(30.0f + (f32)fn_1_28704(30));
-    par = COM_PARENT(this);
+    par = COM_PARENT(thisP);
     {
         s32 t = par->unk54;
         s32 cur = t;
 
         if (cur >= thr) {
-            M720PLAYEROBJ *p2 = COM_PARENT(this);
+            M720PLAYEROBJ *p2 = COM_PARENT(thisP);
 
             p2->unk54 = 0;
-            fn_1_15604(&this->base.head);
+            fn_1_15604(&thisP->base.head);
         }
     }
-    PSVECSubtract(&this->target, &this->pos, &dir);
+    PSVECSubtract(&thisP->target, &thisP->pos, &dir);
     dir.y = 0.0f;
     if (!(0.0f == dir.x && 0.0f == dir.z)) {
-        PSVECNormalize(&dir, &this->vel);
+        PSVECNormalize(&dir, &thisP->vel);
     }
     len = PSVECMag(&dir);
     if (len < 40.0f) {
-        this->unk70 = 0;
-        this->unk78 = (s32)fn_1_287C0(30.0f, 120.0f);
-        if (this->timer < 600 && (this->base.val44 == 2 || this->base.val44 == 3)) {
-            s32 hi = lbl_1_rodata_368[this->base.val44 - 2];
-            s32 lo = lbl_1_rodata_378[this->base.val44 - 2];
+        thisP->unk70 = 0;
+        thisP->unk78 = (s32)fn_1_287C0(30.0f, 120.0f);
+        if (thisP->timer < 600 && (thisP->base.val44 == 2 || thisP->base.val44 == 3)) {
+            s32 hi = lbl_1_rodata_368[thisP->base.val44 - 2];
+            s32 lo = lbl_1_rodata_378[thisP->base.val44 - 2];
             s32 rng = hi - lo;
 
-            this->delay = fn_1_28704(rng);
-            this->delay += lo;
+            thisP->delay = fn_1_28704(rng);
+            thisP->delay += lo;
         } else {
-            s32 rng = lbl_1_rodata_368[this->base.val44] - lbl_1_rodata_378[this->base.val44];
+            s32 rng = lbl_1_rodata_368[thisP->base.val44] - lbl_1_rodata_378[thisP->base.val44];
 
-            this->delay = fn_1_28704(rng);
-            this->delay += lbl_1_rodata_378[this->base.val44];
+            thisP->delay = fn_1_28704(rng);
+            thisP->delay += lbl_1_rodata_378[thisP->base.val44];
         }
     }
 }
 
 /* COM state: one step of the AI each frame, then feed the heading with the movement. */
-void fn_1_4294(M720COM *this)
+void fn_1_4294(M720COM *thisP)
 {
     M720PLAYEROBJ *par;
     MGPLAYER *pl;
@@ -6433,38 +6433,38 @@ void fn_1_4294(M720COM *this)
     s32 state;
     Vec mv;
 
-    this->timer--;
-    par = COM_PARENT(this);
+    thisP->timer--;
+    par = COM_PARENT(thisP);
     pl = par->player;
-    fn_1_15854(&this->base.head, pl);
+    fn_1_15854(&thisP->base.head, pl);
     s0 = lbl_1_bss_14;
     s1 = s0;
     stage = s1;
-    par = COM_PARENT(this);
-    this->pos = par->pos;
-    this->vel.x = 0.0f;
-    this->vel.y = 0.0f;
-    this->vel.z = 0.0f;
-    idx = fn_1_4F68(&this->pos);
+    par = COM_PARENT(thisP);
+    thisP->pos = par->pos;
+    thisP->vel.x = 0.0f;
+    thisP->vel.y = 0.0f;
+    thisP->vel.z = 0.0f;
+    idx = fn_1_4F68(&thisP->pos);
     col = idx % 3;
     row = idx / 3;
     cellPos = lbl_1_rodata_2B8[idx];
     state = stage->state[idx];
-    if (this->unk70 == 0) {
+    if (thisP->unk70 == 0) {
         if (state != 0) {
-            fn_1_447C(this);
-        } else if ((u8)fn_1_470C(this)) {
-            fn_1_4838(this);
-        } else if (this->unk78 > 0) {
-            this->unk78--;
+            fn_1_447C(thisP);
+        } else if ((u8)fn_1_470C(thisP)) {
+            fn_1_4838(thisP);
+        } else if (thisP->unk78 > 0) {
+            thisP->unk78--;
         } else {
-            fn_1_4BEC(this);
+            fn_1_4BEC(thisP);
         }
     } else {
-        fn_1_4C14(this);
+        fn_1_4C14(thisP);
     }
-    PSVECScale(&this->vel, &mv, 9.333333f);
-    fn_1_15624(&this->base.head, &mv, 0.2f);
+    PSVECScale(&thisP->vel, &mv, 9.333333f);
+    fn_1_15624(&thisP->base.head, &mv, 0.2f);
 }
 
 /* ===== Job r1p4 ===== */
@@ -6497,29 +6497,29 @@ struct M720AnimVec_s {
 };
 
 /* Spawner destructor (derived vtbl, then the base vtbl). */
-void *fn_1_521C(M720SPAWN *this, s16 del)
+void *fn_1_521C(M720SPAWN *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_2B4;
-        fn_1_1F254(&this->lsn, -1);
-        if (this != 0) {
-            this->vtbl = lbl_1_data_310;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_2B4;
+        fn_1_1F254(&thisP->lsn, -1);
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_310;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Spawner update: runs the state callback when set. */
-void fn_1_5294(register M720SPAWN *this, s32 volatile a1)
+void fn_1_5294(register M720SPAWN *thisP, s32 volatile a1)
 {
-    if (fn_1_14E38(&this->cb)) {
+    if (fn_1_14E38(&thisP->cb)) {
         asm {
-            mr r3, this
+            mr r3, thisP
             lwz r4, a1
-            addi r12, this, 0x34
+            addi r12, thisP, 0x34
             bl fn_1_14F0C
             nop
         }
@@ -6561,7 +6561,7 @@ void fn_1_1AAB8(s32 a, s32 b, s32 *c, f32 delay)
 
 /* Spawner state: counts down, then posts event 1 with a random column (never the same twice at higher levels);
    re-arms the countdown once every cell is whole. */
-void fn_1_52E8(M720SPAWN *this)
+void fn_1_52E8(M720SPAWN *thisP)
 {
     M720STAGE *s0 = lbl_1_bss_14;
     M720STAGE *s1 = s0;
@@ -6571,21 +6571,21 @@ void fn_1_52E8(M720SPAWN *this)
     s32 i;
     s32 s;
 
-    if (this->timer > 0) {
-        this->timer--;
+    if (thisP->timer > 0) {
+        thisP->timer--;
     }
-    if (this->timer == 0) {
+    if (thisP->timer == 0) {
         pick = 0;
-        if (this->level == 0 || this->level == 1) {
+        if (thisP->level == 0 || thisP->level == 1) {
             pick = (s32)fn_1_286DC() % 5;
         } else {
             do {
                 pick = (s32)fn_1_286DC() % 5;
-            } while (pick == this->last);
-            this->last = pick;
+            } while (pick == thisP->last);
+            thisP->last = pick;
         }
         fn_1_1AAB8(1, 0, &pick, 0.0f);
-        this->timer--;
+        thisP->timer--;
     } else {
         n = 0;
         for (i = 0; i < 9; i++) {
@@ -6595,93 +6595,93 @@ void fn_1_52E8(M720SPAWN *this)
             }
             n++;
         }
-        if (n == 9 && this->timer < 0) {
-            s32 range = lbl_1_rodata_3F4[this->level] - lbl_1_rodata_404[this->level];
+        if (n == 9 && thisP->timer < 0) {
+            s32 range = lbl_1_rodata_3F4[thisP->level] - lbl_1_rodata_404[thisP->level];
 
-            this->timer = fn_1_28704(range);
-            this->timer += lbl_1_rodata_404[this->level];
+            thisP->timer = fn_1_28704(range);
+            thisP->timer += lbl_1_rodata_404[thisP->level];
         }
     }
 }
 
 /* Spawner init for the start: first countdown, then the wait state. */
-void fn_1_54B0(M720SPAWN *this)
+void fn_1_54B0(M720SPAWN *thisP)
 {
-    s32 range = lbl_1_rodata_3F4[this->level] - lbl_1_rodata_404[this->level];
+    s32 range = lbl_1_rodata_3F4[thisP->level] - lbl_1_rodata_404[thisP->level];
 
-    this->timer = fn_1_28704(range);
-    this->timer = 30.0f + this->timer;
-    M720_SET_CB(this->cb, lbl_1_data_29C);
+    thisP->timer = fn_1_28704(range);
+    thisP->timer = 30.0f + thisP->timer;
+    M720_SET_CB(thisP->cb, lbl_1_data_29C);
 }
 
-void fn_1_55A0(M720SPAWN *this)
+void fn_1_55A0(M720SPAWN *thisP)
 {
-    M720_SET_CB(this->cb, lbl_1_data_2A8);
+    M720_SET_CB(thisP->cb, lbl_1_data_2A8);
 }
 
 /* Controller class destructors that only reset the vtable (data_2D8 / 2EC / 310). */
-void *fn_1_55E8(M720CTRL *this, s16 del)
+void *fn_1_55E8(M720CTRL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_2D8;
-        if (this != 0) {
-            this->vtbl = lbl_1_data_2FC;
-            fn_1_15520(&this->head, -1);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_2D8;
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_2FC;
+            fn_1_15520(&thisP->head, -1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_5660(M720CTRL *this, s16 del)
+void *fn_1_5660(M720CTRL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_2EC;
-        if (this != 0) {
-            this->vtbl = lbl_1_data_310;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_2EC;
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_310;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Functor destructors (derived vtable, then the base vtable data_160). */
-void *fn_1_582C(M720FUNCTOR *this, s16 del)
+void *fn_1_582C(M720FUNCTOR *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_320;
-        if (this != 0) {
-            this->vtbl = lbl_1_data_160;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_320;
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_160;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_5898(M720FUNCTOR *this, s16 del)
+void *fn_1_5898(M720FUNCTOR *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_330;
-        if (this != 0) {
-            this->vtbl = lbl_1_data_160;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_330;
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_160;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Functor calls: invoke the bound member function with one argument. */
-void fn_1_5904(M720FUNCTOR *this, s32 volatile a1)
+void fn_1_5904(M720FUNCTOR *thisP, s32 volatile a1)
 {
-    register M720FUNCTOR *self = this;
+    register M720FUNCTOR *self = thisP;
     register void *obj = self->bound.obj;
 
     asm {
@@ -6693,9 +6693,9 @@ void fn_1_5904(M720FUNCTOR *this, s32 volatile a1)
     }
 }
 
-void fn_1_5950(M720FUNCTOR *this, s32 volatile a1)
+void fn_1_5950(M720FUNCTOR *thisP, s32 volatile a1)
 {
-    register M720FUNCTOR *self = this;
+    register M720FUNCTOR *self = thisP;
     register void *obj = self->bound.obj;
 
     asm {
@@ -6717,15 +6717,15 @@ ANIMDATA *fn_1_599C(s32 dataNum)
 }
 
 /* Int vector destructors. */
-void *fn_1_5B98(M720INTVEC *this, s16 del)
+void *fn_1_5B98(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -6733,41 +6733,41 @@ void *fn_1_5B98(M720INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_5C2C(M720INTVEC *this, s16 del)
+void *fn_1_5C2C(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_5CB8(M720INTVEC *this, s16 del)
+void *fn_1_5CB8(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -6775,30 +6775,30 @@ void *fn_1_5CB8(M720INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_5D4C(M720INTVEC *this, s16 del)
+void *fn_1_5D4C(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Dispatches on the message type: 0 -> fn_1_646C, 2 -> fn_1_6470. */
@@ -6814,38 +6814,38 @@ void fn_1_63F4(void *a0, s32 *msg)
     }
 }
 
-void *fn_1_6474(M720INTVEC *this, s16 del)
+void *fn_1_6474(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        s32 *const *p = &this->data;
+    if (thisP != 0) {
+        s32 *const *p = &thisP->data;
 
         if (*p != 0) {
-            s32 **q = &this->data;
+            s32 **q = &thisP->data;
             s32 *d = *q;
 
             OpDelete(d);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Singleton holder destructor: clears the global pointer (bss_20). */
-void *fn_1_68B0(void *this, s16 del)
+void *fn_1_68B0(void *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_20 = 0;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Deletes every model record in the vector, then empties it. */
-void fn_1_690C(M720PTRVEC *this)
+void fn_1_690C(M720PTRVEC *thisP)
 {
     M720MODELREC *m;
     M720MODELREC **it;
@@ -6857,12 +6857,12 @@ void fn_1_690C(M720PTRVEC *this)
     M720MODELREC **e0;
     M720MODELREC **e1;
 
-    pb = &this->data;
+    pb = &thisP->data;
     b0 = *pb;
     b1 = b0;
     it = b1;
-    pe = &this->data;
-    e0 = *pe + this->count;
+    pe = &thisP->data;
+    e0 = *pe + thisP->count;
     e1 = e0;
     end = e1;
     while (it != end) {
@@ -6874,7 +6874,7 @@ void fn_1_690C(M720PTRVEC *this)
             OpDelete(m);
         }
     }
-    this->count = 0;
+    thisP->count = 0;
 }
 
 /* World vector helpers (for_each over animation data). */
@@ -7308,9 +7308,9 @@ struct M720Reg_s {
 };
 
 /* Registry destructor: deletes every object of every type (their destructors unlink them), frees the list heads and the maps. */
-void *fn_1_200E8(M720REG *this, s16 del)
+void *fn_1_200E8(M720REG *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         SPRNODE *it;
         SPRNODE *volatile end;
         SPRNODE *volatile b;
@@ -7320,11 +7320,11 @@ void *fn_1_200E8(M720REG *this, s16 del)
         SPRNODE *b0;
         SPRNODE **bp;
 
-        bp = &this->types.begin;
+        bp = &thisP->types.begin;
         b0 = *bp;
         b = b0;
         it = b;
-        e0 = (SPRNODE *)&this->types.root;
+        e0 = (SPRNODE *)&thisP->types.root;
         e2 = e0;
         e1 = e2;
         end = e1;
@@ -7351,53 +7351,53 @@ void *fn_1_200E8(M720REG *this, s16 del)
             }
             fn_1_1B2D4(&it);
         }
-        if (&this->post != 0) {
-            if (&this->post != 0) {
-                SPRNODE **volatile pt = &this->post.root;
+        if (&thisP->post != 0) {
+            if (&thisP->post != 0) {
+                SPRNODE **volatile pt = &thisP->post.root;
                 SPRNODE **p = pt;
 
                 if (*p != 0) {
-                    SPRNODE **volatile qt = &this->post.root;
+                    SPRNODE **volatile qt = &thisP->post.root;
                     SPRNODE **q = qt;
 
-                    fn_1_2180C(&this->post, *q);
+                    fn_1_2180C(&thisP->post, *q);
                 }
             }
         }
-        if (&this->pre != 0) {
-            if (&this->pre != 0) {
-                SPRNODE **volatile pt = &this->pre.root;
+        if (&thisP->pre != 0) {
+            if (&thisP->pre != 0) {
+                SPRNODE **volatile pt = &thisP->pre.root;
                 SPRNODE **p = pt;
 
                 if (*p != 0) {
-                    SPRNODE **volatile qt = &this->pre.root;
+                    SPRNODE **volatile qt = &thisP->pre.root;
                     SPRNODE **q = qt;
 
-                    fn_1_2180C(&this->pre, *q);
+                    fn_1_2180C(&thisP->pre, *q);
                 }
             }
         }
-        if (this != 0) {
-            if (this != 0) {
-                SPRNODE **volatile pt = &this->types.root;
+        if (thisP != 0) {
+            if (thisP != 0) {
+                SPRNODE **volatile pt = &thisP->types.root;
                 SPRNODE **p = pt;
 
                 if (*p != 0) {
-                    SPRNODE **volatile qt = &this->types.root;
+                    SPRNODE **volatile qt = &thisP->types.root;
                     SPRNODE **q = qt;
 
-                    fn_1_2120C(&this->types, *q);
+                    fn_1_2120C(&thisP->types, *q);
                 }
             }
         }
-        if (this != 0) {
+        if (thisP != 0) {
             lbl_1_bss_18 = 0;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Second copy of operator delete (called by the stack class). */
@@ -7413,13 +7413,13 @@ struct M720RecHolder_s {
 };
 
 extern void __destroy_arr(void *ptr, void *dtor, u32 size, u32 count);
-extern void *Timer_dtor(void *this, s16 del);
-extern void *fn_1_293C8(void *this, s16 del);
+extern void *Timer_dtor(void *thisP, s16 del);
+extern void *fn_1_293C8(void *thisP, s16 del);
 
-void *fn_1_C6C8(struct M720RecHolder_s *this, s16 del)
+void *fn_1_C6C8(struct M720RecHolder_s *thisP, s16 del)
 {
-    if (this != 0) {
-        M720MODELREC *m = this->rec;
+    if (thisP != 0) {
+        M720MODELREC *m = thisP->rec;
 
         if (m != 0) {
             if (m != 0) {
@@ -7428,25 +7428,25 @@ void *fn_1_C6C8(struct M720RecHolder_s *this, s16 del)
             OpDelete(m);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Destroys the 2 model record holders and clears the singleton (bss_28). */
-void *fn_1_F89C(struct M720RecHolder_s *this, s16 del)
+void *fn_1_F89C(struct M720RecHolder_s *thisP, s16 del)
 {
-    if (this != 0) {
-        __destroy_arr(this, fn_1_C6C8, 4, 2);
-        if (this != 0) {
+    if (thisP != 0) {
+        __destroy_arr(thisP, fn_1_C6C8, 4, 2);
+        if (thisP != 0) {
             lbl_1_bss_28 = 0;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Engine object (0x54 bytes) owned by the game. */
@@ -7458,13 +7458,13 @@ struct M720Engine_s {
 };
 
 /* Game object destructor (derived vtbl data_388): destroys the engine, timer, holders and thread, then the shell base. */
-void *fn_1_6AF4(M720GAME *this, s16 del)
+void *fn_1_6AF4(M720GAME *thisP, s16 del)
 {
-    if (this != 0) {
-        this->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_388;
-        *(void **)this->thread = lbl_1_data_388 + 0x18;
-        if (&this->engine != 0) {
-            struct M720Engine_s *e = this->engine;
+    if (thisP != 0) {
+        thisP->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_388;
+        *(void **)thisP->thread = lbl_1_data_388 + 0x18;
+        if (&thisP->engine != 0) {
+            struct M720Engine_s *e = thisP->engine;
 
             if (e != 0) {
                 fn_1_5DD8(&e->world, -1);
@@ -7473,19 +7473,19 @@ void *fn_1_6AF4(M720GAME *this, s16 del)
                 OpDelete(e);
             }
         }
-        if (&this->timer != 0) {
-            Timer_dtor(this->timer, 1);
+        if (&thisP->timer != 0) {
+            Timer_dtor(thisP->timer, 1);
         }
-        if (&this->holders != 0) {
-            fn_1_F89C(this->holders, 1);
+        if (&thisP->holders != 0) {
+            fn_1_F89C(thisP->holders, 1);
         }
-        fn_1_293C8(this->thread, 0);
-        GameShell_dtor(&this->shell, 0);
+        fn_1_293C8(thisP->thread, 0);
+        GameShell_dtor(&thisP->shell, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #define M720_VEC_MAX 0x3FFFFFFF
@@ -7612,38 +7612,38 @@ void fn_1_64F8(M720INTVEC *vec, s32 *pos, u32 n, s32 *val)
 #pragma dont_inline on
 
 /* Model record: loads and creates the model from data number dataNum, then applies the global attribute flags. */
-void fn_1_23BA4(M720MODELREC *this, s32 dataNum)
+void fn_1_23BA4(M720MODELREC *thisP, s32 dataNum)
 {
-    fn_1_23FC4(this, Hu3DModelCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2)));
+    fn_1_23FC4(thisP, Hu3DModelCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2)));
     if (lbl_1_bss_A0 != 0) {
-        fn_1_2400C(this, 0x4000);
+        fn_1_2400C(thisP, 0x4000);
     }
     if (lbl_1_bss_A1[0] != 0) {
-        fn_1_2400C(this, 0x40000040);
-        fn_1_2400C(this, 0x40000001);
+        fn_1_2400C(thisP, 0x40000040);
+        fn_1_2400C(thisP, 0x40000001);
     }
 }
 
-M720MODELREC *fn_1_23B60(M720MODELREC *this, s32 dataNum)
+M720MODELREC *fn_1_23B60(M720MODELREC *thisP, s32 dataNum)
 {
-    this->model = -1;
-    fn_1_23BA4(this, dataNum);
-    return this;
+    thisP->model = -1;
+    fn_1_23BA4(thisP, dataNum);
+    return thisP;
 }
 
-void fn_1_244C4(M720MODELREC *this, u8 dynamicF)
+void fn_1_244C4(M720MODELREC *thisP, u8 dynamicF)
 {
-    Hu3DModelLightInfoSet(this->model, (u8)!dynamicF);
+    Hu3DModelLightInfoSet(thisP->model, (u8)!dynamicF);
 }
 
-void fn_1_243A0(M720MODELREC *this, s16 layer)
+void fn_1_243A0(M720MODELREC *thisP, s16 layer)
 {
-    Hu3DModelLayerSet(this->model, layer);
+    Hu3DModelLayerSet(thisP->model, layer);
 }
 
-void fn_1_243D8(M720MODELREC *this, u16 bit)
+void fn_1_243D8(M720MODELREC *thisP, u16 bit)
 {
-    Hu3DModelCameraSet(this->model, bit);
+    Hu3DModelCameraSet(thisP->model, bit);
 }
 
 /* Registry node alloc/insert/find for the type map (same shapes as fn_1_1FD20 / fn_1_1BB6C / fn_1_1B1C8). */
@@ -7826,18 +7826,18 @@ void fn_1_20314(M720REG *reg, struct M720BaseObj_s *obj)
 /* Base object constructor: list node, vtable, type; registers itself under its type. */
 void *fn_1_1FE90(void *obj, s32 type)
 {
-    struct M720BaseObj_s *this = obj;
-    struct M720BaseObj_s *base = this;
+    struct M720BaseObj_s *thisP = obj;
+    struct M720BaseObj_s *base = thisP;
     M720REG *tmp;
     M720REG *reg;
 
     fn_1_22530((void **)base);
-    this->vtbl = lbl_1_data_1630;
-    this->type = type;
+    thisP->vtbl = lbl_1_data_1630;
+    thisP->type = type;
     tmp = (M720REG *)lbl_1_bss_18;
     reg = tmp;
-    fn_1_20314(reg, this);
-    return this;
+    fn_1_20314(reg, thisP);
+    return thisP;
 }
 
 /* ===== Job r1p5: model record / char model wrappers, functor registration, hook trampolines ===== */
@@ -7863,23 +7863,23 @@ typedef struct M720CBind_s {
     /* 0x4 */ u32 arg;
 } M720CBIND;
 
-M720MODELREC *fn_1_23C44(M720MODELREC *this, void *fn);
-void fn_1_2454C(M720MODELREC *this, void *p);
+M720MODELREC *fn_1_23C44(M720MODELREC *thisP, void *fn);
+void fn_1_2454C(M720MODELREC *thisP, void *p);
 void fn_1_8CD0(HU3D_MODEL *model, Mtx mtx);
 void fn_1_95DC(HU3D_MODEL *model, Mtx mtx);
 void fn_1_8D08(void *self, Mtx mtx);
 void fn_1_9614(void *self, Mtx mtx);
-M720MODELREC *fn_1_25700(M720MODELREC *this, s32 dataNum);
-void fn_1_351C(M720LISTENERS *this, M720BOUND *b, s32 key);
-void fn_1_577C(M720LISTENERS *this, M720BOUND *b, s32 key);
-void fn_1_C9C4(M720LISTENERS *this, M720BOUND *b, s32 key);
-void fn_1_EFB4(M720LISTENERS *this, M720BOUND *b, s32 key);
-void fn_1_FAE0(M720LISTENERS *this, M720BOUND *b, s32 key);
-void fn_1_24A64(M720MODELREC *this);
-void fn_1_241BC(M720MODELREC *this, Vec *v);
-void fn_1_2424C(M720MODELREC *this, f32 y);
+M720MODELREC *fn_1_25700(M720MODELREC *thisP, s32 dataNum);
+void fn_1_351C(M720LISTENERS *thisP, M720BOUND *b, s32 key);
+void fn_1_577C(M720LISTENERS *thisP, M720BOUND *b, s32 key);
+void fn_1_C9C4(M720LISTENERS *thisP, M720BOUND *b, s32 key);
+void fn_1_EFB4(M720LISTENERS *thisP, M720BOUND *b, s32 key);
+void fn_1_FAE0(M720LISTENERS *thisP, M720BOUND *b, s32 key);
+void fn_1_24A64(M720MODELREC *thisP);
+void fn_1_241BC(M720MODELREC *thisP, Vec *v);
+void fn_1_2424C(M720MODELREC *thisP, f32 y);
 void *fn_1_38B0(void *p, s32 owner);
-M720MODELREC *fn_1_23D4C(M720MODELREC *this, s32 charNo, s32 kind);
+M720MODELREC *fn_1_23D4C(M720MODELREC *thisP, s32 charNo, s32 kind);
 M720CHAR *fn_1_1891C(M720CHAR *c, s32 id, s32 arg);
 M720CHAROBJ *fn_1_276FC(M720CHAROBJ *p, s32 slot, s32 arg);
 s32 fn_1_2782C(s32 *slot);
@@ -7890,24 +7890,24 @@ s16 fn_1_191A8(M720CHAR *c, u32 key);
 void fn_1_193B4(M720MOTVEC *vec, M720MOTENT *pos, u32 n, M720MOTENT *val);
 
 /* Hook model: Hu3DHookFuncCreate, then the global attribute flags. */
-M720MODELREC *fn_1_23C44(M720MODELREC *this, void *fn)
+M720MODELREC *fn_1_23C44(M720MODELREC *thisP, void *fn)
 {
     s16 id = Hu3DHookFuncCreate(fn);
 
-    this->model = id;
+    thisP->model = id;
     if (lbl_1_bss_A0 != 0) {
-        fn_1_2400C(this, 0x4000);
+        fn_1_2400C(thisP, 0x4000);
     }
     if (lbl_1_bss_A1[0] != 0) {
-        fn_1_2400C(this, 0x40000040);
-        fn_1_2400C(this, 0x40000001);
+        fn_1_2400C(thisP, 0x40000040);
+        fn_1_2400C(thisP, 0x40000001);
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_2454C(M720MODELREC *this, void *p)
+void fn_1_2454C(M720MODELREC *thisP, void *p)
 {
-    Hu3DData[this->model].hookData = p;
+    Hu3DData[thisP->model].hookData = p;
 }
 
 /* Model hook trampoline (hookData = the owning object). */
@@ -7922,38 +7922,38 @@ void fn_1_95DC(HU3D_MODEL *model, Mtx mtx)
 }
 
 /* Model record with a motion cache: ctor from a data number. */
-M720MODELREC *fn_1_25700(M720MODELREC *this, s32 dataNum)
+M720MODELREC *fn_1_25700(M720MODELREC *thisP, s32 dataNum)
 {
-    fn_1_23B60(this, dataNum);
+    fn_1_23B60(thisP, dataNum);
     {
-        M720MOTVEC *m1 = &this->mots;
+        M720MOTVEC *m1 = &thisP->mots;
         M720MOTVEC *m2 = m1;
 
         m2->cap = 0;
         m2->count = 0;
         m2->data = NULL;
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_24A64(M720MODELREC *this)
+void fn_1_24A64(M720MODELREC *thisP)
 {
-    Hu3DModelShadowSet(this->model);
+    Hu3DModelShadowSet(thisP->model);
 }
 
-void fn_1_241BC(M720MODELREC *this, Vec *v)
+void fn_1_241BC(M720MODELREC *thisP, Vec *v)
 {
-    Hu3DModelRotSet(this->model, v->x, v->y, v->z);
+    Hu3DModelRotSet(thisP->model, v->x, v->y, v->z);
 }
 
 /* Y rotation only. */
-void fn_1_2424C(M720MODELREC *this, f32 y)
+void fn_1_2424C(M720MODELREC *thisP, f32 y)
 {
-    Hu3DModelRotSet(this->model, 0.0f, y, 0.0f);
+    Hu3DModelRotSet(thisP->model, 0.0f, y, 0.0f);
 }
 
 /* Registers a functor bound to the listener's object under key (vtable data_220). */
-void fn_1_351C(M720LISTENERS *this, M720BOUND *b, s32 key)
+void fn_1_351C(M720LISTENERS *thisP, M720BOUND *b, s32 key)
 {
     M720FUNCTOR *f = OpNew(0x14);
 
@@ -7968,11 +7968,11 @@ void fn_1_351C(M720LISTENERS *this, M720BOUND *b, s32 key)
         h = g;
         f = h;
     }
-    fn_1_1F394(this, f, key);
+    fn_1_1F394(thisP, f, key);
 }
 
 /* Same with vtable data_320. */
-void fn_1_577C(M720LISTENERS *this, M720BOUND *b, s32 key)
+void fn_1_577C(M720LISTENERS *thisP, M720BOUND *b, s32 key)
 {
     M720FUNCTOR *f = OpNew(0x14);
 
@@ -7987,11 +7987,11 @@ void fn_1_577C(M720LISTENERS *this, M720BOUND *b, s32 key)
         h = g;
         f = h;
     }
-    fn_1_1F394(this, f, key);
+    fn_1_1F394(thisP, f, key);
 }
 
 /* Same with vtable data_624. */
-void fn_1_C9C4(M720LISTENERS *this, M720BOUND *b, s32 key)
+void fn_1_C9C4(M720LISTENERS *thisP, M720BOUND *b, s32 key)
 {
     M720FUNCTOR *f = OpNew(0x14);
 
@@ -8006,11 +8006,11 @@ void fn_1_C9C4(M720LISTENERS *this, M720BOUND *b, s32 key)
         h = g;
         f = h;
     }
-    fn_1_1F394(this, f, key);
+    fn_1_1F394(thisP, f, key);
 }
 
 /* Same with vtable data_704. */
-void fn_1_EFB4(M720LISTENERS *this, M720BOUND *b, s32 key)
+void fn_1_EFB4(M720LISTENERS *thisP, M720BOUND *b, s32 key)
 {
     M720FUNCTOR *f = OpNew(0x14);
 
@@ -8025,11 +8025,11 @@ void fn_1_EFB4(M720LISTENERS *this, M720BOUND *b, s32 key)
         h = g;
         f = h;
     }
-    fn_1_1F394(this, f, key);
+    fn_1_1F394(thisP, f, key);
 }
 
 /* Same with vtable data_77C. */
-void fn_1_FAE0(M720LISTENERS *this, M720BOUND *b, s32 key)
+void fn_1_FAE0(M720LISTENERS *thisP, M720BOUND *b, s32 key)
 {
     M720FUNCTOR *f = OpNew(0x14);
 
@@ -8044,7 +8044,7 @@ void fn_1_FAE0(M720LISTENERS *this, M720BOUND *b, s32 key)
         h = g;
         f = h;
     }
-    fn_1_1F394(this, f, key);
+    fn_1_1F394(thisP, f, key);
 }
 
 /* Controller-like object: vtable data_2EC (base data_310), owner at +0x1C. */
@@ -8055,17 +8055,17 @@ void *fn_1_38B0(void *p, s32 owner)
         void *vtbl;
         u8 pad[0x18];
         s32 owner;
-    } *this = p;
+    } *thisP = p;
 
-    this->vtbl = lbl_1_data_310;
-    this->owner = owner;
-    this->vtbl = lbl_1_data_2EC;
+    thisP->vtbl = lbl_1_data_310;
+    thisP->owner = owner;
+    thisP->vtbl = lbl_1_data_2EC;
     return p;
 }
 #pragma optimization_level reset
 
 /* Char model from a character number; kind (0..4) selects the CharModel flag bit. */
-M720MODELREC *fn_1_23D4C(M720MODELREC *this, s32 charNo, s32 kind)
+M720MODELREC *fn_1_23D4C(M720MODELREC *thisP, s32 charNo, s32 kind)
 {
     s32 flag = 0;
     s16 id;
@@ -8090,15 +8090,15 @@ M720MODELREC *fn_1_23D4C(M720MODELREC *this, s32 charNo, s32 kind)
     }
     sel = flag;
     id = CharModelCreate(charNo, sel);
-    this->model = id;
+    thisP->model = id;
     if (lbl_1_bss_A0 != 0) {
-        fn_1_2400C(this, 0x4000);
+        fn_1_2400C(thisP, 0x4000);
     }
     if (lbl_1_bss_A1[0] != 0) {
-        fn_1_2400C(this, 0x40000040);
-        fn_1_2400C(this, 0x40000001);
+        fn_1_2400C(thisP, 0x40000040);
+        fn_1_2400C(thisP, 0x40000001);
     }
-    return this;
+    return thisP;
 }
 
 /* Char model ctor: base model, character id, empty motion cache. */
@@ -8436,11 +8436,11 @@ struct M720Entity2_s {
 
 typedef struct M720Entity2_s M720ENTITY2;
 
-M720ENTITY *fn_1_26DC(M720ENTITY *this, s32 dataNum, s32 cell, ANIMDATA *unused);
-void fn_1_2D60(M720ENTITY *this, u32 mot, u8 flag, f32 blend);
+M720ENTITY *fn_1_26DC(M720ENTITY *thisP, s32 dataNum, s32 cell, ANIMDATA *unused);
+void fn_1_2D60(M720ENTITY *thisP, u32 mot, u8 flag, f32 blend);
 void fn_1_259B8(M720MODELREC *c, u32 *keys, s32 n);
-M720ENTITY2 *fn_1_F19C(M720ENTITY2 *this, s32 dataNum, s32 arg);
-void fn_1_F55C(M720ENTITY2 *this, u32 mot, u8 flag, f32 blend);
+M720ENTITY2 *fn_1_F19C(M720ENTITY2 *thisP, s32 dataNum, s32 arg);
+void fn_1_F55C(M720ENTITY2 *thisP, u32 mot, u8 flag, f32 blend);
 
 extern Vec lbl_1_rodata_150[9]; /* tile centres */
 
@@ -8461,7 +8461,7 @@ extern Vec lbl_1_rodata_150[9]; /* tile centres */
     pc##n = &c##n; \
     bd##n.mfn = c##n; \
     p1_##n = &bd##n; \
-    bd##n.obj = this; \
+    bd##n.obj = thisP; \
     p2_##n = &bd##n; \
     p3_##n = &bd##n; \
     bindfn(lisp, p3_##n, key);
@@ -8478,7 +8478,7 @@ extern Vec lbl_1_rodata_150[9]; /* tile centres */
         M720BOUND *p3; \
         bd.mfn = c; \
         p1 = &bd; \
-        bd.obj = this; \
+        bd.obj = thisP; \
         p2 = &bd; \
         p3 = &bd; \
         bindfn(lisp, p3, key); \
@@ -8516,9 +8516,9 @@ void fn_1_259B8(M720MODELREC *c, u32 *keys, s32 n)
 }
 
 /* Switches the tile entity to motion mot (blend frames) unless it is already current. */
-void fn_1_2D60(M720ENTITY *this, u32 mot, u8 flag, f32 blend)
+void fn_1_2D60(M720ENTITY *thisP, u32 mot, u8 flag, f32 blend)
 {
-    if (this->motKey != mot) {
+    if (thisP->motKey != mot) {
         s32 flags;
 
         if (flag == 0) {
@@ -8526,14 +8526,14 @@ void fn_1_2D60(M720ENTITY *this, u32 mot, u8 flag, f32 blend)
         } else {
             flags = 0x40000001;
         }
-        fn_1_25B70(&this->rec, mot, 0.0f, blend, flags);
-        this->motKey = mot;
+        fn_1_25B70(&thisP->rec, mot, 0.0f, blend, flags);
+        thisP->motKey = mot;
     }
 }
 
-void fn_1_F55C(M720ENTITY2 *this, u32 mot, u8 flag, f32 blend)
+void fn_1_F55C(M720ENTITY2 *thisP, u32 mot, u8 flag, f32 blend)
 {
-    if (this->motKey != mot) {
+    if (thisP->motKey != mot) {
         s32 flags;
 
         if (flag == 0) {
@@ -8541,13 +8541,13 @@ void fn_1_F55C(M720ENTITY2 *this, u32 mot, u8 flag, f32 blend)
         } else {
             flags = 0x40000001;
         }
-        fn_1_25B70(&this->rec, mot, blend, 0.0f, flags);
-        this->motKey = mot;
+        fn_1_25B70(&thisP->rec, mot, blend, 0.0f, flags);
+        thisP->motKey = mot;
     }
 }
 
 /* Tile entity ctor: model with motions, engine object type 5, fall/rise parameters, listeners for events 0..3. */
-M720ENTITY *fn_1_26DC(M720ENTITY *this, s32 dataNum, s32 cell, ANIMDATA *unused)
+M720ENTITY *fn_1_26DC(M720ENTITY *thisP, s32 dataNum, s32 cell, ANIMDATA *unused)
 {
     M720_BD_DECL(1)
     M720_BD_DECL(2)
@@ -8560,38 +8560,38 @@ M720ENTITY *fn_1_26DC(M720ENTITY *this, s32 dataNum, s32 cell, ANIMDATA *unused)
     f32 half;
     s32 n;
 
-    fn_1_25700(&this->rec, dataNum);
-    fn_1_1FE90(&this->base, 5);
-    this->vtbl = lbl_1_data_200;
-    this->base.vtbl = (M720VOBJVTBL *)(lbl_1_data_200 + 8);
-    this->unk3C = 16.666666f;
-    this->fallSpeed = 0.0f;
-    this->riseSpeed = 13.333333f;
-    this->cell = cell;
-    this->unk4C = 0;
-    this->state = 0;
-    this->motKey = -1;
-    this->frame = 0;
-    this->speed = 0.0f;
-    this->loop = 0;
-    fn_1_1F1C0(&this->lsnB, 0);
-    fn_1_1F1C0(&this->lsnA, 1);
-    M720_BIND_N(1, fn_1_351C, &this->lsnB, lbl_1_data_170, 0)
-    M720_BIND_N(2, fn_1_351C, &this->lsnB, lbl_1_data_17C, 1)
-    M720_BIND_N(3, fn_1_351C, &this->lsnB, lbl_1_data_188, 2)
-    M720_BIND_N(4, fn_1_351C, &this->lsnB, lbl_1_data_194, 3)
-    M720_BIND_N(5, fn_1_351C, &this->lsnA, lbl_1_data_1A0, 0)
-    centre = &lbl_1_rodata_150[this->cell];
-    this->pos.x = centre->x;
-    this->pos.y = centre->y;
-    this->pos.z = centre->z;
-    this->rot.x = 0.0f;
-    this->rot.y = 0.0f;
-    this->rot.z = 0.0f;
-    this->level = 0.0f;
-    fn_1_243A0(&this->rec, 4);
-    fn_1_2412C(&this->rec, &this->pos);
-    fn_1_24368(&this->rec, this->level);
+    fn_1_25700(&thisP->rec, dataNum);
+    fn_1_1FE90(&thisP->base, 5);
+    thisP->vtbl = lbl_1_data_200;
+    thisP->base.vtbl = (M720VOBJVTBL *)(lbl_1_data_200 + 8);
+    thisP->unk3C = 16.666666f;
+    thisP->fallSpeed = 0.0f;
+    thisP->riseSpeed = 13.333333f;
+    thisP->cell = cell;
+    thisP->unk4C = 0;
+    thisP->state = 0;
+    thisP->motKey = -1;
+    thisP->frame = 0;
+    thisP->speed = 0.0f;
+    thisP->loop = 0;
+    fn_1_1F1C0(&thisP->lsnB, 0);
+    fn_1_1F1C0(&thisP->lsnA, 1);
+    M720_BIND_N(1, fn_1_351C, &thisP->lsnB, lbl_1_data_170, 0)
+    M720_BIND_N(2, fn_1_351C, &thisP->lsnB, lbl_1_data_17C, 1)
+    M720_BIND_N(3, fn_1_351C, &thisP->lsnB, lbl_1_data_188, 2)
+    M720_BIND_N(4, fn_1_351C, &thisP->lsnB, lbl_1_data_194, 3)
+    M720_BIND_N(5, fn_1_351C, &thisP->lsnA, lbl_1_data_1A0, 0)
+    centre = &lbl_1_rodata_150[thisP->cell];
+    thisP->pos.x = centre->x;
+    thisP->pos.y = centre->y;
+    thisP->pos.z = centre->z;
+    thisP->rot.x = 0.0f;
+    thisP->rot.y = 0.0f;
+    thisP->rot.z = 0.0f;
+    thisP->level = 0.0f;
+    fn_1_243A0(&thisP->rec, 4);
+    fn_1_2412C(&thisP->rec, &thisP->pos);
+    fn_1_24368(&thisP->rec, thisP->level);
     acc = 0.0f;
     n = 0;
     {
@@ -8610,57 +8610,57 @@ M720ENTITY *fn_1_26DC(M720ENTITY *this, s32 dataNum, s32 cell, ANIMDATA *unused)
             }
         } while (p.y >= 0.0f);
     }
-    this->speed = 13.0 / n;
+    thisP->speed = 13.0 / n;
     {
         static const u32 keys[2] = { 0x620004, 0x620005 };
 
-        fn_1_259B8(&this->rec, (u32 *)keys, 2);
+        fn_1_259B8(&thisP->rec, (u32 *)keys, 2);
     }
-    fn_1_2D60(this, 0x620004, 1, 8.0f);
-    fn_1_24A64(&this->rec);
-    M720_SET_CB(this->cb, lbl_1_data_1AC);
-    return this;
+    fn_1_2D60(thisP, 0x620004, 1, 8.0f);
+    fn_1_24A64(&thisP->rec);
+    M720_SET_CB(thisP->cb, lbl_1_data_1AC);
+    return thisP;
 }
 
 /* Second effect entity ctor: object type 6, one listener holder with three handlers. */
-M720ENTITY2 *fn_1_F19C(M720ENTITY2 *this, s32 dataNum, s32 arg)
+M720ENTITY2 *fn_1_F19C(M720ENTITY2 *thisP, s32 dataNum, s32 arg)
 {
-    fn_1_25700(&this->rec, dataNum);
-    fn_1_1FE90(&this->base, 6);
-    this->vtbl = lbl_1_data_75C;
-    this->base.vtbl = (M720VOBJVTBL *)(lbl_1_data_75C + 8);
-    this->unk38 = arg;
-    this->motKey = -1;
-    fn_1_1F1C0(&this->lsn, 0);
-    M720_BIND_G(fn_1_FAE0, &this->lsn, lbl_1_data_718, 0)
-    M720_BIND_G(fn_1_FAE0, &this->lsn, lbl_1_data_724, 1)
-    M720_BIND_G(fn_1_FAE0, &this->lsn, lbl_1_data_730, 3)
-    this->pos.x = 0.0f;
-    this->pos.y = 0.0f;
-    this->pos.z = 0.0f;
-    this->rot.x = 0.0f;
-    this->rot.y = 0.0f;
-    this->rot.z = 0.0f;
-    fn_1_24A64(&this->rec);
-    fn_1_243A0(&this->rec, 4);
-    fn_1_2400C(&this->rec, 1);
-    fn_1_2412C(&this->rec, &this->pos);
-    fn_1_241BC(&this->rec, &this->rot);
+    fn_1_25700(&thisP->rec, dataNum);
+    fn_1_1FE90(&thisP->base, 6);
+    thisP->vtbl = lbl_1_data_75C;
+    thisP->base.vtbl = (M720VOBJVTBL *)(lbl_1_data_75C + 8);
+    thisP->unk38 = arg;
+    thisP->motKey = -1;
+    fn_1_1F1C0(&thisP->lsn, 0);
+    M720_BIND_G(fn_1_FAE0, &thisP->lsn, lbl_1_data_718, 0)
+    M720_BIND_G(fn_1_FAE0, &thisP->lsn, lbl_1_data_724, 1)
+    M720_BIND_G(fn_1_FAE0, &thisP->lsn, lbl_1_data_730, 3)
+    thisP->pos.x = 0.0f;
+    thisP->pos.y = 0.0f;
+    thisP->pos.z = 0.0f;
+    thisP->rot.x = 0.0f;
+    thisP->rot.y = 0.0f;
+    thisP->rot.z = 0.0f;
+    fn_1_24A64(&thisP->rec);
+    fn_1_243A0(&thisP->rec, 4);
+    fn_1_2400C(&thisP->rec, 1);
+    fn_1_2412C(&thisP->rec, &thisP->pos);
+    fn_1_241BC(&thisP->rec, &thisP->rot);
     {
         static const u32 keys[2] = { 0x62000B, 0x62000C };
 
-        fn_1_259B8(&this->rec, (u32 *)keys, 2);
+        fn_1_259B8(&thisP->rec, (u32 *)keys, 2);
     }
-    fn_1_F55C(this, 0x62000C, 1, 8.0f);
-    M720_SET_CB(this->cb, lbl_1_data_73C);
-    return this;
+    fn_1_F55C(thisP, 0x62000C, 1, 8.0f);
+    M720_SET_CB(thisP->cb, lbl_1_data_73C);
+    return thisP;
 }
 
 /* ===== Job r1p5: render-to-texture objects and the background / shadow setup ===== */
 
 typedef struct M720Rtt_s M720RTT;
-M720RTT *fn_1_89EC(M720RTT *this, ANIMDATA *anim);
-M720RTT *fn_1_9334(M720RTT *this, ANIMDATA *anim);
+M720RTT *fn_1_89EC(M720RTT *thisP, ANIMDATA *anim);
+M720RTT *fn_1_9334(M720RTT *thisP, ANIMDATA *anim);
 void fn_1_5F64(M720WORLD *w);
 
 /* Screen capture object (engine object type 8): a hook model that draws the stage background, with a
@@ -8679,37 +8679,37 @@ struct M720Rtt_s {
     /* 0x96050 */ u8 pad96050[0x10];
 };
 
-M720RTT *fn_1_89EC(M720RTT *this, ANIMDATA *anim)
+M720RTT *fn_1_89EC(M720RTT *thisP, ANIMDATA *anim)
 {
-    fn_1_1FE90(this, 8);
-    fn_1_23C44((M720MODELREC *)&this->model, (void *)fn_1_8CD0);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_4A8;
-    this->anim = anim;
-    fn_1_243A0((M720MODELREC *)&this->model, 1);
-    fn_1_2454C((M720MODELREC *)&this->model, this);
-    GXInitTexObj(&this->tex, this->image, 640, 480, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
-    GXInitTexObjLOD(&this->tex, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
-    this->f44 = 0.0f;
-    this->f48 = 0.0f;
-    this->f4c = 0.0f;
-    return this;
+    fn_1_1FE90(thisP, 8);
+    fn_1_23C44((M720MODELREC *)&thisP->model, (void *)fn_1_8CD0);
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_4A8;
+    thisP->anim = anim;
+    fn_1_243A0((M720MODELREC *)&thisP->model, 1);
+    fn_1_2454C((M720MODELREC *)&thisP->model, thisP);
+    GXInitTexObj(&thisP->tex, thisP->image, 640, 480, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&thisP->tex, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    thisP->f44 = 0.0f;
+    thisP->f48 = 0.0f;
+    thisP->f4c = 0.0f;
+    return thisP;
 }
 
-M720RTT *fn_1_9334(M720RTT *this, ANIMDATA *anim)
+M720RTT *fn_1_9334(M720RTT *thisP, ANIMDATA *anim)
 {
-    fn_1_1FE90(this, 8);
-    fn_1_23C44((M720MODELREC *)&this->model, (void *)fn_1_95DC);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_498;
-    this->anim = anim;
-    fn_1_243A0((M720MODELREC *)&this->model, 6);
-    fn_1_2454C((M720MODELREC *)&this->model, this);
-    GXInitTexObj(&this->tex, this->image, 640, 480, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
-    GXInitTexObjLOD(&this->tex, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
-    this->f44 = 0.0f;
-    this->f48 = 0.0f;
-    this->f4c = 0.0f;
-    this->f48 = fn_1_287C0(0.0f, 1.0f);
-    return this;
+    fn_1_1FE90(thisP, 8);
+    fn_1_23C44((M720MODELREC *)&thisP->model, (void *)fn_1_95DC);
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_498;
+    thisP->anim = anim;
+    fn_1_243A0((M720MODELREC *)&thisP->model, 6);
+    fn_1_2454C((M720MODELREC *)&thisP->model, thisP);
+    GXInitTexObj(&thisP->tex, thisP->image, 640, 480, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&thisP->tex, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    thisP->f44 = 0.0f;
+    thisP->f48 = 0.0f;
+    thisP->f4c = 0.0f;
+    thisP->f48 = fn_1_287C0(0.0f, 1.0f);
+    return thisP;
 }
 
 /* Builds the scene backdrop: two plain models (data 0x620000 / 0x620008), the multi shadow light and the two
@@ -9114,9 +9114,9 @@ void fn_1_FDE8(s32 *out)
 
 typedef struct M720Entity3_s M720ENTITY3;
 typedef struct M720Tiles_s M720TILES;
-M720ENTITY3 *fn_1_B208(M720ENTITY3 *this, s32 dataNum);
+M720ENTITY3 *fn_1_B208(M720ENTITY3 *thisP, s32 dataNum);
 void fn_1_62FC(M720WORLD *w);
-M720TILES *fn_1_AE10(M720TILES *this);
+M720TILES *fn_1_AE10(M720TILES *thisP);
 
 extern void __construct_array(void *ptr, void *ctor, void *dtor, u32 size, u32 count);
 extern void OpDelete(void *p);
@@ -9141,26 +9141,26 @@ struct M720Tiles_s {
     /* 0x34 */ struct M720RecHolder_s floor;
 };
 
-M720ENTITY3 *fn_1_B208(M720ENTITY3 *this, s32 dataNum)
+M720ENTITY3 *fn_1_B208(M720ENTITY3 *thisP, s32 dataNum)
 {
     M720_BD_DECL(1)
     M720_BD_DECL(2)
 
-    fn_1_1FE90(this, 0);
-    fn_1_25700(&this->rec, dataNum);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5F4;
-    this->unk30 = -1;
-    fn_1_1F1C0(&this->lsnA, 0);
-    fn_1_1F1C0(&this->lsnB, 1);
-    M720_BIND_N(1, fn_1_C9C4, &this->lsnA, lbl_1_data_5A8, 0)
-    M720_BIND_N(2, fn_1_C9C4, &this->lsnB, lbl_1_data_5B4, 0)
-    fn_1_243A0(&this->rec, 2);
-    this->pos.x = 0.0f;
-    this->pos.y = 0.0f;
-    this->pos.z = 0.0f;
-    fn_1_2412C(&this->rec, &this->pos);
-    fn_1_2400C(&this->rec, 0xC0000003);
-    return this;
+    fn_1_1FE90(thisP, 0);
+    fn_1_25700(&thisP->rec, dataNum);
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5F4;
+    thisP->unk30 = -1;
+    fn_1_1F1C0(&thisP->lsnA, 0);
+    fn_1_1F1C0(&thisP->lsnB, 1);
+    M720_BIND_N(1, fn_1_C9C4, &thisP->lsnA, lbl_1_data_5A8, 0)
+    M720_BIND_N(2, fn_1_C9C4, &thisP->lsnB, lbl_1_data_5B4, 0)
+    fn_1_243A0(&thisP->rec, 2);
+    thisP->pos.x = 0.0f;
+    thisP->pos.y = 0.0f;
+    thisP->pos.z = 0.0f;
+    fn_1_2412C(&thisP->rec, &thisP->pos);
+    fn_1_2400C(&thisP->rec, 0xC0000003);
+    return thisP;
 }
 
 /* Spawns the nine tile entities, the two effect entities and the third entity. */
@@ -9208,7 +9208,7 @@ static s16 M720_RecId2(M720MODELREC *rec)
 
 /* Floor tiles ctor: nine tile models (data 0x620010) and the floor model (0x620001); registers the collision
  * map with the ten models. */
-M720TILES *fn_1_AE10(M720TILES *this)
+M720TILES *fn_1_AE10(M720TILES *thisP)
 {
     s16 ids[10];
     Vec zero;
@@ -9217,26 +9217,26 @@ M720TILES *fn_1_AE10(M720TILES *this)
     M720MODELREC *nm;
     M720MODELREC *old;
 
-    lbl_1_bss_34 = this;
-    fn_1_1FE90(this, 1);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_604;
-    __construct_array(this->tile, fn_1_C744, fn_1_C6C8, 4, 9);
-    this->floor.rec = 0;
+    lbl_1_bss_34 = thisP;
+    fn_1_1FE90(thisP, 1);
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_604;
+    __construct_array(thisP->tile, fn_1_C744, fn_1_C6C8, 4, 9);
+    thisP->floor.rec = 0;
     for (i = 0; i < 9; i++) {
         m = OpNew(2);
         if (m != 0) {
             m = fn_1_23B60(m, 0x620010);
         }
         nm = m;
-        if (this->tile[i].rec != nm) {
-            old = this->tile[i].rec;
+        if (thisP->tile[i].rec != nm) {
+            old = thisP->tile[i].rec;
             if (old != 0) {
                 if (old != 0) {
                     fn_1_23FC4(old, -1);
                 }
                 OpDelete(old);
             }
-            this->tile[i].rec = nm;
+            thisP->tile[i].rec = nm;
         }
     }
     m = OpNew(2);
@@ -9244,53 +9244,53 @@ M720TILES *fn_1_AE10(M720TILES *this)
         m = fn_1_23B60(m, 0x620001);
     }
     nm = m;
-    if (this->floor.rec != nm) {
-        old = this->floor.rec;
+    if (thisP->floor.rec != nm) {
+        old = thisP->floor.rec;
         if (old != 0) {
             if (old != 0) {
                 fn_1_23FC4(old, -1);
             }
             OpDelete(old);
         }
-        this->floor.rec = nm;
+        thisP->floor.rec = nm;
     }
     for (i = 0; i < 9; i++) {
         zero = (Vec){ 0.0f, 0.0f, 0.0f };
-        fn_1_2400C(this->tile[i].rec, 1);
-        fn_1_2412C(this->tile[i].rec, &zero);
+        fn_1_2400C(thisP->tile[i].rec, 1);
+        fn_1_2412C(thisP->tile[i].rec, &zero);
     }
-    fn_1_2400C(this->floor.rec, 1);
+    fn_1_2400C(thisP->floor.rec, 1);
     for (i = 0; i < 9; i++) {
-        ids[i] = M720_RecId2(this->tile[i].rec);
+        ids[i] = M720_RecId2(thisP->tile[i].rec);
     }
-    ids[9] = M720_RecId2(this->floor.rec);
+    ids[9] = M720_RecId2(thisP->floor.rec);
     MgActorColMapInit(ids, 10, 0x28);
     for (i = 0; i < 10; i++) {
         MgActorColMapMaskSet(i, 1 << i);
     }
-    return this;
+    return thisP;
 }
 
 /* ===== Job r1p5: spawner ctor ===== */
-M720SPAWN *fn_1_504C(M720SPAWN *this, void *owner, s32 level);
+M720SPAWN *fn_1_504C(M720SPAWN *thisP, void *owner, s32 level);
 
 /* Spawner ctor: base part (data_310), countdown, level, listeners for events 1 and 3, initial state. */
-M720SPAWN *fn_1_504C(M720SPAWN *this, void *owner, s32 level)
+M720SPAWN *fn_1_504C(M720SPAWN *thisP, void *owner, s32 level)
 {
     M720_BD_DECL(1)
     M720_BD_DECL(2)
 
-    this->vtbl = lbl_1_data_310;
-    this->owner = owner;
-    this->vtbl = lbl_1_data_2B4;
-    this->timer = 0;
-    this->level = level;
-    this->last = -1;
-    fn_1_1F1C0(&this->lsn, 0);
-    M720_BIND_N(1, fn_1_577C, &this->lsn, lbl_1_data_278, 1)
-    M720_BIND_N(2, fn_1_577C, &this->lsn, lbl_1_data_284, 3)
-    this->cb = *(M720PTMF *)lbl_1_data_290;
-    return this;
+    thisP->vtbl = lbl_1_data_310;
+    thisP->owner = owner;
+    thisP->vtbl = lbl_1_data_2B4;
+    thisP->timer = 0;
+    thisP->level = level;
+    thisP->last = -1;
+    fn_1_1F1C0(&thisP->lsn, 0);
+    M720_BIND_N(1, fn_1_577C, &thisP->lsn, lbl_1_data_278, 1)
+    M720_BIND_N(2, fn_1_577C, &thisP->lsn, lbl_1_data_284, 3)
+    thisP->cb = *(M720PTMF *)lbl_1_data_290;
+    return thisP;
 }
 
 /* ===== Job r1p6: char model motion helper, event hub dispatch, camera look, hook trampoline, heap sort ===== */
@@ -9388,12 +9388,12 @@ void fn_1_224EC(HU3D_MODEL *model, Mtx *mtx)
     ((void (*)(void *, Mtx *))(*(void ***)((u8 *)h + 4))[3])(h, mtx);
 }
 
-M720HOOK *fn_1_22424(M720HOOK *this)
+M720HOOK *fn_1_22424(M720HOOK *thisP)
 {
-    fn_1_23C44((M720MODELREC *)this, fn_1_224EC);
-    this->vtbl = (M720HOOKVTBL *)lbl_1_data_16A8;
-    fn_1_2454C((M720MODELREC *)this, this);
-    return this;
+    fn_1_23C44((M720MODELREC *)thisP, fn_1_224EC);
+    thisP->vtbl = (M720HOOKVTBL *)lbl_1_data_16A8;
+    fn_1_2454C((M720MODELREC *)thisP, thisP);
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -9575,7 +9575,7 @@ void fn_1_2059C(void)
 #pragma dont_inline on
 
 /* The four registration helpers below are fn_1_351C with a different functor vtable. */
-void fn_1_24EC(M720LISTENERS *volatile this, M720BOUND *b, s32 volatile key)
+void fn_1_24EC(M720LISTENERS *volatile thisP, M720BOUND *b, s32 volatile key)
 {
     M720FUNCTOR *f = OpNew(0x14);
 
@@ -9590,10 +9590,10 @@ void fn_1_24EC(M720LISTENERS *volatile this, M720BOUND *b, s32 volatile key)
         h = g;
         f = h;
     }
-    fn_1_1F394(this, f, key);
+    fn_1_1F394(thisP, f, key);
 }
 
-void fn_1_A4D4(M720LISTENERS *volatile this, M720BOUND *b, s32 volatile key)
+void fn_1_A4D4(M720LISTENERS *volatile thisP, M720BOUND *b, s32 volatile key)
 {
     M720FUNCTOR *f = OpNew(0x14);
 
@@ -9608,10 +9608,10 @@ void fn_1_A4D4(M720LISTENERS *volatile this, M720BOUND *b, s32 volatile key)
         h = g;
         f = h;
     }
-    fn_1_1F394(this, f, key);
+    fn_1_1F394(thisP, f, key);
 }
 
-void fn_1_AD14(M720LISTENERS *volatile this, M720BOUND *b, s32 volatile key)
+void fn_1_AD14(M720LISTENERS *volatile thisP, M720BOUND *b, s32 volatile key)
 {
     M720FUNCTOR *f = OpNew(0x14);
 
@@ -9626,10 +9626,10 @@ void fn_1_AD14(M720LISTENERS *volatile this, M720BOUND *b, s32 volatile key)
         h = g;
         f = h;
     }
-    fn_1_1F394(this, f, key);
+    fn_1_1F394(thisP, f, key);
 }
 
-void fn_1_CA74(M720LISTENERS *volatile this, M720BOUND *b, s32 volatile key)
+void fn_1_CA74(M720LISTENERS *volatile thisP, M720BOUND *b, s32 volatile key)
 {
     M720FUNCTOR *f = OpNew(0x14);
 
@@ -9644,7 +9644,7 @@ void fn_1_CA74(M720LISTENERS *volatile this, M720BOUND *b, s32 volatile key)
         h = g;
         f = h;
     }
-    fn_1_1F394(this, f, key);
+    fn_1_1F394(thisP, f, key);
 }
 
 /* Always 0 (the original tests a field of the second argument first). */
@@ -9674,27 +9674,27 @@ typedef struct M720MdlHolder_s {
     /* 0x0 */ M720MODELREC *rec;
 } M720MDLHOLDER;
 
-M720MDLHOLDER *fn_1_C750(M720MDLHOLDER *this, s16 del)
+M720MDLHOLDER *fn_1_C750(M720MDLHOLDER *thisP, s16 del)
 {
-    if (this != 0) {
-        M720MODELREC *r = this->rec;
+    if (thisP != 0) {
+        M720MODELREC *r = thisP->rec;
 
         if (r != 0) {
             fn_1_25890(r, 0);
             OpDelete(r);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Holder of a bare (2 byte) model record. */
-M720MDLHOLDER *fn_1_C7F0(M720MDLHOLDER *this, s16 del)
+M720MDLHOLDER *fn_1_C7F0(M720MDLHOLDER *thisP, s16 del)
 {
-    if (this != 0) {
-        M720MODELREC *r = this->rec;
+    if (thisP != 0) {
+        M720MODELREC *r = thisP->rec;
 
         if (r != 0) {
             if (r != 0) {
@@ -9705,34 +9705,34 @@ M720MDLHOLDER *fn_1_C7F0(M720MDLHOLDER *this, s16 del)
             OpDelete(r);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Motion list of the player's character model (7 motions), then the character motion data is closed. */
 #pragma dont_inline off
-static void M720_AddMot(M720PLAYEROBJ *this, u32 dataNum)
+static void M720_AddMot(M720PLAYEROBJ *thisP, u32 dataNum)
 {
-    s16 mot = CharMotionCreate(this->charModel, dataNum);
-    s16 **pd = &this->motions.data;
-    s16 *end = *pd + this->motions.count;
+    s16 mot = CharMotionCreate(thisP->charModel, dataNum);
+    s16 **pd = &thisP->motions.data;
+    s16 *end = *pd + thisP->motions.count;
 
-    fn_1_1FD8(&this->motions, end, 1, &mot);
+    fn_1_1FD8(&thisP->motions, end, 1, &mot);
 }
 
-void fn_1_BA0(M720PLAYEROBJ *this)
+void fn_1_BA0(M720PLAYEROBJ *thisP)
 {
-    this->motions.count = 0;
-    M720_AddMot(this, 0xB00000);
-    M720_AddMot(this, 0xB00001);
-    M720_AddMot(this, 0xB00018);
-    M720_AddMot(this, 0xB00013);
-    M720_AddMot(this, 0xB00021);
-    M720_AddMot(this, 0xB0001F);
-    M720_AddMot(this, 0xAA0031);
-    CharMotionDataClose(this->charModel);
+    thisP->motions.count = 0;
+    M720_AddMot(thisP, 0xB00000);
+    M720_AddMot(thisP, 0xB00001);
+    M720_AddMot(thisP, 0xB00018);
+    M720_AddMot(thisP, 0xB00013);
+    M720_AddMot(thisP, 0xB00021);
+    M720_AddMot(thisP, 0xB0001F);
+    M720_AddMot(thisP, 0xAA0031);
+    CharMotionDataClose(thisP->charModel);
 }
 #pragma dont_inline on
 
@@ -9763,55 +9763,55 @@ typedef struct M720GridObj_s {
 extern s32 lbl_1_rodata_A28[12];
 
 /* Fills the grid with positions spread over the (scaled) image size. */
-void fn_1_D408(M720GRIDOBJ *this)
+void fn_1_D408(M720GRIDOBJ *thisP)
 {
-    Vec *v = &this->grid[0][0];
+    Vec *v = &thisP->grid[0][0];
     s32 j;
     s32 i;
 
     for (j = 0; j < 18; j++) {
         for (i = 0; i < 18;) {
-            v->x = this->scaleX * (209.99998f * (0.0625f * i - 0.5f));
+            v->x = thisP->scaleX * (209.99998f * (0.0625f * i - 0.5f));
             v->y = 1.0f;
-            v->z = this->scaleZ * (209.99998f * (0.0625f * j - 0.5f));
+            v->z = thisP->scaleZ * (209.99998f * (0.0625f * j - 0.5f));
             i++;
             v++;
         }
     }
 }
 
-M720GRIDOBJ *fn_1_CC94(M720GRIDOBJ *this, s32 volatile arg)
+M720GRIDOBJ *fn_1_CC94(M720GRIDOBJ *thisP, s32 volatile arg)
 {
-    M720GRIDOBJ *self = this;
+    M720GRIDOBJ *self = thisP;
 
     fn_1_1FE90(self, 4);
     fn_1_22424(&self->hook);
     self->base.vtbl = (M720VOBJVTBL *)lbl_1_data_444;
     ((void **)self)[5] = lbl_1_data_444 + 0x10;
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_638;
-    ((void **)this)[5] = lbl_1_data_638 + 0x10;
-    this->ready = 0;
-    this->timer = (s32)(30.0f + (f32)fn_1_28704(6));
-    this->fF84 = 8.333333f;
-    this->fF88 = 0.0f;
-    this->fF8C = 0.0f;
-    this->kind = 9;
-    this->fF94 = 0.0f;
-    this->fF98 = 0.0f;
-    this->anim = HuSprAnimRead(HuDataSelHeapReadNum(lbl_1_rodata_A28[arg], 0x10000000, 2));
-    HuSprAnimLock(this->anim);
-    this->a.x = 0.0f;
-    this->a.y = 0.0f;
-    this->a.z = 0.0f;
-    this->b.x = 0.0f;
-    this->b.y = 0.0f;
-    this->b.z = 0.0f;
-    this->scaleX = 2.0f * (0.00390625f * (f32)this->anim->bmp->sizeX);
-    this->scaleY = 0.0f;
-    this->scaleZ = 2.0f * ((f32)this->anim->bmp->sizeY * 0.00390625f);
-    fn_1_243A0((M720MODELREC *)&this->hook, 4);
-    fn_1_D408(this);
-    return this;
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_638;
+    ((void **)thisP)[5] = lbl_1_data_638 + 0x10;
+    thisP->ready = 0;
+    thisP->timer = (s32)(30.0f + (f32)fn_1_28704(6));
+    thisP->fF84 = 8.333333f;
+    thisP->fF88 = 0.0f;
+    thisP->fF8C = 0.0f;
+    thisP->kind = 9;
+    thisP->fF94 = 0.0f;
+    thisP->fF98 = 0.0f;
+    thisP->anim = HuSprAnimRead(HuDataSelHeapReadNum(lbl_1_rodata_A28[arg], 0x10000000, 2));
+    HuSprAnimLock(thisP->anim);
+    thisP->a.x = 0.0f;
+    thisP->a.y = 0.0f;
+    thisP->a.z = 0.0f;
+    thisP->b.x = 0.0f;
+    thisP->b.y = 0.0f;
+    thisP->b.z = 0.0f;
+    thisP->scaleX = 2.0f * (0.00390625f * (f32)thisP->anim->bmp->sizeX);
+    thisP->scaleY = 0.0f;
+    thisP->scaleZ = 2.0f * ((f32)thisP->anim->bmp->sizeY * 0.00390625f);
+    fn_1_243A0((M720MODELREC *)&thisP->hook, 4);
+    fn_1_D408(thisP);
+    return thisP;
 }
 
 /* ===== Job r1p6: HAND player (slot 0) and player creation ===== */
@@ -9839,13 +9839,13 @@ typedef struct M720CharAct_s {
 } M720CHARACT;
 
 void fn_1_FDE8(s32 *out);
-void fn_1_E334(M720CHARACT *this, u32 mot, u8 loop, f32 time);
-M720CHARACT *fn_1_DCB8(M720CHARACT *this, s32 idx, s32 slot);
+void fn_1_E334(M720CHARACT *thisP, u32 mot, u8 loop, f32 time);
+M720CHARACT *fn_1_DCB8(M720CHARACT *thisP, s32 idx, s32 slot);
 
 /* Switch to the motion unless it is already the current one. */
-void fn_1_E334(M720CHARACT *this, u32 mot, u8 loop, f32 time)
+void fn_1_E334(M720CHARACT *thisP, u32 mot, u8 loop, f32 time)
 {
-    if (this->mot != mot) {
+    if (thisP->mot != mot) {
         s32 flags;
 
         if (loop != 0) {
@@ -9853,8 +9853,8 @@ void fn_1_E334(M720CHARACT *this, u32 mot, u8 loop, f32 time)
         } else {
             flags = 0;
         }
-        fn_1_18E28(&this->chObj.ch, mot, time, 0.0f, flags);
-        this->mot = mot;
+        fn_1_18E28(&thisP->chObj.ch, mot, time, 0.0f, flags);
+        thisP->mot = mot;
     }
 }
 
@@ -9862,7 +9862,7 @@ extern Vec lbl_1_rodata_A0[4];
 
 /* Player object (slots 1..3): marioparty player actor (MgPlayerCreate), char model, the hit-grid sub object, a pad
  * (human) or COM controller, and 5 event listeners (+0x6C: 4, +0x74: 1). Rodata_A0 holds the start positions. */
-M720PLAYEROBJ *fn_1_C8(M720PLAYEROBJ *this, s32 idx, s32 slot)
+M720PLAYEROBJ *fn_1_C8(M720PLAYEROBJ *thisP, s32 idx, s32 slot)
 {
     M720_BD_DECL(1)
     M720_BD_DECL(2)
@@ -9880,71 +9880,71 @@ M720PLAYEROBJ *fn_1_C8(M720PLAYEROBJ *this, s32 idx, s32 slot)
     M720GRIDOBJ *g2;
     Vec *start;
 
-    fn_1_1FE90(this, 3);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_E8;
-    this->alive = 1;
-    this->out = 0;
-    this->unk38 = 30;
-    this->f3C = 6.6666665f;
-    this->plIdx = slot;
-    this->idx = idx;
-    this->unk50 = 0;
-    this->unk54 = 0;
-    this->motCur = -1;
-    this->cell = 0;
-    this->sub = 0;
-    this->ctrl = 0;
-    fn_1_1F1C0(&this->lsnA, 0);
-    fn_1_1F1C0(&this->lsnB, 1);
-    v1 = &this->motions;
+    fn_1_1FE90(thisP, 3);
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_E8;
+    thisP->alive = 1;
+    thisP->out = 0;
+    thisP->unk38 = 30;
+    thisP->f3C = 6.6666665f;
+    thisP->plIdx = slot;
+    thisP->idx = idx;
+    thisP->unk50 = 0;
+    thisP->unk54 = 0;
+    thisP->motCur = -1;
+    thisP->cell = 0;
+    thisP->sub = 0;
+    thisP->ctrl = 0;
+    fn_1_1F1C0(&thisP->lsnA, 0);
+    fn_1_1F1C0(&thisP->lsnB, 1);
+    v1 = &thisP->motions;
     v2 = v1;
     v2->cap = 0;
     v2->count = 0;
     v2->data = 0;
-    M720_BIND_N(1, fn_1_24EC, &this->lsnA, lbl_1_data_0, 0)
-    M720_BIND_N(2, fn_1_24EC, &this->lsnA, lbl_1_data_C, 1)
-    M720_BIND_N(3, fn_1_24EC, &this->lsnA, lbl_1_data_18, 3)
-    M720_BIND_N(4, fn_1_24EC, &this->lsnA, lbl_1_data_24, 4)
-    M720_BIND_N(5, fn_1_24EC, &this->lsnB, lbl_1_data_30, 1)
-    this->pos.x = 0.0f;
-    this->pos.y = 0.0f;
-    this->pos.z = 0.0f;
-    start = &lbl_1_rodata_A0[this->idx];
-    this->pos.x = start->x;
-    this->pos.y = start->y;
-    this->pos.z = start->z;
-    this->rot.x = 0.0f;
-    this->rot.y = 0.0f;
-    this->rot.z = 0.0f;
-    *(f32 *)((u8 *)this + 0x28) = 0.0f;
-    this->rotY = 0.0f;
-    *(f32 *)((u8 *)this + 0x30) = 0.0f;
+    M720_BIND_N(1, fn_1_24EC, &thisP->lsnA, lbl_1_data_0, 0)
+    M720_BIND_N(2, fn_1_24EC, &thisP->lsnA, lbl_1_data_C, 1)
+    M720_BIND_N(3, fn_1_24EC, &thisP->lsnA, lbl_1_data_18, 3)
+    M720_BIND_N(4, fn_1_24EC, &thisP->lsnA, lbl_1_data_24, 4)
+    M720_BIND_N(5, fn_1_24EC, &thisP->lsnB, lbl_1_data_30, 1)
+    thisP->pos.x = 0.0f;
+    thisP->pos.y = 0.0f;
+    thisP->pos.z = 0.0f;
+    start = &lbl_1_rodata_A0[thisP->idx];
+    thisP->pos.x = start->x;
+    thisP->pos.y = start->y;
+    thisP->pos.z = start->z;
+    thisP->rot.x = 0.0f;
+    thisP->rot.y = 0.0f;
+    thisP->rot.z = 0.0f;
+    *(f32 *)((u8 *)thisP + 0x28) = 0.0f;
+    thisP->rotY = 0.0f;
+    *(f32 *)((u8 *)thisP + 0x30) = 0.0f;
     if ((s32)fn_1_286DC() % 2 == 0) {
-        this->dir40 = 1;
+        thisP->dir40 = 1;
     } else {
-        this->dir40 = -1;
+        thisP->dir40 = -1;
     }
     if (GwPlayerConf[slot].iscom != 0) {
         nc1 = OpNew(0x94);
         if (nc1 != 0) {
-            nc1 = (M720CTRL *)fn_1_3E68((M720COM *)nc1, (M720PLAYERREF *)this, GwPlayerConf[slot].dif);
+            nc1 = (M720CTRL *)fn_1_3E68((M720COM *)nc1, (M720PLAYERREF *)thisP, GwPlayerConf[slot].dif);
         }
         ctl = (M720VOBJ *)nc1;
     } else {
         nc2 = OpNew(0x48);
         if (nc2 != 0) {
-            nc2 = fn_1_3B68(nc2, (M720PLAYERREF *)this);
+            nc2 = fn_1_3B68(nc2, (M720PLAYERREF *)thisP);
         }
         ctl = (M720VOBJ *)nc2;
     }
     newCtl = (M720CTRL *)ctl;
-    if (this->ctrl != newCtl) {
-        M720VOBJ *old = (M720VOBJ *)this->ctrl;
+    if (thisP->ctrl != newCtl) {
+        M720VOBJ *old = (M720VOBJ *)thisP->ctrl;
 
         if (old != 0) {
             old = old->vtbl->dtor(old, 1);
         }
-        this->ctrl = newCtl;
+        thisP->ctrl = newCtl;
     }
     param.height = 150.0f;
     param.radius = 60.000004f;
@@ -9954,32 +9954,32 @@ M720PLAYEROBJ *fn_1_C8(M720PLAYEROBJ *this, s32 idx, s32 slot)
     param.attr = 0;
     param.correctHookParam = 0;
     param.correctHook = 0;
-    this->player = MgPlayerCreate(slot, &param, 2, 1, 0x23, 0);
-    this->model = this->player->actor->mdlId;
-    this->charModel = this->player->charNo;
-    Hu3DModelShadowSet(this->model);
+    thisP->player = MgPlayerCreate(slot, &param, 2, 1, 0x23, 0);
+    thisP->model = thisP->player->actor->mdlId;
+    thisP->charModel = thisP->player->charNo;
+    Hu3DModelShadowSet(thisP->model);
     CharEffectLayerSet(4);
-    Hu3DModelLayerSet(this->model, 4);
-    fn_1_BA0(this);
-    Hu3DModelPosSetV(this->model, &this->pos);
-    MgActorPosSet(this->player->actor, &this->pos);
-    MgPlayerVibrateCreate(this->player);
+    Hu3DModelLayerSet(thisP->model, 4);
+    fn_1_BA0(thisP);
+    Hu3DModelPosSetV(thisP->model, &thisP->pos);
+    MgActorPosSet(thisP->player->actor, &thisP->pos);
+    MgPlayerVibrateCreate(thisP->player);
     g = OpNew(0xFA0);
     if (g != 0) {
-        g = fn_1_CC94(g, this->charModel);
+        g = fn_1_CC94(g, thisP->charModel);
     }
     g2 = g;
-    if ((M720GRIDOBJ *)this->sub != g2) {
-        M720OBJ *old = this->sub ? &this->sub->base : 0;
+    if ((M720GRIDOBJ *)thisP->sub != g2) {
+        M720OBJ *old = thisP->sub ? &thisP->sub->base : 0;
 
         if (old != 0) {
             old = (M720OBJ *)old->vtbl->dtor((M720VOBJ *)old, 1);
         }
-        this->sub = (M720SUB *)g2;
+        thisP->sub = (M720SUB *)g2;
     }
-    MgPlayerAttrSet(this->player, 1);
-    M720_SET_CB(this->cb, lbl_1_data_3C);
-    return this;
+    MgPlayerAttrSet(thisP->player, 1);
+    M720_SET_CB(thisP->cb, lbl_1_data_3C);
+    return thisP;
 }
 
 /* Creates the four player objects in group order: the first one is the CHARACT type, the rest are the full player objects. */
@@ -10007,7 +10007,7 @@ void fn_1_6240(void *world)
 }
 
 /* Player slot 0 object: char model, listeners for the 5 game events, and a pad (human) or spawner (COM) controller. */
-M720CHARACT *fn_1_DCB8(M720CHARACT *this, s32 idx, s32 slot)
+M720CHARACT *fn_1_DCB8(M720CHARACT *thisP, s32 idx, s32 slot)
 {
     static const u32 keys[5] = { 0xB00000, 0xB00001, 0xAA007B, 0xB0001F, 0xAA0031 };
     M720_BD_DECL(1)
@@ -10022,81 +10022,81 @@ M720CHARACT *fn_1_DCB8(M720CHARACT *this, s32 idx, s32 slot)
     M720CHAR *m;
     M720CHAR *m2;
 
-    fn_1_1FE90(this, 2);
-    fn_1_276FC(&this->chObj, slot, 3);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_6F4;
-    this->slot = slot;
-    this->index = idx;
-    this->mot = -1;
-    this->f4C = 0;
-    this->f50 = 6;
-    this->isCom = 0;
-    this->f58 = 0;
-    this->ctrl = 0;
-    fn_1_1F1C0(&this->lsnA, 0);
-    fn_1_1F1C0(&this->lsnB, 1);
-    M720_BIND_N(1, fn_1_EFB4, &this->lsnA, lbl_1_data_660, 0)
-    M720_BIND_N(2, fn_1_EFB4, &this->lsnA, lbl_1_data_66C, 1)
-    M720_BIND_N(3, fn_1_EFB4, &this->lsnA, lbl_1_data_678, 3)
-    M720_BIND_N(4, fn_1_EFB4, &this->lsnA, lbl_1_data_684, 4)
-    M720_BIND_N(5, fn_1_EFB4, &this->lsnB, lbl_1_data_690, 0)
-    fn_1_18CA0(&this->chObj.ch, (u32 *)keys, 5);
+    fn_1_1FE90(thisP, 2);
+    fn_1_276FC(&thisP->chObj, slot, 3);
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_6F4;
+    thisP->slot = slot;
+    thisP->index = idx;
+    thisP->mot = -1;
+    thisP->f4C = 0;
+    thisP->f50 = 6;
+    thisP->isCom = 0;
+    thisP->f58 = 0;
+    thisP->ctrl = 0;
+    fn_1_1F1C0(&thisP->lsnA, 0);
+    fn_1_1F1C0(&thisP->lsnB, 1);
+    M720_BIND_N(1, fn_1_EFB4, &thisP->lsnA, lbl_1_data_660, 0)
+    M720_BIND_N(2, fn_1_EFB4, &thisP->lsnA, lbl_1_data_66C, 1)
+    M720_BIND_N(3, fn_1_EFB4, &thisP->lsnA, lbl_1_data_678, 3)
+    M720_BIND_N(4, fn_1_EFB4, &thisP->lsnA, lbl_1_data_684, 4)
+    M720_BIND_N(5, fn_1_EFB4, &thisP->lsnB, lbl_1_data_690, 0)
+    fn_1_18CA0(&thisP->chObj.ch, (u32 *)keys, 5);
     if (GwPlayerConf[slot].iscom != 0) {
-        this->isCom = 1;
+        thisP->isCom = 1;
         nc1 = OpNew(0x40);
         if (nc1 != 0) {
-            nc1 = (M720VOBJ *)fn_1_504C((M720SPAWN *)nc1, this, GwPlayerConf[slot].dif);
+            nc1 = (M720VOBJ *)fn_1_504C((M720SPAWN *)nc1, thisP, GwPlayerConf[slot].dif);
         }
         ctl = nc1;
     } else {
         nc2 = OpNew(0x24);
         if (nc2 != 0) {
-            nc2 = fn_1_38B0(nc2, (s32)this);
+            nc2 = fn_1_38B0(nc2, (s32)thisP);
         }
         ctl = nc2;
     }
     newCtl = ctl;
-    if (this->ctrl != newCtl) {
-        M720VOBJ *old = this->ctrl;
+    if (thisP->ctrl != newCtl) {
+        M720VOBJ *old = thisP->ctrl;
 
         if (old != 0) {
             old = old->vtbl->dtor(old, 1);
         }
-        this->ctrl = newCtl;
+        thisP->ctrl = newCtl;
     }
-    this->charNo = fn_1_2782C(&this->chObj.slot);
-    m = this ? &this->chObj.ch : 0;
+    thisP->charNo = fn_1_2782C(&thisP->chObj.slot);
+    m = thisP ? &thisP->chObj.ch : 0;
     m2 = m;
     {
         s16 t1 = m2->model;
         s16 t2 = t1;
 
-        this->modelId = t2;
+        thisP->modelId = t2;
     }
-    this->pos.x = 0.0f;
-    this->pos.y = 0.0f;
-    this->pos.z = 0.0f;
-    this->pos.x = 900.0f;
-    this->pos.y = 100.0f;
-    this->pos.z = 0.0f;
-    this->rotY = -90.0f;
-    fn_1_2412C((M720MODELREC *)&this->chObj.ch, &this->pos);
-    fn_1_2424C((M720MODELREC *)&this->chObj.ch, this->rotY);
-    Hu3DModelShadowSet(this->modelId);
-    fn_1_243A0((M720MODELREC *)&this->chObj.ch, 4);
-    M720_SET_CB(this->cb, lbl_1_data_69C);
-    fn_1_E334(this, 0xB00000, 1, 8.0f);
-    return this;
+    thisP->pos.x = 0.0f;
+    thisP->pos.y = 0.0f;
+    thisP->pos.z = 0.0f;
+    thisP->pos.x = 900.0f;
+    thisP->pos.y = 100.0f;
+    thisP->pos.z = 0.0f;
+    thisP->rotY = -90.0f;
+    fn_1_2412C((M720MODELREC *)&thisP->chObj.ch, &thisP->pos);
+    fn_1_2424C((M720MODELREC *)&thisP->chObj.ch, thisP->rotY);
+    Hu3DModelShadowSet(thisP->modelId);
+    fn_1_243A0((M720MODELREC *)&thisP->chObj.ch, 4);
+    M720_SET_CB(thisP->cb, lbl_1_data_69C);
+    fn_1_E334(thisP, 0xB00000, 1, 8.0f);
+    return thisP;
 }
 
 /* ===== Job r1p6: scene setup and per-frame update (shell vtable slots 3 and 4) ===== */
 extern s32 ThreadResume(void *thread, s32 arg);
 
-struct M720CamObj_s *fn_1_9D18(struct M720CamObj_s *this);
-void *fn_1_73B0(M720STAGE *this);
-struct M720MicObj_s *fn_1_A63C(struct M720MicObj_s *this);
-struct M720EffA_s *fn_1_B81C(struct M720EffA_s *this);
-struct M720EffB_s *fn_1_C048(struct M720EffB_s *this);
+struct M720CamObj_s *fn_1_9D18(struct M720CamObj_s *thisP);
+void *fn_1_73B0(M720STAGE *thisP);
+struct M720MicObj_s *fn_1_A63C(struct M720MicObj_s *thisP);
+struct M720EffA_s *fn_1_B81C(struct M720EffA_s *thisP);
+struct M720EffB_s *fn_1_C048(struct M720EffB_s *thisP);
 
 /* Shell setup: backdrop and tiles, then every game object (players, hands, cell rows, effects). */
 void fn_1_6BF0(void)
@@ -10143,9 +10143,9 @@ void fn_1_6BF0(void)
 }
 
 /* Shell update: run the game thread one step, pump events and the registry, then the actor manager. */
-void fn_1_6D18(M720GAME *volatile this)
+void fn_1_6D18(M720GAME *volatile thisP)
 {
-    ThreadResume(&this->thread, 0);
+    ThreadResume(&thisP->thread, 0);
     fn_1_1A408();
     fn_1_2059C();
     MgActorExec();
@@ -10154,7 +10154,7 @@ void fn_1_6D18(M720GAME *volatile this)
 /* ===== Job r1p6: stage object (type 9): snapshot of players, hand object and tiles ===== */
 
 /* Copies per-player data of the 3 type 3 player objects and keeps the object list. */
-void fn_1_7984(M720STAGE *this)
+void fn_1_7984(M720STAGE *thisP)
 {
     M720INTVEC v;
     M720INTVEC *pv = &v;
@@ -10184,22 +10184,22 @@ void fn_1_7984(M720STAGE *this)
         pa = cur;
         st1 = pa->idx;
         st2 = st1;
-        this->plRank[i] = st2;
+        thisP->plRank[i] = st2;
         pb = cur;
         pv3 = pb->pos;
-        this->plPos[i].x = pv3.x;
-        *(f32 *)((u8 *)&this->plPos[i] + 4) = pv3.y;
-        *(f32 *)((u8 *)&this->plPos[i] + 8) = pv3.z;
+        thisP->plPos[i].x = pv3.x;
+        *(f32 *)((u8 *)&thisP->plPos[i] + 4) = pv3.y;
+        *(f32 *)((u8 *)&thisP->plPos[i] + 8) = pv3.z;
         pc = cur;
         b34 = pc->alive;
-        this->plAlive[i] = b34;
+        thisP->plAlive[i] = b34;
         pd4 = cur;
         b35a = pd4->out;
         b35b = b35a;
-        this->plOut[i] = b35b;
-        pd = (s32 **)&this->players.data;
-        pos = *pd + this->players.count;
-        fn_1_64F8(&this->players, pos, 1, (s32 *)&cur);
+        thisP->plOut[i] = b35b;
+        pd = (s32 **)&thisP->players.data;
+        pos = *pd + thisP->players.count;
+        fn_1_64F8(&thisP->players, pos, 1, (s32 *)&cur);
     }
     if (v.data != 0) {
         OpDelete(v.data);
@@ -10207,7 +10207,7 @@ void fn_1_7984(M720STAGE *this)
 }
 
 /* Copies the data of the type 2 (hand) object. */
-void fn_1_7C14(M720STAGE *this)
+void fn_1_7C14(M720STAGE *thisP)
 {
     M720INTVEC v;
     M720INTVEC *a;
@@ -10242,29 +10242,29 @@ void fn_1_7C14(M720STAGE *this)
     pa = cur;
     x1 = (pa->isCom != 0);
     x2 = x1;
-    this->handCom = x2;
+    thisP->handCom = x2;
     pb = cur;
     y1 = pb->slot;
     y2 = y1;
-    this->handSlot = y2;
+    thisP->handSlot = y2;
     pc = cur;
     t1 = pc->charNo;
     t2 = t1;
-    this->handChar = t2;
+    thisP->handChar = t2;
     pd4 = cur;
     b1 = pd4->f58;
     b2 = b1;
-    this->handF50 = b2;
-    pd = (s32 **)&this->hands.data;
-    pos = *pd + this->hands.count;
-    fn_1_64F8(&this->hands, pos, 1, (s32 *)&cur);
+    thisP->handF50 = b2;
+    pd = (s32 **)&thisP->hands.data;
+    pos = *pd + thisP->hands.count;
+    fn_1_64F8(&thisP->hands, pos, 1, (s32 *)&cur);
     if (v.data != 0) {
         OpDelete(v.data);
     }
 }
 
 /* Copies the data of the 9 tile entities (type 5). */
-void fn_1_7D2C(M720STAGE *this)
+void fn_1_7D2C(M720STAGE *thisP)
 {
     M720INTVEC v;
     M720INTVEC *pv = &v;
@@ -10299,24 +10299,24 @@ void fn_1_7D2C(M720STAGE *this)
         cur = (M720ENTITY *)o;
         pa = cur;
         pv3 = pa->pos;
-        this->cell[i].x = pv3.x;
-        *(f32 *)((u8 *)&this->cell[i] + 4) = pv3.y;
-        *(f32 *)((u8 *)&this->cell[i] + 8) = pv3.z;
+        thisP->cell[i].x = pv3.x;
+        *(f32 *)((u8 *)&thisP->cell[i] + 4) = pv3.y;
+        *(f32 *)((u8 *)&thisP->cell[i] + 8) = pv3.z;
         pb = cur;
         f1 = pb->unk4C;
         f2 = f1;
-        this->cellF4C[i] = f2;
+        thisP->cellF4C[i] = f2;
         pc = cur;
         t1 = pc->state;
         t2 = t1;
-        this->state[i] = t2;
+        thisP->state[i] = t2;
         pd4 = cur;
         t3 = pd4->frame;
         t4 = t3;
-        this->timer[i] = t4;
-        pd = (s32 **)&this->tiles.data;
-        pos = *pd + this->tiles.count;
-        fn_1_64F8(&this->tiles, pos, 1, (s32 *)&cur);
+        thisP->timer[i] = t4;
+        pd = (s32 **)&thisP->tiles.data;
+        pos = *pd + thisP->tiles.count;
+        fn_1_64F8(&thisP->tiles, pos, 1, (s32 *)&cur);
     }
     if (v.data != 0) {
         OpDelete(v.data);
@@ -10324,23 +10324,23 @@ void fn_1_7D2C(M720STAGE *this)
 }
 
 /* Stage object ctor: registers itself as the stage singleton and snapshots the players, hand object and tiles. */
-void *fn_1_73B0(M720STAGE *this)
+void *fn_1_73B0(M720STAGE *thisP)
 {
     M720INTVEC *a;
     M720INTVEC *b;
     M720INTVEC *c;
 
-    fn_1_1FE90(this, 9);
+    fn_1_1FE90(thisP, 9);
     {
-        u8 *q = (u8 *)this + 0x10;
+        u8 *q = (u8 *)thisP + 0x10;
 
         if (q != 0) {
             q -= 0x10;
         }
         lbl_1_bss_14 = (M720STAGE *)q;
     }
-    ((M720OBJ *)this)->vtbl = (M720VOBJVTBL *)lbl_1_data_3B8;
-    a = &this->players;
+    ((M720OBJ *)thisP)->vtbl = (M720VOBJVTBL *)lbl_1_data_3B8;
+    a = &thisP->players;
     {
         M720INTVEC *p = a;
 
@@ -10348,7 +10348,7 @@ void *fn_1_73B0(M720STAGE *this)
         p->count = 0;
         p->data = 0;
     }
-    b = &this->hands;
+    b = &thisP->hands;
     {
         M720INTVEC *p = b;
 
@@ -10356,7 +10356,7 @@ void *fn_1_73B0(M720STAGE *this)
         p->count = 0;
         p->data = 0;
     }
-    c = &this->tiles;
+    c = &thisP->tiles;
     {
         M720INTVEC *p = c;
 
@@ -10364,10 +10364,10 @@ void *fn_1_73B0(M720STAGE *this)
         p->count = 0;
         p->data = 0;
     }
-    fn_1_7984(this);
-    fn_1_7C14(this);
-    fn_1_7D2C(this);
-    return this;
+    fn_1_7984(thisP);
+    fn_1_7C14(thisP);
+    fn_1_7D2C(thisP);
+    return thisP;
 }
 
 /* ===== Job r1p6: camera object (type 9) ===== */
@@ -10397,7 +10397,7 @@ typedef struct M720CamObj_s {
     /* 0xE8 */ M720LISTENERS lis;
 } M720CAMOBJ;
 
-struct M720CamObj_s *fn_1_9D18(struct M720CamObj_s *this)
+struct M720CamObj_s *fn_1_9D18(struct M720CamObj_s *thisP)
 {
     M720WORLD *w1;
     M720WORLD *w2;
@@ -10409,13 +10409,13 @@ struct M720CamObj_s *fn_1_9D18(struct M720CamObj_s *this)
     s16 id1;
     s16 id2;
 
-    lbl_1_bss_10 = (struct M720PlayerObj_s *)this;
-    fn_1_1FE90(this, 9);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_4E8;
-    fn_1_19ADC(&this->look);
-    fn_1_1F1C0(&this->lis, 1);
-    this->fD8 = 0.0f;
-    M720_BIND_G(fn_1_A4D4, &this->lis, lbl_1_data_4B8, 1)
+    lbl_1_bss_10 = (struct M720PlayerObj_s *)thisP;
+    fn_1_1FE90(thisP, 9);
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_4E8;
+    fn_1_19ADC(&thisP->look);
+    fn_1_1F1C0(&thisP->lis, 1);
+    thisP->fD8 = 0.0f;
+    M720_BIND_G(fn_1_A4D4, &thisP->lis, lbl_1_data_4B8, 1)
     Hu3DCameraViewportSet(1, 0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     Hu3DCameraScissorSet(1, 0, 0, 0x280, 0x1E0);
     w1 = lbl_1_bss_20;
@@ -10427,7 +10427,7 @@ struct M720CamObj_s *fn_1_9D18(struct M720CamObj_s *this)
     Hu3DCameraCreate(1);
     id1 = (s16)(s32)rec->model;
     Hu3DModelCameraInfoSet(id1, 1);
-    v = &this->view;
+    v = &thisP->view;
     Hu3DCameraPosGet(1, &v->pos, &v->up, &v->target);
     v->savedPos.x = v->pos.x;
     v->savedPos.y = v->pos.y;
@@ -10435,14 +10435,14 @@ struct M720CamObj_s *fn_1_9D18(struct M720CamObj_s *this)
     v->savedTarget.x = v->target.x;
     v->savedTarget.y = v->target.y;
     v->savedTarget.z = v->target.z;
-    this->viewFlag = 0;
-    this->backup = this->view;
-    this->backupFlag = this->viewFlag;
-    fn_1_164E4(&this->look);
+    thisP->viewFlag = 0;
+    thisP->backup = thisP->view;
+    thisP->backupFlag = thisP->viewFlag;
+    fn_1_164E4(&thisP->look);
     id2 = rec->model;
     Hu3DCameraMotionOff(id2);
-    M720_SET_CB(this->cb, lbl_1_data_4C4);
-    return this;
+    M720_SET_CB(thisP->cb, lbl_1_data_4C4);
+    return thisP;
 }
 
 /* ===== Job r1p6: microphone object, effect model arrays ===== */
@@ -10459,9 +10459,9 @@ typedef struct M720MicObj_s {
 } M720MICOBJ;
 
 struct M720MicObj_s;
-struct M720MicObj_s *fn_1_A63C(struct M720MicObj_s *this);
+struct M720MicObj_s *fn_1_A63C(struct M720MicObj_s *thisP);
 
-struct M720MicObj_s *fn_1_A63C(struct M720MicObj_s *this)
+struct M720MicObj_s *fn_1_A63C(struct M720MicObj_s *thisP)
 {
     M720_BD_DECL(1)
     M720_BD_DECL(2)
@@ -10476,22 +10476,22 @@ struct M720MicObj_s *fn_1_A63C(struct M720MicObj_s *this)
     s16 **pd;
     s16 *volatile pos;
 
-    lbl_1_bss_4C = this;
-    fn_1_1FE90(this, 7);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_54C;
-    fn_1_1F1C0(&this->lis, 0);
-    v1 = &this->ctxs;
+    lbl_1_bss_4C = thisP;
+    fn_1_1FE90(thisP, 7);
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_54C;
+    fn_1_1F1C0(&thisP->lis, 0);
+    v1 = &thisP->ctxs;
     v2 = v1;
     v2->cap = 0;
     v2->count = 0;
     v2->data = 0;
-    M720_BIND_N(1, fn_1_AD14, &this->lis, lbl_1_data_528, 1)
-    M720_BIND_N(2, fn_1_AD14, &this->lis, lbl_1_data_534, 3)
+    M720_BIND_N(1, fn_1_AD14, &thisP->lis, lbl_1_data_528, 1)
+    M720_BIND_N(2, fn_1_AD14, &thisP->lis, lbl_1_data_534, 3)
     m1 = lbl_1_bss_14;
     m2 = m1;
     m3 = m2;
     slot = m3->handSlot;
-    this->padNo = GwPlayerConf[slot].padNo;
+    thisP->padNo = GwPlayerConf[slot].padNo;
     mc = HuMCInit(0);
     HuMCSelWinCreate(-10000.0f, -10002.0f);
     {
@@ -10499,13 +10499,13 @@ struct M720MicObj_s *fn_1_A63C(struct M720MicObj_s *this)
 
         ctx = HuMCContextCreate(path);
     }
-    pd = &this->ctxs.data;
-    pos = *pd + this->ctxs.count;
-    fn_1_1FD8(&this->ctxs, pos, 1, &ctx);
-    HuMCSessionSet(this->padNo);
-    HuMCSelWinItemSet(0x2D0008, 5, this->padNo);
-    M720_SET_CB(this->cb, lbl_1_data_540);
-    return this;
+    pd = &thisP->ctxs.data;
+    pos = *pd + thisP->ctxs.count;
+    fn_1_1FD8(&thisP->ctxs, pos, 1, &ctx);
+    HuMCSessionSet(thisP->padNo);
+    HuMCSelWinItemSet(0x2D0008, 5, thisP->padNo);
+    M720_SET_CB(thisP->cb, lbl_1_data_540);
+    return thisP;
 }
 
 /* Effect model holders (type 0 object, singleton bss_30): ten models of data 0x62000F. */
@@ -10527,16 +10527,16 @@ typedef struct M720EffModel_s {
 
 extern void __construct_array(void *ptr, void *ctor, void *dtor, u32 size, u32 count);
 
-struct M720EffA_s *fn_1_B81C(struct M720EffA_s *this);
+struct M720EffA_s *fn_1_B81C(struct M720EffA_s *thisP);
 
-struct M720EffA_s *fn_1_B81C(struct M720EffA_s *this)
+struct M720EffA_s *fn_1_B81C(struct M720EffA_s *thisP)
 {
     s32 i;
 
-    lbl_1_bss_30 = this;
-    fn_1_1FE90(this, 0);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5E4;
-    __construct_array(&this->mdl[0], fn_1_C7C4, fn_1_C750, 4, 10);
+    lbl_1_bss_30 = thisP;
+    fn_1_1FE90(thisP, 0);
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5E4;
+    __construct_array(&thisP->mdl[0], fn_1_C7C4, fn_1_C750, 4, 10);
     for (i = 0; i < 10; i++) {
         M720EFFMODEL *m = OpNew(sizeof(M720EFFMODEL));
         M720EFFMODEL *nm;
@@ -10558,18 +10558,18 @@ struct M720EffA_s *fn_1_B81C(struct M720EffA_s *this)
             m = h;
         }
         nm = m;
-        if (this->mdl[i].rec != &nm->rec) {
-            M720MODELREC *old = this->mdl[i].rec;
+        if (thisP->mdl[i].rec != &nm->rec) {
+            M720MODELREC *old = thisP->mdl[i].rec;
 
             if (old != 0) {
                 fn_1_25890(old, 0);
                 OpDelete(old);
             }
-            this->mdl[i].rec = &nm->rec;
+            thisP->mdl[i].rec = &nm->rec;
         }
     }
-    this->timer = (s32)(6.0f + (f32)fn_1_28704(60));
-    return this;
+    thisP->timer = (s32)(6.0f + (f32)fn_1_28704(60));
+    return thisP;
 }
 
 /* Spark effect (bare model record 0x620009 with ten float fields). */
@@ -10591,19 +10591,19 @@ typedef struct M720EffB_s {
     /* 0x24 */ M720LISTENERS lis;
 } M720EFFB;
 
-struct M720EffB_s *fn_1_C048(struct M720EffB_s *this);
+struct M720EffB_s *fn_1_C048(struct M720EffB_s *thisP);
 
-struct M720EffB_s *fn_1_C048(struct M720EffB_s *this)
+struct M720EffB_s *fn_1_C048(struct M720EffB_s *thisP)
 {
     M720_BD_DECL(1)
     s32 i;
 
-    lbl_1_bss_2C = this;
-    fn_1_1FE90(this, 0);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5D4;
-    __construct_array(&this->spark[0], fn_1_C874, fn_1_C7F0, 4, 5);
-    fn_1_1F1C0(&this->lis, 1);
-    M720_BIND_N(1, fn_1_CA74, &this->lis, lbl_1_data_5C8, 1)
+    lbl_1_bss_2C = thisP;
+    fn_1_1FE90(thisP, 0);
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5D4;
+    __construct_array(&thisP->spark[0], fn_1_C874, fn_1_C7F0, 4, 5);
+    fn_1_1F1C0(&thisP->lis, 1);
+    M720_BIND_N(1, fn_1_CA74, &thisP->lis, lbl_1_data_5C8, 1)
     for (i = 0; i < 5; i++) {
         M720SPARK *m = OpNew(sizeof(M720SPARK));
         M720SPARK *nm;
@@ -10630,8 +10630,8 @@ struct M720EffB_s *fn_1_C048(struct M720EffB_s *this)
             m = g;
         }
         nm = m;
-        if (this->spark[i].rec != (M720MODELREC *)nm) {
-            M720MODELREC *old = this->spark[i].rec;
+        if (thisP->spark[i].rec != (M720MODELREC *)nm) {
+            M720MODELREC *old = thisP->spark[i].rec;
 
             if (old != 0) {
                 if (old != 0) {
@@ -10641,16 +10641,16 @@ struct M720EffB_s *fn_1_C048(struct M720EffB_s *this)
                 }
                 OpDelete(old);
             }
-            this->spark[i].rec = (M720MODELREC *)nm;
+            thisP->spark[i].rec = (M720MODELREC *)nm;
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Two model holders (singleton bss_28): records 0x62000D / 0x62000E, shown with full transparency. */
-struct M720RecHolder_s *fn_1_F710(struct M720RecHolder_s *this);
+struct M720RecHolder_s *fn_1_F710(struct M720RecHolder_s *thisP);
 
-struct M720RecHolder_s *fn_1_F710(struct M720RecHolder_s *this)
+struct M720RecHolder_s *fn_1_F710(struct M720RecHolder_s *thisP)
 {
     M720MODELREC *m;
     M720MODELREC *nm;
@@ -10658,15 +10658,15 @@ struct M720RecHolder_s *fn_1_F710(struct M720RecHolder_s *this)
     M720MODELREC *nm2;
     s32 i;
 
-    lbl_1_bss_28 = (s32)this;
-    __construct_array(this, fn_1_C744, fn_1_C6C8, 4, 2);
+    lbl_1_bss_28 = (s32)thisP;
+    __construct_array(thisP, fn_1_C744, fn_1_C6C8, 4, 2);
     m = OpNew(2);
     if (m != 0) {
         m = fn_1_23B60(m, 0x62000D);
     }
     nm = m;
-    if (this[0].rec != nm) {
-        M720MODELREC *old = this[0].rec;
+    if (thisP[0].rec != nm) {
+        M720MODELREC *old = thisP[0].rec;
 
         if (old != 0) {
             if (old != 0) {
@@ -10674,15 +10674,15 @@ struct M720RecHolder_s *fn_1_F710(struct M720RecHolder_s *this)
             }
             OpDelete(old);
         }
-        this[0].rec = nm;
+        thisP[0].rec = nm;
     }
     m2 = OpNew(2);
     if (m2 != 0) {
         m2 = fn_1_23B60(m2, 0x62000E);
     }
     nm2 = m2;
-    if (this[1].rec != nm2) {
-        M720MODELREC *old = this[1].rec;
+    if (thisP[1].rec != nm2) {
+        M720MODELREC *old = thisP[1].rec;
 
         if (old != 0) {
             if (old != 0) {
@@ -10690,10 +10690,10 @@ struct M720RecHolder_s *fn_1_F710(struct M720RecHolder_s *this)
             }
             OpDelete(old);
         }
-        this[1].rec = nm2;
+        thisP[1].rec = nm2;
     }
     for (i = 0; i < 2; i++) {
-        M720MODELREC *r1 = this[i].rec;
+        M720MODELREC *r1 = thisP[i].rec;
         M720MODELREC *r2 = r1;
         s16 id1 = r2->model;
         s16 id2 = id1;
@@ -10701,9 +10701,9 @@ struct M720RecHolder_s *fn_1_F710(struct M720RecHolder_s *this)
 
         Hu3DMotionCalc(id);
         Hu3DModelTPLvlSet(id, 0.0f);
-        fn_1_2400C(this[i].rec, 0x40000001);
+        fn_1_2400C(thisP[i].rec, 0x40000001);
     }
-    return this;
+    return thisP;
 }
 
 /* ===== Job r1p7 ===== */
@@ -10862,12 +10862,12 @@ void fn_1_6D54(M720GAME *game)
 
 
 /* Dtor of the engine pointer holder (the same teardown as the engine part of the game dtor 6AF4). */
-M720ENGINE **fn_1_71E4(M720ENGINE **this, s16 del)
+M720ENGINE **fn_1_71E4(M720ENGINE **thisP, s16 del)
 {
     M720ENGINE *e;
 
-    if (this != 0) {
-        e = *this;
+    if (thisP != 0) {
+        e = *thisP;
         if (e != 0) {
             fn_1_5DD8(&e->world, -1);
             fn_1_200E8(&e->reg, -1);
@@ -10875,34 +10875,34 @@ M720ENGINE **fn_1_71E4(M720ENGINE **this, s16 del)
             OpDelete(e);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Dtor of the timer wrapper pointer holder. */
-void **fn_1_7270(void **this, s16 del)
+void **fn_1_7270(void **thisP, s16 del)
 {
-    if (this != 0) {
-        Timer_dtor(*this, 1);
+    if (thisP != 0) {
+        Timer_dtor(*thisP, 1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Dtor of the model record holder pointer holder. */
-void **fn_1_72C8(void **this, s16 del)
+void **fn_1_72C8(void **thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_F89C(*this, 1);
+    if (thisP != 0) {
+        fn_1_F89C(*thisP, 1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Static init: 2 s, 3.5 s, 3.5 s in frames. */
@@ -10915,15 +10915,15 @@ void fn_1_7320(void)
 
 /* Vector owners: free the buffer, then the object. */
 #define M720_VEC_OWNER3(name) \
-    M720INTVEC *name(M720INTVEC *this, s16 del) \
+    M720INTVEC *name(M720INTVEC *thisP, s16 del) \
     { \
-        if (this != 0) { \
-            if (this != 0) { \
-                if (this != 0) { \
-                    s32 *const *p = &this->data; \
+        if (thisP != 0) { \
+            if (thisP != 0) { \
+                if (thisP != 0) { \
+                    s32 *const *p = &thisP->data; \
  \
                     if (*p != 0) { \
-                        s32 **q = &this->data; \
+                        s32 **q = &thisP->data; \
                         s32 *d = *q; \
  \
                         OpDelete(d); \
@@ -10931,31 +10931,31 @@ void fn_1_7320(void)
                 } \
             } \
             if (del > 0) { \
-                OpDelete(this); \
+                OpDelete(thisP); \
             } \
         } \
-        return this; \
+        return thisP; \
     }
 
 #define M720_VEC_OWNER2(name) \
-    M720INTVEC *name(M720INTVEC *this, s16 del) \
+    M720INTVEC *name(M720INTVEC *thisP, s16 del) \
     { \
-        if (this != 0) { \
-            if (this != 0) { \
-                s32 *const *p = &this->data; \
+        if (thisP != 0) { \
+            if (thisP != 0) { \
+                s32 *const *p = &thisP->data; \
  \
                 if (*p != 0) { \
-                    s32 **q = &this->data; \
+                    s32 **q = &thisP->data; \
                     s32 *d = *q; \
  \
                     OpDelete(d); \
                 } \
             } \
             if (del > 0) { \
-                OpDelete(this); \
+                OpDelete(thisP); \
             } \
         } \
-        return this; \
+        return thisP; \
     }
 
 M720_VEC_OWNER3(fn_1_7490)
@@ -10970,83 +10970,83 @@ M720_VEC_OWNER2(fn_1_7B88)
 /* Invokes the bound member function of a functor with one argument. */
 void fn_1_A584(M720FUNCTOR *p, s32 a1)
 {
-    register M720FUNCTOR *this = p;
-    register void *obj = this->bound.obj;
+    register M720FUNCTOR *thisP = p;
+    register void *obj = thisP->bound.obj;
 
     asm {
         mr r3, obj
         lwz r4, a1
-        addi r12, this, 4
+        addi r12, thisP, 4
         bl fn_1_14F0C
         nop
     }
 }
 
 /* Dtor of a small state holder that only clears the stage singleton. */
-M720STAGE *fn_1_8280(M720STAGE *this, s16 del)
+M720STAGE *fn_1_8280(M720STAGE *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_14 = 0;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Dtor of a state holder that clears the camera object singleton. */
-struct M720PlayerObj_s *fn_1_A478(struct M720PlayerObj_s *this, s16 del)
+struct M720PlayerObj_s *fn_1_A478(struct M720PlayerObj_s *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_10 = 0;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Dtor of a state holder that clears the mic object singleton. */
-void *fn_1_ACB8(void *this, s16 del)
+void *fn_1_ACB8(void *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_4C = 0;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Model record dtor: releases the model. */
-M720MODELREC *fn_1_8B08(M720MODELREC *this, s16 del)
+M720MODELREC *fn_1_8B08(M720MODELREC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            fn_1_23FC4(this, -1);
+    if (thisP != 0) {
+        if (thisP != 0) {
+            fn_1_23FC4(thisP, -1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Hook object dtor (hook vtbl data_16A8). */
-M720HOOK *fn_1_22478(M720HOOK *this, s16 del)
+M720HOOK *fn_1_22478(M720HOOK *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = (M720HOOKVTBL *)lbl_1_data_16A8;
-        if (this != 0) {
-            if (this != 0) {
-                fn_1_23FC4((M720MODELREC *)this, -1);
+    if (thisP != 0) {
+        thisP->vtbl = (M720HOOKVTBL *)lbl_1_data_16A8;
+        if (thisP != 0) {
+            if (thisP != 0) {
+                fn_1_23FC4((M720MODELREC *)thisP, -1);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Screen quad object (type 9): hook model at +0x10, anchor position and size. */
@@ -11061,42 +11061,42 @@ typedef struct M720Quad_s {
 } M720QUAD;
 
 /* Quad dtor, derived (data_420) and base (data_444) classes. */
-M720QUAD *fn_1_83EC(M720QUAD *this, s16 del)
+M720QUAD *fn_1_83EC(M720QUAD *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_420;
-        this->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_420 + 0x10);
-        if (this != 0) {
-            this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_444;
-            this->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_444 + 0x10);
-            fn_1_22478(&this->hook, 0);
-            fn_1_1FF6C(&this->base, 0);
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_420;
+        thisP->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_420 + 0x10);
+        if (thisP != 0) {
+            thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_444;
+            thisP->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_444 + 0x10);
+            fn_1_22478(&thisP->hook, 0);
+            fn_1_1FF6C(&thisP->base, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M720QUAD *fn_1_896C(M720QUAD *this, s16 del)
+M720QUAD *fn_1_896C(M720QUAD *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_444;
-        this->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_444 + 0x10);
-        fn_1_22478(&this->hook, 0);
-        fn_1_1FF6C(&this->base, 0);
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_444;
+        thisP->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_444 + 0x10);
+        fn_1_22478(&thisP->hook, 0);
+        fn_1_1FF6C(&thisP->base, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Quad ctor: hook model on layer 3 at (pos.x, 0.1, pos.z). */
-M720QUAD *fn_1_82DC(M720QUAD *this, ANIMDATA *anim, Vec *pos)
+M720QUAD *fn_1_82DC(M720QUAD *thisP, ANIMDATA *anim, Vec *pos)
 {
-    M720QUAD *base = this;
+    M720QUAD *base = thisP;
     f64 x;
     f64 z;
 
@@ -11104,90 +11104,90 @@ M720QUAD *fn_1_82DC(M720QUAD *this, ANIMDATA *anim, Vec *pos)
     fn_1_22424(&base->hook);
     base->base.vtbl = (M720VOBJVTBL *)lbl_1_data_444;
     base->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_444 + 0x10);
-    this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_420;
-    this->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_420 + 0x10);
-    this->anim = anim;
+    thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_420;
+    thisP->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_420 + 0x10);
+    thisP->anim = anim;
     z = pos->z;
     x = pos->x;
-    this->pos.x = x;
-    this->pos.y = 0.1f;
-    this->pos.z = z;
-    this->scale = 1.0f;
-    this->size = 1.0f;
-    fn_1_243A0((M720MODELREC *)&this->hook, 3);
-    return this;
+    thisP->pos.x = x;
+    thisP->pos.y = 0.1f;
+    thisP->pos.z = z;
+    thisP->scale = 1.0f;
+    thisP->size = 1.0f;
+    fn_1_243A0((M720MODELREC *)&thisP->hook, 3);
+    return thisP;
 }
 
 /* Screen capture object dtor (vtbl data_4A8, the model record sits at +0x10). */
-M720RTT *fn_1_8B68(M720RTT *this, s16 del)
+M720RTT *fn_1_8B68(M720RTT *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_4A8;
-        if (&this->model != 0) {
-            if (&this->model != 0) {
-                fn_1_23FC4((M720MODELREC *)&this->model, -1);
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_4A8;
+        if (&thisP->model != 0) {
+            if (&thisP->model != 0) {
+                fn_1_23FC4((M720MODELREC *)&thisP->model, -1);
             }
         }
-        fn_1_1FF6C(&this->base, 0);
+        fn_1_1FF6C(&thisP->base, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M720RTT *fn_1_9474(M720RTT *this, s16 del)
+M720RTT *fn_1_9474(M720RTT *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_498;
-        if (&this->model != 0) {
-            if (&this->model != 0) {
-                fn_1_23FC4((M720MODELREC *)&this->model, -1);
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_498;
+        if (&thisP->model != 0) {
+            if (&thisP->model != 0) {
+                fn_1_23FC4((M720MODELREC *)&thisP->model, -1);
             }
         }
-        fn_1_1FF6C(&this->base, 0);
+        fn_1_1FF6C(&thisP->base, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Update of RTT object A: scrolls f48 by 0.0005 per frame, wrapping at 1. */
-void fn_1_8BF0(M720RTT *this)
+void fn_1_8BF0(M720RTT *thisP)
 {
-    this->f48 += 0.0005f;
-    if (this->f48 > 1.0f) {
-        this->f48 -= 1.0f;
+    thisP->f48 += 0.0005f;
+    if (thisP->f48 > 1.0f) {
+        thisP->f48 -= 1.0f;
     }
 }
 
 /* Update of RTT object B: same wrap with 0.001 per frame. */
-void fn_1_94FC(M720RTT *this)
+void fn_1_94FC(M720RTT *thisP)
 {
-    this->f48 += 0.001f;
-    if (this->f48 > 1.0f) {
-        this->f48 -= 1.0f;
+    thisP->f48 += 0.001f;
+    if (thisP->f48 > 1.0f) {
+        thisP->f48 -= 1.0f;
     }
 }
 
 /* Copies the frame buffer to the screen capture texture and loads it with the sprite texture. */
-void fn_1_8C48(M720RTT *this)
+void fn_1_8C48(M720RTT *thisP)
 {
     GXSetTexCopySrc(0, 0, 640, 480);
     GXSetTexCopyDst(640, 480, GX_TF_RGB565, GX_FALSE);
-    GXCopyTex(this->image, GX_FALSE);
-    GXLoadTexObj(&this->tex, GX_TEXMAP0);
-    HuSprTexLoad(this->anim, 0, 1, 1, 1, 1);
+    GXCopyTex(thisP->image, GX_FALSE);
+    GXLoadTexObj(&thisP->tex, GX_TEXMAP0);
+    HuSprTexLoad(thisP->anim, 0, 1, 1, 1, 1);
 }
 
-void fn_1_9554(M720RTT *this)
+void fn_1_9554(M720RTT *thisP)
 {
     GXSetTexCopySrc(0, 0, 640, 480);
     GXSetTexCopyDst(640, 480, GX_TF_RGB565, GX_FALSE);
-    GXCopyTex(this->image, GX_FALSE);
-    GXLoadTexObj(&this->tex, GX_TEXMAP0);
-    HuSprTexLoad(this->anim, 0, 1, 1, 1, 1);
+    GXCopyTex(thisP->image, GX_FALSE);
+    GXLoadTexObj(&thisP->tex, GX_TEXMAP0);
+    HuSprTexLoad(thisP->anim, 0, 1, 1, 1, 1);
 }
 
 /* Draw callback of screen capture object A: projects the captured frame (texture 0) onto the ground with an
@@ -11341,7 +11341,7 @@ void fn_1_9614(void *self, Mtx cam)
 #pragma dont_inline on
 
 /* Moves the quad to the given ground position (y = 1). */
-void fn_1_88C4(M720QUAD *this, Vec *pos)
+void fn_1_88C4(M720QUAD *thisP, Vec *pos)
 {
     f64 x;
     f64 z;
@@ -11351,111 +11351,111 @@ void fn_1_88C4(M720QUAD *this, Vec *pos)
 
     z = pos->z;
     x = pos->x;
-    this->pos.x = x;
-    this->pos.y = 0.5f;
-    this->pos.z = z;
-    p1 = &this->pos;
+    thisP->pos.x = x;
+    thisP->pos.y = 0.5f;
+    thisP->pos.z = z;
+    p1 = &thisP->pos;
     p2 = p1;
     p3 = p2;
-    this->pos.x = p3->x;
-    this->pos.y = p3->y;
-    this->pos.z = p3->z;
+    thisP->pos.x = p3->x;
+    thisP->pos.y = p3->y;
+    thisP->pos.z = p3->z;
 }
 
 /* Dtor: sets the class vtable, then the shared base vtable data_160. */
-void *fn_1_A5D0(void *this, s16 del)
+void *fn_1_A5D0(void *thisP, s16 del)
 {
-    if (this != 0) {
-        *(void **)this = lbl_1_data_518;
-        if (this != 0) {
-            *(void **)this = lbl_1_data_160;
+    if (thisP != 0) {
+        *(void **)thisP = lbl_1_data_518;
+        if (thisP != 0) {
+            *(void **)thisP = lbl_1_data_160;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_AC4C(void *this, s16 del)
+void *fn_1_AC4C(void *thisP, s16 del)
 {
-    if (this != 0) {
-        *(void **)this = lbl_1_data_594;
-        if (this != 0) {
-            *(void **)this = lbl_1_data_160;
+    if (thisP != 0) {
+        *(void **)thisP = lbl_1_data_594;
+        if (thisP != 0) {
+            *(void **)thisP = lbl_1_data_160;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Functor with an argument: calls the bound member function (same as A584). */
 void fn_1_ADC4(M720FUNCTOR *p, s32 a1)
 {
-    register M720FUNCTOR *this = p;
-    register void *obj = this->bound.obj;
+    register M720FUNCTOR *thisP = p;
+    register void *obj = thisP->bound.obj;
 
     asm {
         mr r3, obj
         lwz r4, a1
-        addi r12, this, 4
+        addi r12, thisP, 4
         bl fn_1_14F0C
         nop
     }
 }
 
 /* Camera view: pushes the view to Hu3D camera `bit`. */
-void fn_1_1669C(M720CAMVIEW *this, u16 bit)
+void fn_1_1669C(M720CAMVIEW *thisP, u16 bit)
 {
-    Hu3DCameraPosSetV(bit, &this->pos, &this->up, &this->target);
+    Hu3DCameraPosSetV(bit, &thisP->pos, &thisP->up, &thisP->target);
 }
 
 /* Camera object update: runs the state callback, then applies the view to camera 1. */
-void fn_1_A010(register M720CAMOBJ *this)
+void fn_1_A010(register M720CAMOBJ *thisP)
 {
-    if (fn_1_14E38(&this->cb)) {
+    if (fn_1_14E38(&thisP->cb)) {
         asm {
-            mr r3, this
-            addi r12, this, 0xDC
+            mr r3, thisP
+            addi r12, thisP, 0xDC
             bl fn_1_14F0C
             nop
         }
     }
-    fn_1_1669C(&this->view, 1);
+    fn_1_1669C(&thisP->view, 1);
 }
 
 /* Camera object dtor. */
-M720CAMOBJ *fn_1_A3F0(M720CAMOBJ *this, s16 del)
+M720CAMOBJ *fn_1_A3F0(M720CAMOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_4E8;
-        fn_1_1F254(&this->lis, -1);
-        fn_1_1FF6C(&this->base, 0);
-        if (this != 0) {
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_4E8;
+        fn_1_1F254(&thisP->lis, -1);
+        fn_1_1FF6C(&thisP->base, 0);
+        if (thisP != 0) {
             lbl_1_bss_10 = 0;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Mic object dtor. */
-M720MICOBJ *fn_1_A978(M720MICOBJ *this, s16 del)
+M720MICOBJ *fn_1_A978(M720MICOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_54C;
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_54C;
         HuMCClose();
-        if (&this->ctxs != 0) {
-            if (&this->ctxs != 0) {
-                if (&this->ctxs != 0) {
-                    s16 **p2 = &this->ctxs.data;
+        if (&thisP->ctxs != 0) {
+            if (&thisP->ctxs != 0) {
+                if (&thisP->ctxs != 0) {
+                    s16 **p2 = &thisP->ctxs.data;
 
                     if (*p2 != 0) {
-                        s16 **p3 = &this->ctxs.data;
+                        s16 **p3 = &thisP->ctxs.data;
                         s16 *d = *p3;
 
                         OpDelete(d);
@@ -11463,25 +11463,25 @@ M720MICOBJ *fn_1_A978(M720MICOBJ *this, s16 del)
                 }
             }
         }
-        fn_1_1F254(&this->lis, -1);
-        fn_1_1FF6C(&this->base, 0);
-        if (this != 0) {
+        fn_1_1F254(&thisP->lis, -1);
+        fn_1_1FF6C(&thisP->base, 0);
+        if (thisP != 0) {
             lbl_1_bss_4C = 0;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Mic object update: runs the state callback if one is set. */
-void fn_1_AB60(register M720MICOBJ *this)
+void fn_1_AB60(register M720MICOBJ *thisP)
 {
-    if (fn_1_14E38(&this->cb)) {
+    if (fn_1_14E38(&thisP->cb)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x20
+            mr r3, thisP
+            addi r12, thisP, 0x20
             bl fn_1_14F0C
             nop
         }
@@ -11497,7 +11497,7 @@ void fn_1_9C98(void)
 }
 
 /* Refreshes the type 3 player part of the stage snapshot (positions, alive and out flags). */
-void fn_1_7EB8(M720STAGE *this)
+void fn_1_7EB8(M720STAGE *thisP)
 {
     M720INTVEC v;
     M720INTVEC *a = &v;
@@ -11519,15 +11519,15 @@ void fn_1_7EB8(M720STAGE *this)
         u8 b35;
 
         st1 = cur->idx;
-        this->plRank[i] = st1;
+        thisP->plRank[i] = st1;
         pv3 = cur->pos;
-        this->plPos[i].x = pv3.x;
-        *(f32 *)((u8 *)&this->plPos[i] + 4) = pv3.y;
-        *(f32 *)((u8 *)&this->plPos[i] + 8) = pv3.z;
+        thisP->plPos[i].x = pv3.x;
+        *(f32 *)((u8 *)&thisP->plPos[i] + 4) = pv3.y;
+        *(f32 *)((u8 *)&thisP->plPos[i] + 8) = pv3.z;
         b34 = cur->alive;
-        this->plAlive[i] = b34;
+        thisP->plAlive[i] = b34;
         b35 = cur->out;
-        this->plOut[i] = b35;
+        thisP->plOut[i] = b35;
     }
     if (v.data != 0) {
         d = v.data;
@@ -11536,7 +11536,7 @@ void fn_1_7EB8(M720STAGE *this)
 }
 
 /* Refreshes the type 2 object part of the stage snapshot. */
-void fn_1_7FCC(M720STAGE *this)
+void fn_1_7FCC(M720STAGE *thisP)
 {
     M720INTVEC v;
     M720INTVEC *a = &v;
@@ -11558,13 +11558,13 @@ void fn_1_7FCC(M720STAGE *this)
     d2 = d1;
     cur = *d2;
     x1 = (cur->isCom != 0);
-    this->handCom = x1;
+    thisP->handCom = x1;
     y1 = cur->slot;
-    this->handSlot = y1;
+    thisP->handSlot = y1;
     y2 = cur->charNo;
-    this->handChar = y2;
+    thisP->handChar = y2;
     b1 = cur->f58;
-    this->handF50 = b1;
+    thisP->handF50 = b1;
     if (v.data != 0) {
         d = v.data;
         OpDelete(d);
@@ -11572,7 +11572,7 @@ void fn_1_7FCC(M720STAGE *this)
 }
 
 /* Refreshes the 9 tile entities part of the stage snapshot (position, +0x4C, state, frame). */
-void fn_1_807C(M720STAGE *this)
+void fn_1_807C(M720STAGE *thisP)
 {
     M720INTVEC v;
     M720INTVEC *a = &v;
@@ -11599,15 +11599,15 @@ void fn_1_807C(M720STAGE *this)
         }
         cur = (M720ENTITY *)o;
         pv3 = cur->pos;
-        this->cell[i].x = pv3.x;
-        *(f32 *)((u8 *)&this->cell[i] + 4) = pv3.y;
-        *(f32 *)((u8 *)&this->cell[i] + 8) = pv3.z;
+        thisP->cell[i].x = pv3.x;
+        *(f32 *)((u8 *)&thisP->cell[i] + 4) = pv3.y;
+        *(f32 *)((u8 *)&thisP->cell[i] + 8) = pv3.z;
         f1 = cur->unk4C;
-        this->cellF4C[i] = f1;
+        thisP->cellF4C[i] = f1;
         f2 = cur->state;
-        this->state[i] = f2;
+        thisP->state[i] = f2;
         f3 = cur->frame;
-        this->timer[i] = f3;
+        thisP->timer[i] = f3;
     }
     if (v.data != 0) {
         d = v.data;
@@ -11616,11 +11616,11 @@ void fn_1_807C(M720STAGE *this)
 }
 
 /* Stage update: refreshes the snapshot from the live objects. */
-void fn_1_7944(M720STAGE *this)
+void fn_1_7944(M720STAGE *thisP)
 {
-    fn_1_7EB8(this);
-    fn_1_7FCC(this);
-    fn_1_807C(this);
+    fn_1_7EB8(thisP);
+    fn_1_7FCC(thisP);
+    fn_1_807C(thisP);
 }
 
 /* Stage dtor (vtbl data_3B8): frees the three vectors and clears the singleton. */
@@ -11640,34 +11640,34 @@ void fn_1_7944(M720STAGE *this)
         } \
     }
 
-M720STAGE *fn_1_77F0(M720STAGE *this, s16 del)
+M720STAGE *fn_1_77F0(M720STAGE *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_3B8;
-        M720_VEC_FREE(this->tiles)
-        M720_VEC_FREE(this->hands)
-        M720_VEC_FREE(this->players)
-        if (&this->plRank != 0) {
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_3B8;
+        M720_VEC_FREE(thisP->tiles)
+        M720_VEC_FREE(thisP->hands)
+        M720_VEC_FREE(thisP->players)
+        if (&thisP->plRank != 0) {
             lbl_1_bss_14 = 0;
         }
-        fn_1_1FF6C((M720OBJ *)this, 0);
+        fn_1_1FF6C((M720OBJ *)thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Quad draw: a 180 x 180 ground quad at pos, scaled, tinted by a dark blue constant colour whose alpha follows `size`. */
-void fn_1_8494(M720QUAD *this, Mtx cam)
+void fn_1_8494(M720QUAD *thisP, Mtx cam)
 {
     Mtx m;
 
-    PSMTXTrans(m, this->pos.x, this->pos.y, this->pos.z);
-    mtxScaleCat(m, this->scale, this->scale, this->scale);
+    PSMTXTrans(m, thisP->pos.x, thisP->pos.y, thisP->pos.z);
+    mtxScaleCat(m, thisP->scale, thisP->scale, thisP->scale);
     PSMTXConcat(cam, m, m);
     GXLoadPosMtxImm(m, 0);
-    HuSprTexLoad(this->anim, 0, 0, 0, 0, 1);
+    HuSprTexLoad(thisP->anim, 0, 0, 0, 0, 1);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
     GXSetZCompLoc(GX_TRUE);
     GXSetAlphaUpdate(GX_TRUE);
@@ -11675,7 +11675,7 @@ void fn_1_8494(M720QUAD *this, Mtx cam)
     {
         GXColor tint = { 0x00, 0x00, 0x40, 0x80 };
 
-        tint.a = (u8)(tint.a * this->size);
+        tint.a = (u8)(tint.a * thisP->size);
         GXSetTevColor(GX_TEVREG0, tint);
     }
     GXSetNumTevStages(1);
@@ -11718,11 +11718,11 @@ void fn_1_8494(M720QUAD *this, Mtx cam)
 }
 
 /* Camera shake easing: moves the current position and target a fraction t of the way to the saved ones. */
-void fn_1_A2C4(M720CAMOBJ *this, f32 t)
+void fn_1_A2C4(M720CAMOBJ *thisP, f32 t)
 {
     Vec *p2;
     Vec *p1;
-    M720CAMVIEW *v = &this->view;
+    M720CAMVIEW *v = &thisP->view;
 
     p1 = &v->pos;
     p2 = &v->target;
@@ -11736,10 +11736,10 @@ void fn_1_A2C4(M720CAMOBJ *this, f32 t)
 }
 
 /* Camera state: shake. Jitters the saved pose around the backup pose by a random offset that fades out, then restores the backup. */
-void fn_1_A06C(M720CAMOBJ *this)
+void fn_1_A06C(M720CAMOBJ *thisP)
 {
-    M720CAMVIEW *v = &this->view;
-    M720CAMVIEW *b = &this->backup;
+    M720CAMVIEW *v = &thisP->view;
+    M720CAMVIEW *b = &thisP->backup;
     f64 rx;
     f64 rz;
     f32 scale;
@@ -11750,24 +11750,24 @@ void fn_1_A06C(M720CAMOBJ *this)
     off.x = rx;
     off.y = 0.0f;
     off.z = rz;
-    scale = this->fD8;
+    scale = thisP->fD8;
     PSVECScale(&off, &off, scale);
     PSVECAdd(&off, &b->pos, &v->savedPos);
     PSVECAdd(&off, &b->target, &v->savedTarget);
-    fn_1_A2C4(this, 0.5f);
-    this->fD8 = this->fD8 - 1.0 / 30.0;
-    if (!(this->fD8 > 0.1f)) {
-        this->view = this->backup;
-        this->viewFlag = this->backupFlag;
-        M720_SET_CB(this->cb, lbl_1_data_4D0);
+    fn_1_A2C4(thisP, 0.5f);
+    thisP->fD8 = thisP->fD8 - 1.0 / 30.0;
+    if (!(thisP->fD8 > 0.1f)) {
+        thisP->view = thisP->backup;
+        thisP->viewFlag = thisP->backupFlag;
+        M720_SET_CB(thisP->cb, lbl_1_data_4D0);
     }
 }
 
 /* Camera state setter: starts the shake (strength 1, callback data_4DC). */
-void fn_1_A39C(M720CAMOBJ *this)
+void fn_1_A39C(M720CAMOBJ *thisP)
 {
-    this->fD8 = 1.0f;
-    M720_SET_CB(this->cb, lbl_1_data_4DC);
+    thisP->fD8 = 1.0f;
+    M720_SET_CB(thisP->cb, lbl_1_data_4DC);
 }
 
 /* Mic object teardown helper. */
@@ -11808,7 +11808,7 @@ void fn_1_AA60(MCResponse_s *r)
 }
 
 /* Mic object state: starts the listener for the COM-less hand slot. */
-void fn_1_ABB0(M720MICOBJ *this)
+void fn_1_ABB0(M720MICOBJ *thisP)
 {
     M720STAGE *m1;
     M720STAGE *m2;
@@ -11821,86 +11821,86 @@ void fn_1_ABB0(M720MICOBJ *this)
     m2 = m1;
     m3 = m2;
     if (m3->handCom == 0) {
-        pd = &this->ctxs.data;
+        pd = &thisP->ctxs.data;
         d = *pd;
         d2 = d;
-        HuMCListenerCreate(d2[0], (MCResponseCallback)fn_1_AA60, (u8)this->padNo);
+        HuMCListenerCreate(d2[0], (MCResponseCallback)fn_1_AA60, (u8)thisP->padNo);
     }
 }
 
 /* Resets Hu3D model attribute bits. */
-void fn_1_24044(M720MODELREC *this, s32 attr)
+void fn_1_24044(M720MODELREC *thisP, s32 attr)
 {
-    Hu3DModelAttrReset(this->model, attr);
+    Hu3DModelAttrReset(thisP->model, attr);
 }
 
 /* Effect model ctor: bare record at data number dataNum, hidden at the origin, layer 2. */
-M720EFFMODEL *fn_1_B5FC(M720EFFMODEL *this, s32 dataNum)
+M720EFFMODEL *fn_1_B5FC(M720EFFMODEL *thisP, s32 dataNum)
 {
-    fn_1_25700(&this->rec, dataNum);
-    this->f1C = 0;
-    this->f20 = -1;
-    this->pos.x = 0.0f;
-    this->pos.y = 0.0f;
-    this->pos.z = 0.0f;
-    fn_1_2412C(&this->rec, &this->pos);
-    fn_1_243A0(&this->rec, 2);
-    fn_1_2400C(&this->rec, 0x40000003);
-    return this;
+    fn_1_25700(&thisP->rec, dataNum);
+    thisP->f1C = 0;
+    thisP->f20 = -1;
+    thisP->pos.x = 0.0f;
+    thisP->pos.y = 0.0f;
+    thisP->pos.z = 0.0f;
+    fn_1_2412C(&thisP->rec, &thisP->pos);
+    fn_1_243A0(&thisP->rec, 2);
+    fn_1_2400C(&thisP->rec, 0x40000003);
+    return thisP;
 }
 
-M720EFFMODEL *fn_1_B6A0(M720EFFMODEL *this, s16 del)
+M720EFFMODEL *fn_1_B6A0(M720EFFMODEL *thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_25890(&this->rec, 0);
+    if (thisP != 0) {
+        fn_1_25890(&thisP->rec, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Effect model update: when its motion has ended, hides the model again. */
-void fn_1_B6F8(M720EFFMODEL *this)
+void fn_1_B6F8(M720EFFMODEL *thisP)
 {
-    if (this->f1C != 0) {
-        s16 id = (s16)(s32)this->rec.model;
+    if (thisP->f1C != 0) {
+        s16 id = (s16)(s32)thisP->rec.model;
 
         if (Hu3DMotionEndCheck(id) != 0) {
-            fn_1_2400C(&this->rec, 1);
-            fn_1_2400C(&this->rec, 0x40000002);
-            this->f1C = 0;
+            fn_1_2400C(&thisP->rec, 1);
+            fn_1_2400C(&thisP->rec, 0x40000002);
+            thisP->f1C = 0;
         }
     }
 }
 
 /* Effect model start: shows it at pos and restarts its motion. */
-void fn_1_B770(M720EFFMODEL *this, Vec *pos)
+void fn_1_B770(M720EFFMODEL *thisP, Vec *pos)
 {
-    if (this->f1C == 0) {
+    if (thisP->f1C == 0) {
         s16 id;
 
-        this->pos.x = pos->x;
-        this->pos.y = pos->y;
-        this->pos.z = pos->z;
-        this->f1C = 1;
-        fn_1_2412C(&this->rec, &this->pos);
-        id = (s16)(s32)this->rec.model;
+        thisP->pos.x = pos->x;
+        thisP->pos.y = pos->y;
+        thisP->pos.z = pos->z;
+        thisP->f1C = 1;
+        fn_1_2412C(&thisP->rec, &thisP->pos);
+        id = (s16)(s32)thisP->rec.model;
         Hu3DMotionTimeSet(id, 0.0f);
-        fn_1_24044(&this->rec, 1);
-        fn_1_24044(&this->rec, 0x40000002);
+        fn_1_24044(&thisP->rec, 1);
+        fn_1_24044(&thisP->rec, 0x40000002);
     }
 }
 
 /* Tiles dtor (vtbl data_604): frees the floor model and the tile model holders. */
-M720TILES *fn_1_B0A4(M720TILES *this, s16 del)
+M720TILES *fn_1_B0A4(M720TILES *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         M720MODELREC *m;
 
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_604;
-        if (&this->floor != 0) {
-            m = this->floor.rec;
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_604;
+        if (&thisP->floor != 0) {
+            m = thisP->floor.rec;
             if (m != 0) {
                 if (m != 0) {
                     fn_1_23FC4(m, -1);
@@ -11908,20 +11908,20 @@ M720TILES *fn_1_B0A4(M720TILES *this, s16 del)
                 OpDelete(m);
             }
         }
-        __destroy_arr(this->tile, fn_1_C6C8, 4, 9);
-        fn_1_1FF6C(&this->base, 0);
-        if (this != 0) {
+        __destroy_arr(thisP->tile, fn_1_C6C8, 4, 9);
+        fn_1_1FF6C(&thisP->base, 0);
+        if (thisP != 0) {
             lbl_1_bss_34 = 0;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Tiles update: moves each tile model to its stage cell centre. */
-void fn_1_B174(M720TILES *this)
+void fn_1_B174(M720TILES *thisP)
 {
     M720STAGE *m1;
     M720STAGE *m2;
@@ -11938,39 +11938,39 @@ void fn_1_B174(M720TILES *this)
         m3 = m2;
         pc = &m3->cell[i];
         p = *pc;
-        rec = this->tile[i].rec;
+        rec = thisP->tile[i].rec;
         fn_1_2412C(rec, &p);
     }
 }
 
 /* Entity 3 dtor (vtbl data_5F4). */
-M720ENTITY3 *fn_1_B3F4(M720ENTITY3 *this, s16 del)
+M720ENTITY3 *fn_1_B3F4(M720ENTITY3 *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5F4;
-        fn_1_1F254(&this->lsnB, -1);
-        fn_1_1F254(&this->lsnA, -1);
-        fn_1_25890(&this->rec, 0);
-        fn_1_1FF6C(&this->base, 0);
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5F4;
+        fn_1_1F254(&thisP->lsnB, -1);
+        fn_1_1F254(&thisP->lsnA, -1);
+        fn_1_25890(&thisP->rec, 0);
+        fn_1_1FF6C(&thisP->base, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Entity 3 countdown: when it runs out, sets bit 0xC0000002 on the model. */
-void fn_1_B47C(M720ENTITY3 *this)
+void fn_1_B47C(M720ENTITY3 *thisP)
 {
-    if (--this->timer < 0) {
-        fn_1_2400C(&this->rec, 0xC0000002);
+    if (--thisP->timer < 0) {
+        fn_1_2400C(&thisP->rec, 0xC0000002);
     }
 }
 
 extern f32 lbl_1_rodata_8E4[]; /* ashi2 object height per hand character */
 
 /* Entity 3 setup: raises the "ashi2" mesh to the height of the hand character. */
-void fn_1_B4C8(M720ENTITY3 *this)
+void fn_1_B4C8(M720ENTITY3 *thisP)
 {
     M720STAGE *m1;
     M720STAGE *m2;
@@ -11988,7 +11988,7 @@ void fn_1_B4C8(M720ENTITY3 *this)
     m3 = m2;
     t1 = m3->handChar;
     ch = t1;
-    rec2 = (M720MODELREC *)this;
+    rec2 = (M720MODELREC *)thisP;
     if (rec2 != 0) {
         rec2 = &((M720ENTITY3 *)rec2)->rec;
     }
@@ -12000,7 +12000,7 @@ void fn_1_B4C8(M720ENTITY3 *this)
 }
 
 /* Entity 3 listener: when no stage cell is gone, picks the countdown (0x13 for a COM hand, 0x14 otherwise) and shows the model. */
-void fn_1_B560(M720ENTITY3 *this)
+void fn_1_B560(M720ENTITY3 *thisP)
 {
     M720STAGE *m1;
     M720STAGE *m2;
@@ -12018,42 +12018,42 @@ void fn_1_B560(M720ENTITY3 *this)
         }
     }
     if (m3->handCom != 0) {
-        this->timer = 0x13;
+        thisP->timer = 0x13;
     } else {
-        this->timer = 0x14;
+        thisP->timer = 0x14;
     }
-    fn_1_24044(&this->rec, 0xC0000002);
+    fn_1_24044(&thisP->rec, 0xC0000002);
 }
 
 /* ===== Job r1p8 ===== */
 #pragma dont_inline on
 
 /* Effect model holders dtor (type 0 object, singleton bss_30). */
-M720EFFA *fn_1_B9D8(M720EFFA *this, s16 del)
+M720EFFA *fn_1_B9D8(M720EFFA *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5E4;
-        __destroy_arr(this->mdl, fn_1_C750, sizeof(M720MDLHOLDER), 10);
-        fn_1_1FF6C(&this->base, 0);
-        if (this != 0) {
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5E4;
+        __destroy_arr(thisP->mdl, fn_1_C750, sizeof(M720MDLHOLDER), 10);
+        fn_1_1FF6C(&thisP->base, 0);
+        if (thisP != 0) {
             lbl_1_bss_30 = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Update of the ten effect models: hides the ones whose motion ended, and when the timer runs out shows one at a random spot outside the middle. */
-void fn_1_BA6C(M720EFFA *this)
+void fn_1_BA6C(M720EFFA *thisP)
 {
     s32 i;
     s32 j;
     Vec p;
 
     for (i = 0; i < 10; i++) {
-        M720EFFMODEL *e1 = (M720EFFMODEL *)this->mdl[i].rec;
+        M720EFFMODEL *e1 = (M720EFFMODEL *)thisP->mdl[i].rec;
         M720EFFMODEL *m1 = e1;
 
         if (m1->f1C != 0) {
@@ -12066,9 +12066,9 @@ void fn_1_BA6C(M720EFFA *this)
             }
         }
     }
-    if (--this->timer <= 0) {
+    if (--thisP->timer <= 0) {
         for (j = 0; j < 10; j++) {
-            M720EFFMODEL *e2 = (M720EFFMODEL *)this->mdl[j].rec;
+            M720EFFMODEL *e2 = (M720EFFMODEL *)thisP->mdl[j].rec;
             M720EFFMODEL *m2 = e2;
 
             if (m2->f1C == 0) {
@@ -12080,7 +12080,7 @@ void fn_1_BA6C(M720EFFA *this)
                     p.y = -498.99997f;
                     p.z = fn_1_287C0(-1000.0f, 250.0f);
                 } while (p.x >= -450.0f && p.x <= 450.0f && p.z >= -450.0f && p.z <= 450.0);
-                e3 = (M720EFFMODEL *)this->mdl[j].rec;
+                e3 = (M720EFFMODEL *)thisP->mdl[j].rec;
                 m3 = e3;
                 if (m3->f1C == 0) {
                     s16 id3;
@@ -12095,7 +12095,7 @@ void fn_1_BA6C(M720EFFA *this)
                     fn_1_24044(&m3->rec, 1);
                     fn_1_24044(&m3->rec, 0x40000002);
                 }
-                this->timer = (s32)(6.0 + fn_1_28704(60));
+                thisP->timer = (s32)(6.0 + fn_1_28704(60));
                 break;
             }
         }
@@ -12103,123 +12103,123 @@ void fn_1_BA6C(M720EFFA *this)
 }
 
 /* Spark constructor. */
-M720SPARK *fn_1_BCDC(M720SPARK *this, s32 id)
+M720SPARK *fn_1_BCDC(M720SPARK *thisP, s32 id)
 {
-    fn_1_23B60((M720MODELREC *)this, id);
-    this->pos.x = 0.0f;
-    this->pos.y = 0.0f;
-    this->pos.z = 0.0f;
-    this->rot.x = 0.0f;
-    this->rot.y = 0.0f;
-    this->rot.z = 0.0f;
-    this->scale.x = 0.0f;
-    this->scale.y = 0.0f;
-    this->scale.z = 0.0f;
-    this->vy = 0.0f;
-    this->delay = 0;
-    this->active = 0;
-    fn_1_243A0((M720MODELREC *)this, 2);
-    fn_1_2400C((M720MODELREC *)this, 1);
-    return this;
+    fn_1_23B60((M720MODELREC *)thisP, id);
+    thisP->pos.x = 0.0f;
+    thisP->pos.y = 0.0f;
+    thisP->pos.z = 0.0f;
+    thisP->rot.x = 0.0f;
+    thisP->rot.y = 0.0f;
+    thisP->rot.z = 0.0f;
+    thisP->scale.x = 0.0f;
+    thisP->scale.y = 0.0f;
+    thisP->scale.z = 0.0f;
+    thisP->vy = 0.0f;
+    thisP->delay = 0;
+    thisP->active = 0;
+    fn_1_243A0((M720MODELREC *)thisP, 2);
+    fn_1_2400C((M720MODELREC *)thisP, 1);
+    return thisP;
 }
 
 /* Spark dtor (bare model record). */
-void *fn_1_BDE0(M720MODELREC *this, s16 del)
+void *fn_1_BDE0(M720MODELREC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                fn_1_23FC4(this, -1);
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                fn_1_23FC4(thisP, -1);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Spark update: after the delay it falls with a growing speed and hides below the floor. */
-void fn_1_BE48(M720SPARK *this)
+void fn_1_BE48(M720SPARK *thisP)
 {
-    if (this->active != 0) {
-        if (--this->delay <= 0) {
+    if (thisP->active != 0) {
+        if (--thisP->delay <= 0) {
             f32 old;
             f32 dy;
 
-            old = this->vy;
-            this->vy += -1.0896277f;
-            dy = 0.5f * (old + this->vy);
+            old = thisP->vy;
+            thisP->vy += -1.0896277f;
+            dy = 0.5f * (old + thisP->vy);
             {
                 Vec v = { 0.0f, 0.0f, 0.0f };
 
                 v.y = dy;
-                PSVECAdd(&this->pos, &v, &this->pos);
+                PSVECAdd(&thisP->pos, &v, &thisP->pos);
             }
-            if (this->pos.y <= -100.0f) {
-                this->active = 0;
-                fn_1_2400C((M720MODELREC *)this, 1);
+            if (thisP->pos.y <= -100.0f) {
+                thisP->active = 0;
+                fn_1_2400C((M720MODELREC *)thisP, 1);
             }
-            fn_1_2412C((M720MODELREC *)this, &this->pos);
+            fn_1_2412C((M720MODELREC *)thisP, &thisP->pos);
         }
     }
 }
 
-void fn_1_242D8(M720MODELREC *this, Vec *v)
+void fn_1_242D8(M720MODELREC *thisP, Vec *v)
 {
-    Hu3DModelScaleSet(this->model, v->x, v->y, v->z);
+    Hu3DModelScaleSet(thisP->model, v->x, v->y, v->z);
 }
 
 /* Starts a spark at a position with a rotation, scale and start delay. */
-void fn_1_BF54(M720SPARK *this, Vec *pos, Vec *rot, Vec *scale, s32 delay)
+void fn_1_BF54(M720SPARK *thisP, Vec *pos, Vec *rot, Vec *scale, s32 delay)
 {
-    if (this->active != 1) {
-        this->pos.x = pos->x;
-        this->pos.y = pos->y;
-        this->pos.z = pos->z;
-        this->rot.x = rot->x;
-        this->rot.y = rot->y;
-        this->rot.z = rot->z;
-        this->scale.x = scale->x;
-        this->scale.y = scale->y;
-        this->scale.z = scale->z;
-        this->vy = 0.0f;
-        this->delay = delay;
-        this->active = 1;
-        fn_1_2412C((M720MODELREC *)this, &this->pos);
-        fn_1_241BC((M720MODELREC *)this, &this->rot);
-        fn_1_242D8((M720MODELREC *)this, &this->scale);
-        fn_1_24044((M720MODELREC *)this, 1);
+    if (thisP->active != 1) {
+        thisP->pos.x = pos->x;
+        thisP->pos.y = pos->y;
+        thisP->pos.z = pos->z;
+        thisP->rot.x = rot->x;
+        thisP->rot.y = rot->y;
+        thisP->rot.z = rot->z;
+        thisP->scale.x = scale->x;
+        thisP->scale.y = scale->y;
+        thisP->scale.z = scale->z;
+        thisP->vy = 0.0f;
+        thisP->delay = delay;
+        thisP->active = 1;
+        fn_1_2412C((M720MODELREC *)thisP, &thisP->pos);
+        fn_1_241BC((M720MODELREC *)thisP, &thisP->rot);
+        fn_1_242D8((M720MODELREC *)thisP, &thisP->scale);
+        fn_1_24044((M720MODELREC *)thisP, 1);
     }
 }
 
 /* Spark holders dtor (type 0 object, singleton bss_2C). */
-M720EFFB *fn_1_C2C0(M720EFFB *this, s16 del)
+M720EFFB *fn_1_C2C0(M720EFFB *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5D4;
-        fn_1_1F254(&this->lis, -1);
-        __destroy_arr(this->spark, fn_1_C7F0, sizeof(M720MDLHOLDER), 5);
-        fn_1_1FF6C(&this->base, 0);
-        if (this != 0) {
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_5D4;
+        fn_1_1F254(&thisP->lis, -1);
+        __destroy_arr(thisP->spark, fn_1_C7F0, sizeof(M720MDLHOLDER), 5);
+        fn_1_1FF6C(&thisP->base, 0);
+        if (thisP != 0) {
             lbl_1_bss_2C = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Update of the five sparks. */
-void fn_1_C360(M720EFFB *this)
+void fn_1_C360(M720EFFB *thisP)
 {
     s32 i;
     M720SPARK *s;
     M720SPARK *m;
 
     for (i = 0; i < 5; i++) {
-        s = (M720SPARK *)this->spark[i].rec;
+        s = (M720SPARK *)thisP->spark[i].rec;
         m = s;
         if (m->active != 0) {
             if (--m->delay <= 0) {
@@ -12262,7 +12262,7 @@ f32 fn_1_28788(f32 scale)
 }
 
 /* Event 1 listener of the spark holders: starts 3 to 4 sparks high above the stage with a random rotation and scale. */
-void fn_1_C4A8(M720EFFB *this)
+void fn_1_C4A8(M720EFFB *thisP)
 {
     s32 n;
     s32 i;
@@ -12283,7 +12283,7 @@ void fn_1_C4A8(M720EFFB *this)
         rot.z = (f32)fn_1_28704(0x168);
         sc.x = sc.y = sc.z = 0.05f + fn_1_28788(0.2f);
         delay = fn_1_28704(30);
-        s = (M720SPARK *)this->spark[i].rec;
+        s = (M720SPARK *)thisP->spark[i].rec;
         m = s;
         if (m->active != 1) {
             m->pos.x = pos.x;
@@ -12306,66 +12306,66 @@ void fn_1_C4A8(M720EFFB *this)
     }
 }
 
-void *fn_1_C8B0(void *this, s16 del)
+void *fn_1_C8B0(void *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_34 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_C90C(void *this, s16 del)
+void *fn_1_C90C(void *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_30 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_C968(void *this, s16 del)
+void *fn_1_C968(void *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_2C = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Derived object dtors: set the own vtable, then the base one (data_160). */
-void *fn_1_CB24(void *this, s16 del)
+void *fn_1_CB24(void *thisP, s16 del)
 {
-    if (this != 0) {
-        *(void **)this = lbl_1_data_614;
-        if (this != 0) {
-            *(void **)this = lbl_1_data_160;
+    if (thisP != 0) {
+        *(void **)thisP = lbl_1_data_614;
+        if (thisP != 0) {
+            *(void **)thisP = lbl_1_data_160;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_CB90(void *this, s16 del)
+void *fn_1_CB90(void *thisP, s16 del)
 {
-    if (this != 0) {
-        *(void **)this = lbl_1_data_624;
-        if (this != 0) {
-            *(void **)this = lbl_1_data_160;
+    if (thisP != 0) {
+        *(void **)thisP = lbl_1_data_624;
+        if (thisP != 0) {
+            *(void **)thisP = lbl_1_data_160;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Functor call: (obj->*mfn)(arg), through the ptmf call helper. */
@@ -12398,42 +12398,42 @@ void fn_1_CC48(M720FUNCTOR *fp, void *arg)
 }
 
 /* Screen quad subclass dtor (data_638): kills its sprite animation, then the base quad part. */
-M720QUAD *fn_1_CF28(M720QUAD *this, s16 del)
+M720QUAD *fn_1_CF28(M720QUAD *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_638;
-        this->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_638 + 0x10);
-        if (this->anim != 0) {
-            HuSprAnimKill(this->anim);
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_638;
+        thisP->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_638 + 0x10);
+        if (thisP->anim != 0) {
+            HuSprAnimKill(thisP->anim);
         }
-        if (this != 0) {
-            this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_444;
-            this->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_444 + 0x10);
-            fn_1_22478(&this->hook, 0);
-            fn_1_1FF6C(&this->base, 0);
+        if (thisP != 0) {
+            thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_444;
+            thisP->hook.vtbl = (M720HOOKVTBL *)(lbl_1_data_444 + 0x10);
+            fn_1_22478(&thisP->hook, 0);
+            fn_1_1FF6C(&thisP->base, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Holder of one owned controller. */
-M720VHOLDER *fn_1_EF38(M720VHOLDER *this, s16 del)
+M720VHOLDER *fn_1_EF38(M720VHOLDER *thisP, s16 del)
 {
     M720VOBJ *c;
 
-    if (this != 0) {
-        c = this->obj;
+    if (thisP != 0) {
+        c = thisP->obj;
         if (c != 0) {
             c = c->vtbl->dtor(c, 1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 typedef struct M720KillFn_s {
@@ -12539,42 +12539,42 @@ M720CHAROBJ *fn_1_27764(M720CHAROBJ *o, s16 del)
 }
 
 /* Slot 0 player dtor. */
-M720CHARACT *fn_1_E270(M720CHARACT *this, s16 del)
+M720CHARACT *fn_1_E270(M720CHARACT *thisP, s16 del)
 {
     M720VOBJ *c;
 
-    if (this != 0) {
-        this->base.vtbl = (M720VOBJVTBL *)lbl_1_data_6F4;
-        fn_1_1F254(&this->lsnB, -1);
-        fn_1_1F254(&this->lsnA, -1);
-        if (&this->ctrl != 0) {
-            c = this->ctrl;
+    if (thisP != 0) {
+        thisP->base.vtbl = (M720VOBJVTBL *)lbl_1_data_6F4;
+        fn_1_1F254(&thisP->lsnB, -1);
+        fn_1_1F254(&thisP->lsnA, -1);
+        if (&thisP->ctrl != 0) {
+            c = thisP->ctrl;
             if (c != 0) {
                 c = c->vtbl->dtor(c, 1);
             }
         }
-        fn_1_27764(&this->chObj, 0);
-        fn_1_1FF6C(&this->base, 0);
+        fn_1_27764(&thisP->chObj, 0);
+        fn_1_1FF6C(&thisP->base, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Update of the slot 0 player: runs the state callback, then moves its model to the current rotation and position. */
-void fn_1_E3C4(register M720CHARACT *this)
+void fn_1_E3C4(register M720CHARACT *thisP)
 {
-    if (fn_1_14E38(&this->cb)) {
+    if (fn_1_14E38(&thisP->cb)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x70
+            mr r3, thisP
+            addi r12, thisP, 0x70
             bl fn_1_14F0C
             nop
         }
     }
-    fn_1_2424C((M720MODELREC *)&this->chObj.ch, this->rotY);
-    fn_1_2412C((M720MODELREC *)&this->chObj.ch, &this->pos);
+    fn_1_2424C((M720MODELREC *)&thisP->chObj.ch, thisP->rotY);
+    fn_1_2412C((M720MODELREC *)&thisP->chObj.ch, &thisP->pos);
 }
 
 #define M720_PLAY_MOT(o, m, flg) \
@@ -12606,41 +12606,41 @@ void *fn_1_DBE8(M720CHARACT *owner, s32 idx)
 }
 
 /* Resets a controller input source. */
-void fn_1_3700(M720CTRL *this)
+void fn_1_3700(M720CTRL *thisP)
 {
-    this->inX = 0.0f;
-    this->inY = 0.0f;
-    this->buttons = 0;
-    this->inZ = 0.0f;
-    ((M720CTRLVTBL *)this->vtbl)->update(this, &this->inX);
+    thisP->inX = 0.0f;
+    thisP->inY = 0.0f;
+    thisP->buttons = 0;
+    thisP->inZ = 0.0f;
+    ((M720CTRLVTBL *)thisP->vtbl)->update(thisP, &thisP->inX);
 }
 
 /* State (data_6DC): clears the controller; once the 0xAA007B motion ends goes back to motion 0xB00000. */
-void fn_1_E60C(M720CHARACT *this)
+void fn_1_E60C(M720CHARACT *thisP)
 {
     M720VOBJ *c2;
-    M720VOBJ *c1 = this->ctrl;
+    M720VOBJ *c1 = thisP->ctrl;
 
     c2 = c1;
     fn_1_3700((M720CTRL *)c2);
-    if (this->mot == 0xAA007B) {
-        if (CharMotionEndCheck((s16)this->charNo)) {
-            M720_PLAY_MOT(this, 0xB00000, 0x40000001)
+    if (thisP->mot == 0xAA007B) {
+        if (CharMotionEndCheck((s16)thisP->charNo)) {
+            M720_PLAY_MOT(thisP, 0xB00000, 0x40000001)
         }
     }
 }
 
 /* State (data_6E8): once the 0xAA007B motion ends (or is not playing) idles with motion 0xB00001. */
-void fn_1_E6BC(M720CHARACT *this)
+void fn_1_E6BC(M720CHARACT *thisP)
 {
-    if (this->mot != 0xAA007B || CharMotionEndCheck((s16)this->charNo)) {
-        M720_PLAY_MOT(this, 0xB00001, 0x40000001)
-        M720_SET_CB(this->cb, lbl_1_data_6B4);
+    if (thisP->mot != 0xAA007B || CharMotionEndCheck((s16)thisP->charNo)) {
+        M720_PLAY_MOT(thisP, 0xB00001, 0x40000001)
+        M720_SET_CB(thisP->cb, lbl_1_data_6B4);
     }
 }
 
 /* State (data_6B4): turns to face the camera object; when done sets the flag and idles. */
-void fn_1_E78C(M720CHARACT *this)
+void fn_1_E78C(M720CHARACT *thisP)
 {
     M720PLAYEROBJ *obj3;
     M720PLAYEROBJ *obj;
@@ -12657,49 +12657,49 @@ void fn_1_E78C(M720CHARACT *this)
     target.x = tmp.x;
     target.y = tmp.y;
     target.z = tmp.z;
-    PSVECSubtract(&target, &this->pos, &diff);
+    PSVECSubtract(&target, &thisP->pos, &diff);
     yaw = fn_1_EB94(&diff);
-    if ((u8)fn_1_EBEC(&this->rotY, &yaw, (f32 *)&lbl_1_data_6C0)) {
-        this->f58 = 1;
-        M720_SET_CB(this->cb, lbl_1_data_6C4);
-        M720_PLAY_MOT(this, 0xB00000, 0x40000001)
+    if ((u8)fn_1_EBEC(&thisP->rotY, &yaw, (f32 *)&lbl_1_data_6C0)) {
+        thisP->f58 = 1;
+        M720_SET_CB(thisP->cb, lbl_1_data_6C4);
+        M720_PLAY_MOT(thisP, 0xB00000, 0x40000001)
     }
 }
 
 /* State (data_660): idle motion 0xB00001 and switch to data_6D0. */
-void fn_1_E8C4(M720CHARACT *this)
+void fn_1_E8C4(M720CHARACT *thisP)
 {
-    M720_PLAY_MOT(this, 0xB00001, 0x40000001)
-    M720_SET_CB(this->cb, lbl_1_data_6D0);
+    M720_PLAY_MOT(thisP, 0xB00001, 0x40000001)
+    M720_SET_CB(thisP->cb, lbl_1_data_6D0);
 }
 
 /* Sets the state callback (data_6DC). */
-void fn_1_E970(M720CHARACT *this)
+void fn_1_E970(M720CHARACT *thisP)
 {
-    M720_SET_CB(this->cb, lbl_1_data_6DC);
+    M720_SET_CB(thisP->cb, lbl_1_data_6DC);
 }
 
 /* Sets the state callback (data_6E8). */
-void fn_1_E9B4(M720CHARACT *this)
+void fn_1_E9B4(M720CHARACT *thisP)
 {
-    M720_SET_CB(this->cb, lbl_1_data_6E8);
+    M720_SET_CB(thisP->cb, lbl_1_data_6E8);
 }
 
 /* Message handler: payload 3 = won (motion 0xB0001F, registers as winner), else lost (0xAA0031). */
-void fn_1_E9F8(M720CHARACT *this, M720STATEMSG *msg)
+void fn_1_E9F8(M720CHARACT *thisP, M720STATEMSG *msg)
 {
     s32 kind = msg->arg[0];
 
     if (kind == 3) {
-        M720_PLAY_MOT(this, 0xB0001F, 0)
-        GameShell_WinnerAdd(this->slot);
+        M720_PLAY_MOT(thisP, 0xB0001F, 0)
+        GameShell_WinnerAdd(thisP->slot);
     } else {
-        M720_PLAY_MOT(this, 0xAA0031, 0)
+        M720_PLAY_MOT(thisP, 0xAA0031, 0)
     }
 }
 
 /* Listener: when no stage cell is gone, plays the 0xAA007B motion. */
-void fn_1_EAE0(M720CHARACT *this)
+void fn_1_EAE0(M720CHARACT *thisP)
 {
     M720STAGE *m1;
     M720STAGE *m2;
@@ -12716,32 +12716,32 @@ void fn_1_EAE0(M720CHARACT *this)
             return;
         }
     }
-    M720_PLAY_MOT(this, 0xAA007B, 0)
+    M720_PLAY_MOT(thisP, 0xAA007B, 0)
 }
 
 /* State (data_6D0): while the player is past x = 680 it slides toward 680 at 5 per frame and then idles; else waits out a countdown and posts event 1 with payload 3; else after the 0xAA007B motion goes idle. */
-void fn_1_E428(M720CHARACT *this)
+void fn_1_E428(M720CHARACT *thisP)
 {
-    if (this->pos.x > 680.0f) {
+    if (thisP->pos.x > 680.0f) {
         Vec v = { -1.0f, 0.0f, 0.0f };
 
         PSVECScale(&v, &v, 5.0f);
-        PSVECAdd(&this->pos, &v, &this->pos);
-        if (!(this->pos.x > 680.0f)) {
-            this->pos.x = 680.0f;
-            M720_PLAY_MOT(this, 0xB00000, 0x40000001)
+        PSVECAdd(&thisP->pos, &v, &thisP->pos);
+        if (!(thisP->pos.x > 680.0f)) {
+            thisP->pos.x = 680.0f;
+            M720_PLAY_MOT(thisP, 0xB00000, 0x40000001)
         }
-    } else if (this->f50 > 0) {
+    } else if (thisP->f50 > 0) {
         s32 pay;
 
-        if (--this->f50 <= 0) {
+        if (--thisP->f50 <= 0) {
             pay = 3;
             fn_1_1AAB8(1, 0, &pay, 0.0f);
         }
-    } else if (this->mot == 0xAA007B) {
-        if (CharMotionEndCheck((s16)this->charNo)) {
-            M720_PLAY_MOT(this, 0xB00000, 0x40000001)
-            M720_SET_CB(this->cb, lbl_1_data_6A8);
+    } else if (thisP->mot == 0xAA007B) {
+        if (CharMotionEndCheck((s16)thisP->charNo)) {
+            M720_PLAY_MOT(thisP, 0xB00000, 0x40000001)
+            M720_SET_CB(thisP->cb, lbl_1_data_6A8);
         }
     }
 }
@@ -12854,38 +12854,38 @@ s16 fn_1_10E74(f32 *x, s32 *range)
     return r;
 }
 
-void fn_1_D52C(M720GRIDOBJ *this);
+void fn_1_D52C(M720GRIDOBJ *thisP);
 s16 fn_1_115F0(u16 mask, Vec *pos);
 s32 fn_1_121F0(u16 mask, s32 id, Vec *pos);
 
 /* Update: drifts along the direction vector with a sine sway and the wave sound, and stops once far enough out. */
 #pragma dont_inline off
-void fn_1_CFE0(M720GRIDOBJ *this)
+void fn_1_CFE0(M720GRIDOBJ *thisP)
 {
-    if (this->ready != 0) {
-        if (--this->timer <= 0) {
+    if (thisP->ready != 0) {
+        if (--thisP->timer <= 0) {
             f32 speed;
             Vec move;
             f32 ax;
             f64 ab;
 
-            if (this->timer == 0) {
-                this->snd = fn_1_121F0(1, 0x593, &this->a);
+            if (thisP->timer == 0) {
+                thisP->snd = fn_1_121F0(1, 0x593, &thisP->a);
             } else {
-                s16 pan = fn_1_115F0(1, &this->a);
+                s16 pan = fn_1_115F0(1, &thisP->a);
 
-                HuAudFXPanning(this->snd, pan);
+                HuAudFXPanning(thisP->snd, pan);
             }
-            speed = this->fF84;
-            PSVECScale(&this->dir, &move, speed);
-            PSVECAdd(&this->a, &move, &this->a);
-            this->fF8C += 4.5;
-            this->fF88 = 100.0 * (2.0 * sin(3.141592653589793 * this->fF8C / 180.0));
-            fn_1_D52C(this);
-            ax = this->a.x;
+            speed = thisP->fF84;
+            PSVECScale(&thisP->dir, &move, speed);
+            PSVECAdd(&thisP->a, &move, &thisP->a);
+            thisP->fF8C += 4.5;
+            thisP->fF88 = 100.0 * (2.0 * sin(3.141592653589793 * thisP->fF8C / 180.0));
+            fn_1_D52C(thisP);
+            ax = thisP->a.x;
             ab = fabs(ax);
             if (ab >= 2000.0) {
-                this->ready = 0;
+                thisP->ready = 0;
             }
         }
     }
@@ -12922,36 +12922,36 @@ s32 fn_1_121F0(u16 mask, s32 id, Vec *pos)
 #pragma dont_inline on
 
 /* Wave animation: after a short countdown ripples the grid heights along z with a growing amplitude. */
-void fn_1_D52C(M720GRIDOBJ *this)
+void fn_1_D52C(M720GRIDOBJ *thisP)
 {
     Vec *v;
     s32 j;
     s32 i;
     f32 y;
 
-    if (this->kind-- <= 0) {
-        v = &this->grid[0][0];
+    if (thisP->kind-- <= 0) {
+        v = &thisP->grid[0][0];
         for (j = 0; j < 18; j++) {
-            y = this->fF94 * sin(3.141592653589793 * (this->fF98 + 1440.0f * j / 18.0f) / 180.0);
+            y = thisP->fF94 * sin(3.141592653589793 * (thisP->fF98 + 1440.0f * j / 18.0f) / 180.0);
             for (i = 0; i < 18;) {
                 v->y = y;
                 i++;
                 v++;
             }
         }
-        if (this->fF94 < 4.0f) {
-            this->fF94 += 0.06666666666666667;
+        if (thisP->fF94 < 4.0f) {
+            thisP->fF94 += 0.06666666666666667;
         }
-        this->fF98 += 6.0;
-        if (this->fF98 >= 360.0f) {
-            this->fF98 = this->fF98 - 360.0f;
+        thisP->fF98 += 6.0;
+        if (thisP->fF98 >= 360.0f) {
+            thisP->fF98 = thisP->fF98 - 360.0f;
         }
     }
 }
 
 /* Draws one 17x17 grid of textured quads. */
 #pragma dont_inline off
-void fn_1_D6C4(M720GRIDOBJ *this)
+void fn_1_D6C4(M720GRIDOBJ *thisP)
 {
     s32 j;
     s32 i;
@@ -12967,13 +12967,13 @@ void fn_1_D6C4(M720GRIDOBJ *this)
         for (i = 0; i < 17; i++) {
             u0 = 0.05882353f * i;
             u1 = 0.05882353f * (i + 1);
-            GXPosition3f32(this->grid[j][i].x, this->grid[j][i].y, this->grid[j][i].z);
+            GXPosition3f32(thisP->grid[j][i].x, thisP->grid[j][i].y, thisP->grid[j][i].z);
             GXTexCoord2f32(u0, v0);
-            GXPosition3f32(this->grid[j][i + 1].x, this->grid[j][i + 1].y, this->grid[j][i + 1].z);
+            GXPosition3f32(thisP->grid[j][i + 1].x, thisP->grid[j][i + 1].y, thisP->grid[j][i + 1].z);
             GXTexCoord2f32(u1, v0);
-            GXPosition3f32(this->grid[j + 1][i + 1].x, this->grid[j + 1][i + 1].y, this->grid[j + 1][i + 1].z);
+            GXPosition3f32(thisP->grid[j + 1][i + 1].x, thisP->grid[j + 1][i + 1].y, thisP->grid[j + 1][i + 1].z);
             GXTexCoord2f32(u1, v1);
-            GXPosition3f32(this->grid[j + 1][i].x, this->grid[j + 1][i].y, this->grid[j + 1][i].z);
+            GXPosition3f32(thisP->grid[j + 1][i].x, thisP->grid[j + 1][i].y, thisP->grid[j + 1][i].z);
             GXTexCoord2f32(u0, v1);
         }
     }
@@ -12982,18 +12982,18 @@ void fn_1_D6C4(M720GRIDOBJ *this)
 #pragma dont_inline on
 
 /* Draw (hook callback, secondary base): when the wave is active builds the model matrix (rotation about y, translation with the sway) and draws the textured grid with additive blending. */
-void fn_1_D174(M720GRIDOBJ *this, Mtx cam)
+void fn_1_D174(M720GRIDOBJ *thisP, Mtx cam)
 {
     Mtx m2;
     Mtx rot;
 
-    if (this->ready != 0) {
-        PSMTXRotRad(rot, 'y', 0.017453292f * this->b.y);
-        PSMTXTrans(m2, this->a.x, this->a.y, this->a.z + this->fF88);
+    if (thisP->ready != 0) {
+        PSMTXRotRad(rot, 'y', 0.017453292f * thisP->b.y);
+        PSMTXTrans(m2, thisP->a.x, thisP->a.y, thisP->a.z + thisP->fF88);
         PSMTXConcat(m2, rot, m2);
         PSMTXConcat(cam, m2, m2);
         GXLoadPosMtxImm(m2, 0);
-        HuSprTexLoad(this->anim, 0, 0, 0, 0, 1);
+        HuSprTexLoad(thisP->anim, 0, 0, 0, 0, 1);
         GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
         GXSetZCompLoc(GX_TRUE);
@@ -13020,34 +13020,34 @@ void fn_1_D174(M720GRIDOBJ *this, Mtx cam)
         GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
         GXSetCullMode(GX_CULL_NONE);
-        fn_1_D6C4(this);
+        fn_1_D6C4(thisP);
     }
 }
 
 /* ===== Job r1p9 ===== */
 #pragma dont_inline on
 
-void fn_1_24044(M720MODELREC *this, s32 v);
+void fn_1_24044(M720MODELREC *thisP, s32 v);
 
 /* Listener functor destructor, vtable data_704. */
-void *fn_1_F064(M720FUNCTOR *this, s16 del)
+void *fn_1_F064(M720FUNCTOR *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_704;
-        if (this != 0) {
-            this->vtbl = lbl_1_data_160;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_704;
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_160;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Calls the bound member function pointer of a functor (vtable data_704). */
-void fn_1_F0D0(M720FUNCTOR *this, void *arg)
+void fn_1_F0D0(M720FUNCTOR *thisP, void *arg)
 {
-    register M720FUNCTOR *self = this;
+    register M720FUNCTOR *self = thisP;
     register void *obj = self->bound.obj;
 
     asm {
@@ -13068,28 +13068,28 @@ void fn_1_F11C(void)
 }
 
 /* Second effect entity destructor. */
-void *fn_1_F4D0(M720ENTITY2 *this, s16 del)
+void *fn_1_F4D0(M720ENTITY2 *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_75C;
-        this->base.vtbl = (M720VOBJVTBL *)(lbl_1_data_75C + 8);
-        fn_1_1F254(&this->lsn, -1);
-        fn_1_1FF6C(&this->base, 0);
-        fn_1_25890(&this->rec, 0);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_75C;
+        thisP->base.vtbl = (M720VOBJVTBL *)(lbl_1_data_75C + 8);
+        fn_1_1F254(&thisP->lsn, -1);
+        fn_1_1FF6C(&thisP->base, 0);
+        fn_1_25890(&thisP->rec, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Second effect entity update: runs the callback if set. */
-void fn_1_F5EC(register M720ENTITY2 *this)
+void fn_1_F5EC(register M720ENTITY2 *thisP)
 {
-    if (fn_1_14E38(&this->cb)) {
+    if (fn_1_14E38(&thisP->cb)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x4C
+            mr r3, thisP
+            addi r12, thisP, 0x4C
             bl fn_1_14F0C
             nop
         }
@@ -13125,23 +13125,23 @@ u8 fn_1_F974(struct M720RecHolder_s *holders, Vec *a, Vec *b, s32 which)
 }
 
 /* Second effect entity state: follows the node of the holder model (unk38 = holder index). */
-void fn_1_F638(M720ENTITY2 *this)
+void fn_1_F638(M720ENTITY2 *thisP)
 {
     struct M720RecHolder_s *h0 = (struct M720RecHolder_s *)lbl_1_bss_28;
     struct M720RecHolder_s *h1 = h0;
     struct M720RecHolder_s *h = h1;
 
-    fn_1_F974(h, &this->pos, &this->rot, this->unk38);
-    this->rot.z = this->rot.x = 0.0f;
-    this->pos.y = 0.0f;
-    fn_1_2412C(&this->rec, &this->pos);
-    fn_1_241BC(&this->rec, &this->rot);
+    fn_1_F974(h, &thisP->pos, &thisP->rot, thisP->unk38);
+    thisP->rot.z = thisP->rot.x = 0.0f;
+    thisP->pos.y = 0.0f;
+    fn_1_2412C(&thisP->rec, &thisP->pos);
+    fn_1_241BC(&thisP->rec, &thisP->rot);
 }
 
 /* Listener handler (data_718 event): applies attribute 1 to the entity model record. */
-void fn_1_F6DC(M720MODELREC *this)
+void fn_1_F6DC(M720MODELREC *thisP)
 {
-    fn_1_24044(this, 1);
+    fn_1_24044(thisP, 1);
 }
 
 /* Motion time of the model in holder idx. */
@@ -13157,36 +13157,36 @@ f32 fn_1_F918(struct M720RecHolder_s *holders, s32 idx)
 }
 
 /* Singleton holder dtor: clears bss_28. */
-void *fn_1_FA84(void *this, s16 del)
+void *fn_1_FA84(void *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_28 = 0;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Listener functor destructor, vtable data_77C. */
-void *fn_1_FB90(M720FUNCTOR *this, s16 del)
+void *fn_1_FB90(M720FUNCTOR *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_77C;
-        if (this != 0) {
-            this->vtbl = lbl_1_data_160;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_77C;
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_160;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Calls the bound member function pointer of a functor (vtable data_77C). */
-void fn_1_FBFC(M720FUNCTOR *this, void *arg)
+void fn_1_FBFC(M720FUNCTOR *thisP, void *arg)
 {
-    register M720FUNCTOR *self = this;
+    register M720FUNCTOR *self = thisP;
     register void *obj = self->bound.obj;
 
     asm {
@@ -15127,15 +15127,15 @@ M720SOLVE *fn_1_16820(M720SOLVE *s, s16 del)
 }
 
 /* std::vector<int> destructors (free the buffer, optionally the object). */
-M720INTVEC *fn_1_168EC(M720INTVEC *this, s16 del)
+M720INTVEC *fn_1_168EC(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -15143,30 +15143,30 @@ M720INTVEC *fn_1_168EC(M720INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M720INTVEC *fn_1_16980(M720INTVEC *this, s16 del)
+M720INTVEC *fn_1_16980(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* vector<void *> fill constructor. */
@@ -15261,15 +15261,15 @@ f32 fn_1_16A0C(M720LOOK *look, void *b, void *target)
     return ret;
 }
 
-M720INTVEC *fn_1_16B48(M720INTVEC *this, s16 del)
+M720INTVEC *fn_1_16B48(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -15277,30 +15277,30 @@ M720INTVEC *fn_1_16B48(M720INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M720INTVEC *fn_1_16BDC(M720INTVEC *this, s16 del)
+M720INTVEC *fn_1_16BDC(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Viewport record defaults: 576x480, margins 16/16/40/40, fov pi/4, bias 0.5. */
@@ -15373,119 +15373,119 @@ typedef struct M720CamMotion_s {
 } M720CAMMOTION;
 
 /* Create the camera model for the motion, start it on camera bit, hide it and set its speed to 1. */
-void fn_1_1866C(M720CAMMOTION *this, u16 bit)
+void fn_1_1866C(M720CAMMOTION *thisP, u16 bit)
 {
     s16 m;
 
-    fn_1_23FC4((M720MODELREC *)this, Hu3DModelCameraCreate(this->motion, bit));
-    m = (s16)(s32)this->model;
+    fn_1_23FC4((M720MODELREC *)thisP, Hu3DModelCameraCreate(thisP->motion, bit));
+    m = (s16)(s32)thisP->model;
     Hu3DCameraMotionStart(m, bit);
-    fn_1_243A0((M720MODELREC *)this, 0);
-    fn_1_25168((M720MODELREC *)this, 1.0f, 1);
+    fn_1_243A0((M720MODELREC *)thisP, 0);
+    fn_1_25168((M720MODELREC *)thisP, 1.0f, 1);
 }
 
-M720CAMMOTION *fn_1_18544(M720CAMMOTION *this, s32 dataNum, u16 bit)
+M720CAMMOTION *fn_1_18544(M720CAMMOTION *thisP, s32 dataNum, u16 bit)
 {
-    this->model = -1;
-    fn_1_1FE90(this->base, 0x3EA);
-    this->vtbl2 = lbl_1_data_930;
-    this->vtbl = lbl_1_data_930 + 8;
-    this->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
-    fn_1_1866C(this, bit);
-    fn_1_2400C((M720MODELREC *)this, 0x40000002);
-    return this;
+    thisP->model = -1;
+    fn_1_1FE90(thisP->base, 0x3EA);
+    thisP->vtbl2 = lbl_1_data_930;
+    thisP->vtbl = lbl_1_data_930 + 8;
+    thisP->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
+    fn_1_1866C(thisP, bit);
+    fn_1_2400C((M720MODELREC *)thisP, 0x40000002);
+    return thisP;
 }
 
-M720CAMMOTION *fn_1_185DC(M720CAMMOTION *this, s16 del)
+M720CAMMOTION *fn_1_185DC(M720CAMMOTION *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl2 = lbl_1_data_930;
-        this->vtbl = lbl_1_data_930 + 8;
-        Hu3DMotionKill(this->motion);
-        fn_1_1FF6C((M720OBJ *)this->base, 0);
-        if (this != 0) {
-            fn_1_23FC4((M720MODELREC *)this, -1);
+    if (thisP != 0) {
+        thisP->vtbl2 = lbl_1_data_930;
+        thisP->vtbl = lbl_1_data_930 + 8;
+        Hu3DMotionKill(thisP->motion);
+        fn_1_1FF6C((M720OBJ *)thisP->base, 0);
+        if (thisP != 0) {
+            fn_1_23FC4((M720MODELREC *)thisP, -1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* True while the model handle is valid. */
-s32 fn_1_187A8(M720CAMMOTION *this)
+s32 fn_1_187A8(M720CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     return m != (s16)-1;
 }
 
-void fn_1_186F8(M720CAMMOTION *this, u16 bit)
+void fn_1_186F8(M720CAMMOTION *thisP, u16 bit)
 {
-    if ((u8)fn_1_187A8(this)) {
-        s16 m = (s16)(s32)this->model;
+    if ((u8)fn_1_187A8(thisP)) {
+        s16 m = (s16)(s32)thisP->model;
 
         Hu3DCameraMotionOn(m, bit);
     }
 }
 
-void fn_1_18754(M720CAMMOTION *this)
+void fn_1_18754(M720CAMMOTION *thisP)
 {
-    if ((u8)fn_1_187A8(this)) {
-        s16 m = (s16)(s32)this->model;
+    if ((u8)fn_1_187A8(thisP)) {
+        s16 m = (s16)(s32)thisP->model;
 
         Hu3DCameraMotionOff(m);
     }
 }
 
 /* Longest motion time of the model. */
-f32 fn_1_250CC(M720MODELREC *this)
+f32 fn_1_250CC(M720MODELREC *thisP)
 {
-    return Hu3DMotionMaxTimeGet((s16)this->model);
+    return Hu3DMotionMaxTimeGet((s16)thisP->model);
 }
 
 /* Progress 0..1 of the camera motion (time / max time); 0 when the model is gone. */
-f32 fn_1_187DC(M720CAMMOTION *this)
+f32 fn_1_187DC(M720CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     if (m == -1) {
         return 0.0f;
     }
-    return fn_1_24FE0((M720MODELREC *)this) / fn_1_250CC((M720MODELREC *)this);
+    return fn_1_24FE0((M720MODELREC *)thisP) / fn_1_250CC((M720MODELREC *)thisP);
 }
 
 /* True when no motion shift is running and the motion has ended. */
-u8 fn_1_25310(M720MODELREC *this)
+u8 fn_1_25310(M720MODELREC *thisP)
 {
     u8 r = 0;
 
-    if (Hu3DMotionShiftIDGet((s16)this->model) < 0 && Hu3DMotionEndCheck((s16)this->model) != 0) {
+    if (Hu3DMotionShiftIDGet((s16)thisP->model) < 0 && Hu3DMotionEndCheck((s16)thisP->model) != 0) {
         r = 1;
     }
     return r;
 }
 
 /* Releases the model once its motion has ended. */
-void fn_1_18854(M720CAMMOTION *this)
+void fn_1_18854(M720CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
-    if (m != -1 && fn_1_25310((M720MODELREC *)this)) {
-        fn_1_23FC4((M720MODELREC *)this, -1);
+    if (m != -1 && fn_1_25310((M720MODELREC *)thisP)) {
+        fn_1_23FC4((M720MODELREC *)thisP, -1);
     }
 }
 
-M720MODELREC *fn_1_188C4(M720MODELREC *this, s16 del)
+M720MODELREC *fn_1_188C4(M720MODELREC *thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_23FC4((M720MODELREC *)this, -1);
+    if (thisP != 0) {
+        fn_1_23FC4((M720MODELREC *)thisP, -1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 M720MOTVEC *fn_1_189A8(M720MOTVEC *v, s16 del)
@@ -16015,15 +16015,15 @@ SPRCACHE *fn_1_1B0B0(SPRCACHE *m, s16 del)
 #pragma dont_inline on
 
 /* View holder destructor: clears the singleton. */
-void *fn_1_1DED8(void *this, s16 del)
+void *fn_1_1DED8(void *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_1C = 0;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -16369,20 +16369,20 @@ SPRPAIR *fn_1_20E94(SPRCACHE *m, s32 *key)
 #pragma dont_inline on
 
 /* Moves all nodes of this list to the end of other (splice), unless this is empty. */
-void fn_1_22624(M720LNODE *this, M720LNODE *other)
+void fn_1_22624(M720LNODE *thisP, M720LNODE *other)
 {
     u8 empty = 0;
 
-    if (this->prev == this && this->prev == this->next) {
+    if (thisP->prev == thisP && thisP->prev == thisP->next) {
         empty = 1;
     }
     if (empty == 0) {
         M720LNODE *o = other;
-        M720LNODE *first = this->prev;
-        M720LNODE *last = this->next;
+        M720LNODE *first = thisP->prev;
+        M720LNODE *last = thisP->next;
 
-        this->prev = this;
-        this->next = this;
+        thisP->prev = thisP;
+        thisP->next = thisP;
         first->next = o->next;
         last->prev = o;
         o->next->prev = first;
@@ -16785,38 +16785,38 @@ SPRCACHE *fn_1_20D0C(SPRCACHE *m, s16 del)
 #pragma dont_inline on
 
 /* Registry holder destructor: clears the singleton. */
-void *fn_1_22218(void *this, s16 del)
+void *fn_1_22218(void *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_18 = 0;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Engine object dtor that only unlinks the node. */
-void *fn_1_22364(M720LNODE *this, s16 del)
+void *fn_1_22364(M720LNODE *thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_2253C(this, 0);
+    if (thisP != 0) {
+        fn_1_2253C(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Inserts this before other in a circular list. */
-void fn_1_225C4(M720LNODE *this, M720LNODE *other)
+void fn_1_225C4(M720LNODE *thisP, M720LNODE *other)
 {
     M720LNODE *o = other;
 
-    this->next = o;
-    this->prev = o->prev;
-    o->prev->next = this;
-    o->prev = this;
+    thisP->next = o;
+    thisP->prev = o->prev;
+    o->prev->next = thisP;
+    o->prev = thisP;
 }
 
 /* Singly linked view of a list node (merge sort works on the first-word chain). */
@@ -16872,28 +16872,28 @@ M720LSN *fn_1_22E60(M720LSNCMP cmp, M720LSN *a, M720LSN *b)
 }
 
 /* list::sort(cmp): sort the first-word chain, then rebuild the back links. */
-void fn_1_226AC(M720LNODE *this, M720LSNCMP cmp)
+void fn_1_226AC(M720LNODE *thisP, M720LSNCMP cmp)
 {
     u8 empty = 0;
 
-    if (this->prev == this && this->prev == this->next) {
+    if (thisP->prev == thisP && thisP->prev == thisP->next) {
         empty = 1;
     }
     if (empty == 0) {
         M720LSN *n;
         M720LNODE *p;
 
-        this->next->prev = NULL;
-        n = fn_1_22764(cmp, (M720LSN *)this->prev);
-        this->prev = (M720LNODE *)n;
-        p = this;
+        thisP->next->prev = NULL;
+        n = fn_1_22764(cmp, (M720LSN *)thisP->prev);
+        thisP->prev = (M720LNODE *)n;
+        p = thisP;
         while (n != 0) {
             ((M720LNODE *)n)->next = p;
             p = (M720LNODE *)n;
             n = n->next;
         }
-        this->next = p;
-        p->prev = this;
+        thisP->next = p;
+        p->prev = thisP;
     }
 }
 
@@ -16919,24 +16919,24 @@ M720LSN *fn_1_22764(M720LSNCMP cmp, M720LSN *volatile head)
 
 #pragma dont_inline off
 /* Default attributes applied to every new model. */
-void fn_1_23A48(M720MODELREC *this)
+void fn_1_23A48(M720MODELREC *thisP)
 {
     if (lbl_1_bss_A0 != 0) {
-        fn_1_2400C(this, 0x4000);
+        fn_1_2400C(thisP, 0x4000);
     }
     if (lbl_1_bss_A1[0] != 0) {
-        fn_1_2400C(this, 0x40000040);
-        fn_1_2400C(this, 0x40000001);
+        fn_1_2400C(thisP, 0x40000040);
+        fn_1_2400C(thisP, 0x40000001);
     }
 }
 
-M720MODELREC *fn_1_23AC4(M720MODELREC *this, void *data)
+M720MODELREC *fn_1_23AC4(M720MODELREC *thisP, void *data)
 {
     s16 id = Hu3DModelCreate(data);
 
-    this->model = id;
-    fn_1_23A48(this);
-    return this;
+    thisP->model = id;
+    fn_1_23A48(thisP);
+    return thisP;
 }
 
 /* Model wrappers: the model id is the first field of M720MODELREC. */
@@ -16964,123 +16964,123 @@ u8 fn_1_23CE0(s32 n)
     return r;
 }
 
-M720MODELREC *fn_1_23E60(M720MODELREC *this, M720MODELREC *volatile src)
+M720MODELREC *fn_1_23E60(M720MODELREC *thisP, M720MODELREC *volatile src)
 {
     s16 link;
     s16 id = (s16)src->model;
 
     link = Hu3DModelLink(id);
 
-    this->model = link;
-    fn_1_23A48(this);
-    return this;
+    thisP->model = link;
+    fn_1_23A48(thisP);
+    return thisP;
 }
 
-M720MODELREC *fn_1_23F10(M720MODELREC *this, M720MODELREC *src)
+M720MODELREC *fn_1_23F10(M720MODELREC *thisP, M720MODELREC *src)
 {
     s16 link;
     s16 id = (s16)src->model;
     link = Hu3DModelLink(id);
 
-    this->model = link;
-    fn_1_23A48(this);
-    return this;
+    thisP->model = link;
+    fn_1_23A48(thisP);
+    return thisP;
 }
 #pragma dont_inline on
 
-u32 fn_1_2407C(M720MODELREC *this)
+u32 fn_1_2407C(M720MODELREC *thisP)
 {
-    return Hu3DModelAttrGet((s16)this->model);
+    return Hu3DModelAttrGet((s16)thisP->model);
 }
 
-void fn_1_240B0(M720MODELREC *this, f32 *src)
+void fn_1_240B0(M720MODELREC *thisP, f32 *src)
 {
-    s16 id = this->model;
+    s16 id = thisP->model;
 
     Hu3DModelPosSet(id, src[6], src[7], src[8]);
     Hu3DModelRotSet(id, src[9], src[10], src[11]);
     Hu3DModelScaleSet(id, src[12], src[13], src[14]);
 }
 
-Vec *fn_1_24174(M720MODELREC *this, Vec *v)
+Vec *fn_1_24174(M720MODELREC *thisP, Vec *v)
 {
-    Hu3DModelPosGet((s16)this->model, v);
+    Hu3DModelPosGet((s16)thisP->model, v);
     return v;
 }
 
-Vec *fn_1_24204(M720MODELREC *this, Vec *v)
+Vec *fn_1_24204(M720MODELREC *thisP, Vec *v)
 {
-    Hu3DModelRotGet((s16)this->model, v);
+    Hu3DModelRotGet((s16)thisP->model, v);
     return v;
 }
 
-f32 fn_1_2429C(M720MODELREC *this)
+f32 fn_1_2429C(M720MODELREC *thisP)
 {
     Vec rot;
 
-    Hu3DModelRotGet((s16)this->model, &rot);
+    Hu3DModelRotGet((s16)thisP->model, &rot);
     return rot.y;
 }
 
-void fn_1_24320(M720MODELREC *this, f32 s)
+void fn_1_24320(M720MODELREC *thisP, f32 s)
 {
-    Hu3DModelScaleSet(this->model, s, s, s);
+    Hu3DModelScaleSet(thisP->model, s, s, s);
 }
 
-u8 fn_1_24410(M720MODELREC *this, u16 bit)
+u8 fn_1_24410(M720MODELREC *thisP, u16 bit)
 {
-    return Hu3DModelCameraInfoSet((s16)this->model, bit) != 0;
+    return Hu3DModelCameraInfoSet((s16)thisP->model, bit) != 0;
 }
 
-void fn_1_2445C(M720MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color)
+void fn_1_2445C(M720MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color)
 {
-    s16 light = Hu3DModelLightIdGet((s16)this->model, objName);
+    s16 light = Hu3DModelLightIdGet((s16)thisP->model, objName);
 
     Hu3DGLightParamGet((s16)light, pos, dir, color);
 }
 
 /* Ambient colour (x, y, z = R, G, B). */
-void fn_1_24508(M720MODELREC *this, Vec *v)
+void fn_1_24508(M720MODELREC *thisP, Vec *v)
 {
-    HU3D_MODEL *d = &Hu3DData[this->model];
+    HU3D_MODEL *d = &Hu3DData[thisP->model];
 
     d->ambR = v->x;
     d->ambG = v->y;
     d->ambB = v->z;
 }
 
-Mtx *fn_1_2456C(M720MODELREC *this)
+Mtx *fn_1_2456C(M720MODELREC *thisP)
 {
-    return &Hu3DData[this->model].mtx;
+    return &Hu3DData[thisP->model].mtx;
 }
 
-void fn_1_2458C(M720MODELREC *this, Mtx src)
+void fn_1_2458C(M720MODELREC *thisP, Mtx src)
 {
     Mtx *dst;
-    Mtx *d0 = &Hu3DData[this->model].mtx;
+    Mtx *d0 = &Hu3DData[thisP->model].mtx;
 
     dst = d0;
     PSMTXCopy(src, *dst);
 }
 
-void fn_1_245F4(M720MODELREC *this, char *objName, Mtx mtx)
+void fn_1_245F4(M720MODELREC *thisP, char *objName, Mtx mtx)
 {
-    Hu3DModelObjMtxGet((s16)this->model, objName, mtx);
+    Hu3DModelObjMtxGet((s16)thisP->model, objName, mtx);
 }
 
-HSF_OBJECT *fn_1_24638(M720MODELREC *this, const char *name)
+HSF_OBJECT *fn_1_24638(M720MODELREC *thisP, const char *name)
 {
-    HSF_OBJECT *obj = Hu3DModelObjPtrGet((s16)this->model, (char *)name);
+    HSF_OBJECT *obj = Hu3DModelObjPtrGet((s16)thisP->model, (char *)name);
 
     return obj;
 }
 
 /* Collects every HSF object of the model into out (vector of object pointers). */
-void fn_1_24684(M720MODELREC *this, M720INTVEC *out)
+void fn_1_24684(M720MODELREC *thisP, M720INTVEC *out)
 {
     out->count = 0;
-    if (this->model >= 0) {
-        HSF_DATA *hsf = Hu3DData[this->model].hsf;
+    if (thisP->model >= 0) {
+        HSF_DATA *hsf = Hu3DData[thisP->model].hsf;
         HSF_OBJECT *obj = hsf->object;
         s32 i;
 
@@ -17120,11 +17120,11 @@ s32 **fn_1_25670(M720INTVEC *v, s32 **it)
 }
 
 /* Collects every HSF object of the model into out, then removes the ones whose name is not in names. */
-void fn_1_248E8(M720MODELREC *this, M720INTVEC *out, M720VEC *names)
+void fn_1_248E8(M720MODELREC *thisP, M720INTVEC *out, M720VEC *names)
 {
     out->count = 0;
-    if (this->model >= 0) {
-        HSF_DATA *hsf = Hu3DData[this->model].hsf;
+    if (thisP->model >= 0) {
+        HSF_DATA *hsf = Hu3DData[thisP->model].hsf;
         HSF_OBJECT *obj = hsf->object;
         s32 i;
 
@@ -17170,7 +17170,7 @@ void fn_1_248E8(M720MODELREC *this, M720INTVEC *out, M720VEC *names)
     }
 }
 
-void fn_1_24730(M720MODELREC *this, M720INTVEC *out, char *name)
+void fn_1_24730(M720MODELREC *thisP, M720INTVEC *out, char *name)
 {
     M720VEC tmp;
     M720VEC *a = &tmp;
@@ -17180,7 +17180,7 @@ void fn_1_24730(M720MODELREC *this, M720INTVEC *out, char *name)
     b->count = 0;
     b->data = NULL;
     fn_1_17A00(b, 1, (s32 *)&name);
-    fn_1_248E8(this, out, &tmp);
+    fn_1_248E8(thisP, out, &tmp);
     if (tmp.data != 0) {
         void *d = tmp.data;
 
@@ -17188,15 +17188,15 @@ void fn_1_24730(M720MODELREC *this, M720INTVEC *out, char *name)
     }
 }
 
-M720INTVEC *fn_1_247C8(M720INTVEC *this, s16 del)
+M720INTVEC *fn_1_247C8(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -17204,36 +17204,36 @@ M720INTVEC *fn_1_247C8(M720INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M720INTVEC *fn_1_2485C(M720INTVEC *this, s16 del)
+M720INTVEC *fn_1_2485C(M720INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Object visibility bits live in the const data (+8) flags. */
-void fn_1_24A94(M720MODELREC *this, char *objName)
+void fn_1_24A94(M720MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17242,9 +17242,9 @@ void fn_1_24A94(M720MODELREC *this, char *objName)
     *flags |= 0x400;
 }
 
-void fn_1_24AF8(M720MODELREC *this, char *objName)
+void fn_1_24AF8(M720MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17253,29 +17253,29 @@ void fn_1_24AF8(M720MODELREC *this, char *objName)
     *flags &= ~0x400;
 }
 
-void fn_1_24B5C(M720MODELREC *this)
+void fn_1_24B5C(M720MODELREC *thisP)
 {
-    Hu3DModelShadowReset(this->model);
+    Hu3DModelShadowReset(thisP->model);
 }
 
-void fn_1_24B8C(M720MODELREC *this)
+void fn_1_24B8C(M720MODELREC *thisP)
 {
-    Hu3DModelShadowMapSet(this->model);
+    Hu3DModelShadowMapSet(thisP->model);
 }
 
-void fn_1_24BBC(M720MODELREC *this, char *objName)
+void fn_1_24BBC(M720MODELREC *thisP, char *objName)
 {
-    Hu3DModelShadowMapObjSet(this->model, objName);
+    Hu3DModelShadowMapObjSet(thisP->model, objName);
 }
 
-void fn_1_24BF4(M720MODELREC *this)
+void fn_1_24BF4(M720MODELREC *thisP)
 {
-    Hu3DModelShadowMapReset(this->model);
+    Hu3DModelShadowMapReset(thisP->model);
 }
 
-void fn_1_24C24(M720MODELREC *this, char *objName)
+void fn_1_24C24(M720MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17285,9 +17285,9 @@ void fn_1_24C24(M720MODELREC *this, char *objName)
 }
 
 /* Hide / show an object (flag bit 0x400 in the object flags; hide also zeroes its scale). */
-void fn_1_24C88(M720MODELREC *this, char *objName)
+void fn_1_24C88(M720MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17295,9 +17295,9 @@ void fn_1_24C88(M720MODELREC *this, char *objName)
     obj->flags |= 0x400;
 }
 
-void fn_1_24CE8(M720MODELREC *this, char *objName)
+void fn_1_24CE8(M720MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17305,9 +17305,9 @@ void fn_1_24CE8(M720MODELREC *this, char *objName)
     obj->flags &= ~0x400;
 }
 
-void fn_1_24D48(M720MODELREC *this, char *objName)
+void fn_1_24D48(M720MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17320,9 +17320,9 @@ void fn_1_24D48(M720MODELREC *this, char *objName)
     t->scale.z = 0.0f;
 }
 
-void fn_1_24DDC(M720MODELREC *this, char *objName)
+void fn_1_24DDC(M720MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17335,58 +17335,58 @@ void fn_1_24DDC(M720MODELREC *this, char *objName)
     t->scale.z = 1.0f;
 }
 
-Vec *fn_1_24E70(M720MODELREC *this, char *objName, Vec *out)
+Vec *fn_1_24E70(M720MODELREC *thisP, char *objName, Vec *out)
 {
-    Hu3DModelObjPosGet((s16)this->model, objName, out);
+    Hu3DModelObjPosGet((s16)thisP->model, objName, out);
     return out;
 }
 
-void fn_1_24EC0(M720MODELREC *this, f32 t)
+void fn_1_24EC0(M720MODELREC *thisP, f32 t)
 {
-    Hu3DMotionTimeSet(this->model, t);
+    Hu3DMotionTimeSet(thisP->model, t);
 }
 
-void fn_1_24EF8(M720MODELREC *this, f32 t)
+void fn_1_24EF8(M720MODELREC *thisP, f32 t)
 {
-    Hu3DMotionOverlayTimeSet(this->model, t);
+    Hu3DMotionOverlayTimeSet(thisP->model, t);
 }
 
-void fn_1_24F30(M720MODELREC *this, f32 t)
+void fn_1_24F30(M720MODELREC *thisP, f32 t)
 {
-    Hu3DMotionShapeTimeSet(this->model, t);
+    Hu3DMotionShapeTimeSet(thisP->model, t);
 }
 
 /* Sets the motion range on the shift motion when one is playing, else on the main motion. */
-void fn_1_24F68(M720MODELREC *this, f32 start, f32 end)
+void fn_1_24F68(M720MODELREC *thisP, f32 start, f32 end)
 {
-    if (Hu3DMotionShiftIDGet(this->model) < 0) {
-        Hu3DMotionStartEndSet(this->model, start, end);
+    if (Hu3DMotionShiftIDGet(thisP->model) < 0) {
+        Hu3DMotionStartEndSet(thisP->model, start, end);
     } else {
-        Hu3DMotionShiftStartEndSet(this->model, start, end);
+        Hu3DMotionShiftStartEndSet(thisP->model, start, end);
     }
 }
 
-f32 fn_1_25064(M720MODELREC *this)
+f32 fn_1_25064(M720MODELREC *thisP)
 {
-    return Hu3DMotionOverlayTimeGet((s16)this->model);
+    return Hu3DMotionOverlayTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_25098(M720MODELREC *this)
+f32 fn_1_25098(M720MODELREC *thisP)
 {
-    return Hu3DMotionShapeTimeGet((s16)this->model);
+    return Hu3DMotionShapeTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_25100(M720MODELREC *this)
+f32 fn_1_25100(M720MODELREC *thisP)
 {
-    return Hu3DMotionOverlayMaxTimeGet((s16)this->model);
+    return Hu3DMotionOverlayMaxTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_25134(M720MODELREC *this)
+f32 fn_1_25134(M720MODELREC *thisP)
 {
-    return Hu3DMotionShapeMaxTimeGet((s16)this->model);
+    return Hu3DMotionShapeMaxTimeGet((s16)thisP->model);
 }
 
-void fn_1_25270(M720MODELREC *this, f32 speed, u8 inFrames)
+void fn_1_25270(M720MODELREC *thisP, f32 speed, u8 inFrames)
 {
     f64 s;
 
@@ -17396,14 +17396,14 @@ void fn_1_25270(M720MODELREC *this, f32 speed, u8 inFrames)
         s = speed;
     }
     {
-        s16 id = (s16)this->model;
+        s16 id = (s16)thisP->model;
 
         Hu3DMotionShapeSpeedSet(id, s);
     }
 }
 
 /* 1 when the shape motion is absent or finished. */
-s32 fn_1_25378(M720MODELREC *this)
+s32 fn_1_25378(M720MODELREC *thisP)
 {
     u32 attr;
     f32 t0;
@@ -17411,59 +17411,59 @@ s32 fn_1_25378(M720MODELREC *this)
     f32 mx0;
     f32 mx;
 
-    if (Hu3DMotionShapeIDGet((s16)this->model) < 0) {
+    if (Hu3DMotionShapeIDGet((s16)thisP->model) < 0) {
         return 1;
     }
-    attr = Hu3DModelMotionAttrGet((s16)this->model) & ~0x40000000;
+    attr = Hu3DModelMotionAttrGet((s16)thisP->model) & ~0x40000000;
     if (attr & 0x40000040) {
         return 0;
     }
-    t0 = Hu3DMotionShapeTimeGet((s16)this->model);
+    t0 = Hu3DMotionShapeTimeGet((s16)thisP->model);
     t = t0;
     if (attr & 0x40000100) {
         return t <= 0.0f;
     }
-    mx0 = Hu3DMotionShapeMaxTimeGet((s16)this->model);
+    mx0 = Hu3DMotionShapeMaxTimeGet((s16)thisP->model);
     mx = mx0;
     return t >= mx;
 }
 
-u8 fn_1_254A0(M720MODELREC *this)
+u8 fn_1_254A0(M720MODELREC *thisP)
 {
-    return Hu3DMotionOverlayEndCheck((s16)this->model) != 0;
+    return Hu3DMotionOverlayEndCheck((s16)thisP->model) != 0;
 }
 
-void fn_1_254E4(M720MODELREC *this)
+void fn_1_254E4(M720MODELREC *thisP)
 {
-    Hu3DMotionCalc(this->model);
+    Hu3DMotionCalc(thisP->model);
 }
 
-void fn_1_25514(M720MODELREC *this)
+void fn_1_25514(M720MODELREC *thisP)
 {
-    Hu3DMotionOverlayReset(this->model);
+    Hu3DMotionOverlayReset(thisP->model);
 }
 
-void fn_1_25544(M720MODELREC *this, char *objName, u32 attr)
+void fn_1_25544(M720MODELREC *thisP, char *objName, u32 attr)
 {
-    Hu3DMotionNoMotSet(this->model, objName, attr);
+    Hu3DMotionNoMotSet(thisP->model, objName, attr);
 }
 
-void fn_1_25584(M720MODELREC *this, char *objName, s16 hookModel)
+void fn_1_25584(M720MODELREC *thisP, char *objName, s16 hookModel)
 {
-    Hu3DModelHookSet(this->model, objName, hookModel);
+    Hu3DModelHookSet(thisP->model, objName, hookModel);
 }
 
-void fn_1_255C4(M720MODELREC *this)
+void fn_1_255C4(M720MODELREC *thisP)
 {
-    Hu3DModelHookReset(this->model);
+    Hu3DModelHookReset(thisP->model);
 }
 
 /* Moves model dst to the position of an object of this model. */
-void fn_1_255F4(M720MODELREC *this, char *objName, s16 dst)
+void fn_1_255F4(M720MODELREC *thisP, char *objName, s16 dst)
 {
     Vec pos;
 
-    Hu3DModelObjPosGet(this->model, objName, &pos);
+    Hu3DModelObjPosGet(thisP->model, objName, &pos);
     Hu3DModelPosSet(dst, pos.x, pos.y, pos.z);
 }
 
@@ -17478,47 +17478,47 @@ void fn_1_2565C(void)
 }
 
 /* Motion vector destructor wrappers. */
-M720MOTVEC *fn_1_2576C(M720MOTVEC *this, s16 del)
+M720MOTVEC *fn_1_2576C(M720MOTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            fn_1_26614(this, 0);
+    if (thisP != 0) {
+        if (thisP != 0) {
+            fn_1_26614(thisP, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M720MOTVEC *fn_1_257CC(M720MOTVEC *this, s16 del)
+M720MOTVEC *fn_1_257CC(M720MOTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_26614(this, 0);
+    if (thisP != 0) {
+        fn_1_26614(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Copy ctor: links the model of src and starts with an empty motion cache. */
-M720MODELREC *fn_1_25824(M720MODELREC *this, M720MODELREC *src)
+M720MODELREC *fn_1_25824(M720MODELREC *thisP, M720MODELREC *src)
 {
     M720MOTVEC *a;
     M720MOTVEC *v;
 
-    fn_1_23F10(this, src);
-    a = &this->mots;
+    fn_1_23F10(thisP, src);
+    a = &thisP->mots;
     v = a;
     v->cap = 0;
     v->count = 0;
     v->data = NULL;
-    return this;
+    return thisP;
 }
 
 /* Loads the motion of a data number into the model and caches it. */
-void fn_1_2591C(M720MODELREC *this, s32 dataNum)
+void fn_1_2591C(M720MODELREC *thisP, s32 dataNum)
 {
     void *d;
     s16 id;
@@ -17530,19 +17530,19 @@ void fn_1_2591C(M720MODELREC *this, s32 dataNum)
     M720MOTENT *pos;
 
     d = HuDataSelHeapReadNum(dataNum, 0x10000000, 2);
-    id = (s16)this->model;
+    id = (s16)thisP->model;
     mot = Hu3DJointMotion(id, d);
     m2 = (s16)mot;
     k = dataNum;
     ent.key = k;
     ent.mot = (s16)m2;
-    pd = &this->mots.data;
-    pos = *pd + this->mots.count;
-    fn_1_25FDC(&this->mots, pos, 1, &ent);
+    pd = &thisP->mots.data;
+    pos = *pd + thisP->mots.count;
+    fn_1_25FDC(&thisP->mots, pos, 1, &ent);
 }
 
 /* Plays the cached motion for key unless it is already current. attr bits 7 set, others reset. */
-void fn_1_25A7C(M720MODELREC *this, s32 key, s32 attr)
+void fn_1_25A7C(M720MODELREC *thisP, s32 key, s32 attr)
 {
     s16 mot;
     s16 t;
@@ -17554,61 +17554,61 @@ void fn_1_25A7C(M720MODELREC *this, s32 key, s32 attr)
     s16 e1;
     s16 e2;
 
-    e0 = (s16)(s32)this->model;
+    e0 = (s16)(s32)thisP->model;
     if (Hu3DMotionEndCheck(e0)) {
         t = -1;
     } else {
-        mdl = (s16)(s32)this->model;
+        mdl = (s16)(s32)thisP->model;
         t = (s16)(s32)Hu3DMotionIDGet(mdl);
     }
     cur = (s16)(s32)t;
-    mot = fn_1_25E60(this, key);
+    mot = fn_1_25E60(thisP, key);
     if (mot != cur) {
-        e1 = (s16)(s32)this->model;
+        e1 = (s16)(s32)thisP->model;
         Hu3DMotionSet(e1, (s16)mot);
-        e2 = (s16)(s32)this->model;
+        e2 = (s16)(s32)thisP->model;
         Hu3DMotionSpeedSet(e2, lbl_1_rodata_1100);
         setBits = attr & 0x40000007;
         resetBits = (0x40000007 & ~attr) | 0x40000000;
-        fn_1_24044((M720MODELREC *)this, resetBits);
-        fn_1_2400C((M720MODELREC *)this, setBits);
+        fn_1_24044((M720MODELREC *)thisP, resetBits);
+        fn_1_2400C((M720MODELREC *)thisP, setBits);
     }
 }
 
-void fn_1_25C84(M720MODELREC *this, s32 key)
+void fn_1_25C84(M720MODELREC *thisP, s32 key)
 {
-    s16 id = (s16)this->model;
+    s16 id = (s16)thisP->model;
     s16 id2;
 
-    Hu3DMotionOverlaySet(id, fn_1_25E60(this, key));
-    id2 = (s16)this->model;
+    Hu3DMotionOverlaySet(id, fn_1_25E60(thisP, key));
+    id2 = (s16)thisP->model;
     Hu3DMotionOverlaySpeedSet(id2, 1.0f);
 }
 
-void fn_1_25CFC(M720MODELREC *this, s32 key, u32 attr)
+void fn_1_25CFC(M720MODELREC *thisP, s32 key, u32 attr)
 {
-    s16 id = (s16)this->model;
+    s16 id = (s16)thisP->model;
     s16 id2;
 
-    Hu3DMotionShapeSet(id, fn_1_25E60(this, key));
-    id2 = (s16)this->model;
+    Hu3DMotionShapeSet(id, fn_1_25E60(thisP, key));
+    id2 = (s16)thisP->model;
     Hu3DMotionShapeSpeedSet(id2, 1.0f);
-    fn_1_24044(this, 0x400001C0);
-    fn_1_2400C(this, attr & 0x400001C0);
+    fn_1_24044(thisP, 0x400001C0);
+    fn_1_2400C(thisP, attr & 0x400001C0);
     if ((attr & ~0x40000000) & 0x40000100) {
-        fn_1_24F30(this, fn_1_25134(this));
+        fn_1_24F30(thisP, fn_1_25134(thisP));
     }
 }
 
-void fn_1_25DCC(M720MODELREC *this, s32 key, u16 attr)
+void fn_1_25DCC(M720MODELREC *thisP, s32 key, u16 attr)
 {
-    Hu3DMotionAttrSet(fn_1_25E60(this, key), attr);
+    Hu3DMotionAttrSet(fn_1_25E60(thisP, key), attr);
 }
 
 /* 1 when no shift motion is playing. */
-s32 fn_1_25E08(M720MODELREC *volatile this)
+s32 fn_1_25E08(M720MODELREC *volatile thisP)
 {
-    s16 id = (s16)this->model;
+    s16 id = (s16)thisP->model;
 
     return Hu3DMotionShiftIDGet(id) < 0;
 }
@@ -18195,7 +18195,7 @@ void *fn_1_1A230(void *self)
 }
 
 /* Registry ctor: becomes the singleton (bss_18), builds the three maps. */
-M720REG *fn_1_1FFD8(M720REG *this)
+M720REG *fn_1_1FFD8(M720REG *thisP)
 {
     M720REG *self;
     SPRCACHE *mpre;
@@ -18204,18 +18204,18 @@ M720REG *fn_1_1FFD8(M720REG *this)
     u8 pre[2];
     u8 post[2];
 
-    lbl_1_bss_18 = this;
-    self = this;
+    lbl_1_bss_18 = thisP;
+    self = thisP;
     fn_1_217CC(&self->types, &types[0], &types[1]);
-    mpre = &this->pre;
+    mpre = &thisP->pre;
     fn_1_21DCC(mpre, &pre[0], &pre[1]);
-    mpost = &this->post;
+    mpost = &thisP->post;
     fn_1_21DCC(mpost, &post[0], &post[1]);
-    return this;
+    return thisP;
 }
 
 /* World ctor (singleton bss_20): loads the two animation banks and hides every model record. */
-M720WORLD *fn_1_59E8(M720WORLD *this)
+M720WORLD *fn_1_59E8(M720WORLD *thisP)
 {
     M720ANIMVEC *v1;
     M720ANIMVEC *v1b;
@@ -18239,15 +18239,15 @@ M720WORLD *fn_1_59E8(M720WORLD *this)
     s32 n;
     s32 j;
 
-    lbl_1_bss_20 = this;
-    fn_1_1A95C(this);
-    this->vtbl = lbl_1_data_340;
-    v1 = &this->anims;
+    lbl_1_bss_20 = thisP;
+    fn_1_1A95C(thisP);
+    thisP->vtbl = lbl_1_data_340;
+    v1 = &thisP->anims;
     v1b = v1;
     v1b->cap = 0;
     v1b->count = 0;
     v1b->data = 0;
-    v2 = &this->things;
+    v2 = &thisP->things;
     v2b = v2;
     v2b->cap = 0;
     v2b->count = 0;
@@ -18257,34 +18257,34 @@ M720WORLD *fn_1_59E8(M720WORLD *this)
     a1 = anim;
     a2 = a1;
     a3 = a2;
-    pd1 = &this->anims.data;
-    pos1 = *pd1 + this->anims.count;
-    fn_1_64F8((M720INTVEC *)&this->anims, (s32 *)pos1, 1, (s32 *)&a3);
+    pd1 = &thisP->anims.data;
+    pos1 = *pd1 + thisP->anims.count;
+    fn_1_64F8((M720INTVEC *)&thisP->anims, (s32 *)pos1, 1, (s32 *)&a3);
     anim2 = HuSprAnimRead(HuDataSelHeapReadNum(0x620006, 0x10000000, 2));
     HuSprAnimLock(anim2);
     t1 = anim2;
     t2 = t1;
     t3 = t2;
-    pd2 = &this->anims.data;
-    pos2 = *pd2 + this->anims.count;
-    fn_1_64F8((M720INTVEC *)&this->anims, (s32 *)pos2, 1, (s32 *)&t3);
-    cnt = this->things.count;
+    pd2 = &thisP->anims.data;
+    pos2 = *pd2 + thisP->anims.count;
+    fn_1_64F8((M720INTVEC *)&thisP->anims, (s32 *)pos2, 1, (s32 *)&t3);
+    cnt = thisP->things.count;
     n = cnt;
     for (j = 0; j < n; j++) {
         M720MODELREC **volatile ep;
 
-        pd = &this->things.data;
+        pd = &thisP->things.data;
         ep = *pd + j;
         pe = ep;
         fn_1_2400C(*pe, 1);
     }
-    fn_1_1AA64((M720FUNCTOR *)this, 0);
-    fn_1_1AA64((M720FUNCTOR *)this, 2);
-    return this;
+    fn_1_1AA64((M720FUNCTOR *)thisP, 0);
+    fn_1_1AA64((M720FUNCTOR *)thisP, 2);
+    return thisP;
 }
 
 /* Game object ctor: shell base, thread, timer, engine object, RNG seed and sound ranges. */
-M720GAME *fn_1_69A8(M720GAME *this)
+M720GAME *fn_1_69A8(M720GAME *thisP)
 {
     void *timer;
     u8 *holder;
@@ -18294,18 +18294,18 @@ M720GAME *fn_1_69A8(M720GAME *this)
     u8 *holder4;
     void *tm;
 
-    GameShell_ctor(&this->shell);
-    fn_1_2934C(this->thread, 0x10000);
-    this->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_388;
-    *(void **)this->thread = lbl_1_data_388 + 0x18;
-    this->unk368 = 0;
-    this->holders = 0;
+    GameShell_ctor(&thisP->shell);
+    fn_1_2934C(thisP->thread, 0x10000);
+    thisP->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_388;
+    *(void **)thisP->thread = lbl_1_data_388 + 0x18;
+    thisP->unk368 = 0;
+    thisP->holders = 0;
     timer = OpNew(4);
     if (timer != 0) {
         timer = Timer_ctor(timer, 0);
     }
     timer2 = timer;
-    this->timer = timer2;
+    thisP->timer = timer2;
     holder = OpNew(sizeof(M720ENGINE));
     if (holder != 0) {
         holder2 = holder;
@@ -18316,11 +18316,11 @@ M720GAME *fn_1_69A8(M720GAME *this)
         holder = holder3;
     }
     holder4 = holder;
-    this->engine = (M720ENGINE *)holder4;
-    tm = this->timer;
+    thisP->engine = (M720ENGINE *)holder4;
+    tm = thisP->timer;
     Timer_PosSet(tm, 50.0f, 420.0f);
     fn_1_286AC(OSGetTick());
     fn_1_10FE4(1, 0x30, 0x50, 1.2f);
     fn_1_10FB4(0x68, 0x7F, 100.0f, 1.0f);
-    return this;
+    return thisP;
 }

@@ -67,13 +67,13 @@ extern char lbl_1_data_1481[];
 extern void (*_ctors[])(void);
 extern void (*_dtors[])(void);
 
-void fn_1_21C1C(M782SCOREBOX *this);
-void fn_1_22108(M782SCOREBOX *this, s32 a, s32 b, s32 c, s32 d);
-void fn_1_22170(M782SCOREBOX *this, s32 x);
-void fn_1_221AC(M782SCOREBOX *this, s32 x);
-void fn_1_221EC(M782SCOREBOX *this, s32 x);
-void fn_1_2222C(M782SCOREBOX *this, s32 x);
-void fn_1_222AC(M782SCOREBOX *this, f32 level);
+void fn_1_21C1C(M782SCOREBOX *self);
+void fn_1_22108(M782SCOREBOX *self, s32 a, s32 b, s32 c, s32 d);
+void fn_1_22170(M782SCOREBOX *self, s32 x);
+void fn_1_221AC(M782SCOREBOX *self, s32 x);
+void fn_1_221EC(M782SCOREBOX *self, s32 x);
+void fn_1_2222C(M782SCOREBOX *self, s32 x);
+void fn_1_222AC(M782SCOREBOX *self, f32 level);
 void fn_1_22374(void (**p)(void));
 void *fn_1_225F8(THREADOBJ *obj);
 CTHREAD *fn_1_22654(CTHREAD *t, void *(*func)(THREADOBJ *), THREADOBJ *arg, u32 stackSize, s32 prio, u16 attr);
@@ -86,20 +86,20 @@ void fn_1_22A48(u32 *stack, s32 words);
 void fn_1_22C38(M782TIMER *t, s32 xIdx, s32 yIdx);
 
 /* Score box ctor: the box is 0x10 wider than asked; size is rounded up to 16 with a 0x30 minimum. */
-M782SCOREBOX *fn_1_219C8(M782SCOREBOX *this, s32 w, s32 h)
+M782SCOREBOX *fn_1_219C8(M782SCOREBOX *self, s32 w, s32 h)
 {
     u32 w3;
     u32 h3;
 
-    this->vtbl = lbl_1_data_1400;
-    this->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
-    this->faces = 0;
+    self->vtbl = lbl_1_data_1400;
+    self->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
+    self->faces = 0;
     w3 = ((u32)((w + 0x1F) & ~0xF) < 0x30) ? 0x30 : ((w + 0x1F) & ~0xF);
-    this->w = w3;
+    self->w = w3;
     h3 = ((u32)((h + 0xF) & ~0xF) < 0x30) ? 0x30 : ((h + 0xF) & ~0xF);
-    this->h = h3;
-    fn_1_21C1C(this);
-    return this;
+    self->h = h3;
+    fn_1_21C1C(self);
+    return self;
 }
 
 #pragma dont_inline off
@@ -141,64 +141,64 @@ static inline u32 M782Box_Clamp2(u32 v)
     return r;
 }
 
-M782SCOREBOX *fn_1_21A84(M782SCOREBOX *this, s32 n, s32 unused, s32 charNo)
+M782SCOREBOX *fn_1_21A84(M782SCOREBOX *self, s32 n, s32 unused, s32 charNo)
 {
-    this->vtbl = lbl_1_data_1400;
-    this->box = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
-    this->faces = 1;
-    this->w = M782Box_Clamp((n + 0x3E) & ~0xF);
-    this->h = 0x30;
-    fn_1_21C1C(this);
-    return this;
+    self->vtbl = lbl_1_data_1400;
+    self->box = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
+    self->faces = 1;
+    self->w = M782Box_Clamp((n + 0x3E) & ~0xF);
+    self->h = 0x30;
+    fn_1_21C1C(self);
+    return self;
 }
 
 /* Score box ctor with several character faces (n faces of 0x22 pixels plus a 5 pixel margin). */
-M782SCOREBOX *fn_1_21B38(M782SCOREBOX *this, s32 w, s32 unused, u8 *chars, s32 n)
+M782SCOREBOX *fn_1_21B38(M782SCOREBOX *self, s32 w, s32 unused, u8 *chars, s32 n)
 {
     s32 boxW;
 
-    this->vtbl = lbl_1_data_1400;
-    this->box = MgScoreBoxCreateCharMulti(M782Box_FaceWN(n) + w + 8, 0x30, (s16)n, chars);
-    this->faces = n;
+    self->vtbl = lbl_1_data_1400;
+    self->box = MgScoreBoxCreateCharMulti(M782Box_FaceWN(n) + w + 8, 0x30, (s16)n, chars);
+    self->faces = n;
     boxW = (M782Box_FaceWN(n) + w + 0x17) & ~0xF;
-    this->w = M782Box_Clamp2(boxW);
-    this->h = 0x30;
-    fn_1_21C1C(this);
-    return this;
+    self->w = M782Box_Clamp2(boxW);
+    self->h = 0x30;
+    fn_1_21C1C(self);
+    return self;
 }
 #pragma dont_inline reset
 
 /* Reset to the default layout: hidden, margins 0x10/0x230/0x28/0x1B8, at the origin. */
-void fn_1_21C1C(M782SCOREBOX *this)
+void fn_1_21C1C(M782SCOREBOX *self)
 {
-    fn_1_222AC(this, 0.0f);
-    fn_1_22108(this, 0x10, 0x230, 0x28, 0x1B8);
-    this->x = 0.0f;
-    this->y = 0.0f;
-    MgScoreBoxPosSet((s16)this->box, 0.0f, 0.0f);
+    fn_1_222AC(self, 0.0f);
+    fn_1_22108(self, 0x10, 0x230, 0x28, 0x1B8);
+    self->x = 0.0f;
+    self->y = 0.0f;
+    MgScoreBoxPosSet((s16)self->box, 0.0f, 0.0f);
 }
 
 /* Score box dtor. */
-M782SCOREBOX *fn_1_21CB4(M782SCOREBOX *this, s16 del)
+M782SCOREBOX *fn_1_21CB4(M782SCOREBOX *self, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_1400;
-        MgScoreBoxKill((s16)this->box);
+    if (self != 0) {
+        self->vtbl = lbl_1_data_1400;
+        MgScoreBoxKill((s16)self->box);
         if (del > 0) {
-            fn_1_F210(this);
+            fn_1_F210(self);
         }
     }
-    return this;
+    return self;
 }
 
-f32 fn_1_21D18(M782SCOREBOX *this)
+f32 fn_1_21D18(M782SCOREBOX *self)
 {
-    return this->y;
+    return self->y;
 }
 
-static inline s32 M782Box_FaceW(M782SCOREBOX *this)
+static inline s32 M782Box_FaceW(M782SCOREBOX *self)
 {
-    s32 n = this->faces;
+    s32 n = self->faces;
     s32 t;
 
     if (n <= 0) {
@@ -209,9 +209,9 @@ static inline s32 M782Box_FaceW(M782SCOREBOX *this)
     return t;
 }
 
-static inline s32 M782Box_FaceW2(M782SCOREBOX *this)
+static inline s32 M782Box_FaceW2(M782SCOREBOX *self)
 {
-    return M782Box_FaceW(this);
+    return M782Box_FaceW(self);
 }
 
 /* Y of the first row: box y minus half the height plus the header/row offset. */
@@ -239,9 +239,9 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 /* Right end of the content: box x plus half the width minus 8. */
-f32 fn_1_21DEC(M782SCOREBOX *this)
+f32 fn_1_21DEC(M782SCOREBOX *self)
 {
-    return this->x + (this->w / 2) - 8.0f;
+    return self->x + (self->w / 2) - 8.0f;
 }
 
 /* Content width: the box width minus the face column (or a 16 pixel margin without faces). */
@@ -269,7 +269,7 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 /* Move the box, clamped to the margins. */
-void fn_1_21EB4(M782SCOREBOX *this, f32 x, f32 y)
+void fn_1_21EB4(M782SCOREBOX *self, f32 x, f32 y)
 {
     f32 minX;
     f32 maxX;
@@ -282,28 +282,28 @@ void fn_1_21EB4(M782SCOREBOX *this, f32 x, f32 y)
     f32 nx;
     f32 ny;
 
-    if (this->lim[0] < 0) {
+    if (self->lim[0] < 0) {
         a = x;
     } else {
-        a = (f32)this->lim[0];
+        a = (f32)self->lim[0];
     }
     minX = a;
-    if (this->lim[1] < 0) {
+    if (self->lim[1] < 0) {
         b = x;
     } else {
-        b = (f32)this->lim[1];
+        b = (f32)self->lim[1];
     }
     maxX = b;
-    if (this->lim[2] < 0) {
+    if (self->lim[2] < 0) {
         c = y;
     } else {
-        c = (f32)this->lim[2];
+        c = (f32)self->lim[2];
     }
     minY = c;
-    if (this->lim[3] < 0) {
+    if (self->lim[3] < 0) {
         d = y;
     } else {
-        d = (f32)this->lim[3];
+        d = (f32)self->lim[3];
     }
     maxY = d;
     if (x < minX) {
@@ -313,7 +313,7 @@ void fn_1_21EB4(M782SCOREBOX *this, f32 x, f32 y)
     } else {
         nx = x;
     }
-    this->x = nx;
+    self->x = nx;
     if (y < minY) {
         ny = minY;
     } else if (y > maxY) {
@@ -321,77 +321,77 @@ void fn_1_21EB4(M782SCOREBOX *this, f32 x, f32 y)
     } else {
         ny = y;
     }
-    this->y = ny;
-    MgScoreBoxPosSet((s16)this->box, this->x, this->y);
+    self->y = ny;
+    MgScoreBoxPosSet((s16)self->box, self->x, self->y);
 }
 
 /* Margins: left/right/top/bottom screen limits for the box centre. */
-void fn_1_22108(M782SCOREBOX *this, s32 a, s32 b, s32 c, s32 d)
+void fn_1_22108(M782SCOREBOX *self, s32 a, s32 b, s32 c, s32 d)
 {
-    fn_1_22170(this, *(s32 volatile *)&a);
-    fn_1_221AC(this, *(s32 volatile *)&b);
-    fn_1_221EC(this, *(s32 volatile *)&c);
-    fn_1_2222C(this, *(s32 volatile *)&d);
+    fn_1_22170(self, *(s32 volatile *)&a);
+    fn_1_221AC(self, *(s32 volatile *)&b);
+    fn_1_221EC(self, *(s32 volatile *)&c);
+    fn_1_2222C(self, *(s32 volatile *)&d);
 }
 
-void fn_1_22170(M782SCOREBOX *this, s32 x)
+void fn_1_22170(M782SCOREBOX *self, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = x + this->w / 2;
+        r = x + self->w / 2;
     }
-    this->lim[0] = r;
+    self->lim[0] = r;
 }
 
-void fn_1_221AC(M782SCOREBOX *this, s32 x)
+void fn_1_221AC(M782SCOREBOX *self, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = (x - this->w / 2) + 2;
+        r = (x - self->w / 2) + 2;
     }
-    this->lim[1] = r;
+    self->lim[1] = r;
 }
 
-void fn_1_221EC(M782SCOREBOX *this, s32 x)
+void fn_1_221EC(M782SCOREBOX *self, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = this->h / 2 - 4;
+        r = self->h / 2 - 4;
         r = x + r;
     }
-    this->lim[2] = r;
+    self->lim[2] = r;
 }
 
-void fn_1_2222C(M782SCOREBOX *this, s32 x)
+void fn_1_2222C(M782SCOREBOX *self, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = (x - this->h / 2) + 5;
+        r = (x - self->h / 2) + 5;
     }
-    this->lim[3] = r;
+    self->lim[3] = r;
 }
 
-void fn_1_2226C(M782SCOREBOX *this, s32 color)
+void fn_1_2226C(M782SCOREBOX *self, s32 color)
 {
-    MgScoreBoxCharColorSet((s16)this->box, (s16) * (s32 volatile *)&color);
+    MgScoreBoxCharColorSet((s16)self->box, (s16) * (s32 volatile *)&color);
 }
 
-void fn_1_222AC(M782SCOREBOX *this, f32 level)
+void fn_1_222AC(M782SCOREBOX *self, f32 level)
 {
-    MgScoreBoxTPLvlSet((s16)this->box, level);
-    MgScoreBoxDispSet((s16)this->box, (u8)(level > 0.0f));
+    MgScoreBoxTPLvlSet((s16)self->box, level);
+    MgScoreBoxDispSet((s16)self->box, (u8)(level > 0.0f));
 }
 
 /* Module entry/exit: run the static constructor / destructor tables. */
@@ -676,15 +676,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma dont_inline reset
 
 /* MgTimer wrapper destructor: kills the wrapped timer. */
-MGTIMER **fn_1_22B2C(MGTIMER **this, s16 volatile del)
+MGTIMER **fn_1_22B2C(MGTIMER **self, s16 volatile del)
 {
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (self != 0) {
+        MgTimerKill(*self);
         if (del > 0) {
-            fn_1_F210(this);
+            fn_1_F210(self);
         }
     }
-    return this;
+    return self;
 }
 
 void fn_1_22B80(M782TIMER *t, s32 volatile maxTime, s32 volatile endTime, s32 volatile recordTime)

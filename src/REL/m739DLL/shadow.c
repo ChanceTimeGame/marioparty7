@@ -88,7 +88,7 @@ typedef struct M781Shadow_s {
     /* 0x104 */ M781INTVEC slotB[16];
 } M781SHADOW;
 
-void *fn_1_29748(M781OBJ *this, s16 del);
+void *fn_1_29748(M781OBJ *self, s16 del);
 extern void fn_1_1D654(void *obj);
 extern void fn_1_45C8(void *obj, void *ptr, s32 n, void *ref);
 extern void fn_1_5018(void);
@@ -218,7 +218,7 @@ typedef struct M701ScoreBox_s {
     /* 0x28 */ f32 y;
 } M701SCOREBOX;
 
-M701SCOREBOX * fn_1_37364(M701SCOREBOX *this, s32 n, s32 unused, u8 *charNo, s32 num);
+M701SCOREBOX * fn_1_37364(M701SCOREBOX *self, s32 n, s32 unused, u8 *charNo, s32 num);
 void fn_1_37448(M739WIN *w);
 M739WIN *fn_1_374E0(M739WIN *w, s16 del);
 f32 fn_1_37544(M739WIN *w);

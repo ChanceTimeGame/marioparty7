@@ -222,27 +222,27 @@ void fn_1_2C934(M781SHADOW *s, s32 val, u16 mask);
 void fn_1_2C9F8(M781SHADOW *s, M781INTVEC *src, u16 mask);
 void fn_1_2CB98(M781SHADOW *s);
 void fn_1_2CF74(void);
-void fn_1_2CF78(M741INTVEC *this);
-M781INTVEC *fn_1_2CFA8(M781INTVEC *this, s16 del);
-void fn_1_2D03C(M741INTVEC *this);
-M784INTVEC *fn_1_2D06C(M784INTVEC *this, s16 del);
+void fn_1_2CF78(M741INTVEC *thisP);
+M781INTVEC *fn_1_2CFA8(M781INTVEC *thisP, s16 del);
+void fn_1_2D03C(M741INTVEC *thisP);
+M784INTVEC *fn_1_2D06C(M784INTVEC *thisP, s16 del);
 void fn_1_2D0F8(M781INTVEC *v, s32 *pos, M781IT *first, M781IT *last, u8 *tag);
 void fn_1_2D5F0(M781INTVEC *v, s32 *pos, M781IT *first, M781IT *last, u8 *tag);
 INTVEC *fn_1_2DAE8(INTVEC *v, INTVEC *src);
 void fn_1_2DB64(INTVEC *v, s32 *first, s32 *last, u8 *tag);
-M741SCOREBOX *fn_1_2DD00(M741SCOREBOX *this, s32 w, s32 h);
-M708SBOX *fn_1_2DDBC(M708SBOX *this, s32 n, s32 unused, s32 charNo);
-void fn_1_2DF54(M741SCOREBOX *this);
-f32 fn_1_2E050(M741SCOREBOX *this);
-f32 fn_1_2E058(M741SCOREBOX *this);
-void fn_1_2E1EC(M741SCOREBOX *this, f32 x, f32 y);
-void fn_1_2E440(M741SCOREBOX *this, s32 a, s32 b, s32 c, s32 d);
-void fn_1_2E4A8(M741SCOREBOX *this, s32 x);
-void fn_1_2E4E4(M741SCOREBOX *this, s32 x);
-void fn_1_2E524(M741SCOREBOX *this, s32 x);
-void fn_1_2E564(M741SCOREBOX *this, s32 x);
-void fn_1_2E5A4(M741SCOREBOX *this, s32 color);
-void fn_1_2E5E4(M741SCOREBOX *this, f32 level);
+M741SCOREBOX *fn_1_2DD00(M741SCOREBOX *thisP, s32 w, s32 h);
+M708SBOX *fn_1_2DDBC(M708SBOX *thisP, s32 n, s32 unused, s32 charNo);
+void fn_1_2DF54(M741SCOREBOX *thisP);
+f32 fn_1_2E050(M741SCOREBOX *thisP);
+f32 fn_1_2E058(M741SCOREBOX *thisP);
+void fn_1_2E1EC(M741SCOREBOX *thisP, f32 x, f32 y);
+void fn_1_2E440(M741SCOREBOX *thisP, s32 a, s32 b, s32 c, s32 d);
+void fn_1_2E4A8(M741SCOREBOX *thisP, s32 x);
+void fn_1_2E4E4(M741SCOREBOX *thisP, s32 x);
+void fn_1_2E524(M741SCOREBOX *thisP, s32 x);
+void fn_1_2E564(M741SCOREBOX *thisP, s32 x);
+void fn_1_2E5A4(M741SCOREBOX *thisP, s32 color);
+void fn_1_2E5E4(M741SCOREBOX *thisP, f32 level);
 void *fn_1_2E710(void *p, s16 del);
 void *fn_1_2E770(void *obj, s16 del);
 void fn_1_2FF08(void);
@@ -269,8 +269,8 @@ f32 fn_1_1C628(M781LOOK *look, void *b, M781GVEC *list);
 void fn_1_1D598(M741VPORT *v);
 void fn_1_1EA24(M781INTVEC *vec, s32 id);
 void *fn_1_246BC(M741OBJ *obj, s32 type);
-void *fn_1_24798(M781OBJ *this, s16 del);
-M741INTVEC *fn_1_2E28(M741INTVEC *this, s16 del);
+void *fn_1_24798(M781OBJ *thisP, s16 del);
+M741INTVEC *fn_1_2E28(M741INTVEC *thisP, s16 del);
 void *fn_1_30A30(void *p, s16 del);
 void fn_1_353C(M741INTVEC *vec, s32 *pos, s32 n, s32 *val);
 void fn_800F6464(void);
@@ -355,24 +355,24 @@ void fn_1_30D28(void *rec, f32 target, f32 sec);
 void fn_1_30DE0(f32 target, f32 sec);
 f32 fn_1_30E94(void);
 f32 fn_1_30B84(void *rec);
-M741SCOREBOX *fn_1_2DE70(M741SCOREBOX *this, s32 w, s32 unused, u8 *volatile chars, s32 n);
-M741SCOREBOX *fn_1_2DFEC(M741SCOREBOX *this, s16 del);
-f32 fn_1_2E124(M741SCOREBOX *this);
-s32 fn_1_2E17C(M741SCOREBOX *this);
-M725LIFEBOX *fn_1_2E658(M725LIFEBOX *this, s32 n, const u32 *volatile ids);
-M725LIFEBOX *fn_1_2E7C8(M725LIFEBOX *this, s32 n, s32 volatile charNo, const u32 *volatile ids);
-M725LIFEBOX *fn_1_2E888(M725LIFEBOX *this, s32 n, s32 volatile unused, u8 *volatile chars, const u32 *volatile ids);
-void fn_1_2E950(M725LIFEBOX *this, s32 n, const u32 *ids);
-M725LIFEBOX *fn_1_2EAE4(M725LIFEBOX *this, s16 del);
-s32 fn_1_2EB90(M725LIFEBOX *this, s32 n);
-s32 fn_1_2ECBC(M725LIFEBOX *this);
-s32 fn_1_2EDEC(M725LIFEBOX *this);
-void fn_1_2EF1C(M725LIFEBOX *this, f32 volatile x, f32 volatile y);
-BOOL fn_1_2F0AC(M725LIFEBOX *this);
-BOOL fn_1_2F0C8(M725LIFEBOX *this);
+M741SCOREBOX *fn_1_2DE70(M741SCOREBOX *thisP, s32 w, s32 unused, u8 *volatile chars, s32 n);
+M741SCOREBOX *fn_1_2DFEC(M741SCOREBOX *thisP, s16 del);
+f32 fn_1_2E124(M741SCOREBOX *thisP);
+s32 fn_1_2E17C(M741SCOREBOX *thisP);
+M725LIFEBOX *fn_1_2E658(M725LIFEBOX *thisP, s32 n, const u32 *volatile ids);
+M725LIFEBOX *fn_1_2E7C8(M725LIFEBOX *thisP, s32 n, s32 volatile charNo, const u32 *volatile ids);
+M725LIFEBOX *fn_1_2E888(M725LIFEBOX *thisP, s32 n, s32 volatile unused, u8 *volatile chars, const u32 *volatile ids);
+void fn_1_2E950(M725LIFEBOX *thisP, s32 n, const u32 *ids);
+M725LIFEBOX *fn_1_2EAE4(M725LIFEBOX *thisP, s16 del);
+s32 fn_1_2EB90(M725LIFEBOX *thisP, s32 n);
+s32 fn_1_2ECBC(M725LIFEBOX *thisP);
+s32 fn_1_2EDEC(M725LIFEBOX *thisP);
+void fn_1_2EF1C(M725LIFEBOX *thisP, f32 volatile x, f32 volatile y);
+BOOL fn_1_2F0AC(M725LIFEBOX *thisP);
+BOOL fn_1_2F0C8(M725LIFEBOX *thisP);
 void fn_1_2F0DC(void);
 void fn_1_2F114(void);
-void fn_1_2F14C(M725LIFEBOX *this);
+void fn_1_2F14C(M725LIFEBOX *thisP);
 void fn_1_2F238(M725ICONVEC *v, M725ICON *pos, u32 n, M725ICON *volatile value);
 void fn_1_2FB78(M725ICONVEC *v, u32 n);
 void fn_1_2FDC4(M725ICONVEC *v);
@@ -1125,9 +1125,9 @@ void fn_1_2CF74(void)
 }
 
 /* fn_1_2CF78 <- m741DLL:fn_1_263A8 (100%) */
-void fn_1_2CF78(M741INTVEC *this)
+void fn_1_2CF78(M741INTVEC *thisP)
 {
-    M741INTVEC *self = this;
+    M741INTVEC *self = thisP;
 
     self->unk0 = 0;
     self->count = 0;
@@ -1135,15 +1135,15 @@ void fn_1_2CF78(M741INTVEC *this)
 }
 
 /* fn_1_2CFA8 <- m781DLL:fn_1_24E00 (100%) */
-M781INTVEC *fn_1_2CFA8(M781INTVEC *this, s16 del)
+M781INTVEC *fn_1_2CFA8(M781INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     fn_1_1BA10(d);
@@ -1151,16 +1151,16 @@ M781INTVEC *fn_1_2CFA8(M781INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_2D03C <- m741DLL:fn_1_2646C (100%) */
-void fn_1_2D03C(M741INTVEC *this)
+void fn_1_2D03C(M741INTVEC *thisP)
 {
-    M741INTVEC *self = this;
+    M741INTVEC *self = thisP;
 
     self->unk0 = 0;
     self->count = 0;
@@ -1168,24 +1168,24 @@ void fn_1_2D03C(M741INTVEC *this)
 }
 
 /* fn_1_2D06C <- m784DLL:fn_1_65D8 (100%) */
-M784INTVEC *fn_1_2D06C(M784INTVEC *this, s16 del)
+M784INTVEC *fn_1_2D06C(M784INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 fn_1_1BA10(d);
             }
         }
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_2D0F8 <- m781DLL:fn_1_24F50 (42%) */
@@ -1356,40 +1356,40 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma dont_inline reset
 /* fn_1_2DD00 <- m741DLL:fn_1_27130 (100%) */
 /* Score box ctor: the box is 0x10 wider than asked; size is rounded up to 16 with a 0x30 minimum. */
-M741SCOREBOX *fn_1_2DD00(M741SCOREBOX *this, s32 w, s32 h)
+M741SCOREBOX *fn_1_2DD00(M741SCOREBOX *thisP, s32 w, s32 h)
 {
     u32 w3;
     u32 h3;
 
-    this->vtbl = lbl_1_data_888;
-    this->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
-    this->f8 = 0;
+    thisP->vtbl = lbl_1_data_888;
+    thisP->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
+    thisP->f8 = 0;
     w3 = ((u32)((w + 0x1F) & ~0xF) < 0x30) ? 0x30 : ((w + 0x1F) & ~0xF);
-    this->w = w3;
+    thisP->w = w3;
     h3 = ((u32)((h + 0xF) & ~0xF) < 0x30) ? 0x30 : ((h + 0xF) & ~0xF);
-    this->h = h3;
-    fn_1_2DF54(this);
-    return this;
+    thisP->h = h3;
+    fn_1_2DF54(thisP);
+    return thisP;
 }
 
 #pragma dont_inline on
 /* fn_1_2DDBC <- m708DLL:fn_1_218D0 (93%) */
-M708SBOX *fn_1_2DDBC(M708SBOX *this, s32 n, s32 unused, s32 charNo)
+M708SBOX *fn_1_2DDBC(M708SBOX *thisP, s32 n, s32 unused, s32 charNo)
 {
     u32 w;
 
-    this->vtbl = lbl_1_data_888;
-    this->gid = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
-    this->visible = 1;
+    thisP->vtbl = lbl_1_data_888;
+    thisP->gid = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
+    thisP->visible = 1;
     w = ((u32)((n + 0x3E) & ~0xF) < 0x30) ? 0x30 : ((n + 0x3E) & ~0xF);
-    this->w = w;
-    this->h = 0x30;
-    fn_1_2DF54((M741SCOREBOX *)this);
-    return this;
+    thisP->w = w;
+    thisP->h = 0x30;
+    fn_1_2DF54((M741SCOREBOX *)thisP);
+    return thisP;
 }
 
 /* Score box ctor with several character faces (n faces of 0x22 pixels plus a 5 pixel margin before the content). */
-M741SCOREBOX *fn_1_2DE70(M741SCOREBOX *this, s32 w, s32 unused, u8 *volatile chars, s32 n)
+M741SCOREBOX *fn_1_2DE70(M741SCOREBOX *thisP, s32 w, s32 unused, u8 *volatile chars, s32 n)
 {
     s32 f2;
     s32 f3;
@@ -1397,49 +1397,49 @@ M741SCOREBOX *fn_1_2DE70(M741SCOREBOX *this, s32 w, s32 unused, u8 *volatile cha
     u32 bw3;
     u32 bw4;
 
-    this->vtbl = lbl_1_data_888;
+    thisP->vtbl = lbl_1_data_888;
     f2 = (n <= 0) ? 0 : n * 0x22 + 5;
-    this->box = MgScoreBoxCreateCharMulti(w + f2 + 8, 0x30, (s16)n, chars);
-    this->f8 = n;
+    thisP->box = MgScoreBoxCreateCharMulti(w + f2 + 8, 0x30, (s16)n, chars);
+    thisP->f8 = n;
     f3 = (n <= 0) ? 0 : n * 0x22 + 5;
     bw = (w + f3 + 0x17) & ~0xF;
     bw3 = (bw < 0x30) ? 0x30 : bw;
     bw4 = bw3;
-    this->w = bw4;
-    this->h = 0x30;
-    fn_1_2DF54(this);
-    return this;
+    thisP->w = bw4;
+    thisP->h = 0x30;
+    fn_1_2DF54(thisP);
+    return thisP;
 }
 
 #pragma dont_inline reset
 /* fn_1_2DF54 <- m741DLL:fn_1_27384 (100%) */
 /* Reset to the default layout: hidden, margins 0x10/0x230/0x28/0x1B8, at the origin. */
-void fn_1_2DF54(M741SCOREBOX *this)
+void fn_1_2DF54(M741SCOREBOX *thisP)
 {
-    fn_1_2E5E4(this, lbl_1_rodata_D08);
-    fn_1_2E440(this, 0x10, 0x230, 0x28, 0x1B8);
-    this->x = lbl_1_rodata_D08;
-    this->y = lbl_1_rodata_D08;
-    MgScoreBoxPosSet((s16)this->box, lbl_1_rodata_D08, lbl_1_rodata_D08);
+    fn_1_2E5E4(thisP, lbl_1_rodata_D08);
+    fn_1_2E440(thisP, 0x10, 0x230, 0x28, 0x1B8);
+    thisP->x = lbl_1_rodata_D08;
+    thisP->y = lbl_1_rodata_D08;
+    MgScoreBoxPosSet((s16)thisP->box, lbl_1_rodata_D08, lbl_1_rodata_D08);
 }
 
 /* Score box dtor. */
-M741SCOREBOX *fn_1_2DFEC(M741SCOREBOX *this, s16 del)
+M741SCOREBOX *fn_1_2DFEC(M741SCOREBOX *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_888;
-        MgScoreBoxKill((s16)this->box);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_888;
+        MgScoreBoxKill((s16)thisP->box);
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_2E050 <- m741DLL:fn_1_27480 (100%) */
-f32 fn_1_2E050(M741SCOREBOX *this)
+f32 fn_1_2E050(M741SCOREBOX *thisP)
 {
-    return this->y;
+    return thisP->y;
 }
 
 /* fn_1_2E058 <- m741DLL:fn_1_27488 (64%) */
@@ -1470,9 +1470,9 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma dont_inline reset
 
 /* Right end of the content: box x plus half the width minus 8. */
-f32 fn_1_2E124(M741SCOREBOX *this)
+f32 fn_1_2E124(M741SCOREBOX *thisP)
 {
-    return this->x + (this->w / 2) - 8.0f;
+    return thisP->x + (thisP->w / 2) - 8.0f;
 }
 
 /* Content width: the box width minus the face column (or a 16 pixel margin without faces). */
@@ -1503,7 +1503,7 @@ class __done; /* instantiates the templates above, while C++ is on */
 
 /* fn_1_2E1EC <- m741DLL:fn_1_2761C (100%) */
 /* Move the box, clamped to the margins. */
-void fn_1_2E1EC(M741SCOREBOX *this, f32 x, f32 y)
+void fn_1_2E1EC(M741SCOREBOX *thisP, f32 x, f32 y)
 {
     f32 minX;
     f32 maxX;
@@ -1516,28 +1516,28 @@ void fn_1_2E1EC(M741SCOREBOX *this, f32 x, f32 y)
     f32 nx;
     f32 ny;
 
-    if (this->lim[0] < 0) {
+    if (thisP->lim[0] < 0) {
         a = x;
     } else {
-        a = (f32)this->lim[0];
+        a = (f32)thisP->lim[0];
     }
     minX = a;
-    if (this->lim[1] < 0) {
+    if (thisP->lim[1] < 0) {
         b = x;
     } else {
-        b = (f32)this->lim[1];
+        b = (f32)thisP->lim[1];
     }
     maxX = b;
-    if (this->lim[2] < 0) {
+    if (thisP->lim[2] < 0) {
         c = y;
     } else {
-        c = (f32)this->lim[2];
+        c = (f32)thisP->lim[2];
     }
     minY = c;
-    if (this->lim[3] < 0) {
+    if (thisP->lim[3] < 0) {
         d = y;
     } else {
-        d = (f32)this->lim[3];
+        d = (f32)thisP->lim[3];
     }
     maxY = d;
     if (x < minX) {
@@ -1547,7 +1547,7 @@ void fn_1_2E1EC(M741SCOREBOX *this, f32 x, f32 y)
     } else {
         nx = x;
     }
-    this->x = nx;
+    thisP->x = nx;
     if (y < minY) {
         ny = minY;
     } else if (y > maxY) {
@@ -1555,106 +1555,106 @@ void fn_1_2E1EC(M741SCOREBOX *this, f32 x, f32 y)
     } else {
         ny = y;
     }
-    this->y = ny;
-    MgScoreBoxPosSet((s16)this->box, this->x, this->y);
+    thisP->y = ny;
+    MgScoreBoxPosSet((s16)thisP->box, thisP->x, thisP->y);
 }
 
 /* fn_1_2E440 <- m741DLL:fn_1_27870 (100%) */
 /* Margins: left/right/top/bottom screen limits for the box centre. */
-void fn_1_2E440(M741SCOREBOX *this, s32 a, s32 b, s32 c, s32 d)
+void fn_1_2E440(M741SCOREBOX *thisP, s32 a, s32 b, s32 c, s32 d)
 {
-    fn_1_2E4A8(this, *(s32 volatile *)&a);
-    fn_1_2E4E4(this, *(s32 volatile *)&b);
-    fn_1_2E524(this, *(s32 volatile *)&c);
-    fn_1_2E564(this, *(s32 volatile *)&d);
+    fn_1_2E4A8(thisP, *(s32 volatile *)&a);
+    fn_1_2E4E4(thisP, *(s32 volatile *)&b);
+    fn_1_2E524(thisP, *(s32 volatile *)&c);
+    fn_1_2E564(thisP, *(s32 volatile *)&d);
 }
 
 /* fn_1_2E4A8 <- m741DLL:fn_1_278D8 (100%) */
-void fn_1_2E4A8(M741SCOREBOX *this, s32 x)
+void fn_1_2E4A8(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = x + this->w / 2;
+        r = x + thisP->w / 2;
     }
-    this->lim[0] = r;
+    thisP->lim[0] = r;
 }
 
 /* fn_1_2E4E4 <- m741DLL:fn_1_27914 (100%) */
-void fn_1_2E4E4(M741SCOREBOX *this, s32 x)
+void fn_1_2E4E4(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = (x - this->w / 2) + 2;
+        r = (x - thisP->w / 2) + 2;
     }
-    this->lim[1] = r;
+    thisP->lim[1] = r;
 }
 
 /* fn_1_2E524 <- m741DLL:fn_1_27954 (100%) */
-void fn_1_2E524(M741SCOREBOX *this, s32 x)
+void fn_1_2E524(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = this->h / 2 - 4;
+        r = thisP->h / 2 - 4;
         r = x + r;
     }
-    this->lim[2] = r;
+    thisP->lim[2] = r;
 }
 
 /* fn_1_2E564 <- m741DLL:fn_1_27994 (100%) */
-void fn_1_2E564(M741SCOREBOX *this, s32 x)
+void fn_1_2E564(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = (x - this->h / 2) + 5;
+        r = (x - thisP->h / 2) + 5;
     }
-    this->lim[3] = r;
+    thisP->lim[3] = r;
 }
 
 /* fn_1_2E5A4 <- m741DLL:fn_1_279D4 (100%) */
-void fn_1_2E5A4(M741SCOREBOX *this, s32 color)
+void fn_1_2E5A4(M741SCOREBOX *thisP, s32 color)
 {
-    MgScoreBoxCharColorSet((s16)this->box, (s16)*(s32 volatile *)&color);
+    MgScoreBoxCharColorSet((s16)thisP->box, (s16)*(s32 volatile *)&color);
 }
 
 /* fn_1_2E5E4 <- m741DLL:fn_1_27A14 (100%) */
-void fn_1_2E5E4(M741SCOREBOX *this, f32 level)
+void fn_1_2E5E4(M741SCOREBOX *thisP, f32 level)
 {
-    MgScoreBoxTPLvlSet((s16)this->box, level);
-    MgScoreBoxDispSet((s16)this->box, (u8)(level > lbl_1_rodata_D08));
+    MgScoreBoxTPLvlSet((s16)thisP->box, level);
+    MgScoreBoxDispSet((s16)thisP->box, (u8)(level > lbl_1_rodata_D08));
 }
 
 
 /* Life box ctor (plain box): n icons of 0x18 pixels; ids are the lit/frame sprite data (default 0xBA000E/F). */
 #pragma dont_inline on
-M725LIFEBOX *fn_1_2E658(M725LIFEBOX *this, s32 n, const u32 *volatile ids)
+M725LIFEBOX *fn_1_2E658(M725LIFEBOX *thisP, s32 n, const u32 *volatile ids)
 {
     M725ICONVEC *v;
     M725ICONVEC *v2;
 
-    fn_1_246BC((M741OBJ *)(&this->base), 0x3EC);
-    (M708SBOX *)fn_1_2DD00((M741SCOREBOX *)(&this->box), n * 0x18, 0x30);
-    this->base.vtbl = (void **)lbl_1_data_898;
-    this->box.vtbl = lbl_1_data_898 + 0x10;
-    v = &this->icons;
+    fn_1_246BC((M741OBJ *)(&thisP->base), 0x3EC);
+    (M708SBOX *)fn_1_2DD00((M741SCOREBOX *)(&thisP->box), n * 0x18, 0x30);
+    thisP->base.vtbl = (void **)lbl_1_data_898;
+    thisP->box.vtbl = lbl_1_data_898 + 0x10;
+    v = &thisP->icons;
     v2 = v;
     v2->cap = 0;
     v2->count = 0;
     v2->data = NULL;
-    this->max = n;
-    fn_1_2E950((M725LIFEBOX *)this, n, (u32 *)ids);
-    return this;
+    thisP->max = n;
+    fn_1_2E950((M725LIFEBOX *)thisP, n, (u32 *)ids);
+    return thisP;
 }
 #pragma dont_inline off
 
@@ -1687,45 +1687,45 @@ void *fn_1_2E770(void *obj, s16 del)
 
 /* Life box ctor with the character face of charNo (used for the player life boxes). */
 #pragma dont_inline on
-M725LIFEBOX *fn_1_2E7C8(M725LIFEBOX *this, s32 n, s32 volatile charNo, const u32 *volatile ids)
+M725LIFEBOX *fn_1_2E7C8(M725LIFEBOX *thisP, s32 n, s32 volatile charNo, const u32 *volatile ids)
 {
     M725ICONVEC *pv;
     M725ICONVEC *pv2;
 
-    fn_1_246BC((M741OBJ *)(&this->base), 0x3EC);
-    fn_1_2DDBC((M708SBOX *)(&this->box), n * 0x18, 0x30, charNo);
-    this->base.vtbl = (void **)lbl_1_data_898;
-    this->box.vtbl = lbl_1_data_898 + 0x10;
-    pv2 = &this->icons;
+    fn_1_246BC((M741OBJ *)(&thisP->base), 0x3EC);
+    fn_1_2DDBC((M708SBOX *)(&thisP->box), n * 0x18, 0x30, charNo);
+    thisP->base.vtbl = (void **)lbl_1_data_898;
+    thisP->box.vtbl = lbl_1_data_898 + 0x10;
+    pv2 = &thisP->icons;
     pv = pv2;
     pv->cap = 0;
     pv->count = 0;
     pv->data = NULL;
-    this->max = n;
-    fn_1_2E950((M725LIFEBOX *)this, n, (u32 *)ids);
-    return this;
+    thisP->max = n;
+    fn_1_2E950((M725LIFEBOX *)thisP, n, (u32 *)ids);
+    return thisP;
 }
 #pragma dont_inline off
 
 /* Life box ctor with several character faces. */
 #pragma dont_inline on
-M725LIFEBOX *fn_1_2E888(M725LIFEBOX *this, s32 n, s32 volatile unused, u8 *volatile chars, const u32 *volatile ids)
+M725LIFEBOX *fn_1_2E888(M725LIFEBOX *thisP, s32 n, s32 volatile unused, u8 *volatile chars, const u32 *volatile ids)
 {
     M725ICONVEC *v;
     M725ICONVEC *v2;
 
-    fn_1_246BC((M741OBJ *)(&this->base), 0x3EC);
-    (M708SBOX *)fn_1_2DE70((M741SCOREBOX *)(&this->box), n * 0x18, 0x30, (u8 *)unused, (s32)chars);
-    this->base.vtbl = (void **)lbl_1_data_898;
-    this->box.vtbl = lbl_1_data_898 + 0x10;
-    v = &this->icons;
+    fn_1_246BC((M741OBJ *)(&thisP->base), 0x3EC);
+    (M708SBOX *)fn_1_2DE70((M741SCOREBOX *)(&thisP->box), n * 0x18, 0x30, (u8 *)unused, (s32)chars);
+    thisP->base.vtbl = (void **)lbl_1_data_898;
+    thisP->box.vtbl = lbl_1_data_898 + 0x10;
+    v = &thisP->icons;
     v2 = v;
     v2->cap = 0;
     v2->count = 0;
     v2->data = NULL;
-    this->max = n;
-    fn_1_2E950((M725LIFEBOX *)this, n, (u32 *)ids);
-    return this;
+    thisP->max = n;
+    fn_1_2E950((M725LIFEBOX *)thisP, n, (u32 *)ids);
+    return thisP;
 }
 #pragma dont_inline off
 
@@ -1734,7 +1734,7 @@ M725LIFEBOX *fn_1_2E888(M725LIFEBOX *this, s32 n, s32 volatile unused, u8 *volat
 extern f32 lbl_1_rodata_D24;
 extern f32 lbl_1_rodata_D20;
 #pragma dont_inline on
-void fn_1_2E950(M725LIFEBOX *this, s32 n, const u32 *ids)
+void fn_1_2E950(M725LIFEBOX *thisP, s32 n, const u32 *ids)
 {
     M725ICON proto;
     M725ICON *p;
@@ -1742,7 +1742,7 @@ void fn_1_2E950(M725LIFEBOX *this, s32 n, const u32 *ids)
     s32 idB;
     s32 i;
 
-    this->count = 0;
+    thisP->count = 0;
     p = &proto;
     if (ids == 0) {
         idA = 0xBA000E;
@@ -1758,13 +1758,13 @@ void fn_1_2E950(M725LIFEBOX *this, s32 n, const u32 *ids)
     fn_1_30654((void *)((M725SPRQ *)(&p->frame)), idB, 1);
     fn_1_30D10((void *)((M725SPRQ *)(&proto.lit)), lbl_1_rodata_D20);
     fn_1_30D28((void *)((M725SPRQ *)(&proto.lit)), lbl_1_rodata_D24, lbl_1_rodata_D24);
-    fn_1_2FB78((M725ICONVEC *)(&this->icons), n);
-    fn_1_2FDC4((M725ICONVEC *)(&this->icons));
+    fn_1_2FB78((M725ICONVEC *)(&thisP->icons), n);
+    fn_1_2FDC4((M725ICONVEC *)(&thisP->icons));
     for (i = 0; i < n; i++) {
-        M725ICON **pd = &this->icons.data;
-        M725ICON *pos = *pd + this->icons.count;
+        M725ICON **pd = &thisP->icons.data;
+        M725ICON *pos = *pd + thisP->icons.count;
 
-        fn_1_2F238((M725ICONVEC *)(&this->icons), (M725ICON *)pos, 1, (M725ICON *)(&proto));
+        fn_1_2F238((M725ICONVEC *)(&thisP->icons), (M725ICON *)pos, 1, (M725ICON *)(&proto));
     }
     fn_1_30A30((void *)((M725SPRQ *)(&proto.frame)), -1);
     fn_1_30A30((void *)((M725SPRQ *)(&proto.lit)), -1);
@@ -1786,30 +1786,30 @@ M725ICON *fn_1_2EA80(M725ICON *p, s16 del)
 }
 
 /* Life box dtor. */
-M725LIFEBOX *fn_1_2EAE4(M725LIFEBOX *this, s16 del)
+M725LIFEBOX *fn_1_2EAE4(M725LIFEBOX *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = (void **)lbl_1_data_898;
-        this->box.vtbl = lbl_1_data_898 + 0x10;
-        if (&this->icons != 0) {
-            if (&this->icons != 0) {
-                fn_1_2FE44((M725ICONVEC *)(&this->icons), 0);
+    if (thisP != 0) {
+        thisP->base.vtbl = (void **)lbl_1_data_898;
+        thisP->box.vtbl = lbl_1_data_898 + 0x10;
+        if (&thisP->icons != 0) {
+            if (&thisP->icons != 0) {
+                fn_1_2FE44((M725ICONVEC *)(&thisP->icons), 0);
             }
         }
-        fn_1_2DFEC((M741SCOREBOX *)(&this->box), 0);
-        fn_1_24798((M781OBJ *)(&this->base), 0);
+        fn_1_2DFEC((M741SCOREBOX *)(&thisP->box), 0);
+        fn_1_24798((M781OBJ *)(&thisP->base), 0);
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline reset
 /* Lit icons of a life box. */
-s32 fn_1_2EB88(M725LIFEBOX *this)
+s32 fn_1_2EB88(M725LIFEBOX *thisP)
 {
-    return this->count;
+    return thisP->count;
 }
 
 #pragma dont_inline off
@@ -1822,9 +1822,9 @@ static inline M725ICON *M725IconAt(M725ICONVEC *v, s32 n)
 }
 /* Sets the lit count (clamped to 0..max): newly lit hearts fade in, removed ones fade out, over half a second.
    Returns the new count. */
-s32 fn_1_2EB90(M725LIFEBOX *this, s32 n)
+s32 fn_1_2EB90(M725LIFEBOX *thisP, s32 n)
 {
-    s32 max = this->max;
+    s32 max = thisP->max;
     s32 v;
     s32 d;
     s32 i;
@@ -1837,25 +1837,25 @@ s32 fn_1_2EB90(M725LIFEBOX *this, s32 n)
     } else {
         v = n;
     }
-    d = v - this->count;
+    d = v - thisP->count;
     if (d > 0) {
         for (i = 0; i < d; i++) {
-            fn_1_30D28(&M725IconAt(&this->icons, this->count + i)->lit, 1.0f, 0.5f);
+            fn_1_30D28(&M725IconAt(&thisP->icons, thisP->count + i)->lit, 1.0f, 0.5f);
         }
     } else if (d < 0) {
         for (j = 1; j <= -d; j++) {
-            fn_1_30D28(&M725IconAt(&this->icons, this->count - j)->lit, 0.0f, 0.5f);
+            fn_1_30D28(&M725IconAt(&thisP->icons, thisP->count - j)->lit, 0.0f, 0.5f);
         }
     }
-    this->count += d;
-    return this->count;
+    thisP->count += d;
+    return thisP->count;
 }
 
 /* One more lit heart. */
-s32 fn_1_2ECBC(M725LIFEBOX *this)
+s32 fn_1_2ECBC(M725LIFEBOX *thisP)
 {
-    s32 want = this->count + 1;
-    s32 max = this->max;
+    s32 want = thisP->count + 1;
+    s32 max = thisP->max;
     s32 v;
     s32 d;
     s32 j;
@@ -1868,25 +1868,25 @@ s32 fn_1_2ECBC(M725LIFEBOX *this)
     } else {
         v = want;
     }
-    d = v - this->count;
+    d = v - thisP->count;
     if (d > 0) {
         for (i = 0; i < d; i++) {
-            fn_1_30D28(&M725IconAt(&this->icons, this->count + i)->lit, 1.0f, 0.5f);
+            fn_1_30D28(&M725IconAt(&thisP->icons, thisP->count + i)->lit, 1.0f, 0.5f);
         }
     } else if (d < 0) {
         for (j = 1; j <= -d; j++) {
-            fn_1_30D28(&M725IconAt(&this->icons, this->count - j)->lit, 0.0f, 0.5f);
+            fn_1_30D28(&M725IconAt(&thisP->icons, thisP->count - j)->lit, 0.0f, 0.5f);
         }
     }
-    this->count += d;
-    return this->count;
+    thisP->count += d;
+    return thisP->count;
 }
 
 /* One heart less, a lost life. */
-s32 fn_1_2EDEC(M725LIFEBOX *this)
+s32 fn_1_2EDEC(M725LIFEBOX *thisP)
 {
-    s32 want = this->count - 1;
-    s32 max = this->max;
+    s32 want = thisP->count - 1;
+    s32 max = thisP->max;
     s32 v;
     s32 d;
     s32 j;
@@ -1899,23 +1899,23 @@ s32 fn_1_2EDEC(M725LIFEBOX *this)
     } else {
         v = want;
     }
-    d = v - this->count;
+    d = v - thisP->count;
     if (d > 0) {
         for (i = 0; i < d; i++) {
-            fn_1_30D28(&M725IconAt(&this->icons, this->count + i)->lit, 1.0f, 0.5f);
+            fn_1_30D28(&M725IconAt(&thisP->icons, thisP->count + i)->lit, 1.0f, 0.5f);
         }
     } else if (d < 0) {
         for (j = 1; j <= -d; j++) {
-            fn_1_30D28(&M725IconAt(&this->icons, this->count - j)->lit, 0.0f, 0.5f);
+            fn_1_30D28(&M725IconAt(&thisP->icons, thisP->count - j)->lit, 0.0f, 0.5f);
         }
     }
-    this->count += d;
-    return this->count;
+    thisP->count += d;
+    return thisP->count;
 }
 #pragma dont_inline reset
 
 /* Moves the box and lays the icons out in a row (24 pixels apart, centred in the content area). */
-void fn_1_2EF1C(M725LIFEBOX *this, f32 volatile x, f32 volatile y)
+void fn_1_2EF1C(M725LIFEBOX *thisP, f32 volatile x, f32 volatile y)
 {
     f32 top;
     f32 half;
@@ -1927,16 +1927,16 @@ void fn_1_2EF1C(M725LIFEBOX *this, f32 volatile x, f32 volatile y)
     M725ICON **pd;
     M725ICON **pd2;
 
-    fn_1_2E1EC(&this->box, x, y);
-    top = fn_1_2E050(&this->box);
-    half = (f32)((fn_1_2E17C(&this->box) - this->max * 0x18) / 2.0);
-    pd = &this->icons.data;
+    fn_1_2E1EC(&thisP->box, x, y);
+    top = fn_1_2E050(&thisP->box);
+    half = (f32)((fn_1_2E17C(&thisP->box) - thisP->max * 0x18) / 2.0);
+    pd = &thisP->icons.data;
     begin = *pd;
     it = begin;
-    pd2 = &this->icons.data;
-    end2 = *pd2 + this->icons.count;
+    pd2 = &thisP->icons.data;
+    end2 = *pd2 + thisP->icons.count;
     end = end2;
-    cur = 12.0f + (half + fn_1_2E058(&this->box));
+    cur = 12.0f + (half + fn_1_2E058(&thisP->box));
     while (it != end) {
         fn_1_30CF8(&it->lit, cur, top);
         fn_1_30CF8(&it->frame, cur, top);
@@ -1949,17 +1949,17 @@ void fn_1_2EF1C(M725LIFEBOX *this, f32 volatile x, f32 volatile y)
 
 /* All hearts lit. */
 #pragma auto_inline off
-BOOL fn_1_2F0AC(M725LIFEBOX *this)
+BOOL fn_1_2F0AC(M725LIFEBOX *thisP)
 {
-    return this->count >= this->max;
+    return thisP->count >= thisP->max;
 }
 #pragma auto_inline reset
 
 /* No heart lit. */
 #pragma auto_inline off
-BOOL fn_1_2F0C8(M725LIFEBOX *this)
+BOOL fn_1_2F0C8(M725LIFEBOX *thisP)
 {
-    return this->count <= 0;
+    return thisP->count <= 0;
 }
 #pragma auto_inline reset
 
@@ -1979,12 +1979,12 @@ void fn_1_2F114(void)
    as it fades in. */
 extern f64 lbl_1_rodata_D50; /* 1.0 */
 extern f64 lbl_1_rodata_D58; /* 4.0 */
-void fn_1_2F14C(M725LIFEBOX *this)
+void fn_1_2F14C(M725LIFEBOX *thisP)
 {
     s32 i;
 
-    fn_1_2E5E4(&this->box, fn_1_30E94());
-    for (i = 0; i < this->max; i++) {
+    fn_1_2E5E4(&thisP->box, fn_1_30E94());
+    for (i = 0; i < thisP->max; i++) {
         M725ICON *icon;
         M725SPRQ *rec;
         M725ICON **pd;
@@ -1992,7 +1992,7 @@ void fn_1_2F14C(M725LIFEBOX *this)
         f32 sc;
         f32 sc2;
 
-        pd = &this->icons.data;
+        pd = &thisP->icons.data;
         icon = *pd + i;
         rec = &icon->lit;
         t = fn_1_30B84(rec);
@@ -2369,16 +2369,16 @@ void fn_1_2FB78(M725ICONVEC *v, u32 n)
     }
 }
 #pragma dont_inline off
-static inline M725ICON *M725Icon_dtor(M725ICON *this, s16 del)
+static inline M725ICON *M725Icon_dtor(M725ICON *thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_30A30(&this->frame, -1);
-        fn_1_30A30(&this->lit, -1);
+    if (thisP != 0) {
+        fn_1_30A30(&thisP->frame, -1);
+        fn_1_30A30(&thisP->lit, -1);
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 /* vector<M725ICON>::clear(): destroys the icons, last first. */
 void fn_1_2FDC4(M725ICONVEC *v)

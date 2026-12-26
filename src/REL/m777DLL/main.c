@@ -1806,15 +1806,15 @@ void fn_1_A10(M777CAMCTL *c, M777POSE *target, M777POSE *out, f32 t)
 }
 #pragma dont_inline on
 
-M777VEC *fn_1_C30(M777VEC *this, s16 del)
+M777VEC *fn_1_C30(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_E7E0(d);
@@ -1822,30 +1822,30 @@ M777VEC *fn_1_C30(M777VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M777VEC *fn_1_CC4(M777VEC *this, s16 del)
+M777VEC *fn_1_CC4(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_E7E0(d);
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Starts a tween of the controller camera from its current pose to the given pose over sec seconds. */
@@ -1879,22 +1879,22 @@ extern "C" bool fn_1_E00(M777CAMCTL *c)
 #pragma cplusplus reset
 #pragma dont_inline on
 
-M777VEC *fn_1_F54(M777VEC *this, s16 del)
+M777VEC *fn_1_F54(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        void **const *p = &this->data;
+    if (thisP != 0) {
+        void **const *p = &thisP->data;
 
         if (*p != 0) {
-            void ***q = &this->data;
+            void ***q = &thisP->data;
             void **d = *q;
 
             fn_1_E7E0(d);
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Tween step: returns the current value, advancing it while count <= limit. */
@@ -2726,15 +2726,15 @@ M777VEC *fn_1_2AD4(M777VEC *v, s16 del)
 
 #pragma dont_inline on
 
-M777VEC *fn_1_2BA8(M777VEC *this, s16 del)
+M777VEC *fn_1_2BA8(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_E7E0(d);
@@ -2742,30 +2742,30 @@ M777VEC *fn_1_2BA8(M777VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M777VEC *fn_1_2C3C(M777VEC *this, s16 del)
+M777VEC *fn_1_2C3C(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_E7E0(d);
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* vector::erase(it): shifts the tail down and returns it. */
@@ -4455,15 +4455,15 @@ void fn_1_507C(void)
 /* ===== Slice 0x5BD8-0x8A64 ===== */
 
 /* Vector buffer owners, same as fn_1_C30 / fn_1_CC4. */
-M777VEC *fn_1_6544(M777VEC *this, s16 del)
+M777VEC *fn_1_6544(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_E7E0(d);
@@ -4471,45 +4471,45 @@ M777VEC *fn_1_6544(M777VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M777VEC *fn_1_65D8(M777VEC *this, s16 del)
+M777VEC *fn_1_65D8(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_E7E0(d);
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Event listener object destructor (vt data_260). */
-M777EVOBJ *fn_1_6970(M777EVOBJ *this, s16 del)
+M777EVOBJ *fn_1_6970(M777EVOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->lvt = lbl_1_data_260;
-        this->vt = lbl_1_data_260 + 4;
-        fn_1_18628(&this->node, 0);
-        fn_1_13CAC((void **)this, 0);
+    if (thisP != 0) {
+        thisP->lvt = lbl_1_data_260;
+        thisP->vt = lbl_1_data_260 + 4;
+        fn_1_18628(&thisP->node, 0);
+        fn_1_13CAC((void **)thisP, 0);
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Holder of an input pointer: deletes the input, then itself. */
@@ -4542,10 +4542,10 @@ typedef struct M777SplashHolder_s {
     M777SPLASH *sp;
 } M777SPLASHHOLDER;
 
-M777SPLASHHOLDER *fn_1_6FE0(M777SPLASHHOLDER *this, s16 del)
+M777SPLASHHOLDER *fn_1_6FE0(M777SPLASHHOLDER *thisP, s16 del)
 {
-    if (this != 0) {
-        M777SPLASH *sp = this->sp;
+    if (thisP != 0) {
+        M777SPLASH *sp = thisP->sp;
 
         if (sp != 0) {
             fn_1_1A8(&sp->mdl, -1);
@@ -4553,10 +4553,10 @@ M777SPLASHHOLDER *fn_1_6FE0(M777SPLASHHOLDER *this, s16 del)
             fn_1_E7E0(sp);
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Wrapping phase: x = clamp into [lo, hi) by wrapping with the range. */
@@ -4690,15 +4690,15 @@ void fn_1_7754(void)
     __destroy_arr(lbl_1_bss_EC, fn_1_115E8, sizeof(M777POSEB), 2);
 }
 
-M777VEC *fn_1_778C(M777VEC *this, s16 del)
+M777VEC *fn_1_778C(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_E7E0(d);
@@ -4706,30 +4706,30 @@ M777VEC *fn_1_778C(M777VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M777VEC *fn_1_7820(M777VEC *this, s16 del)
+M777VEC *fn_1_7820(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_E7E0(d);
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 asm void fn_1_78AC(void)
@@ -4747,7 +4747,7 @@ asm void fn_1_78B4(void)
 }
 
 /* std::vector<void *>(n, value): allocates n slots and fills them with *val. */
-void fn_1_709C(M777VEC *this, u32 n, void **val);
+void fn_1_709C(M777VEC *thisP, u32 n, void **val);
 
 /* vector<void *>(n, val) (same code as m702 fn_1_1270). */
 #pragma dont_inline off
@@ -5162,7 +5162,7 @@ extern M777PTMF lbl_1_data_1EC;
 
 /* Game event listener: forwards each event type to every player through its own state function. */
 #pragma dont_inline off
-void fn_1_69F0(M777EVOBJ *this, M777EVENT *ev)
+void fn_1_69F0(M777EVOBJ *thisP, M777EVENT *ev)
 {
     switch (ev->type) {
         case 1:
@@ -5466,15 +5466,15 @@ M777FX *fn_1_83B8(M777FX *fx, s16 del)
 }
 #pragma dont_inline on
 
-M777VEC *fn_1_8298(M777VEC *this, s16 del)
+M777VEC *fn_1_8298(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void ***q = &this->data;
+                    void ***q = &thisP->data;
                     void **d = *q;
 
                     fn_1_E7E0(d);
@@ -5482,30 +5482,30 @@ M777VEC *fn_1_8298(M777VEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M777VEC *fn_1_832C(M777VEC *this, s16 del)
+M777VEC *fn_1_832C(M777VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void **const *p = &thisP->data;
 
             if (*p != 0) {
-                void ***q = &this->data;
+                void ***q = &thisP->data;
                 void **d = *q;
 
                 fn_1_E7E0(d);
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 extern f32 lbl_1_bss_150; /* texture scale divisor */
@@ -7917,7 +7917,7 @@ extern void fn_1_106B8(M777SVEC *v, Vec *pos, u32 n, Vec *val);
 extern void fn_1_1D488(M777MODEL *m, s16 layer);
 extern void fn_1_1E250(M777MODEL *m, f32 v, u8 n);
 struct M777CamMotion_s;
-extern void fn_1_119A0(struct M777CamMotion_s *this, u16 bit);
+extern void fn_1_119A0(struct M777CamMotion_s *thisP, u16 bit);
 struct M777CamMotion_s;
 extern s32 fn_1_11ADC(struct M777CamMotion_s *m);
 
@@ -9184,50 +9184,50 @@ void fn_1_117DC(M777FOCUS *p)
 }
 
 /* Camera motion ctor: loads motion data `dataNum`, binds it to camera `bit`. */
-M777CAMMOTION *fn_1_11878(M777CAMMOTION *this, s32 dataNum, u16 bit)
+M777CAMMOTION *fn_1_11878(M777CAMMOTION *thisP, s32 dataNum, u16 bit)
 {
-    this->model = -1;
-    fn_1_1854C(this->base, 0x3EA);
-    this->vtbl2 = lbl_1_data_500;
-    this->vtbl = lbl_1_data_500 + 8;
-    this->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
-    fn_1_119A0(this, bit);
-    fn_1_1D0F4((M777MODEL *)this, 0x40000002);
-    return this;
+    thisP->model = -1;
+    fn_1_1854C(thisP->base, 0x3EA);
+    thisP->vtbl2 = lbl_1_data_500;
+    thisP->vtbl = lbl_1_data_500 + 8;
+    thisP->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
+    fn_1_119A0(thisP, bit);
+    fn_1_1D0F4((M777MODEL *)thisP, 0x40000002);
+    return thisP;
 }
 
-M777CAMMOTION *fn_1_11910(M777CAMMOTION *this, s16 del)
+M777CAMMOTION *fn_1_11910(M777CAMMOTION *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl2 = lbl_1_data_500;
-        this->vtbl = lbl_1_data_500 + 8;
-        Hu3DMotionKill(this->motion);
-        fn_1_18628(this->base, 0);
-        if (this != 0) {
-            fn_1_1D0AC((M777MODEL *)this, -1);
+    if (thisP != 0) {
+        thisP->vtbl2 = lbl_1_data_500;
+        thisP->vtbl = lbl_1_data_500 + 8;
+        Hu3DMotionKill(thisP->motion);
+        fn_1_18628(thisP->base, 0);
+        if (thisP != 0) {
+            fn_1_1D0AC((M777MODEL *)thisP, -1);
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_119A0(M777CAMMOTION *this, u16 bit)
+void fn_1_119A0(M777CAMMOTION *thisP, u16 bit)
 {
     s16 m;
 
-    fn_1_1D0AC((M777MODEL *)this, Hu3DModelCameraCreate(this->motion, bit));
-    m = (s16)(s32)this->model;
+    fn_1_1D0AC((M777MODEL *)thisP, Hu3DModelCameraCreate(thisP->motion, bit));
+    m = (s16)(s32)thisP->model;
     Hu3DCameraMotionStart(m, bit);
-    fn_1_1D488((M777MODEL *)this, 0);
-    fn_1_1E250((M777MODEL *)this, lbl_1_rodata_930, 1);
+    fn_1_1D488((M777MODEL *)thisP, 0);
+    fn_1_1E250((M777MODEL *)thisP, lbl_1_rodata_930, 1);
 }
 
-void fn_1_11A2C(M777CAMMOTION *this, u16 bit)
+void fn_1_11A2C(M777CAMMOTION *thisP, u16 bit)
 {
-    if ((u8)fn_1_11ADC((struct M777CamMotion_s *)this)) {
-        s16 m = (s16)(s32)((M777MODEL *)this)->id;
+    if ((u8)fn_1_11ADC((struct M777CamMotion_s *)thisP)) {
+        s16 m = (s16)(s32)((M777MODEL *)thisP)->id;
 
         Hu3DCameraMotionOn(m, bit);
     }
@@ -9478,10 +9478,10 @@ static u8 FnLessR(u8 *self, M777FUNCTOR **a, M777FUNCTOR **b)
     }
 
 /* forward declarations for the slice */
-extern void fn_1_11A88(M777CAMMOTION *this);
-extern s32 fn_1_11ADC(M777CAMMOTION *this);
-extern f32 fn_1_11B10(M777CAMMOTION *this);
-extern void fn_1_11B88(M777CAMMOTION *this);
+extern void fn_1_11A88(M777CAMMOTION *thisP);
+extern s32 fn_1_11ADC(M777CAMMOTION *thisP);
+extern f32 fn_1_11B10(M777CAMMOTION *thisP);
+extern void fn_1_11B88(M777CAMMOTION *thisP);
 extern M777CHAR *fn_1_11C50(M777CHAR *c, s32 id, s32 arg);
 extern M777CHAR *fn_1_11D94(M777CHAR *c);
 extern M777CHAR *fn_1_11DEC(M777CHAR *c, s16 del);
@@ -9533,43 +9533,43 @@ extern EVNODE **fn_1_144FC(EVNODE **out, EVMAP *m, s32 *key);
 extern void fn_1_14608(void *itp);
 
 /*11A88*/
-void fn_1_11A88(M777CAMMOTION *this)
+void fn_1_11A88(M777CAMMOTION *thisP)
 {
-    if ((u8)fn_1_11ADC((struct M777CamMotion_s *)this)) {
-        s16 m = (s16)(s32)((M777MODEL *)this)->id;
+    if ((u8)fn_1_11ADC((struct M777CamMotion_s *)thisP)) {
+        s16 m = (s16)(s32)((M777MODEL *)thisP)->id;
 
         Hu3DCameraMotionOff(m);
     }
 }
 
 /*11ADC*/
-s32 fn_1_11ADC(M777CAMMOTION *this)
+s32 fn_1_11ADC(M777CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     return m != (s16)-1;
 }
 
 /*11B10*/
 /* Progress of the camera motion (time / length), 0 when there is none. */
-f32 fn_1_11B10(M777CAMMOTION *this)
+f32 fn_1_11B10(M777CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     if (m == -1) {
         return lbl_1_rodata_934;
     }
-    return fn_1_1E0C8((M777MODEL *)this) / fn_1_1E1B4((M777MODEL *)this);
+    return fn_1_1E0C8((M777MODEL *)thisP) / fn_1_1E1B4((M777MODEL *)thisP);
 }
 
 /*11B88*/
 /* Releases the model once the motion is done. */
-void fn_1_11B88(M777CAMMOTION *this)
+void fn_1_11B88(M777CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
-    if (m != -1 && fn_1_1E3F8((M777MODEL *)this)) {
-        fn_1_1D0AC((M777MODEL *)this, -1);
+    if (m != -1 && fn_1_1E3F8((M777MODEL *)thisP)) {
+        fn_1_1D0AC((M777MODEL *)thisP, -1);
     }
 }
 
@@ -15818,9 +15818,9 @@ typedef struct M751MotMdl_s {
 } M777MOTMDL;
 
 #pragma dont_inline off
-s32 fn_1_1EE60(M777MOTMDL *volatile this)
+s32 fn_1_1EE60(M777MOTMDL *volatile thisP)
 {
-    s16 mdl = (s16)(s32)this->rec.model;
+    s16 mdl = (s16)(s32)thisP->rec.model;
 
     return Hu3DMotionShiftIDGet(mdl) < 0;
 }
@@ -16454,15 +16454,15 @@ s32 fn_1_209D4(void)
 }
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M777VECV *fn_1_20B8C(M777VECV *this, s16 del)
+M777VECV *fn_1_20B8C(M777VECV *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                void *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                void *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    void **q = &this->data;
+                    void **q = &thisP->data;
                     void *d = *q;
 
                     fn_1_E7E0(d);
@@ -16470,30 +16470,30 @@ M777VECV *fn_1_20B8C(M777VECV *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M777VECV *fn_1_20C20(M777VECV *this, s16 del)
+M777VECV *fn_1_20C20(M777VECV *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            void *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            void *const *p = &thisP->data;
 
             if (*p != 0) {
-                void **q = &this->data;
+                void **q = &thisP->data;
                 void *d = *q;
 
                 fn_1_E7E0(d);
             }
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Pad readers for the char object's pad (padNo -1 = COM / no pad -> 0). */
@@ -16602,22 +16602,22 @@ f32 fn_1_216C8(M777CHROBJ *o)
 }
 
 /* vector<s16> holder dtor (deleting when del > 0). */
-M777S16VEC *fn_1_21728(M777S16VEC *this, s16 del)
+M777S16VEC *fn_1_21728(M777S16VEC *thisP, s16 del)
 {
-    if (this != 0) {
-        u16 *const *p = &this->data;
+    if (thisP != 0) {
+        u16 *const *p = &thisP->data;
 
         if (*p != 0) {
-            u16 **q = &this->data;
+            u16 **q = &thisP->data;
             u16 *d = *q;
 
             fn_1_E7E0(d);
         }
         if (del > 0) {
-            fn_1_E7E0(this);
+            fn_1_E7E0(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* vector<s16>(n, value) constructor. */

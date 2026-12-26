@@ -295,15 +295,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 }
 #pragma cplusplus reset
 
-M781TIMER *fn_1_26364(M781TIMER *this, s16 del)
+M781TIMER *fn_1_26364(M781TIMER *self, s16 del)
 {
-    if (this != 0) {
-        MgTimerKill(this->timer);
+    if (self != 0) {
+        MgTimerKill(self->timer);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 void fn_1_263B8(M781TIMER *t, s32 maxTime, s32 endTime, s32 recordTime)

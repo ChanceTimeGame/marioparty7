@@ -361,15 +361,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 
 
 /* MgTimer wrapper destructor: kills the wrapped timer. */
-MGTIMER **fn_1_23EDC(MGTIMER **this, s16 volatile del)
+MGTIMER **fn_1_23EDC(MGTIMER **self, s16 volatile del)
 {
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (self != 0) {
+        MgTimerKill(*self);
         if (del > 0) {
-            fn_1_1371C(this);
+            fn_1_1371C(self);
         }
     }
-    return this;
+    return self;
 }
 
 

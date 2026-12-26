@@ -2688,7 +2688,7 @@ typedef struct M753TrapMarks_s {
     /* 0x0C */ u8 padC[4];
     /* 0x10 */ M753TRAPMARK *marks[4]; /* owned */
 } M753TRAPMARKS;
-struct M753Light_s *fn_1_BE60(struct M753Light_s *this, s16 del);
+struct M753Light_s *fn_1_BE60(struct M753Light_s *thisP, s16 del);
 
 extern f32 SecToFramesF32(f32 sec);
 extern s32 SecToFrames(s32 sec);
@@ -2699,8 +2699,8 @@ extern void OpDelete(void *obj); /* operator delete */
 extern void EngineUpdateA(void);
 extern void SeqLog(s32 a, s32 b, f32 c);
 extern void EngineUpdateB(void);
-extern GAMESHELL *GameShell_ctor(GAMESHELL *this);
-extern GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del);
+extern GAMESHELL *GameShell_ctor(GAMESHELL *thisP);
+extern GAMESHELL *GameShell_dtor(GAMESHELL *thisP, s16 del);
 extern void GameShell_Start(GAMESHELL *shell, s32 objMax, s32 prio);
 extern void GameShell_StartActor(GAMESHELL *shell);
 extern void GameShell_SetNoFade(void);
@@ -2722,79 +2722,79 @@ extern void GameShell_FadeInWait(void *thread);
 extern void RandSeed(u32 seed);
 extern s32 RandNext(void);
 extern s32 RandMod(s32 n);
-extern void fn_1_750(void *this, M753MSG *msg);
-extern void *fn_1_8B4C(u8 *this, s16 del);
-extern void fn_1_5140(u8 *this, M753MSG *msg);
-extern M753GAME *fn_1_11C(M753GAME *this, s16 del);
+extern void fn_1_750(void *thisP, M753MSG *msg);
+extern void *fn_1_8B4C(u8 *thisP, s16 del);
+extern void fn_1_5140(u8 *thisP, M753MSG *msg);
+extern M753GAME *fn_1_11C(M753GAME *thisP, s16 del);
 extern void fn_1_74C(void);
-extern u8 **fn_1_770(u8 **this, s16 del);
+extern u8 **fn_1_770(u8 **thisP, s16 del);
 extern void fn_1_1224(void);
-extern void *fn_1_18A0(void **this, s16 del);
-extern M753INTVEC *fn_1_1C0C(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_1CA0(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_1FC4(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_2058(M753INTVEC *this, s16 del);
+extern void *fn_1_18A0(void **thisP, s16 del);
+extern M753INTVEC *fn_1_1C0C(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_1CA0(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_1FC4(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_2058(M753INTVEC *thisP, s16 del);
 extern void fn_1_2204(void);
 extern void fn_1_2208(void);
 extern void fn_1_220C(void);
-extern M753INTVEC *fn_1_2210(M753INTVEC *this, s16 del);
-extern M753VIEW *fn_1_2818(M753VIEW *this, s16 del);
+extern M753INTVEC *fn_1_2210(M753INTVEC *thisP, s16 del);
+extern M753VIEW *fn_1_2818(M753VIEW *thisP, s16 del);
 extern void *fn_1_2DAC(M753VEC *v, s16 del);
 extern void *fn_1_2E0C(M753VEC *v, s16 del);
 extern void fn_1_2F28(void);
 extern void fn_1_3680(void);
-extern M753VIEW *fn_1_3CFC(M753VIEW *this, s16 del);
+extern M753VIEW *fn_1_3CFC(M753VIEW *thisP, s16 del);
 extern struct M753Vec_s *fn_1_4404(struct M753Vec_s *v, s16 del);
 extern void fn_1_44FC(M753VEC *v);
 extern ANIMDATA *fn_1_4784(s32 dataNum);
-extern M753INTVEC *fn_1_4CB8(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_4D4C(M753INTVEC *this, s16 del);
+extern M753INTVEC *fn_1_4CB8(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_4D4C(M753INTVEC *thisP, s16 del);
 extern void fn_1_4F94(void);
 extern void fn_1_4F98(void);
 extern void fn_1_513C(void);
-extern M753INTVEC *fn_1_5A84(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_5B18(M753INTVEC *this, s16 del);
+extern M753INTVEC *fn_1_5A84(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_5B18(M753INTVEC *thisP, s16 del);
 extern void fn_1_5D00(void);
 extern M753MODELREC *fn_1_60B4(M753MODELREC *r, s16 del);
-extern M753INTVEC *fn_1_6774(M753INTVEC *this, s16 del);
-extern M753VIEW *fn_1_6A6C(M753VIEW *this, s16 del);
-extern M753MARK *fn_1_6AC8(M753MARK *this, s16 del);
+extern M753INTVEC *fn_1_6774(M753INTVEC *thisP, s16 del);
+extern M753VIEW *fn_1_6A6C(M753VIEW *thisP, s16 del);
+extern M753MARK *fn_1_6AC8(M753MARK *thisP, s16 del);
 extern ANIMDATA *fn_1_6B48(s32 dataNum);
 extern void fn_1_6ED4(void);
 extern void fn_1_6ED8(void);
 extern void fn_1_7280(void);
-extern M753VIEW *fn_1_74C8(M753VIEW *this, s16 del);
-extern void fn_1_7CD8(M753MARK *this);
+extern M753VIEW *fn_1_74C8(M753VIEW *thisP, s16 del);
+extern void fn_1_7CD8(M753MARK *thisP);
 extern void fn_1_7DC0(void);
 extern void fn_1_7E90(void);
 extern void fn_1_7E94(void);
 extern void fn_1_7E98(void);
 extern void fn_1_8C44(void);
 extern ANIMDATA *fn_1_8E54(s32 dataNum);
-extern M753INTVEC *fn_1_9044(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_90D8(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_9164(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_91F8(M753INTVEC *this, s16 del);
-extern M753VIEW *fn_1_9B2C(M753VIEW *this, s16 del);
+extern M753INTVEC *fn_1_9044(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_90D8(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_9164(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_91F8(M753INTVEC *thisP, s16 del);
+extern M753VIEW *fn_1_9B2C(M753VIEW *thisP, s16 del);
 extern void fn_1_AF6C(void);
-extern M753INTVEC *fn_1_BE74(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_BF08(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_BF94(M753INTVEC *this, s16 del);
-extern M753CTRLHOLDER *fn_1_C440(M753CTRLHOLDER *this, s16 del);
+extern M753INTVEC *fn_1_BE74(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_BF08(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_BF94(M753INTVEC *thisP, s16 del);
+extern M753CTRLHOLDER *fn_1_C440(M753CTRLHOLDER *thisP, s16 del);
 extern void fn_1_CB90(void);
 extern ANIMDATA *fn_1_CBA4(s32 dataNum);
-extern M753VIEW *fn_1_CDC0(M753VIEW *this, s16 del);
+extern M753VIEW *fn_1_CDC0(M753VIEW *thisP, s16 del);
 extern void *fn_1_D498(M753VEC *v, s16 del);
 extern void *fn_1_D4F8(M753VEC *v, s16 del);
-extern M753INTVEC *fn_1_D550(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_D5E4(M753INTVEC *this, s16 del);
+extern M753INTVEC *fn_1_D550(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_D5E4(M753INTVEC *thisP, s16 del);
 extern void fn_1_D790(void);
 extern void fn_1_EF94(void);
 extern struct M753Vec_s *fn_1_11144(struct M753Vec_s *v, s16 del);
-extern M753VIEW *fn_1_113EC(M753VIEW *this, s16 del);
-extern M753TRAIL *fn_1_115C8(M753TRAIL *this, s16 del);
+extern M753VIEW *fn_1_113EC(M753VIEW *thisP, s16 del);
+extern M753TRAIL *fn_1_115C8(M753TRAIL *thisP, s16 del);
 extern void fn_1_1166C(void);
-extern M753PARTICLE *fn_1_12348(M753PARTICLE *this, s16 del);
+extern M753PARTICLE *fn_1_12348(M753PARTICLE *thisP, s16 del);
 extern void fn_1_123C0(void);
 extern void fn_1_14E48(void);
 extern HU3D_CAMERA *fn_1_16320(u16 mask);
@@ -2839,7 +2839,7 @@ extern SPRNODE *fn_1_19CDC(SPRCACHE *m, SPRNODE *parent, u8 left, u8 upd, SPRPAI
 extern void fn_1_19E44(SPRNODE *x, SPRNODE *root);
 extern void fn_1_1A284(SPRNODE *x, SPRNODE **root);
 extern void fn_1_1A34C(SPRNODE *x, SPRNODE **root);
-extern M753VIEW *fn_1_1A414(M753VIEW *this, s16 del);
+extern M753VIEW *fn_1_1A414(M753VIEW *thisP, s16 del);
 extern void fn_1_1A470(void *p);
 extern void fn_1_1A474(void *p);
 extern void fn_1_1A478(void *alloc, void *node, s32 n);
@@ -2873,8 +2873,8 @@ extern void fn_1_1BED8(M753LOOK *look);
 extern f32 fn_1_1BF10(M753LOOK *look, void *b, M753VEC *list);
 extern M753SOLVE *fn_1_1BFDC(M753SOLVE *s, s16 del);
 extern f32 fn_1_1C0A8(M753LOOK *look, void *b, void *target);
-extern M753INTVEC *fn_1_1C1E4(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_1C278(M753INTVEC *this, s16 del);
+extern M753INTVEC *fn_1_1C1E4(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_1C278(M753INTVEC *thisP, s16 del);
 extern void fn_1_1C304(M753SOLVE *s, M753LOOK *look, void *b, M753VEC *arr);
 extern void fn_1_1C55C(M753SOLVE *s, void *b);
 extern void fn_1_1C6FC(M753SOLVE *s);
@@ -2888,14 +2888,14 @@ extern void fn_1_1D434(struct M753Look_s *look, struct M753Pose_s *pose);
 extern void fn_1_1D4D4(M753LOOK *look, M753POSE *pose);
 extern void fn_1_1D538(M753LOOK *out, M753POSE *a, M753POSE *b, f32 t);
 extern void fn_1_1D648(M753LOOK *out, M753LOOK *a, M753LOOK *b, f32 t);
-extern M753CAMMOTION *fn_1_1D7B8(M753CAMMOTION *this, s32 dataNum, u16 bit);
-extern M753CAMMOTION *fn_1_1D850(M753CAMMOTION *this, s16 del);
-extern void fn_1_1D8E0(M753CAMMOTION *this, u16 bit);
-extern void fn_1_1D96C(M753CAMMOTION *this, u16 bit);
-extern void fn_1_1D9C8(M753CAMMOTION *this);
-extern s32 fn_1_1DA1C(M753CAMMOTION *this);
-extern void fn_1_1DAC8(M753CAMMOTION *this);
-extern M753MODELREC *fn_1_1DB38(M753MODELREC *this, s16 del);
+extern M753CAMMOTION *fn_1_1D7B8(M753CAMMOTION *thisP, s32 dataNum, u16 bit);
+extern M753CAMMOTION *fn_1_1D850(M753CAMMOTION *thisP, s16 del);
+extern void fn_1_1D8E0(M753CAMMOTION *thisP, u16 bit);
+extern void fn_1_1D96C(M753CAMMOTION *thisP, u16 bit);
+extern void fn_1_1D9C8(M753CAMMOTION *thisP);
+extern s32 fn_1_1DA1C(M753CAMMOTION *thisP);
+extern void fn_1_1DAC8(M753CAMMOTION *thisP);
+extern M753MODELREC *fn_1_1DB38(M753MODELREC *thisP, s16 del);
 extern void fn_1_1DB90(void);
 extern void fn_1_1DB94(void);
 extern void *fn_1_1DB98(void *obj);
@@ -2948,7 +2948,7 @@ extern void fn_1_20F9C(FNSET *s, FNNODE **it);
 extern void fn_1_210D8(FNNODE *z, FNNODE *root);
 extern EVPAIR *fn_1_21EB8(EVPAIR *out, s32 key, FNSET *set);
 extern void *fn_1_21F10(void *set, s16 del);
-extern M753VIEW *fn_1_21F94(M753VIEW *this, s16 del);
+extern M753VIEW *fn_1_21F94(M753VIEW *thisP, s16 del);
 extern void fn_1_22008(void *p);
 extern void fn_1_2200C(void *p);
 extern void *fn_1_22010(void *p);
@@ -2990,7 +2990,7 @@ extern void fn_1_23F48(void *p);
 extern void *fn_1_23F4C(void *obj, s32 type);
 extern void *fn_1_23FD0(M753VEC *v, s16 del);
 extern void *fn_1_24028(void *obj, s16 del);
-extern void *fn_1_24094(M753REG *this);
+extern void *fn_1_24094(M753REG *thisP);
 extern SPRCACHE *fn_1_24120(SPRCACHE *m, s16 del);
 extern void *fn_1_241A4(void *obj, s16 del);
 extern void fn_1_243D0(M753REG *reg, M753OBJ *obj);
@@ -3021,7 +3021,7 @@ extern void fn_1_25E88(REGMAP *m, u8 *a, u8 *b);
 extern REGNODE *fn_1_25EC8(REGMAP *m, REGNODE *parent, u8 left, u8 upd, REGPAIR *pair);
 extern REGNODE *fn_1_26030(REGMAP *m, REGNODE *parent, u8 left, u8 upd, REGPAIR *pair);
 extern void fn_1_26198(REGMAP *m, REGNODE **it);
-extern M753VIEW *fn_1_262D4(M753VIEW *this, s16 del);
+extern M753VIEW *fn_1_262D4(M753VIEW *thisP, s16 del);
 extern void fn_1_26330(LNODE *list, void (*fn)(void *obj));
 extern void *fn_1_26420(M753VEC *v, s16 del);
 extern void fn_1_26478(void *p);
@@ -3040,86 +3040,86 @@ extern void *fn_1_265F8(LNODE *node, s16 del);
 extern void fn_1_2665C(LNODE *n);
 extern void fn_1_26680(LNODE *n, LNODE *pos);
 extern void fn_1_266B0(LNODE *obj, LNODE *head);
-extern void fn_1_266E0(LNODE *this, LNODE *other);
-extern void fn_1_26768(LNODE *this, LSNCMP cmp);
+extern void fn_1_266E0(LNODE *thisP, LNODE *other);
+extern void fn_1_26768(LNODE *thisP, LSNCMP cmp);
 extern LSN *fn_1_26820(LSNCMP cmp, LSN *head);
 extern LSN *fn_1_26EC8(LSN *a);
 extern LSN *fn_1_26F1C(LSNCMP cmp, LSN *a, LSN *b);
 extern void fn_1_27960(void);
-extern M753VIEW *fn_1_27A24(M753VIEW *this, s16 del);
+extern M753VIEW *fn_1_27A24(M753VIEW *thisP, s16 del);
 extern void fn_1_27A80(void);
 extern void fn_1_27B00(void);
-extern void fn_1_27B04(M753MODELREC *this);
-extern M753MODELREC *fn_1_27B80(M753MODELREC *this, void *data);
+extern void fn_1_27B04(M753MODELREC *thisP);
+extern M753MODELREC *fn_1_27B80(M753MODELREC *thisP, void *data);
 extern M753MODELREC *fn_1_27C1C(M753MODELREC *rec, s32 id);
-extern void fn_1_27C60(M753MODELREC *this, s32 dataNum);
-extern void *fn_1_27D00(M753MODELREC *this, void *fn);
+extern void fn_1_27C60(M753MODELREC *thisP, s32 dataNum);
+extern void *fn_1_27D00(M753MODELREC *thisP, void *fn);
 extern s32 fn_1_27D9C(s32 n);
 extern M753MODELREC *fn_1_27E08(M753MODELREC *c, s32 id, s32 arg);
 extern M753MODELREC *fn_1_27F1C(M753MODELREC *rec, M753MODELREC *src);
-extern M753MODELREC *fn_1_27FCC(M753MODELREC *this, M753MODELREC *src);
-s16 fn_1_28080(M753MODELREC *this, s16 id);
+extern M753MODELREC *fn_1_27FCC(M753MODELREC *thisP, M753MODELREC *src);
+s16 fn_1_28080(M753MODELREC *thisP, s16 id);
 extern void fn_1_280C8(M753MODELREC *rec, s32 flags);
 extern void fn_1_28100(M753MODELREC *rec, s32 flags);
-extern u32 fn_1_28138(M753MODELREC *this);
-extern void fn_1_2816C(M753MODELREC *this, f32 *src);
+extern u32 fn_1_28138(M753MODELREC *thisP);
+extern void fn_1_2816C(M753MODELREC *thisP, f32 *src);
 extern void fn_1_281E8(M753MODELREC *rec, Vec *pos);
-extern Vec *fn_1_28230(M753MODELREC *this, Vec *v);
+extern Vec *fn_1_28230(M753MODELREC *thisP, Vec *v);
 extern void fn_1_28278(M753MODELREC *rec, Vec *pos);
-extern Vec *fn_1_282C0(M753MODELREC *this, Vec *v);
-extern void fn_1_28308(M753MODELREC *this, f32 y);
-extern f32 fn_1_28358(M753MODELREC *this);
+extern Vec *fn_1_282C0(M753MODELREC *thisP, Vec *v);
+extern void fn_1_28308(M753MODELREC *thisP, f32 y);
+extern f32 fn_1_28358(M753MODELREC *thisP);
 extern void fn_1_28394(M753MODELREC *rec, Vec *pos);
-extern void fn_1_283DC(M753MODELREC *this, f32 s);
-extern void fn_1_28424(M753MODELREC *this, f32 lvl);
+extern void fn_1_283DC(M753MODELREC *thisP, f32 s);
+extern void fn_1_28424(M753MODELREC *thisP, f32 lvl);
 extern void fn_1_2845C(struct M753ModelRec_s *obj, s16 n);
 extern void fn_1_28494(struct M753ModelRec_s *obj, u16 bit);
-extern u8 fn_1_284CC(M753MODELREC *this, u16 bit);
-extern void fn_1_28518(M753MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color);
+extern u8 fn_1_284CC(M753MODELREC *thisP, u16 bit);
+extern void fn_1_28518(M753MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color);
 extern void fn_1_28580(M753MODELREC *rec, u8 n);
-extern void fn_1_285C4(M753MODELREC *this, Vec *v);
-extern void fn_1_28608(M753MODELREC *this, void *p);
-extern Mtx *fn_1_28628(M753MODELREC *this);
-extern void fn_1_28648(M753MODELREC *this, Mtx src);
-extern void fn_1_286B0(M753MODELREC *this, char *objName, Mtx mtx);
+extern void fn_1_285C4(M753MODELREC *thisP, Vec *v);
+extern void fn_1_28608(M753MODELREC *thisP, void *p);
+extern Mtx *fn_1_28628(M753MODELREC *thisP);
+extern void fn_1_28648(M753MODELREC *thisP, Mtx src);
+extern void fn_1_286B0(M753MODELREC *thisP, char *objName, Mtx mtx);
 extern M753NODE *fn_1_286F4(M753MODELREC *rec, const char *name);
-extern void fn_1_28740(M753MODELREC *this, M753VEC *out);
-extern void fn_1_287EC(M753MODELREC *this, M753VEC *out, char *name);
-extern M753INTVEC *fn_1_28884(M753INTVEC *this, s16 del);
-extern M753INTVEC *fn_1_28918(M753INTVEC *this, s16 del);
-extern void fn_1_289A4(M753MODELREC *this, M753VEC *out, M753VEC *names);
+extern void fn_1_28740(M753MODELREC *thisP, M753VEC *out);
+extern void fn_1_287EC(M753MODELREC *thisP, M753VEC *out, char *name);
+extern M753INTVEC *fn_1_28884(M753INTVEC *thisP, s16 del);
+extern M753INTVEC *fn_1_28918(M753INTVEC *thisP, s16 del);
+extern void fn_1_289A4(M753MODELREC *thisP, M753VEC *out, M753VEC *names);
 extern void fn_1_28B20(M753MODELREC *chr);
-extern void fn_1_28B50(M753MODELREC *this, char *objName);
-extern void fn_1_28BB4(M753MODELREC *this, char *objName);
+extern void fn_1_28B50(M753MODELREC *thisP, char *objName);
+extern void fn_1_28BB4(M753MODELREC *thisP, char *objName);
 extern void fn_1_28C18(M753MODELREC *chr);
 extern void fn_1_28C48(M753MODELREC *chr);
 extern void fn_1_28CB0(M753MODELREC *chr);
-extern void fn_1_28CE0(M753MODELREC *this, char *objName);
-extern void fn_1_28D44(M753MODELREC *this, char *objName);
-extern void fn_1_28DA4(M753MODELREC *this, char *objName);
-extern void fn_1_28E04(M753MODELREC *this, char *objName);
-extern void fn_1_28E98(M753MODELREC *this, char *objName);
+extern void fn_1_28CE0(M753MODELREC *thisP, char *objName);
+extern void fn_1_28D44(M753MODELREC *thisP, char *objName);
+extern void fn_1_28DA4(M753MODELREC *thisP, char *objName);
+extern void fn_1_28E04(M753MODELREC *thisP, char *objName);
+extern void fn_1_28E98(M753MODELREC *thisP, char *objName);
 extern Vec *fn_1_28F2C(M753MODELREC *chr, char *hook, Vec *out);
-extern void fn_1_28F7C(M753MODELREC *this, f32 lvl);
-extern void fn_1_28FB4(M753MODELREC *this, f32 lvl);
-extern void fn_1_28FEC(M753MODELREC *this, f32 lvl);
-extern void fn_1_29024(M753MODELREC *this, f32 start, f32 end);
+extern void fn_1_28F7C(M753MODELREC *thisP, f32 lvl);
+extern void fn_1_28FB4(M753MODELREC *thisP, f32 lvl);
+extern void fn_1_28FEC(M753MODELREC *thisP, f32 lvl);
+extern void fn_1_29024(M753MODELREC *thisP, f32 start, f32 end);
 extern f32 fn_1_2909C(M753MODELREC *obj);
-extern f32 fn_1_29120(M753MODELREC *this);
-extern f32 fn_1_29154(M753MODELREC *this);
-extern f32 fn_1_29188(M753MODELREC *this);
-extern f32 fn_1_291BC(M753MODELREC *this);
-f32 fn_1_291F0(M753MODELREC *this);
-extern f32 fn_1_291F0(M753MODELREC *this);
+extern f32 fn_1_29120(M753MODELREC *thisP);
+extern f32 fn_1_29154(M753MODELREC *thisP);
+extern f32 fn_1_29188(M753MODELREC *thisP);
+extern f32 fn_1_291BC(M753MODELREC *thisP);
+f32 fn_1_291F0(M753MODELREC *thisP);
+extern f32 fn_1_291F0(M753MODELREC *thisP);
 extern u8 fn_1_293CC(struct M753ModelRec_s *obj);
-extern s32 fn_1_29434(M753MODELREC *this);
-extern u8 fn_1_2955C(M753MODELREC *this);
+extern s32 fn_1_29434(M753MODELREC *thisP);
+extern u8 fn_1_2955C(M753MODELREC *thisP);
 extern void fn_1_295A0(M753MODELREC *chr);
 extern void fn_1_295D0(M753MODELREC *chr);
-extern void fn_1_29600(M753MODELREC *this, char *objName, u32 attr);
-extern void fn_1_29640(M753MODELREC *this, char *objName, s16 hookModel);
+extern void fn_1_29600(M753MODELREC *thisP, char *objName, u32 attr);
+extern void fn_1_29640(M753MODELREC *thisP, char *objName, s16 hookModel);
 extern void fn_1_29680(M753MODELREC *chr);
-extern void fn_1_296B0(M753MODELREC *this, char *objName, s16 dst);
+extern void fn_1_296B0(M753MODELREC *thisP, char *objName, s16 dst);
 extern void fn_1_29704(void);
 extern void fn_1_29718(void);
 extern void **fn_1_2972C(M753VEC *v, void **it);
@@ -3140,7 +3140,7 @@ extern void fn_1_2B91C(void);
 extern int fprintf(FILESTUB *file, const char *fmt, ...);
 extern void fn_800F6464(void); /* abort */
 extern FILESTUB __files[];
-extern struct M753ClockObj_s *fn_1_CBE8(struct M753ClockObj_s *this);
+extern struct M753ClockObj_s *fn_1_CBE8(struct M753ClockObj_s *thisP);
 extern void __msl_assertion_failed(const char *cond, const char *file, s32 line);
 extern OPHEAP *lbl_1_bss_150;
 extern char lbl_1_data_AE4[];
@@ -3165,32 +3165,32 @@ extern s32 ThreadYield(void *thread, s32 arg);
 extern M753MT lbl_1_bss_178;
 extern u32 fn_1_2AB7C(M753MT *r);
 extern u8 lbl_1_data_54[];
-extern M753GAMEDATA *fn_1_9284(M753GAMEDATA *this, s16 del);
+extern M753GAMEDATA *fn_1_9284(M753GAMEDATA *thisP, s16 del);
 extern void Game_Run(M753GAME *game);
 extern u8 lbl_1_data_140;
 extern void *lbl_1_bss_1C; /* view singleton */
 extern void *lbl_1_bss_78; /* view singleton */
 struct M753Course5194_s;
-extern struct M753Course5194_s *fn_1_4DD8(struct M753Course5194_s *this, s16 del);
-extern void fn_1_5D04(struct M753Grab_s *this, Mtx mtx);
-extern M753GRAB *fn_1_5BA4(M753GRAB *this, s16 del);
+extern struct M753Course5194_s *fn_1_4DD8(struct M753Course5194_s *thisP, s16 del);
+extern void fn_1_5D04(struct M753Grab_s *thisP, Mtx mtx);
+extern M753GRAB *fn_1_5BA4(M753GRAB *thisP, s16 del);
 extern void *lbl_1_bss_A0; /* view singleton */
 extern u8 lbl_1_data_380[];
 extern void *lbl_1_bss_48; /* view singleton */
 struct M753CamRigR1_s;
-extern void fn_1_7310(struct M753CamRigR1_s *this, M753MSG *msg);
-extern M753MARK *fn_1_6DE0(M753MARK *this, s16 del);
+extern void fn_1_7310(struct M753CamRigR1_s *thisP, M753MSG *msg);
+extern M753MARK *fn_1_6DE0(M753MARK *thisP, s16 del);
 struct M753ComB_s;
-extern void fn_1_7D2C(struct M753ComB_s *this);
+extern void fn_1_7D2C(struct M753ComB_s *thisP);
 extern void *lbl_1_bss_28; /* view singleton */
-extern void fn_1_A6F8(u8 *this, M753MSG *msg);
-extern void *fn_1_A084(u8 *this, s16 del);
+extern void fn_1_A6F8(u8 *thisP, M753MSG *msg);
+extern void *fn_1_A084(u8 *thisP, s16 del);
 extern void *lbl_1_bss_24; /* view singleton */
 extern void fn_1_1123C(M753VEC *v);
 extern void *lbl_1_bss_64; /* view singleton */
 extern u8 lbl_1_data_9A8[];
 extern u8 lbl_1_data_998[];
-extern void fn_1_11670(M753TRAIL *this, Mtx mtx);
+extern void fn_1_11670(M753TRAIL *thisP, Mtx mtx);
 extern M753SNDVIEW lbl_1_data_9D0[16];
 extern M753RANGE lbl_1_data_A90;
 extern SPRCACHE *lbl_1_bss_148;
@@ -3213,7 +3213,7 @@ extern f32 lbl_1_rodata_C78;
 extern f32 lbl_1_rodata_CBC;
 extern char lbl_1_data_B70[];
 extern f32 lbl_1_rodata_CC0;
-extern void fn_1_29224(M753MODELREC *this, f32 speed, u8 inFrames);
+extern void fn_1_29224(M753MODELREC *thisP, f32 speed, u8 inFrames);
 extern void *lbl_1_bss_2C;
 extern void *lbl_1_data_BC8;
 extern u8 lbl_1_data_BDA;
@@ -3246,57 +3246,57 @@ extern f64 fn_1_2B270(M753MT *r);
 extern f32 fn_1_2AD14(M753MT *r);
 extern f32 fn_1_9EC(f32 a, f32 b, f32 t);
 extern f32 fn_1_AF0(Vec *v);
-void fn_1_E74(M753STARTER *this, u32 mot, u8 loop, f32 start, f32 shift);
+void fn_1_E74(M753STARTER *thisP, u32 mot, u8 loop, f32 start, f32 shift);
 extern void fn_1_17F0(M753LISTENER *reg, M753BOUND *src, s32 key);
-extern M753VTBLOBJ *fn_1_18F8(M753VTBLOBJ *this, s16 del);
+extern M753VTBLOBJ *fn_1_18F8(M753VTBLOBJ *thisP, s16 del);
 extern void fn_1_1964(register void *this0, register s32 *a1);
 extern f32 fn_1_2874(f32 a, f32 b, f32 t);
 extern f32 fn_1_2978(Vec *v);
-extern Vec fn_1_2F2C(M753SPOTS *this, s32 i);
-extern Vec fn_1_2F70(M753SPOTS *this, s32 i);
+extern Vec fn_1_2F2C(M753SPOTS *thisP, s32 i);
+extern Vec fn_1_2F70(M753SPOTS *thisP, s32 i);
 extern void fn_1_3D58(M753LISTENER *reg, M753BOUND *src, s32 key);
 extern void fn_1_3E08(register void *this0, register s32 *a1);
 extern void fn_1_3E54(M753VECVEC *v, Vec *pos, u32 n, Vec *val);
-extern M753VTBLOBJ *fn_1_4490(M753VTBLOBJ *this, s16 del);
-extern M753RIPPLE *fn_1_6114(M753RIPPLE *this, s16 del);
-extern void fn_1_619C(void *this, s32 model, f32 r, f32 g, f32 b);
+extern M753VTBLOBJ *fn_1_4490(M753VTBLOBJ *thisP, s16 del);
+extern M753RIPPLE *fn_1_6114(M753RIPPLE *thisP, s16 del);
+extern void fn_1_619C(void *thisP, s32 model, f32 r, f32 g, f32 b);
 extern void fn_1_634C(HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *mat);
 extern f32 fn_1_CF70(f32 a, f32 b, f32 t);
 extern f32 fn_1_D074(Vec *v);
-extern M753VTBLOBJ *fn_1_111D0(M753VTBLOBJ *this, s16 del);
+extern M753VTBLOBJ *fn_1_111D0(M753VTBLOBJ *thisP, s16 del);
 extern void fn_1_11448(M753LISTENER *reg, M753BOUND *src, s32 key);
 extern void fn_1_114F8(register void *this0, register s32 *a1);
 extern void fn_1_1169C(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
-extern M753FX *fn_1_11890(M753FX *this, s16 del);
-extern void fn_1_118F0(M753FX *this, HU3D_PARTICLE_DATA *d);
-extern void fn_1_11E24(M753FX *this, Vec *pos, f32 scale);
-extern void fn_1_11E98(M753FX *this, Vec *pos);
-extern void fn_1_120A0(M753FX *this);
-extern void fn_1_120AC(M753FX *this, s32 cam);
+extern M753FX *fn_1_11890(M753FX *thisP, s16 del);
+extern void fn_1_118F0(M753FX *thisP, HU3D_PARTICLE_DATA *d);
+extern void fn_1_11E24(M753FX *thisP, Vec *pos, f32 scale);
+extern void fn_1_11E98(M753FX *thisP, Vec *pos);
+extern void fn_1_120A0(M753FX *thisP);
+extern void fn_1_120AC(M753FX *thisP, s32 cam);
 extern void fn_1_120F0(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
-extern void fn_1_123C4(M753FXOBJ *this, HU3D_PARTICLE_DATA *d);
-extern void fn_1_12BA4(M753FXOBJ *this);
-extern void fn_1_12BB0(M753FXOBJ *this, s32 cam);
+extern void fn_1_123C4(M753FXOBJ *thisP, HU3D_PARTICLE_DATA *d);
+extern void fn_1_12BA4(M753FXOBJ *thisP);
+extern void fn_1_12BB0(M753FXOBJ *thisP, s32 cam);
 extern void fn_1_12BEC(HU3D_MODEL *model, Mtx mtx);
-extern M753RIPPLE *fn_1_12CF8(M753RIPPLE *this, s16 del);
-extern void fn_1_12D80(M753RIPPLE *this, Vec *pos, Vec *rot, f32 alpha);
-extern void fn_1_12DD8(M753RIPPLE *this, s32 cam);
-extern void fn_1_12E10(M753RIPPLE *this);
+extern M753RIPPLE *fn_1_12CF8(M753RIPPLE *thisP, s16 del);
+extern void fn_1_12D80(M753RIPPLE *thisP, Vec *pos, Vec *rot, f32 alpha);
+extern void fn_1_12DD8(M753RIPPLE *thisP, s32 cam);
+extern void fn_1_12E10(M753RIPPLE *thisP);
 extern void fn_1_13364(HU3D_MODEL *model, Mtx mtx);
-extern M753RIPPLE *fn_1_134FC(M753RIPPLE *this, s16 del);
-extern void fn_1_136E8(M753RINGS *this, Mtx cam);
+extern M753RIPPLE *fn_1_134FC(M753RIPPLE *thisP, s16 del);
+extern void fn_1_136E8(M753RINGS *thisP, Mtx cam);
 extern void fn_1_13BA4(HU3D_MODEL *model, Mtx mtx);
-extern M753RIPPLE *fn_1_13CC8(M753RIPPLE *this, s16 del);
-extern void fn_1_13DB4(M753RIPPLE *this, s32 cam);
+extern M753RIPPLE *fn_1_13CC8(M753RIPPLE *thisP, s16 del);
+extern void fn_1_13DB4(M753RIPPLE *thisP, s32 cam);
 extern void fn_1_14344(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx);
-extern M753FX *fn_1_14530(M753FX *this, s16 del);
-extern void fn_1_14590(M753FX *this, HU3D_PARTICLE_DATA *d);
-extern void fn_1_14968(M753FX *this, Vec *pos, f32 scale);
+extern M753FX *fn_1_14530(M753FX *thisP, s16 del);
+extern void fn_1_14590(M753FX *thisP, HU3D_PARTICLE_DATA *d);
+extern void fn_1_14968(M753FX *thisP, Vec *pos, f32 scale);
 extern void fn_1_14BC4(HU3D_MODEL *model, Mtx mtx);
-extern M753RIPPLE *fn_1_14D24(M753RIPPLE *this, s16 del);
-extern void fn_1_14DAC(M753SHADOW *this, Vec *pos);
-extern void fn_1_14DC8(M753RIPPLE *this, s32 cam);
-extern void fn_1_14E4C(M753SHADOW *this, u8 show);
+extern M753RIPPLE *fn_1_14D24(M753RIPPLE *thisP, s16 del);
+extern void fn_1_14DAC(M753SHADOW *thisP, Vec *pos);
+extern void fn_1_14DC8(M753RIPPLE *thisP, s32 cam);
+extern void fn_1_14E4C(M753SHADOW *thisP, u8 show);
 extern void fn_1_15414(s32 *out, s32 n);
 extern void fn_1_154C8(s32 *out);
 extern void fn_1_155A4(s32 *out);
@@ -3318,14 +3318,14 @@ extern void *fn_1_23560(void **pp, s16 del);
 extern void fn_1_2372C(TREENODE **out, TREE *m, s32 *key);
 extern void fn_1_237C4(TREENODE **out, TREE *m, s32 *key);
 extern void fn_1_23CC8(TREENODE **out, TREE *m, TREEPAIR *pair);
-extern void fn_1_2932C(M753MODELREC *this, f32 speed, u8 inFrames);
-extern M753MOTMDL *fn_1_297BC(M753MOTMDL *this, s32 volatile file);
-extern M753MOTMDL *fn_1_2994C(M753MOTMDL *this, s16 del);
-extern void fn_1_299D8(M753MOTMDL *this, u32 key);
-extern void fn_1_29A74(M753MOTMDL *this, s32 *files, s32 n);
-extern void fn_1_29B38(M753MOTMDL *this, u32 volatile key, u32 attr);
-extern void fn_1_29C2C(M753MOTMDL *this, s32 volatile file, f32 volatile shift, f32 volatile start, u32 volatile attr);
-extern void fn_1_29D40(M753MOTMDL *this, u32 volatile key);
+extern void fn_1_2932C(M753MODELREC *thisP, f32 speed, u8 inFrames);
+extern M753MOTMDL *fn_1_297BC(M753MOTMDL *thisP, s32 volatile file);
+extern M753MOTMDL *fn_1_2994C(M753MOTMDL *thisP, s16 del);
+extern void fn_1_299D8(M753MOTMDL *thisP, u32 key);
+extern void fn_1_29A74(M753MOTMDL *thisP, s32 *files, s32 n);
+extern void fn_1_29B38(M753MOTMDL *thisP, u32 volatile key, u32 attr);
+extern void fn_1_29C2C(M753MOTMDL *thisP, s32 volatile file, f32 volatile shift, f32 volatile start, u32 volatile attr);
+extern void fn_1_29D40(M753MOTMDL *thisP, u32 volatile key);
 typedef struct M751IntVec_s {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 count;
@@ -3341,27 +3341,27 @@ typedef struct M751MotMdl_s {
     /* 0x04 */ M751INTVEC motions;
 } M751MOTMDL;
 
-void fn_1_29DB8(M751MOTMDL *this, u32 volatile key, u32 attr);
-extern s32 fn_1_29EC4(M753MOTMDL *volatile this);
+void fn_1_29DB8(M751MOTMDL *thisP, u32 volatile key, u32 attr);
+extern s32 fn_1_29EC4(M753MOTMDL *volatile thisP);
 extern s16 fn_1_29F1C(M753MOTMDL *c, u32 volatile key);
 extern void *lbl_1_data_130[];
 extern void *lbl_1_data_2DC[];
 extern u8 lbl_1_data_35C[];
 extern void *lbl_1_data_34C[];
 struct M753WaterFx_s;
-extern void fn_1_638C(struct M753WaterFx_s *this, HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *mat);
+extern void fn_1_638C(struct M753WaterFx_s *thisP, HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *mat);
 extern void *lbl_1_data_91C[];
-extern void fn_1_11AA0(M753FX *this, Mtx mtx);
-extern void fn_1_125B4(struct M753FxObj_s *this, Mtx mtx);
-extern void fn_1_12E6C(M753RIPPLE *this, Mtx cam);
+extern void fn_1_11AA0(M753FX *thisP, Mtx mtx);
+extern void fn_1_125B4(struct M753FxObj_s *thisP, Mtx mtx);
+extern void fn_1_12E6C(M753RIPPLE *thisP, Mtx cam);
 extern void *lbl_1_data_988[];
 extern void *lbl_1_data_978[];
 struct M753Wave_s;
-extern void fn_1_13E64(struct M753Wave_s *this, Mtx cam);
+extern void fn_1_13E64(struct M753Wave_s *thisP, Mtx cam);
 extern void *lbl_1_data_968[];
-extern void fn_1_1475C(M753FX *this, Mtx mtx);
+extern void fn_1_1475C(M753FX *thisP, Mtx mtx);
 struct M753Shadow_s;
-extern void fn_1_14EA8(struct M753Shadow_s *this, Mtx cam);
+extern void fn_1_14EA8(struct M753Shadow_s *thisP, Mtx cam);
 extern void *lbl_1_data_958[];
 extern s32 lbl_1_bss_140;
 extern s8 lbl_1_bss_144;
@@ -3371,26 +3371,26 @@ extern char lbl_1_data_B4C[];
 extern f64 lbl_1_rodata_D60;
 extern void *lbl_1_data_C48[];
 extern void ObjectSetup(void);
-extern void fn_1_2AC(M753GAME *this);
-extern M753MAZE *fn_1_1D2C(M753MAZE *this, s16 del);
+extern void fn_1_2AC(M753GAME *thisP);
+extern M753MAZE *fn_1_1D2C(M753MAZE *thisP, s16 del);
 typedef struct M784IntVec_s {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 count;
     /* 0x08 */ s32 *data;
 } M784INTVEC;
 
-s32 fn_1_21C0(M753MAZE *this, s32 i);
-extern void fn_1_77E0(M753PCTRL *this);
-extern void fn_1_78EC(M753HUMANCTRL *this, M753PADIN *out);
-extern M753PCTRL *fn_1_8BE0(M753PCTRL *this, s16 del);
-extern M753HUMANCTRL *fn_1_8C48(M753HUMANCTRL *this, s16 del);
+s32 fn_1_21C0(M753MAZE *thisP, s32 i);
+extern void fn_1_77E0(M753PCTRL *thisP);
+extern void fn_1_78EC(M753HUMANCTRL *thisP, M753PADIN *out);
+extern M753PCTRL *fn_1_8BE0(M753PCTRL *thisP, s16 del);
+extern M753HUMANCTRL *fn_1_8C48(M753HUMANCTRL *thisP, s16 del);
 extern int fn_1_BD7C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b);
-extern u16 *fn_1_C018(M753S16VEC *this, u32 idx);
+extern u16 *fn_1_C018(M753S16VEC *thisP, u32 idx);
 extern void fn_1_C090(M753S16VEC *v, u16 *pos, u32 n, u16 *val);
-extern void *fn_1_C4BC(M753LIST *this, s16 del);
-extern void *fn_1_C554(M753LIST *this, s16 del);
-extern M753MODELREC **fn_1_C5E4(M753MODELREC **this, s16 del);
-extern void *fn_1_C660(M753LIST *this, s16 del);
+extern void *fn_1_C4BC(M753LIST *thisP, s16 del);
+extern void *fn_1_C554(M753LIST *thisP, s16 del);
+extern M753MODELREC **fn_1_C5E4(M753MODELREC **thisP, s16 del);
+extern void *fn_1_C660(M753LIST *thisP, s16 del);
 extern void fn_1_C6E8(M753LISTNODE **out, M753LIST *list, M753LISTNODE **first, M753LISTNODE **last);
 extern void fn_1_C7C4(M753LIST *list);
 extern void *fn_1_1A4A4(s32 size);
@@ -3415,18 +3415,18 @@ extern f32 fn_1_1B4EC(M753WRAP *w, f32 a, f32 b);
 extern u32 fn_1_2A9F0(M753MT *r);
 extern f32 fn_1_2AED8(M753MT *r);
 extern f32 fn_1_2B09C(M753MT *r);
-extern M753GAME *fn_1_0(M753GAME *this);
+extern M753GAME *fn_1_0(M753GAME *thisP);
 extern f32 lbl_1_rodata_20;
 extern f32 lbl_1_rodata_24;
 extern f32 lbl_1_rodata_28;
 extern s32 ThreadResume(void *thread, s32 arg);
 extern u8 lbl_1_data_184[]; /* maze state vtable */
-extern s32 *fn_1_2294(M753INTVEC *this, u32 idx);
+extern s32 *fn_1_2294(M753INTVEC *thisP, u32 idx);
 extern M753PCTRLVTBL lbl_1_data_594; /* controller base */
 extern M753PCTRLVTBL lbl_1_data_580; /* human controller */
 struct M753ComB_s;
-extern void fn_1_7E9C(struct M753ComB_s *this, M753MSG *msg);
-extern void fn_1_BDF0(M753PLAYERB *this);
+extern void fn_1_7E9C(struct M753ComB_s *thisP, M753MSG *msg);
+extern void fn_1_BDF0(M753PLAYERB *thisP);
 extern char lbl_1_data_776[];
 extern void *memmove(void *dst, const void *src, u32 n);
 extern void *memcpy(void *dst, const void *src, u32 n);
@@ -3772,16 +3772,16 @@ static inline M753MAZE *H3_MazeGet1(void)
 
 #pragma dont_inline reset
 extern void *fn_1_2C4D4(void *thread, s16 del);
-M753GAME *fn_1_11C(M753GAME *this, s16 del)
+M753GAME *fn_1_11C(M753GAME *thisP, s16 del)
 {
     u8 *holder;
 
-    if (this != 0) {
-        this->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_54;
-        *(void **)this->thread = lbl_1_data_54 + 0x18;
-        this->broadcasterVtbl = lbl_1_data_54 + 0x28;
-        if (&this->broadcasterData != 0) {
-            holder = this->broadcasterData;
+    if (thisP != 0) {
+        thisP->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_54;
+        *(void **)thisP->thread = lbl_1_data_54 + 0x18;
+        thisP->broadcasterVtbl = lbl_1_data_54 + 0x28;
+        if (&thisP->broadcasterData != 0) {
+            holder = thisP->broadcasterData;
             if (holder != 0) {
                 fn_1_9284((M753GAMEDATA *)&((M753WORLD *)holder)->res, -1);
                 fn_1_241A4(((M753WORLD *)holder)->registry, -1);
@@ -3789,20 +3789,20 @@ M753GAME *fn_1_11C(M753GAME *this, s16 del)
                 OpDelete(holder);
             }
         }
-        fn_1_1EA34(&this->broadcasterVtbl, 0);
-        fn_1_2C4D4(this->thread, 0);
-        GameShell_dtor(&this->shell, 0);
+        fn_1_1EA34(&thisP->broadcasterVtbl, 0);
+        fn_1_2C4D4(thisP->thread, 0);
+        GameShell_dtor(&thisP->shell, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
-void fn_1_2AC(M753GAME *this)
+void fn_1_2AC(M753GAME *thisP)
 {
-    ThreadResume(this->thread, 0);
+    ThreadResume(thisP->thread, 0);
     EngineUpdateA();
     EngineUpdateB();
     MgActorExec();
@@ -3813,12 +3813,12 @@ void fn_1_74C(void)
 {
 }
 
-u8 **fn_1_770(u8 **this, s16 del)
+u8 **fn_1_770(u8 **thisP, s16 del)
 {
     u8 *holder;
 
-    if (this != 0) {
-        holder = *this;
+    if (thisP != 0) {
+        holder = *thisP;
         if (holder != 0) {
             fn_1_9284((M753GAMEDATA *)&((M753WORLD *)holder)->res, -1);
             fn_1_241A4(((M753WORLD *)holder)->registry, -1);
@@ -3826,10 +3826,10 @@ u8 **fn_1_770(u8 **this, s16 del)
             OpDelete(holder);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -3896,11 +3896,11 @@ f32 fn_1_AF0(Vec *v)
     return 180.0 * atan2(v->x, v->z) / 3.141592653589793;
 }
 
-void fn_1_E74(M753STARTER *this, u32 mot, u8 loop, f32 start, f32 shift)
+void fn_1_E74(M753STARTER *thisP, u32 mot, u8 loop, f32 start, f32 shift)
 {
-    if (this->mot != mot) {
-        fn_1_29C2C((M753MOTMDL *)(&this->mdl), mot, shift, start, !loop ? 0 : 0x40000001);
-        this->mot = mot;
+    if (thisP->mot != mot) {
+        fn_1_29C2C((M753MOTMDL *)(&thisP->mdl), mot, shift, start, !loop ? 0 : 0x40000001);
+        thisP->mot = mot;
     }
 }
 
@@ -3927,56 +3927,56 @@ void fn_1_17F0(M753LISTENER *reg, M753BOUND *src, s32 key)
     fn_1_23450(reg, o, key);
 }
 
-void *fn_1_18A0(void **this, s16 del)
+void *fn_1_18A0(void **thisP, s16 del)
 {
-    if (this != 0) {
-        *this = &lbl_1_data_140;
+    if (thisP != 0) {
+        *thisP = &lbl_1_data_140;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753VTBLOBJ *fn_1_18F8(M753VTBLOBJ *this, s16 del)
+M753VTBLOBJ *fn_1_18F8(M753VTBLOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_130;
-        if (this != 0) {
-            this->vtbl = &lbl_1_data_140;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_130;
+        if (thisP != 0) {
+            thisP->vtbl = &lbl_1_data_140;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_1964(register void *this0, register s32 *a1)
 {
-    register void *this = this0;
+    register void *thisP = this0;
     s32 *arg = a1;
-    register void *obj = *(void **)((u8 *)this + 0x10);
+    register void *obj = *(void **)((u8 *)thisP + 0x10);
 
     asm {
         mr r3, obj
         lwz r4, arg
-        addi r12, this, 0x4
+        addi r12, thisP, 0x4
         bl __ptmf_scall
         nop
     }
 }
 
 #pragma dont_inline reset
-M753INTVEC *fn_1_1C0C(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_1C0C(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -3984,43 +3984,43 @@ M753INTVEC *fn_1_1C0C(M753INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_1CA0(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_1CA0(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753MAZE *fn_1_1D2C(M753MAZE *this, s16 del)
+M753MAZE *fn_1_1D2C(M753MAZE *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_184;
-        if (&this->players != 0) {
-            if (&this->players != 0) {
-                if (&this->players != 0) {
-                    s32 *const *p = &this->players.data;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_184;
+        if (&thisP->players != 0) {
+            if (&thisP->players != 0) {
+                if (&thisP->players != 0) {
+                    s32 *const *p = &thisP->players.data;
 
                     if (*p != 0) {
-                        s32 **q = &this->players.data;
+                        s32 **q = &thisP->players.data;
                         s32 *d = *q;
 
                         OpDelete(d);
@@ -4028,26 +4028,26 @@ M753MAZE *fn_1_1D2C(M753MAZE *this, s16 del)
                 }
             }
         }
-        if (&this->players != 0) {
+        if (&thisP->players != 0) {
             lbl_1_bss_1C = NULL;
         }
-        fn_1_24028(this, 0);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_1FC4(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_1FC4(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -4055,36 +4055,36 @@ M753INTVEC *fn_1_1FC4(M753INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_2058(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_2058(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
-s32 fn_1_21C0(M753MAZE *this, s32 i)
+s32 fn_1_21C0(M753MAZE *thisP, s32 i)
 {
-    s32 *p = (s32 *)fn_1_2294((M753INTVEC *)((M784INTVEC *)(((u8 *)this) + 0x10)), i);
+    s32 *p = (s32 *)fn_1_2294((M753INTVEC *)((M784INTVEC *)(((u8 *)thisP) + 0x10)), i);
 
     return *p;
 }
@@ -4113,22 +4113,22 @@ void fn_1_220C(void)
 
 
 #pragma dont_inline on
-M753INTVEC *fn_1_2210(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_2210(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        s32 *const *p = &this->data;
+    if (thisP != 0) {
+        s32 *const *p = &thisP->data;
 
         if (*p != 0) {
-            s32 **q = &this->data;
+            s32 **q = &thisP->data;
             s32 *d = *q;
 
             OpDelete(d);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -4301,15 +4301,15 @@ void VecInsert(M753INTVEC *vec, s32 *volatile pos, u32 n, s32 *volatile val)
 }
 
 #pragma dont_inline on
-M753VIEW *fn_1_2818(M753VIEW *this, s16 del)
+M753VIEW *fn_1_2818(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_1C = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -4386,9 +4386,9 @@ void fn_1_2F28(void)
 
 
 #pragma dont_inline on
-Vec fn_1_2F2C(M753SPOTS *this, s32 i)
+Vec fn_1_2F2C(M753SPOTS *thisP, s32 i)
 {
-    Vec **pd = &this->pos.data;
+    Vec **pd = &thisP->pos.data;
     Vec *p = *pd + i;
 
     return *p;
@@ -4397,9 +4397,9 @@ Vec fn_1_2F2C(M753SPOTS *this, s32 i)
 
 
 #pragma dont_inline on
-Vec fn_1_2F70(M753SPOTS *this, s32 i)
+Vec fn_1_2F70(M753SPOTS *thisP, s32 i)
 {
-    Vec **pd = &this->rot.data;
+    Vec **pd = &thisP->rot.data;
     Vec *p = *pd + i;
 
     return *p;
@@ -4415,15 +4415,15 @@ void fn_1_3680(void)
 
 
 #pragma dont_inline on
-M753VIEW *fn_1_3CFC(M753VIEW *this, s16 del)
+M753VIEW *fn_1_3CFC(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_78 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -4449,14 +4449,14 @@ void fn_1_3D58(M753LISTENER *reg, M753BOUND *src, s32 key)
 
 void fn_1_3E08(register void *this0, register s32 *a1)
 {
-    register void *this = this0;
+    register void *thisP = this0;
     s32 *arg = a1;
-    register void *obj = *(void **)((u8 *)this + 0x10);
+    register void *obj = *(void **)((u8 *)thisP + 0x10);
 
     asm {
         mr r3, obj
         lwz r4, arg
-        addi r12, this, 0x4
+        addi r12, thisP, 0x4
         bl __ptmf_scall
         nop
     }
@@ -4700,18 +4700,18 @@ M753VEC *fn_1_4404(M753VEC *v, s16 del)
     return v;
 }
 
-M753VTBLOBJ *fn_1_4490(M753VTBLOBJ *this, s16 del)
+M753VTBLOBJ *fn_1_4490(M753VTBLOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_2DC;
-        if (this != 0) {
-            this->vtbl = &lbl_1_data_140;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_2DC;
+        if (thisP != 0) {
+            thisP->vtbl = &lbl_1_data_140;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -4734,10 +4734,10 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma cplusplus reset
 
 extern void *fn_1_1E2EC(void *obj);
-extern void *fn_1_24094(M753REG *this);
+extern void *fn_1_24094(M753REG *thisP);
 extern M753GAME *fn_1_2C458(void *thread, s32 stack);
-extern GAMESHELL *fn_1_26FC8(GAMESHELL *this);
-extern M753INTVEC *fn_1_8E98(M753INTVEC *this);
+extern GAMESHELL *fn_1_26FC8(GAMESHELL *thisP);
+extern M753INTVEC *fn_1_8E98(M753INTVEC *thisP);
 
 static void H_IntVecInit(M753INTVEC *v)
 {
@@ -4786,46 +4786,46 @@ static void H_AnimPush(M753INTVEC *v, ANIMDATA *a)
 
 /* Stage data holder: three vectors (the first holds the three sprite animations 0x830017..0x830019). */
 #pragma dont_inline off
-M753INTVEC *fn_1_8E98(M753INTVEC *this)
+M753INTVEC *fn_1_8E98(M753INTVEC *thisP)
 {
-    lbl_1_bss_28 = this;
+    lbl_1_bss_28 = thisP;
     {
-        M753INTVEC *a = this;
+        M753INTVEC *a = thisP;
 
         H_IntVecInit(a);
     }
     {
-        M753INTVEC *b = this + 1;
+        M753INTVEC *b = thisP + 1;
 
         H_IntVecInit(b);
     }
     {
-        M753INTVEC *c = this + 2;
+        M753INTVEC *c = thisP + 2;
 
         H_IntVecInit(c);
     }
-    H_AnimPush(this, HuSprAnimRead(HuDataSelHeapReadNum(0x830017, 0x10000000, 2)));
-    H_AnimPush(this, HuSprAnimRead(HuDataSelHeapReadNum(0x830018, 0x10000000, 2)));
-    H_AnimPush(this, HuSprAnimRead(HuDataSelHeapReadNum(0x830019, 0x10000000, 2)));
-    return this;
+    H_AnimPush(thisP, HuSprAnimRead(HuDataSelHeapReadNum(0x830017, 0x10000000, 2)));
+    H_AnimPush(thisP, HuSprAnimRead(HuDataSelHeapReadNum(0x830018, 0x10000000, 2)));
+    H_AnimPush(thisP, HuSprAnimRead(HuDataSelHeapReadNum(0x830019, 0x10000000, 2)));
+    return thisP;
 }
 #pragma dont_inline on
 
 /* M753GAME constructor: shell base, game thread, event broadcaster, game data holder (0x58 bytes). */
-M753GAME *fn_1_0(M753GAME *this)
+M753GAME *fn_1_0(M753GAME *thisP)
 {
     u8 *h;
     u8 *holder;
     u8 *w;
     u8 *t;
 
-    GameShell_ctor(&this->shell);
-    fn_1_2C458(this->thread, 0x8000);
-    fn_1_1EA18(&this->broadcasterVtbl);
-    this->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_54;
-    *(void **)this->thread = lbl_1_data_54 + 0x18;
-    this->broadcasterVtbl = lbl_1_data_54 + 0x28;
-    this->broadcasterFlag = 0;
+    GameShell_ctor(&thisP->shell);
+    fn_1_2C458(thisP->thread, 0x8000);
+    fn_1_1EA18(&thisP->broadcasterVtbl);
+    thisP->shell.vtbl = (GAMESHELLVTBL *)lbl_1_data_54;
+    *(void **)thisP->thread = lbl_1_data_54 + 0x18;
+    thisP->broadcasterVtbl = lbl_1_data_54 + 0x28;
+    thisP->broadcasterFlag = 0;
     holder = OpNew(0x58);
     if (holder != 0) {
         h = holder;
@@ -4839,13 +4839,13 @@ M753GAME *fn_1_0(M753GAME *this)
     }
     {
         w = holder;
-        this->broadcasterData = w;
+        thisP->broadcasterData = w;
     }
-    this->winnerEnt = -1;
-    fn_1_1EB20(&this->broadcasterVtbl, 0);
+    thisP->winnerEnt = -1;
+    fn_1_1EB20(&thisP->broadcasterVtbl, 0);
     fn_1_167A0(1, 0x30, 0x50, lbl_1_rodata_20);
     fn_1_16770(0x68, 0x7F, lbl_1_rodata_24, lbl_1_rodata_28);
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -4870,15 +4870,15 @@ ANIMDATA *fn_1_4784(s32 dataNum)
     return anim;
 }
 
-M753INTVEC *fn_1_4CB8(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_4CB8(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -4886,30 +4886,30 @@ M753INTVEC *fn_1_4CB8(M753INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_4D4C(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_4D4C(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_4F94(void)
@@ -4924,15 +4924,15 @@ void fn_1_513C(void)
 {
 }
 
-M753INTVEC *fn_1_5A84(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_5A84(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -4940,39 +4940,39 @@ M753INTVEC *fn_1_5A84(M753INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_5B18(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_5B18(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #undef fn_1_26534
 #define fn_1_26534(a0, a1) fn_1_26534((void *)(a0), a1)
-M753GRAB *fn_1_5BA4(M753GRAB *this, s16 del)
+M753GRAB *fn_1_5BA4(M753GRAB *thisP, s16 del)
 {
-    if (this != 0) {
-        this->obj.vtbl = (void **)lbl_1_data_35C;
-        this->hook.vtbl = (void **)(lbl_1_data_35C + 0x10);
+    if (thisP != 0) {
+        thisP->obj.vtbl = (void **)lbl_1_data_35C;
+        thisP->hook.vtbl = (void **)(lbl_1_data_35C + 0x10);
         GXSetNumIndStages(0);
         GXSetTevDirect(GX_TEVSTAGE0);
         GXSetTevDirect(GX_TEVSTAGE1);
@@ -4980,13 +4980,13 @@ M753GRAB *fn_1_5BA4(M753GRAB *this, s16 del)
         GXSetTexCoordScaleManually(GX_TEXCOORD0, GX_FALSE, 0, 0);
         GXSetTexCoordScaleManually(GX_TEXCOORD1, GX_FALSE, 0, 0);
         GXSetTexCoordScaleManually(GX_TEXCOORD2, GX_FALSE, 0, 0);
-        if (&this->buf != 0) {
-            if (&this->buf != 0) {
-                if (&this->buf != 0) {
-                    u8 **pd = &this->buf.data;
+        if (&thisP->buf != 0) {
+            if (&thisP->buf != 0) {
+                if (&thisP->buf != 0) {
+                    u8 **pd = &thisP->buf.data;
 
                     if (*pd != 0) {
-                        u8 **pd2 = &this->buf.data;
+                        u8 **pd2 = &thisP->buf.data;
                         u8 *p = *pd2;
 
                         OpDelete(p);
@@ -4994,17 +4994,17 @@ M753GRAB *fn_1_5BA4(M753GRAB *this, s16 del)
                 }
             }
         }
-        if (this != 0) {
-            this->obj.vtbl = (void **)lbl_1_data_380;
-            this->hook.vtbl = (void **)(lbl_1_data_380 + 0x10);
-            fn_1_26534(&this->hook, 0);
-            fn_1_24028(this, 0);
+        if (thisP != 0) {
+            thisP->obj.vtbl = (void **)lbl_1_data_380;
+            thisP->hook.vtbl = (void **)(lbl_1_data_380 + 0x10);
+            fn_1_26534(&thisP->hook, 0);
+            fn_1_24028(thisP, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #undef fn_1_26534
 
@@ -5030,26 +5030,26 @@ M753MODELREC *fn_1_60B4(M753MODELREC *r, s16 del)
 #pragma dont_inline reset
 #undef fn_1_28080
 #define fn_1_28080(a0, a1) fn_1_28080((void *)(a0), a1)
-M753RIPPLE *fn_1_6114(M753RIPPLE *this, s16 del)
+M753RIPPLE *fn_1_6114(M753RIPPLE *thisP, s16 del)
 {
-    if (this != 0) {
-        this->obj.vtbl = (void **)lbl_1_data_34C;
-        if (&this->rec != 0) {
-            if (&this->rec != 0) {
-                fn_1_28080(&this->rec, -1);
+    if (thisP != 0) {
+        thisP->obj.vtbl = (void **)lbl_1_data_34C;
+        if (&thisP->rec != 0) {
+            if (&thisP->rec != 0) {
+                fn_1_28080(&thisP->rec, -1);
             }
         }
-        fn_1_24028(this, 0);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #undef fn_1_28080
 
 
-void fn_1_619C(void *this, s32 model, f32 r, f32 g, f32 b)
+void fn_1_619C(void *thisP, s32 model, f32 r, f32 g, f32 b)
 {
     HU3D_MODEL *m = &Hu3DData[model];
     HSF_MATERIAL *mat = m->hsf->material;
@@ -5071,22 +5071,22 @@ void fn_1_634C(HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *mat)
     fn_1_638C(drawObj->model->hookData, drawObj, mat);
 }
 
-M753INTVEC *fn_1_6774(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_6774(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        s32 *const *p = &this->data;
+    if (thisP != 0) {
+        s32 *const *p = &thisP->data;
 
         if (*p != 0) {
-            s32 **q = &this->data;
+            s32 **q = &thisP->data;
             s32 *d = *q;
 
             OpDelete(d);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 asm void fn_1_6A44(void)
@@ -5124,29 +5124,29 @@ asm void fn_1_6A64(void)
     b fn_1_5BA4
 }
 
-M753VIEW *fn_1_6A6C(M753VIEW *this, s16 del)
+M753VIEW *fn_1_6A6C(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_A0 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753MARK *fn_1_6AC8(M753MARK *this, s16 del)
+M753MARK *fn_1_6AC8(M753MARK *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_380;
-        this->vtbl14 = lbl_1_data_380 + 0x10;
-        fn_1_26534((struct M753Hook_s *)this->sub10, 0);
-        fn_1_24028(this, 0);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_380;
+        thisP->vtbl14 = lbl_1_data_380 + 0x10;
+        fn_1_26534((struct M753Hook_s *)thisP->sub10, 0);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 ANIMDATA *fn_1_6B48(s32 dataNum)
@@ -5169,15 +5169,15 @@ void fn_1_7280(void)
 {
 }
 
-M753VIEW *fn_1_74C8(M753VIEW *this, s16 del)
+M753VIEW *fn_1_74C8(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_48 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 asm void fn_1_77D0(void)
@@ -5213,9 +5213,9 @@ extern "C" void fn_1_77E0(M753PCTRL *ctrl)
 #pragma cplusplus reset
 
 #pragma dont_inline reset
-void fn_1_78EC(M753HUMANCTRL *this, M753PADIN *out)
+void fn_1_78EC(M753HUMANCTRL *thisP, M753PADIN *out)
 {
-    s32 pad = this->padNo;
+    s32 pad = thisP->padNo;
     f32 x = HuPadStkXf[pad];
     f32 y = HuPadStkYf[pad];
     f64 len = sqrt(x * x + y * y);
@@ -5227,9 +5227,9 @@ void fn_1_78EC(M753HUMANCTRL *this, M753PADIN *out)
     out->btn = HuPadBtn[pad];
 }
 
-void fn_1_7CD8(M753MARK *this)
+void fn_1_7CD8(M753MARK *thisP)
 {
-    fn_1_7D2C((struct M753ComB_s *)this);
+    fn_1_7D2C((struct M753ComB_s *)thisP);
 }
 
 void fn_1_7DC0(void)
@@ -5248,35 +5248,35 @@ void fn_1_7E98(void)
 {
 }
 
-M753PCTRL *fn_1_8BE0(M753PCTRL *this, s16 del)
+M753PCTRL *fn_1_8BE0(M753PCTRL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = &lbl_1_data_594;
-        fn_1_1ACDC(&this->vpad, -1);
+    if (thisP != 0) {
+        thisP->vtbl = &lbl_1_data_594;
+        fn_1_1ACDC(&thisP->vpad, -1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_8C44(void)
 {
 }
 
-M753HUMANCTRL *fn_1_8C48(M753HUMANCTRL *this, s16 del)
+M753HUMANCTRL *fn_1_8C48(M753HUMANCTRL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->base.vtbl = &lbl_1_data_580;
-        if (this != 0) {
-            this->base.vtbl = &lbl_1_data_594;
-            fn_1_1ACDC(&this->base.vpad, -1);
+    if (thisP != 0) {
+        thisP->base.vtbl = &lbl_1_data_580;
+        if (thisP != 0) {
+            thisP->base.vtbl = &lbl_1_data_594;
+            fn_1_1ACDC(&thisP->base.vpad, -1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -5302,15 +5302,15 @@ ANIMDATA *fn_1_8E54(s32 dataNum)
     return anim;
 }
 
-M753INTVEC *fn_1_9044(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_9044(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -5318,41 +5318,41 @@ M753INTVEC *fn_1_9044(M753INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_90D8(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_90D8(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_9164(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_9164(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -5360,30 +5360,30 @@ M753INTVEC *fn_1_9164(M753INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_91F8(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_91F8(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -5397,15 +5397,15 @@ void Game_InitD(void *data)
 }
 
 #pragma dont_inline reset
-M753VIEW *fn_1_9B2C(M753VIEW *this, s16 del)
+M753VIEW *fn_1_9B2C(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_28 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_AF6C(void)
@@ -5432,15 +5432,15 @@ int fn_1_BD7C(COL_NARROW_PARAM *a, COL_NARROW_PARAM *b)
 }
 
 #pragma dont_inline reset
-M753INTVEC *fn_1_BE74(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_BE74(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -5448,60 +5448,60 @@ M753INTVEC *fn_1_BE74(M753INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_BF08(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_BF08(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_BF94(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_BF94(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        s32 *const *p = &this->data;
+    if (thisP != 0) {
+        s32 *const *p = &thisP->data;
 
         if (*p != 0) {
-            s32 **q = &this->data;
+            s32 **q = &thisP->data;
             s32 *d = *q;
 
             OpDelete(d);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* vector<u16>::at. Defined after its callers in the original (address order). */
 #pragma dont_inline on
-u16 *fn_1_C018(M753S16VEC *this, u32 idx)
+u16 *fn_1_C018(M753S16VEC *thisP, u32 idx)
 {
-    if (idx >= this->count) {
+    if (idx >= thisP->count) {
         fprintf(&__files[2], "vector::at index out of range");
         fn_800F6464();
     }
     {
-        u16 **dp = &this->data;
+        u16 **dp = &thisP->data;
 
         return *dp + idx;
     }
@@ -5585,11 +5585,11 @@ extern "C" M753CTRLHOLDER *fn_1_C440(M753CTRLHOLDER *self, s16 del)
 
 #pragma auto_inline reset
 
-void *fn_1_C4BC(M753LIST *this, s16 del)
+void *fn_1_C4BC(M753LIST *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
                 M753LISTNODE *h;
                 M753LISTNODE *b;
                 M753LISTNODE *n1;
@@ -5600,23 +5600,23 @@ void *fn_1_C4BC(M753LIST *this, s16 del)
                 M753LISTNODE **pb;
                 M753LISTNODE *out;
 
-                n0 = &this->head;
+                n0 = &thisP->head;
                 n1 = n0;
                 end = n1;
                 pe = &end;
-                h = &this->head;
+                h = &thisP->head;
                 b = h->next;
                 begin = b;
                 pb = &begin;
 
-                fn_1_C6E8(&out, this, pb, pe);
+                fn_1_C6E8(&out, thisP, pb, pe);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma cplusplus on
@@ -5680,15 +5680,15 @@ class __done; /* instantiates the templates above, while C++ is on */
     } while (0)
 #undef fn_1_28080
 #define fn_1_28080(a0, a1) fn_1_28080((void *)(a0), a1)
-M753MODELREC **fn_1_C5E4(M753MODELREC **this, s16 del)
+M753MODELREC **fn_1_C5E4(M753MODELREC **thisP, s16 del)
 {
-    if (this != 0) {
-        M753_MDLPTR_DEL(*this);
+    if (thisP != 0) {
+        M753_MDLPTR_DEL(*thisP);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #undef M753_MDLPTR_DEL
 #undef fn_1_28080
@@ -5832,15 +5832,15 @@ ANIMDATA *fn_1_CBA4(s32 dataNum)
     return anim;
 }
 
-M753VIEW *fn_1_CDC0(M753VIEW *this, s16 del)
+M753VIEW *fn_1_CDC0(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_24 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 f32 fn_1_CF70(f32 a, f32 b, f32 t)
@@ -5901,15 +5901,15 @@ void *fn_1_D4F8(M753VEC *v, s16 del)
 
 
 #pragma dont_inline reset
-M753INTVEC *fn_1_D550(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_D550(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -5917,30 +5917,30 @@ M753INTVEC *fn_1_D550(M753INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_D5E4(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_D5E4(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_D790(void)
@@ -5973,30 +5973,30 @@ M753VEC *fn_1_11144(M753VEC *v, s16 del)
     return v;
 }
 
-M753VTBLOBJ *fn_1_111D0(M753VTBLOBJ *this, s16 del)
+M753VTBLOBJ *fn_1_111D0(M753VTBLOBJ *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_91C;
-        if (this != 0) {
-            this->vtbl = &lbl_1_data_140;
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_91C;
+        if (thisP != 0) {
+            thisP->vtbl = &lbl_1_data_140;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline reset
-M753VIEW *fn_1_113EC(M753VIEW *this, s16 del)
+M753VIEW *fn_1_113EC(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_64 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* ===== Obstacle step (placed before the helpers it must call out of line) ===== */
@@ -6030,13 +6030,13 @@ extern M753DELEGATE lbl_1_data_888;
 extern void *lbl_1_bss_64;
 extern void *lbl_1_bss_A0;
 extern void *lbl_1_bss_28;
-extern Vec fn_1_993C(u8 *this, s32 i);
-extern f32 fn_1_9980(u8 *this, s32 i);
-extern void *fn_1_99BC(u8 *this);
-extern void fn_1_14E08(u8 *this, s32 v);
-extern void fn_1_14E00(u8 *this, f32 v);
-extern void fn_1_120E8(u8 *this, f32 v);
-extern void fn_1_13D50(u8 *this, f32 *a, f32 *b, f32 v);
+extern Vec fn_1_993C(u8 *thisP, s32 i);
+extern f32 fn_1_9980(u8 *thisP, s32 i);
+extern void *fn_1_99BC(u8 *thisP);
+extern void fn_1_14E08(u8 *thisP, s32 v);
+extern void fn_1_14E00(u8 *thisP, f32 v);
+extern void fn_1_120E8(u8 *thisP, f32 v);
+extern void fn_1_13D50(u8 *thisP, f32 *a, f32 *b, f32 v);
 extern u8 fn_1_531C(struct M753Course5194_s *course, Vec *pos, f32 radius, Vec *out, u8 flag);
 /* One 0x1C byte record per obstacle (lane factor and start position). */
 typedef struct M753ObstInfo_s {
@@ -6133,7 +6133,7 @@ extern f32 lbl_1_rodata_978;
 extern M753DELEGATE lbl_1_data_888;
 
 
-extern void fn_1_D8D4(M753OBSTSET *this, s32 j);
+extern void fn_1_D8D4(M753OBSTSET *thisP, s32 j);
 
 /* Member getters of the C++ original. */
 static inline u8 M753_ObstActive(M753OBST *o)
@@ -6195,7 +6195,7 @@ static inline M753OBST **M753_ObstSlot(M753INTVEC *v, s32 i)
 
 /* Pushes obstacle j out of the static stage spheres (position vector bss_28 + 0x14, radii + 0x20). */
 #pragma dont_inline off
-void fn_1_DC60(M753OBSTSET *this, s32 j)
+void fn_1_DC60(M753OBSTSET *thisP, s32 j)
 {
     M753OBST *a;
     s32 i;
@@ -6204,7 +6204,7 @@ void fn_1_DC60(M753OBSTSET *this, s32 j)
 
     res = M753_View();
     n = (s32)fn_1_99BC(res);
-    a = *M753_ObstSlot(&this->objs, j);
+    a = *M753_ObstSlot(&thisP->objs, j);
     if (M753_ObstActive(a) != 0) {
         f32 ra = lbl_1_rodata_8CC * M753_ObstScale(a);
         Vec pa = M753_ObstPos(a);
@@ -6275,14 +6275,14 @@ extern f32 lbl_1_rodata_908;
 extern f32 lbl_1_rodata_90C;
 extern f32 lbl_1_rodata_910;
 extern struct M753ModelMots_s *fn_1_298E0(struct M753ModelMots_s *m, M753MODELREC *src);
-extern void fn_1_EC28(struct M753MotObj_s *this, u32 mot, u8 loop);
-extern M753FX *fn_1_116E0(M753FX *this, s32 cam);
-extern M753SHADOW *fn_1_14BFC(M753SHADOW *this, s32 cam, f32 size, s32 layer);
-extern struct M753Wave_s *fn_1_13BDC(struct M753Wave_s *this);
-extern void fn_1_13DF4(u8 *this);
-extern M753FX *fn_1_14388(M753FX *this);
-extern u8 fn_1_E964(M753OBST *this);
-extern void fn_1_F04C(M753OBST *this, s32 type);
+extern void fn_1_EC28(struct M753MotObj_s *thisP, u32 mot, u8 loop);
+extern M753FX *fn_1_116E0(M753FX *thisP, s32 cam);
+extern M753SHADOW *fn_1_14BFC(M753SHADOW *thisP, s32 cam, f32 size, s32 layer);
+extern struct M753Wave_s *fn_1_13BDC(struct M753Wave_s *thisP);
+extern void fn_1_13DF4(u8 *thisP);
+extern M753FX *fn_1_14388(M753FX *thisP);
+extern u8 fn_1_E964(M753OBST *thisP);
+extern void fn_1_F04C(M753OBST *thisP, s32 type);
 
 /* Listener registration as the C++ original built it (same shape as m751 / m761). */
 static inline M753DELEGATE *M753_PtmfSet(M753DELEGATE *dst, M753DELEGATE f)
@@ -6316,101 +6316,101 @@ static inline M753DELEGATE *M753_PtmfSet(M753DELEGATE *dst, M753DELEGATE f)
 
 /* Obstacle constructor: copies the template model, builds a shadow, six wave rings and two effects. */
 #pragma dont_inline off
-M753OBST *fn_1_E420(M753OBST *this, M753MODELREC *tmpl, s32 idx, s32 type, s32 parity)
+M753OBST *fn_1_E420(M753OBST *thisP, M753MODELREC *tmpl, s32 idx, s32 type, s32 parity)
 {
     s32 i;
 
-    fn_1_23F4C(this, 2);
-    fn_1_298E0((struct M753ModelMots_s *)&this->mdl, tmpl);
-    this->obj.vtbl = (void **)lbl_1_data_8C4;
-    this->mot = -1;
-    this->idx = idx;
-    this->active = 0;
-    this->type = type;
-    this->s74 = 0;
-    this->parity = parity;
-    this->b84 = 0;
-    this->b85 = 0;
-    this->s90 = 0;
-    fn_1_2327C(&this->listener, 0);
-    M753_LISTEN3(&this->listener, lbl_1_data_810, this, 2, fn_1_11448);
-    M753_LISTEN3(&this->listener, lbl_1_data_81C, this, 9, fn_1_11448);
-    this->pos.x = lbl_1_rodata_880;
-    this->pos.y = lbl_1_rodata_880;
-    this->pos.z = lbl_1_rodata_880;
-    this->rot.x = lbl_1_rodata_880;
-    this->rot.y = lbl_1_rodata_880;
-    this->rot.z = lbl_1_rodata_880;
-    this->v38.x = lbl_1_rodata_880;
-    this->v38.y = lbl_1_rodata_880;
-    this->v38.z = lbl_1_rodata_880;
-    this->v44.x = lbl_1_rodata_880;
-    this->v44.y = lbl_1_rodata_880;
-    this->v44.z = lbl_1_rodata_880;
-    this->scale = lbl_1_rodata_900;
-    this->f8C = lbl_1_rodata_8CC * this->scale;
-    fn_1_28100(&this->mdl.rec, 1);
-    fn_1_28B20(&this->mdl.rec);
-    fn_1_2845C(&this->mdl.rec, 1);
-    fn_1_281E8(&this->mdl.rec, &this->pos);
-    fn_1_28278(&this->mdl.rec, &this->rot);
-    fn_1_28494(&this->mdl.rec, 1);
-    fn_1_29A74(&this->mdl, (s32 *)lbl_1_rodata_8A0, 2);
-    fn_1_EC28((struct M753MotObj_s *)this, 0x830014, 1);
-    fn_1_28F7C(&this->mdl.rec, fn_1_2B894(lbl_1_rodata_904));
-    this->f58 = lbl_1_rodata_880;
-    this->f5c = (f32)this->idx;
-    this->f60 = lbl_1_rodata_880;
-    this->f78 = lbl_1_rodata_900;
-    this->f94 = lbl_1_rodata_908;
+    fn_1_23F4C(thisP, 2);
+    fn_1_298E0((struct M753ModelMots_s *)&thisP->mdl, tmpl);
+    thisP->obj.vtbl = (void **)lbl_1_data_8C4;
+    thisP->mot = -1;
+    thisP->idx = idx;
+    thisP->active = 0;
+    thisP->type = type;
+    thisP->s74 = 0;
+    thisP->parity = parity;
+    thisP->b84 = 0;
+    thisP->b85 = 0;
+    thisP->s90 = 0;
+    fn_1_2327C(&thisP->listener, 0);
+    M753_LISTEN3(&thisP->listener, lbl_1_data_810, thisP, 2, fn_1_11448);
+    M753_LISTEN3(&thisP->listener, lbl_1_data_81C, thisP, 9, fn_1_11448);
+    thisP->pos.x = lbl_1_rodata_880;
+    thisP->pos.y = lbl_1_rodata_880;
+    thisP->pos.z = lbl_1_rodata_880;
+    thisP->rot.x = lbl_1_rodata_880;
+    thisP->rot.y = lbl_1_rodata_880;
+    thisP->rot.z = lbl_1_rodata_880;
+    thisP->v38.x = lbl_1_rodata_880;
+    thisP->v38.y = lbl_1_rodata_880;
+    thisP->v38.z = lbl_1_rodata_880;
+    thisP->v44.x = lbl_1_rodata_880;
+    thisP->v44.y = lbl_1_rodata_880;
+    thisP->v44.z = lbl_1_rodata_880;
+    thisP->scale = lbl_1_rodata_900;
+    thisP->f8C = lbl_1_rodata_8CC * thisP->scale;
+    fn_1_28100(&thisP->mdl.rec, 1);
+    fn_1_28B20(&thisP->mdl.rec);
+    fn_1_2845C(&thisP->mdl.rec, 1);
+    fn_1_281E8(&thisP->mdl.rec, &thisP->pos);
+    fn_1_28278(&thisP->mdl.rec, &thisP->rot);
+    fn_1_28494(&thisP->mdl.rec, 1);
+    fn_1_29A74(&thisP->mdl, (s32 *)lbl_1_rodata_8A0, 2);
+    fn_1_EC28((struct M753MotObj_s *)thisP, 0x830014, 1);
+    fn_1_28F7C(&thisP->mdl.rec, fn_1_2B894(lbl_1_rodata_904));
+    thisP->f58 = lbl_1_rodata_880;
+    thisP->f5c = (f32)thisP->idx;
+    thisP->f60 = lbl_1_rodata_880;
+    thisP->f78 = lbl_1_rodata_900;
+    thisP->f94 = lbl_1_rodata_908;
     {
         M753FX *fx = OpNew(0x20);
 
         if (fx != 0) {
             fx = fn_1_116E0(fx, 0);
         }
-        this->fx = fx;
+        thisP->fx = fx;
     }
-    fn_1_11E98(this->fx, &this->pos);
+    fn_1_11E98(thisP->fx, &thisP->pos);
     {
         M753SHADOW *sh = OpNew(0x30);
 
         if (sh != 0) {
             sh = fn_1_14BFC(sh, 1, lbl_1_rodata_8EC, 0);
         }
-        this->shadow = sh;
+        thisP->shadow = sh;
     }
-    fn_1_14E00((u8 *)this->shadow, lbl_1_rodata_880);
+    fn_1_14E00((u8 *)thisP->shadow, lbl_1_rodata_880);
     for (i = 0; i < 6; i++) {
         struct M753Wave_s *rp = OpNew(0x44);
 
         if (rp != 0) {
             rp = fn_1_13BDC(rp);
         }
-        this->ring[i] = rp;
-        fn_1_13DF4((u8 *)this->ring[i]);
+        thisP->ring[i] = rp;
+        fn_1_13DF4((u8 *)thisP->ring[i]);
     }
-    this->sB0 = 0;
-    this->fB4 = lbl_1_rodata_880;
+    thisP->sB0 = 0;
+    thisP->fB4 = lbl_1_rodata_880;
     {
         M753FX *fx2 = OpNew(0x20);
 
         if (fx2 != 0) {
             fx2 = fn_1_14388(fx2);
         }
-        this->fx2 = fx2;
+        thisP->fx2 = fx2;
     }
     if (type == 0) {
-        this->f88 = lbl_1_rodata_90C;
+        thisP->f88 = lbl_1_rodata_90C;
     } else {
-        this->f88 = lbl_1_rodata_910;
+        thisP->f88 = lbl_1_rodata_910;
     }
-    fn_1_280C8(&this->mdl.rec, 1);
-    M753_SET_CB(this->state, lbl_1_data_828);
-    if (fn_1_E964(this) == 0) {
-        fn_1_F04C(this, this->type);
+    fn_1_280C8(&thisP->mdl.rec, 1);
+    M753_SET_CB(thisP->state, lbl_1_data_828);
+    if (fn_1_E964(thisP) == 0) {
+        fn_1_F04C(thisP, thisP->type);
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -6439,40 +6439,40 @@ extern f32 lbl_1_rodata_C8;
 extern f32 lbl_1_rodata_CC;
 
 #pragma dont_inline off
-M753NPC *fn_1_B48(M753NPC *this, Vec *pos, Vec *rot)
+M753NPC *fn_1_B48(M753NPC *thisP, Vec *pos, Vec *rot)
 {
-    fn_1_23F4C(this, 2);
-    fn_1_297BC(&this->mdl, 0x830009);
-    this->obj.vtbl = (void **)lbl_1_data_120;
-    this->pos = *pos;
-    this->rot = *rot;
-    this->mot = -1;
-    this->frozen = 0;
-    fn_1_2327C(&this->listener, 0);
-    M753_LISTEN3(&this->listener, lbl_1_data_C0, this, 9, fn_1_17F0);
-    M753_LISTEN3(&this->listener, lbl_1_data_CC, this, 10, fn_1_17F0);
-    fn_1_280C8(&this->mdl.rec, 0x4000);
-    fn_1_2845C(&this->mdl.rec, 7);
-    fn_1_281E8(&this->mdl.rec, &this->pos);
-    fn_1_28278(&this->mdl.rec, &this->rot);
-    fn_1_28494(&this->mdl.rec, 1);
-    fn_1_29A74(&this->mdl, (s32 *)lbl_1_rodata_90, 4);
-    fn_1_E74((M753STARTER *)this, 0x83000A, 1, lbl_1_rodata_A8, lbl_1_rodata_C8);
-    fn_1_E74((M753STARTER *)this, 0x83000B, 1, lbl_1_rodata_A8, lbl_1_rodata_C8);
+    fn_1_23F4C(thisP, 2);
+    fn_1_297BC(&thisP->mdl, 0x830009);
+    thisP->obj.vtbl = (void **)lbl_1_data_120;
+    thisP->pos = *pos;
+    thisP->rot = *rot;
+    thisP->mot = -1;
+    thisP->frozen = 0;
+    fn_1_2327C(&thisP->listener, 0);
+    M753_LISTEN3(&thisP->listener, lbl_1_data_C0, thisP, 9, fn_1_17F0);
+    M753_LISTEN3(&thisP->listener, lbl_1_data_CC, thisP, 10, fn_1_17F0);
+    fn_1_280C8(&thisP->mdl.rec, 0x4000);
+    fn_1_2845C(&thisP->mdl.rec, 7);
+    fn_1_281E8(&thisP->mdl.rec, &thisP->pos);
+    fn_1_28278(&thisP->mdl.rec, &thisP->rot);
+    fn_1_28494(&thisP->mdl.rec, 1);
+    fn_1_29A74(&thisP->mdl, (s32 *)lbl_1_rodata_90, 4);
+    fn_1_E74((M753STARTER *)thisP, 0x83000A, 1, lbl_1_rodata_A8, lbl_1_rodata_C8);
+    fn_1_E74((M753STARTER *)thisP, 0x83000B, 1, lbl_1_rodata_A8, lbl_1_rodata_C8);
     {
         M753SHADOW *s = OpNew(0x30);
 
         if (s != 0) {
             s = fn_1_14BFC(s, 1, lbl_1_rodata_CC, 0);
         }
-        this->shadow = s;
+        thisP->shadow = s;
     }
-    fn_1_14DAC(this->shadow, &this->pos);
-    fn_1_14E08((u8 *)this->shadow, 5);
-    this->t = lbl_1_rodata_A8;
-    this->u = lbl_1_rodata_D0 + fn_1_2B894(lbl_1_rodata_D4);
-    M753_SET_CB(this->state, lbl_1_data_D8);
-    return this;
+    fn_1_14DAC(thisP->shadow, &thisP->pos);
+    fn_1_14E08((u8 *)thisP->shadow, 5);
+    thisP->t = lbl_1_rodata_A8;
+    thisP->u = lbl_1_rodata_D0 + fn_1_2B894(lbl_1_rodata_D4);
+    M753_SET_CB(thisP->state, lbl_1_data_D8);
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -6494,7 +6494,7 @@ typedef struct M753Spect_s {
     /* 0x54 */ M753LISTENER listener;
     /* 0x5C */ M753DELEGATE state;
 } M753SPECT;
-extern void fn_1_3348(M753SPECT *this, u32 mot, u8 loop, f32 start, f32 shift);
+extern void fn_1_3348(M753SPECT *thisP, u32 mot, u8 loop, f32 start, f32 shift);
 
 extern M753DELEGATE lbl_1_data_218;
 extern M753DELEGATE lbl_1_data_224;
@@ -6509,46 +6509,46 @@ extern f32 lbl_1_rodata_1F0;
 extern f32 lbl_1_rodata_1F4;
 
 #pragma dont_inline off
-M753SPECT *fn_1_2FB4(M753SPECT *this, M753MODELREC *tmpl, s32 idx, Vec *pos, Vec *rot, u8 alt)
+M753SPECT *fn_1_2FB4(M753SPECT *thisP, M753MODELREC *tmpl, s32 idx, Vec *pos, Vec *rot, u8 alt)
 {
-    fn_1_23F4C(this, 2);
-    fn_1_298E0((struct M753ModelMots_s *)&this->mdl, tmpl);
-    this->obj.vtbl = (void **)lbl_1_data_284;
-    this->pos = *pos;
-    this->rot = *rot;
-    this->idx = idx;
-    this->mot = -1;
-    this->alt = alt;
-    fn_1_2327C(&this->listener, 0);
-    M753_LISTEN3(&this->listener, lbl_1_data_218, this, 9, fn_1_3D58);
-    M753_LISTEN3(&this->listener, lbl_1_data_224, this, 10, fn_1_3D58);
-    fn_1_28100(&this->mdl.rec, 1);
-    fn_1_28494(&this->mdl.rec, 1);
-    fn_1_2845C(&this->mdl.rec, 7);
-    fn_1_281E8(&this->mdl.rec, &this->pos);
-    fn_1_28278(&this->mdl.rec, &this->rot);
-    fn_1_29A74(&this->mdl, (s32 *)lbl_1_rodata_188, 3);
+    fn_1_23F4C(thisP, 2);
+    fn_1_298E0((struct M753ModelMots_s *)&thisP->mdl, tmpl);
+    thisP->obj.vtbl = (void **)lbl_1_data_284;
+    thisP->pos = *pos;
+    thisP->rot = *rot;
+    thisP->idx = idx;
+    thisP->mot = -1;
+    thisP->alt = alt;
+    fn_1_2327C(&thisP->listener, 0);
+    M753_LISTEN3(&thisP->listener, lbl_1_data_218, thisP, 9, fn_1_3D58);
+    M753_LISTEN3(&thisP->listener, lbl_1_data_224, thisP, 10, fn_1_3D58);
+    fn_1_28100(&thisP->mdl.rec, 1);
+    fn_1_28494(&thisP->mdl.rec, 1);
+    fn_1_2845C(&thisP->mdl.rec, 7);
+    fn_1_281E8(&thisP->mdl.rec, &thisP->pos);
+    fn_1_28278(&thisP->mdl.rec, &thisP->rot);
+    fn_1_29A74(&thisP->mdl, (s32 *)lbl_1_rodata_188, 3);
     {
         M753SHADOW *s = OpNew(0x30);
 
         if (s != 0) {
             s = fn_1_14BFC(s, 1, lbl_1_rodata_1E4, 7);
         }
-        this->shadow = s;
+        thisP->shadow = s;
     }
-    fn_1_14DAC(this->shadow, &this->pos);
-    fn_1_14E08((u8 *)this->shadow, 5);
-    this->unk4C = lbl_1_rodata_1A0;
-    this->unk48 = lbl_1_rodata_1E8 + fn_1_2B894(lbl_1_rodata_1EC);
-    if (this->alt == 0) {
-        this->unk50 = 0;
-        fn_1_3348(this, 0x83000F, 1, fn_1_2B894(lbl_1_rodata_1F0), lbl_1_rodata_1F4);
-        M753_SET_CB(this->state, lbl_1_data_230);
+    fn_1_14DAC(thisP->shadow, &thisP->pos);
+    fn_1_14E08((u8 *)thisP->shadow, 5);
+    thisP->unk4C = lbl_1_rodata_1A0;
+    thisP->unk48 = lbl_1_rodata_1E8 + fn_1_2B894(lbl_1_rodata_1EC);
+    if (thisP->alt == 0) {
+        thisP->unk50 = 0;
+        fn_1_3348(thisP, 0x83000F, 1, fn_1_2B894(lbl_1_rodata_1F0), lbl_1_rodata_1F4);
+        M753_SET_CB(thisP->state, lbl_1_data_230);
     } else {
-        fn_1_3348(this, 0x830010, 1, fn_1_2B894(lbl_1_rodata_1F0), lbl_1_rodata_1F4);
-        M753_SET_CB(this->state, lbl_1_data_23C);
+        fn_1_3348(thisP, 0x830010, 1, fn_1_2B894(lbl_1_rodata_1F0), lbl_1_rodata_1F4);
+        M753_SET_CB(thisP->state, lbl_1_data_23C);
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -6570,7 +6570,7 @@ typedef struct M753Course5194_s {
     /* 0x5C */ M753DELEGATE cb;
 } M753COURSE5194;
 
-extern void fn_1_5194(struct M753Course5194_s *this);
+extern void fn_1_5194(struct M753Course5194_s *thisP);
 extern u8 lbl_1_data_3A0[];
 extern Vec lbl_1_rodata_298;
 extern Vec lbl_1_rodata_2A4;
@@ -6653,7 +6653,7 @@ static inline s16 M753_ModelId(M753MODELREC *m)
 }
 
 #pragma dont_inline off
-M753COURSE5194 *fn_1_47C8(M753COURSE5194 *this)
+M753COURSE5194 *fn_1_47C8(M753COURSE5194 *thisP)
 {
     Vec lightPos;
     Vec camPos;
@@ -6664,22 +6664,22 @@ M753COURSE5194 *fn_1_47C8(M753COURSE5194 *this)
     s32 i;
     M753DELEGATE v5c;
 
-    fn_1_23F4C(this, 3);
-    fn_1_1EA18(&this->vtbl10);
+    fn_1_23F4C(thisP, 3);
+    fn_1_1EA18(&thisP->vtbl10);
     {
-        M753COURSE5194 *s = (M753COURSE5194 *)&this->mdl14;
+        M753COURSE5194 *s = (M753COURSE5194 *)&thisP->mdl14;
 
         if (s != 0) {
             s = (M753COURSE5194 *)((u8 *)s - 0x14);
         }
         lbl_1_bss_A0 = s;
     }
-    this->obj.vtbl = (void **)lbl_1_data_3A0;
-    this->vtbl10 = lbl_1_data_3A0 + 0x10;
-    M753_VecVecInit(&this->vecA);
-    M753_VecVecInit(&this->vecB);
-    M753_VecVecInit(&this->vecC);
-    M753_IntVecInit(&this->objs);
+    thisP->obj.vtbl = (void **)lbl_1_data_3A0;
+    thisP->vtbl10 = lbl_1_data_3A0 + 0x10;
+    M753_VecVecInit(&thisP->vecA);
+    M753_VecVecInit(&thisP->vecB);
+    M753_VecVecInit(&thisP->vecC);
+    M753_IntVecInit(&thisP->objs);
     lightPos = lbl_1_rodata_298;
     camPos = lbl_1_rodata_2A4;
     PSVECSubtract(&camPos, &lightPos, &dir);
@@ -6694,75 +6694,75 @@ M753COURSE5194 *fn_1_47C8(M753COURSE5194 *this)
     Hu3DShadowColSet(0, 0, 0x40);
     Hu3DShadowSizeSet(0xC0);
     Hu3DShadowTPLvlSet(lbl_1_rodata_2CC);
-    fn_1_1EB20(&this->vtbl10, 0);
+    fn_1_1EB20(&thisP->vtbl10, 0);
     {
         M753MODELREC *m = OpNew(2);
 
         if (m != 0) {
             m = fn_1_27C1C(m, 0x830000);
         }
-        this->mdl14 = m;
+        thisP->mdl14 = m;
     }
-    fn_1_2845C(this->mdl14, 0);
-    fn_1_28494(this->mdl14, 1);
-    fn_1_28580(this->mdl14, 0);
+    fn_1_2845C(thisP->mdl14, 0);
+    fn_1_28494(thisP->mdl14, 1);
+    fn_1_28580(thisP->mdl14, 0);
     {
         M753MODELREC *m = OpNew(2);
 
         if (m != 0) {
             m = fn_1_27C1C(m, 0x830001);
         }
-        this->mdl18 = m;
+        thisP->mdl18 = m;
     }
-    fn_1_2845C(this->mdl18, 4);
-    fn_1_28494(this->mdl18, 1);
+    fn_1_2845C(thisP->mdl18, 4);
+    fn_1_28494(thisP->mdl18, 1);
     {
         M753MODELREC *m = OpNew(2);
 
         if (m != 0) {
             m = fn_1_27C1C(m, 0x830003);
         }
-        this->nodes = m;
+        thisP->nodes = m;
     }
-    fn_1_2845C(this->nodes, 5);
-    fn_1_28494(this->nodes, 1);
-    fn_1_28C48(this->nodes);
-    fn_1_280C8(this->nodes, 0x40000001);
-    fn_1_5194(this);
+    fn_1_2845C(thisP->nodes, 5);
+    fn_1_28494(thisP->nodes, 1);
+    fn_1_28C48(thisP->nodes);
+    fn_1_280C8(thisP->nodes, 0x40000001);
+    fn_1_5194(thisP);
     {
         M753MODELREC *m = OpNew(2);
 
         if (m != 0) {
             m = fn_1_27C1C(m, 0x830004);
         }
-        this->mdl20 = m;
+        thisP->mdl20 = m;
     }
-    fn_1_2845C(this->mdl20, 7);
-    fn_1_28494(this->mdl20, 1);
-    fn_1_280C8(this->mdl20, 0x4000);
+    fn_1_2845C(thisP->mdl20, 7);
+    fn_1_28494(thisP->mdl20, 1);
+    fn_1_280C8(thisP->mdl20, 0x4000);
     {
         M753MODELREC *m = OpNew(2);
 
         if (m != 0) {
             m = fn_1_27C1C(m, 0x830005);
         }
-        this->col0 = m;
+        thisP->col0 = m;
     }
-    fn_1_280C8(this->col0, 1);
+    fn_1_280C8(thisP->col0, 1);
     {
         M753MODELREC *m = OpNew(2);
 
         if (m != 0) {
             m = fn_1_27C1C(m, 0x830006);
         }
-        this->col1 = m;
+        thisP->col1 = m;
     }
-    fn_1_280C8(this->col1, 1);
+    fn_1_280C8(thisP->col1, 1);
     {
         s16 ids[2] = { 0, 0 };
 
-        ids[0] = M753_ModelId(this->col0);
-        ids[1] = M753_ModelId(this->col1);
+        ids[0] = M753_ModelId(thisP->col0);
+        ids[1] = M753_ModelId(thisP->col1);
         MgActorColMapInit(ids, 2, 0x28);
         for (i = 0; i < 2; i++) {
             MgActorColMapMaskSet(i, 0x1F);
@@ -6774,9 +6774,9 @@ M753COURSE5194 *fn_1_47C8(M753COURSE5194 *this)
         attr.attr = 0;
         MgActorColMapAttrParamSet(&attr, 1);
         v5c = lbl_1_data_318;
-        this->cb = v5c;
+        thisP->cb = v5c;
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -6832,50 +6832,50 @@ static inline M753MAZE *M753_Maze(void)
 
 /* Per-type set-up of an obstacle: lane colour, scale, random start position, and (while running) follows a player. */
 #pragma dont_inline off
-void fn_1_F04C(M753OBST *this, s32 type)
+void fn_1_F04C(M753OBST *thisP, s32 type)
 {
     if (lbl_1_bss_12A == 0) {
         lbl_1_data_864[0] = lbl_1_data_84C;
         lbl_1_data_864[1] = lbl_1_data_858;
         lbl_1_bss_12A = 1;
     }
-    this->stateNext = *(M753DELEGATE *)&lbl_1_data_864[type / 2];
+    thisP->stateNext = *(M753DELEGATE *)&lbl_1_data_864[type / 2];
     switch (type) {
         case 0:
         case 1:
             break;
         case 2:
         case 3:
-            this->v44.y = lbl_1_rodata_914 * this->f78;
-            this->f94 = lbl_1_rodata_908;
+            thisP->v44.y = lbl_1_rodata_914 * thisP->f78;
+            thisP->f94 = lbl_1_rodata_908;
             if (type == 3) {
-                this->f94 = lbl_1_rodata_938;
+                thisP->f94 = lbl_1_rodata_938;
             }
             break;
     }
-    this->f60 = lbl_1_rodata_880;
-    this->s80 = 0;
+    thisP->f60 = lbl_1_rodata_880;
+    thisP->s80 = 0;
     if ((type & 1) == 0) {
-        M753_VecSetD(&this->pos, lbl_1_rodata_8B8 + lbl_1_rodata_8AC * fn_1_2B894(lbl_1_rodata_8BC), 0.0f,
+        M753_VecSetD(&thisP->pos, lbl_1_rodata_8B8 + lbl_1_rodata_8AC * fn_1_2B894(lbl_1_rodata_8BC), 0.0f,
             lbl_1_rodata_8AC * fn_1_2B8CC(lbl_1_rodata_8B0, lbl_1_rodata_8B4));
     } else {
-        M753_VecSetD(&this->pos, lbl_1_rodata_8C4 - lbl_1_rodata_8AC * fn_1_2B894(lbl_1_rodata_8BC), 0.0f,
+        M753_VecSetD(&thisP->pos, lbl_1_rodata_8C4 - lbl_1_rodata_8AC * fn_1_2B894(lbl_1_rodata_8BC), 0.0f,
             lbl_1_rodata_8AC * fn_1_2B8CC(lbl_1_rodata_8B0, lbl_1_rodata_8B4));
     }
-    this->s90++;
-    if (this->b85 != 0 && this->s74 != 0) {
+    thisP->s90++;
+    if (thisP->b85 != 0 && thisP->s74 != 0) {
         s32 rem;
         M753MAZE *maze;
         M753RACERHEAD *pb;
 
-        rem = (s32)(lbl_1_rodata_8D8 * (f32)this->s90) % 14;
-        if (rem == this->idx) {
+        rem = (s32)(lbl_1_rodata_8D8 * (f32)thisP->s90) % 14;
+        if (rem == thisP->idx) {
             maze = M753_Maze();
-            pb = (M753RACERHEAD *)fn_1_21C0(maze, (u32)(this->idx & 1));
+            pb = (M753RACERHEAD *)fn_1_21C0(maze, (u32)(thisP->idx & 1));
             {
                 Vec dst = M753_RacerPos(pb);
 
-                this->pos.z = dst.z;
+                thisP->pos.z = dst.z;
             }
         }
     }
@@ -6884,23 +6884,23 @@ void fn_1_F04C(M753OBST *this, s32 type)
 
 /* ===== Obstacle: wait state before it comes back ===== */
 extern M753DELEGATE lbl_1_data_8AC;
-extern void fn_1_F04C(M753OBST *this, s32 type);
+extern void fn_1_F04C(M753OBST *thisP, s32 type);
 #pragma dont_inline off
 /* Counts the respawn delay (f58 against f5c); then reactivates the obstacle and rolls its next lane and start. */
-void fn_1_10340(M753OBST *this)
+void fn_1_10340(M753OBST *thisP)
 {
-    this->f58 = this->f58 + lbl_1_rodata_960;
-    if (!(this->f58 < this->f5c)) {
-        this->f58 = lbl_1_rodata_880;
-        this->f5c = fn_1_2B894(lbl_1_rodata_8D8);
-        this->active = 1;
-        fn_1_28100(&this->mdl.rec, 1);
-        if (this->s74 == 1) {
-            this->type = this->type + 2;
+    thisP->f58 = thisP->f58 + lbl_1_rodata_960;
+    if (!(thisP->f58 < thisP->f5c)) {
+        thisP->f58 = lbl_1_rodata_880;
+        thisP->f5c = fn_1_2B894(lbl_1_rodata_8D8);
+        thisP->active = 1;
+        fn_1_28100(&thisP->mdl.rec, 1);
+        if (thisP->s74 == 1) {
+            thisP->type = thisP->type + 2;
         }
-        this->s74 = this->s74 + 1;
-        fn_1_F04C(this, this->type);
-        M753_SET_CB(this->state, lbl_1_data_8AC);
+        thisP->s74 = thisP->s74 + 1;
+        fn_1_F04C(thisP, thisP->type);
+        M753_SET_CB(thisP->state, lbl_1_data_8AC);
     }
 }
 #pragma dont_inline reset
@@ -6924,7 +6924,7 @@ extern f32 lbl_1_rodata_1A0;
 extern u8 lbl_1_data_294[];
 
 #pragma dont_inline off
-M753SPOTS29D0 *fn_1_29D0(M753SPOTS29D0 *this)
+M753SPOTS29D0 *fn_1_29D0(M753SPOTS29D0 *thisP)
 {
     M753MODELREC *layout;
     HSF_DATA *hsf;
@@ -6938,20 +6938,20 @@ M753SPOTS29D0 *fn_1_29D0(M753SPOTS29D0 *this)
     Vec scale;
     Vec fixedRot;
 
-    lbl_1_bss_78 = this;
-    fn_1_23F4C(this, 3);
-    this->obj.vtbl = (void **)lbl_1_data_294;
-    M753_VecVecInit(&this->pos);
-    M753_VecVecInit(&this->rot);
+    lbl_1_bss_78 = thisP;
+    fn_1_23F4C(thisP, 3);
+    thisP->obj.vtbl = (void **)lbl_1_data_294;
+    M753_VecVecInit(&thisP->pos);
+    M753_VecVecInit(&thisP->rot);
     {
         M753MODELREC *m = OpNew(sizeof(M753MODELREC));
 
         if (m != 0) {
             m = fn_1_27C1C(m, 0x83000E);
         }
-        this->tmpl = m;
+        thisP->tmpl = m;
     }
-    fn_1_280C8(this->tmpl, M753_ATTR_DISPOFF);
+    fn_1_280C8(thisP->tmpl, M753_ATTR_DISPOFF);
     {
         M753MODELREC *m = OpNew(sizeof(M753MODELREC));
 
@@ -6969,7 +6969,7 @@ M753SPOTS29D0 *fn_1_29D0(M753SPOTS29D0 *this)
         M753SPECT *o = OpNew(0x68);
 
         if (o != 0) {
-            o = fn_1_2FB4(o, this->tmpl, idx, &fixedPos.v[i], &fixedRot, 1);
+            o = fn_1_2FB4(o, thisP->tmpl, idx, &fixedPos.v[i], &fixedRot, 1);
         }
         (void)o; // MATCH HACK
         idx++;
@@ -6981,13 +6981,13 @@ M753SPOTS29D0 *fn_1_29D0(M753SPOTS29D0 *this)
         M753_VecSetD(&pos, obj->mesh.base.pos.x, obj->mesh.base.pos.y, obj->mesh.base.pos.z);
         M753_VecSetD(&scale, obj->mesh.base.scale.x, obj->mesh.base.scale.y, obj->mesh.base.scale.z);
         M753_VecSetD(&rot, obj->mesh.base.rot.x, obj->mesh.base.rot.y, obj->mesh.base.rot.z);
-        fn_1_3E54(&this->pos, M753_VecVecEnd(&this->pos), 1, &pos);
-        fn_1_3E54(&this->rot, M753_VecVecEnd(&this->rot), 1, &rot);
+        fn_1_3E54(&thisP->pos, M753_VecVecEnd(&thisP->pos), 1, &pos);
+        fn_1_3E54(&thisP->rot, M753_VecVecEnd(&thisP->rot), 1, &rot);
         {
             M753SPECT *o = OpNew(0x68);
 
             if (o != 0) {
-                o = fn_1_2FB4(o, this->tmpl, idx, &pos, &rot, 0);
+                o = fn_1_2FB4(o, thisP->tmpl, idx, &pos, &rot, 0);
             }
             (void)o; // MATCH HACK
             idx++;
@@ -6999,7 +6999,7 @@ M753SPOTS29D0 *fn_1_29D0(M753SPOTS29D0 *this)
         }
         OpDelete(layout);
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -7016,7 +7016,7 @@ extern f32 lbl_1_rodata_8C4;
 extern f32 lbl_1_rodata_8C8;
 extern f32 lbl_1_rodata_8CC;
 extern f32 lbl_1_rodata_8D0;
-extern void fn_1_10904(M753OBST *this, Vec *pos, Vec *rot, f32 scale);
+extern void fn_1_10904(M753OBST *thisP, Vec *pos, Vec *rot, f32 scale);
 extern void fn_1_10A90(M753VEC *v, M753OBSTINFO *pos, u32 n, M753OBSTINFO *val);
 
 static inline void M753_InfoVecBaseInit(M753VEC *v)
@@ -7054,7 +7054,7 @@ static inline M753OBSTINFO *M753_InfoVecEnd(M753VEC *v)
 }
 
 #pragma dont_inline off
-void *fn_1_D0CC(M753OBSTSET *this)
+void *fn_1_D0CC(M753OBSTSET *thisP)
 {
     s32 i;
     s32 k;
@@ -7069,13 +7069,13 @@ void *fn_1_D0CC(M753OBSTSET *this)
     double fz2;
     f32 lane;
 
-    lbl_1_bss_64 = this;
-    fn_1_23F4C(this, 2);
-    this->obj.vtbl = (void **)lbl_1_data_8D4;
-    fn_1_27C1C(&this->tmpl, 0x830012);
-    M753_IntVecInit(&this->objs);
-    M753_InfoVecInit(&this->infos);
-    fn_1_280C8(&this->tmpl, 1);
+    lbl_1_bss_64 = thisP;
+    fn_1_23F4C(thisP, 2);
+    thisP->obj.vtbl = (void **)lbl_1_data_8D4;
+    fn_1_27C1C(&thisP->tmpl, 0x830012);
+    M753_IntVecInit(&thisP->objs);
+    M753_InfoVecInit(&thisP->infos);
+    fn_1_280C8(&thisP->tmpl, 1);
     k = 0;
     for (i = 0; i < 14; i++) {
         s32 split = 5; /* the first five obstacles are of kind 0 */
@@ -7085,7 +7085,7 @@ void *fn_1_D0CC(M753OBSTSET *this)
             M753OBST *m = OpNew(0xE0);
 
             if (m != 0) {
-                m = fn_1_E420(m, &this->tmpl, i, type, k & 1);
+                m = fn_1_E420(m, &thisP->tmpl, i, type, k & 1);
             }
             o = m;
         }
@@ -7111,16 +7111,16 @@ void *fn_1_D0CC(M753OBSTSET *this)
         }
         lane = lbl_1_rodata_8C8 + (f32)(i % 3);
         fn_1_10904(o, &pos, &rot, lane);
-        VecInsert(&this->objs, M753_IntVecEnd(&this->objs), 1, (s32 *)&o);
+        VecInsert(&thisP->objs, M753_IntVecEnd(&thisP->objs), 1, (s32 *)&o);
         info.unk0 = 0;
         info.pos.x = pos.x;
         info.pos.y = pos.y;
         info.pos.z = pos.z;
         info.unk4 = lbl_1_rodata_8CC * lane;
         info.unk8 = lbl_1_rodata_880;
-        fn_1_10A90(&this->infos, M753_InfoVecEnd(&this->infos), 1, &info);
+        fn_1_10A90(&thisP->infos, M753_InfoVecEnd(&thisP->infos), 1, &info);
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -7138,12 +7138,12 @@ typedef struct M753F32Pair_s {
 extern f32 lbl_1_rodata_650;
 extern M753VECPAIR lbl_1_rodata_630;
 extern M753F32PAIR lbl_1_rodata_648;
-extern M753FXOBJ *fn_1_12134(M753FXOBJ *this, s32 cam, Vec *pos, Vec *size, Vec *rot);
-extern M753RINGS *fn_1_1339C(M753RINGS *this, s32 cam, Vec *pos, Vec *rot, Vec *size);
+extern M753FXOBJ *fn_1_12134(M753FXOBJ *thisP, s32 cam, Vec *pos, Vec *size, Vec *rot);
+extern M753RINGS *fn_1_1339C(M753RINGS *thisP, s32 cam, Vec *pos, Vec *rot, Vec *size);
 
 #pragma dont_inline off
 /* Creates the water rings and ripples for every object of the layout model 0x830007, then fills the two vectors. */
-void fn_1_9614(M753STAGE9614 *this)
+void fn_1_9614(M753STAGE9614 *thisP)
 {
     M753MODELREC *layout;
     HSF_DATA *hsf;
@@ -7202,8 +7202,8 @@ void fn_1_9614(M753STAGE9614 *this)
     arrA = lbl_1_rodata_630;
     arrB = lbl_1_rodata_648;
     for (k = 0; k < 2; k++) {
-        fn_1_3E54(&this->vecA, M753_VecVecEnd(&this->vecA), 1, &arrA.v[k]);
-        VecInsert(&this->vecB, M753_IntVecEnd(&this->vecB), 1, (s32 *)&arrB.v[k]);
+        fn_1_3E54(&thisP->vecA, M753_VecVecEnd(&thisP->vecA), 1, &arrA.v[k]);
+        VecInsert(&thisP->vecB, M753_IntVecEnd(&thisP->vecB), 1, (s32 *)&arrB.v[k]);
     }
 }
 #pragma dont_inline reset
@@ -7217,7 +7217,7 @@ extern f32 lbl_1_rodata_D8;
 extern f32 lbl_1_rodata_DC;
 #pragma dont_inline off
 /* Per-frame: runs the state delegate, then turns towards the middle of the two racers. */
-void fn_1_F7C(register M753NPC *this)
+void fn_1_F7C(register M753NPC *thisP)
 {
     Vec mid;
     Vec d;
@@ -7229,15 +7229,15 @@ void fn_1_F7C(register M753NPC *this)
     f32 res;
     s32 i;
 
-    if (fn_1_1A5F4(&this->state)) {
+    if (fn_1_1A5F4(&thisP->state)) {
         asm {
             opword 0x7FE3FB78
-            addi r12, this, 0x54
+            addi r12, thisP, 0x54
             bl __ptmf_scall
             nop
         }
     }
-    if (this->frozen == 1) {
+    if (thisP->frozen == 1) {
         mid.x = lbl_1_rodata_A8;
         mid.y = lbl_1_rodata_A8;
         mid.z = lbl_1_rodata_A8;
@@ -7250,10 +7250,10 @@ void fn_1_F7C(register M753NPC *this)
             PSVECAdd(&mid, &pt, &mid);
         }
         PSVECScale(&mid, &mid, lbl_1_rodata_D8);
-        PSVECSubtract(&mid, &this->pos, &d);
+        PSVECSubtract(&mid, &thisP->pos, &d);
         PSVECNormalize(&d, &d);
         yaw = lbl_1_rodata_B8 * atan2(d.x, d.z) / lbl_1_rodata_C0;
-        cur = this->rot.y;
+        cur = thisP->rot.y;
         delta = fmod(yaw - cur, lbl_1_rodata_A0);
         if (delta < lbl_1_rodata_A8) {
             delta += lbl_1_rodata_AC;
@@ -7266,11 +7266,11 @@ void fn_1_F7C(register M753NPC *this)
             turn += lbl_1_rodata_AC;
         }
         res = turn;
-        this->rot.y = res;
+        thisP->rot.y = res;
     }
-    fn_1_14DAC(this->shadow, &this->pos);
-    fn_1_281E8(&this->mdl.rec, &this->pos);
-    fn_1_28278(&this->mdl.rec, &this->rot);
+    fn_1_14DAC(thisP->shadow, &thisP->pos);
+    fn_1_281E8(&thisP->mdl.rec, &thisP->pos);
+    fn_1_28278(&thisP->mdl.rec, &thisP->rot);
 }
 #pragma dont_inline reset
 
@@ -7282,7 +7282,7 @@ extern f64 lbl_1_rodata_1B8;
 extern f32 lbl_1_rodata_1F8;
 #pragma dont_inline off
 /* Per-frame: runs the state delegate, then turns towards the racer of its screen half. */
-void fn_1_3450(register M753SPECT *this)
+void fn_1_3450(register M753SPECT *thisP)
 {
     M753MAZE *maze;
     f32 yaw;
@@ -7291,26 +7291,26 @@ void fn_1_3450(register M753SPECT *this)
     f32 turn;
     f32 res;
 
-    if (fn_1_1A5F4(&this->state)) {
+    if (fn_1_1A5F4(&thisP->state)) {
         asm {
             opword 0x7FE3FB78
-            addi r12, this, 0x5C
+            addi r12, thisP, 0x5C
             bl __ptmf_scall
             nop
         }
     }
-    if (this->unk50 == 1 && this->alt == 1) {
+    if (thisP->unk50 == 1 && thisP->alt == 1) {
         M753RACERHEAD *p;
 
         maze = M753_Maze();
-        p = (M753RACERHEAD *)fn_1_21C0(maze, this->idx & 1);
+        p = (M753RACERHEAD *)fn_1_21C0(maze, thisP->idx & 1);
         {
             Vec eye = M753_RacerPos(p);
             Vec d;
 
-            PSVECSubtract(&eye, &this->pos, &d);
+            PSVECSubtract(&eye, &thisP->pos, &d);
             yaw = lbl_1_rodata_1B0 * atan2(d.x, d.z) / lbl_1_rodata_1B8;
-            cur = this->rot.y;
+            cur = thisP->rot.y;
             delta = fmod(yaw - cur, lbl_1_rodata_198);
             if (delta < lbl_1_rodata_1A0) {
                 delta += lbl_1_rodata_1A4;
@@ -7323,12 +7323,12 @@ void fn_1_3450(register M753SPECT *this)
                 turn += lbl_1_rodata_1A4;
             }
             res = turn;
-            this->rot.y = res;
+            thisP->rot.y = res;
         }
     }
-    fn_1_14DAC(this->shadow, &this->pos);
-    fn_1_281E8(&this->mdl.rec, &this->pos);
-    fn_1_28278(&this->mdl.rec, &this->rot);
+    fn_1_14DAC(thisP->shadow, &thisP->pos);
+    fn_1_281E8(&thisP->mdl.rec, &thisP->pos);
+    fn_1_28278(&thisP->mdl.rec, &thisP->rot);
 }
 #pragma dont_inline reset
 
@@ -7368,27 +7368,27 @@ static inline void M753_ByteVecCtor(M753BYTEVEC *self, u32 n, s8 *val)
 
 /* Screen grab constructor (0x48 bytes, vtable data_35C): allocates the 320x240 RGB565 buffer and inits the texture. */
 #pragma dont_inline off
-M753GRAB *fn_1_591C(M753GRAB *this, s32 side)
+M753GRAB *fn_1_591C(M753GRAB *thisP, s32 side)
 {
-    M753GRAB *base = this;
+    M753GRAB *base = thisP;
 
     fn_1_23F4C(base, 3);
     fn_1_264E0(&base->hook);
     base->obj.vtbl = (void **)lbl_1_data_380;
     base->hook.vtbl = (void **)(lbl_1_data_380 + 0x10);
-    this->obj.vtbl = (void **)lbl_1_data_35C;
-    this->hook.vtbl = (void **)(lbl_1_data_35C + 0x10);
-    M753_ByteVecCtor(&this->buf, GXGetTexBufferSize(320, 240, GX_TF_RGB565, GX_FALSE, 0), &lbl_1_data_348);
-    this->side = side;
-    fn_1_28494((M753MODELREC *)&this->hook, 1);
-    fn_1_2845C((M753MODELREC *)&this->hook, 3);
-    GXInitTexObj(&this->tex, M753_ByteVecData(&this->buf), 320, 240, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
-    GXInitTexObjLOD(&this->tex, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
-    return this;
+    thisP->obj.vtbl = (void **)lbl_1_data_35C;
+    thisP->hook.vtbl = (void **)(lbl_1_data_35C + 0x10);
+    M753_ByteVecCtor(&thisP->buf, GXGetTexBufferSize(320, 240, GX_TF_RGB565, GX_FALSE, 0), &lbl_1_data_348);
+    thisP->side = side;
+    fn_1_28494((M753MODELREC *)&thisP->hook, 1);
+    fn_1_2845C((M753MODELREC *)&thisP->hook, 3);
+    GXInitTexObj(&thisP->tex, M753_ByteVecData(&thisP->buf), 320, 240, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE);
+    GXInitTexObjLOD(&thisP->tex, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
+    return thisP;
 }
 
 /* Water surface constructor (vtable data_34C): model 0x830002, a screen grab and two textures. */
-M753WATERFX *fn_1_5E1C(M753WATERFX *this, s32 side)
+M753WATERFX *fn_1_5E1C(M753WATERFX *thisP, s32 side)
 {
     u8 *p;
     M753GRAB *grab;
@@ -7396,9 +7396,9 @@ M753WATERFX *fn_1_5E1C(M753WATERFX *this, s32 side)
     ANIMDATA *a;
     ANIMDATA *b;
 
-    fn_1_23F4C(this, 3);
-    fn_1_27C1C(&this->rec, 0x830002);
-    this->obj.vtbl = (void **)lbl_1_data_34C;
+    fn_1_23F4C(thisP, 3);
+    fn_1_27C1C(&thisP->rec, 0x830002);
+    thisP->obj.vtbl = (void **)lbl_1_data_34C;
     grab = OpNew(sizeof(M753GRAB));
     if (grab != 0) {
         M753GRAB *obj = grab;
@@ -7407,33 +7407,33 @@ M753WATERFX *fn_1_5E1C(M753WATERFX *this, s32 side)
         built = obj;
         grab = built;
     }
-    this->grab = grab;
-    this->side = side;
-    this->scrollA = 0.0f;
-    this->scrollB = 0.0f;
+    thisP->grab = grab;
+    thisP->side = side;
+    thisP->scrollA = 0.0f;
+    thisP->scrollB = 0.0f;
     a = HuSprAnimRead(HuDataSelHeapReadNum(0x830015, 0x10000000, 2));
     {
         ANIMDATA *volatile ta = a; // MATCH HACK
         ANIMDATA *volatile tb = ta; // MATCH HACK
 
-        this->texA = tb;
+        thisP->texA = tb;
     }
     b = HuSprAnimRead(HuDataSelHeapReadNum(0x830016, 0x10000000, 2));
     {
         ANIMDATA *volatile ta = b; // MATCH HACK
         ANIMDATA *volatile tb = ta; // MATCH HACK
 
-        this->texB = tb;
+        thisP->texB = tb;
     }
-    fn_1_2845C(&this->rec, 3);
-    fn_1_28494(&this->rec, 1);
-    fn_1_28608(&this->rec, this);
-    p = (u8 *)this;
+    fn_1_2845C(&thisP->rec, 3);
+    fn_1_28494(&thisP->rec, 1);
+    fn_1_28608(&thisP->rec, thisP);
+    p = (u8 *)thisP;
     if (p != 0) {
         p += 0x10;
     }
     Hu3DModelMatHookSet(M753_ModelId((M753MODELREC *)(p = p)), fn_1_634C); // MATCH HACK
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
@@ -7461,35 +7461,35 @@ static inline void M753_ObstSetInfo(M753OBSTSET *set, s32 idx, M753OBSTINFO info
 
 #pragma dont_inline off
 /* Per-frame: runs the state delegate, publishes the obstacle to the manager's info table and moves the model. */
-void fn_1_ED8C(register M753OBST *this)
+void fn_1_ED8C(register M753OBST *thisP)
 {
     M753OBSTINFO info;
     M753OBSTSET *set;
     s32 mode;
 
-    if (fn_1_1A5F4(&this->state)) {
+    if (fn_1_1A5F4(&thisP->state)) {
         asm {
             opword 0x7FE3FB78
-            addi r12, this, 0xC0
+            addi r12, thisP, 0xC0
             bl __ptmf_scall
             nop
         }
     }
     mode = 0;
-    switch (this->type) {
+    switch (thisP->type) {
         case 0:
         case 1:
             mode = 1;
             break;
         case 2:
-            if (this->pos.x > lbl_1_rodata_928) {
+            if (thisP->pos.x > lbl_1_rodata_928) {
                 mode = 2;
             } else {
                 mode = 1;
             }
             break;
         case 3:
-            if (this->pos.x < lbl_1_rodata_92C) {
+            if (thisP->pos.x < lbl_1_rodata_92C) {
                 mode = 2;
             } else {
                 mode = 1;
@@ -7497,16 +7497,16 @@ void fn_1_ED8C(register M753OBST *this)
             break;
     }
     info.unk0 = mode;
-    info.pos.x = this->pos.x;
-    info.pos.y = this->pos.y;
-    info.pos.z = this->pos.z;
-    info.unk4 = lbl_1_rodata_8CC * this->scale;
-    info.unk8 = fabs(this->pos.x);
-    info.idx = this->idx;
+    info.pos.x = thisP->pos.x;
+    info.pos.y = thisP->pos.y;
+    info.pos.z = thisP->pos.z;
+    info.unk4 = lbl_1_rodata_8CC * thisP->scale;
+    info.unk8 = fabs(thisP->pos.x);
+    info.idx = thisP->idx;
     set = M753_ObstSetGet();
-    M753_ObstSetInfo(set, this->idx, info);
-    fn_1_281E8(&this->mdl.rec, &this->pos);
-    fn_1_28278(&this->mdl.rec, &this->rot);
+    M753_ObstSetInfo(set, thisP->idx, info);
+    fn_1_281E8(&thisP->mdl.rec, &thisP->pos);
+    fn_1_28278(&thisP->mdl.rec, &thisP->rot);
 }
 #pragma dont_inline reset
 
@@ -7540,7 +7540,7 @@ static inline void M753_TurnToward(M753OBST *o, Vec *d)
 
 /* Bounces the obstacle off the course collision: damps the vertical speed and plays a landing sound by size. */
 #pragma dont_inline off
-void fn_1_F430(M753OBST *this)
+void fn_1_F430(M753OBST *thisP)
 {
     struct M753Course5194_s *c;
     s32 ix;
@@ -7548,21 +7548,21 @@ void fn_1_F430(M753OBST *this)
     Vec hitPos;
 
     c = M753_Course();
-    if (fn_1_531C(c, &this->pos, this->f8C, &hitPos, 0) == 1) {
-        this->v44.y = lbl_1_rodata_8E8 * -this->v44.y;
-        this->pos.y = hitPos.y;
-        ix = (s32)(this->scale - lbl_1_rodata_8C8);
+    if (fn_1_531C(c, &thisP->pos, thisP->f8C, &hitPos, 0) == 1) {
+        thisP->v44.y = lbl_1_rodata_8E8 * -thisP->v44.y;
+        thisP->pos.y = hitPos.y;
+        ix = (s32)(thisP->scale - lbl_1_rodata_8C8);
         snd = fn_1_16720(lbl_1_data_87C[ix]);
-        fn_1_18734(1, snd, &this->pos);
+        fn_1_18734(1, snd, &thisP->pos);
     }
 }
 
 /* Per-frame obstacle update: separates it from the others and the static spheres, bounces it off the course, turns it
  * toward its travel direction, and drives the shadow, rings and splash effect. Deactivates it once it is out of its lane. */
 #pragma dont_inline off
-void fn_1_F508(register M753OBST *this)
+void fn_1_F508(register M753OBST *thisP)
 {
-    Vec look = this->pos;
+    Vec look = thisP->pos;
     M753OBSTSET *set = M753_ObstSetGet();
     Vec d;
     Vec sp;
@@ -7570,79 +7570,79 @@ void fn_1_F508(register M753OBST *this)
     f32 f31;
     f32 f29;
 
-    fn_1_D8D4(set, this->idx);
-    if (fn_1_1A5F4(&this->stateNext)) {
+    fn_1_D8D4(set, thisP->idx);
+    if (fn_1_1A5F4(&thisP->stateNext)) {
         asm {
             opword 0x7FE3FB78
-            addi r12, this, 0xCC
+            addi r12, thisP, 0xCC
             bl __ptmf_scall
             nop
         }
     }
-    if (fabs(this->pos.x) < lbl_1_rodata_948 && this->pos.y > lbl_1_rodata_934) {
-        fn_1_F430(this);
-        fn_1_28B20(&this->mdl.rec);
+    if (fabs(thisP->pos.x) < lbl_1_rodata_948 && thisP->pos.y > lbl_1_rodata_934) {
+        fn_1_F430(thisP);
+        fn_1_28B20(&thisP->mdl.rec);
     } else {
-        fn_1_28C18(&this->mdl.rec);
+        fn_1_28C18(&thisP->mdl.rec);
     }
-    fn_1_DC60(set, this->idx);
-    PSVECSubtract(&this->pos, &look, &d);
-    M753_TurnToward(this, &d);
-    sp = this->pos;
-    if (this->pos.y <= lbl_1_rodata_920) {
-        sp.y = this->pos.y - lbl_1_rodata_920;
-        fn_1_14E08((u8 *)this->shadow, 0);
-        fn_1_2845C(&this->mdl.rec, 1);
+    fn_1_DC60(set, thisP->idx);
+    PSVECSubtract(&thisP->pos, &look, &d);
+    M753_TurnToward(thisP, &d);
+    sp = thisP->pos;
+    if (thisP->pos.y <= lbl_1_rodata_920) {
+        sp.y = thisP->pos.y - lbl_1_rodata_920;
+        fn_1_14E08((u8 *)thisP->shadow, 0);
+        fn_1_2845C(&thisP->mdl.rec, 1);
     } else {
         sp.y = lbl_1_rodata_880;
-        fn_1_14E08((u8 *)this->shadow, 4);
-        fn_1_2845C(&this->mdl.rec, 7);
+        fn_1_14E08((u8 *)thisP->shadow, 4);
+        fn_1_2845C(&thisP->mdl.rec, 7);
     }
-    fn_1_14DAC(this->shadow, &sp);
-    f31 = lbl_1_rodata_900 - this->pos.y / lbl_1_rodata_8AC;
+    fn_1_14DAC(thisP->shadow, &sp);
+    f31 = lbl_1_rodata_900 - thisP->pos.y / lbl_1_rodata_8AC;
     if (f31 < lbl_1_rodata_880) {
         f31 = lbl_1_rodata_880;
     }
     if (f31 > lbl_1_rodata_900) {
         f31 = lbl_1_rodata_900;
     }
-    if (fabs(this->pos.x) > lbl_1_rodata_958) {
+    if (fabs(thisP->pos.x) > lbl_1_rodata_958) {
         f31 = lbl_1_rodata_880;
     }
-    f29 = lbl_1_rodata_900 - this->pos.y / lbl_1_rodata_92C;
+    f29 = lbl_1_rodata_900 - thisP->pos.y / lbl_1_rodata_92C;
     if (f29 < lbl_1_rodata_880) {
         f29 = lbl_1_rodata_880;
     }
     if (f29 > lbl_1_rodata_900) {
         f29 = lbl_1_rodata_900;
     }
-    if (fabs(this->pos.x) > lbl_1_rodata_958) {
+    if (fabs(thisP->pos.x) > lbl_1_rodata_958) {
         f29 = lbl_1_rodata_880;
     }
-    fn_1_14E00((u8 *)this->shadow, f29);
-    this->fB4 = this->fB4 + lbl_1_rodata_960;
-    if (this->fB4 > lbl_1_rodata_968) {
-        fn_1_13D50((u8 *)this->ring[this->sB0], (f32 *)&this->pos, (f32 *)&this->rot, f31);
-        this->sB0++;
-        this->sB0 = this->sB0 % 6;
-        this->fB4 = lbl_1_rodata_880;
+    fn_1_14E00((u8 *)thisP->shadow, f29);
+    thisP->fB4 = thisP->fB4 + lbl_1_rodata_960;
+    if (thisP->fB4 > lbl_1_rodata_968) {
+        fn_1_13D50((u8 *)thisP->ring[thisP->sB0], (f32 *)&thisP->pos, (f32 *)&thisP->rot, f31);
+        thisP->sB0++;
+        thisP->sB0 = thisP->sB0 % 6;
+        thisP->fB4 = lbl_1_rodata_880;
     }
-    fxp = this->pos;
+    fxp = thisP->pos;
     fxp.x = fxp.x + lbl_1_rodata_8AC * fn_1_2B8CC(lbl_1_rodata_96C, lbl_1_rodata_970);
-    fn_1_11E24(this->fx, &fxp, lbl_1_rodata_900);
-    fn_1_120E8((u8 *)this->fx, f31);
-    if ((this->type & 1) == 0) {
-        if (this->pos.x > lbl_1_rodata_974) {
+    fn_1_11E24(thisP->fx, &fxp, lbl_1_rodata_900);
+    fn_1_120E8((u8 *)thisP->fx, f31);
+    if ((thisP->type & 1) == 0) {
+        if (thisP->pos.x > lbl_1_rodata_974) {
             return;
         }
     } else {
-        if (this->pos.x < lbl_1_rodata_978) {
+        if (thisP->pos.x < lbl_1_rodata_978) {
             return;
         }
     }
-    this->active = 0;
-    fn_1_280C8(&this->mdl.rec, 1);
-    M753_SET_CB(this->state, lbl_1_data_888);
+    thisP->active = 0;
+    fn_1_280C8(&thisP->mdl.rec, 1);
+    M753_SET_CB(thisP->state, lbl_1_data_888);
 }
 #pragma dont_inline reset
 
@@ -7668,43 +7668,43 @@ void fn_1_11448(M753LISTENER *reg, M753BOUND *src, s32 key)
 
 void fn_1_114F8(register void *this0, register s32 *a1)
 {
-    register void *this = this0;
+    register void *thisP = this0;
     s32 *arg = a1;
-    register void *obj = *(void **)((u8 *)this + 0x10);
+    register void *obj = *(void **)((u8 *)thisP + 0x10);
 
     asm {
         mr r3, obj
         lwz r4, arg
-        addi r12, this, 0x4
+        addi r12, thisP, 0x4
         bl __ptmf_scall
         nop
     }
 }
 
 #pragma dont_inline reset
-M753TRAIL *fn_1_115C8(M753TRAIL *this, s16 del)
+M753TRAIL *fn_1_115C8(M753TRAIL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_9A8;
-        this->vtbl14 = lbl_1_data_9A8 + 0x10;
-        if (this != 0) {
-            this->vtbl = lbl_1_data_380;
-            this->vtbl14 = lbl_1_data_380 + 0x10;
-            fn_1_26534((struct M753Hook_s *)this->sub10, 0);
-            fn_1_24028(this, 0);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_9A8;
+        thisP->vtbl14 = lbl_1_data_9A8 + 0x10;
+        if (thisP != 0) {
+            thisP->vtbl = lbl_1_data_380;
+            thisP->vtbl14 = lbl_1_data_380 + 0x10;
+            fn_1_26534((struct M753Hook_s *)thisP->sub10, 0);
+            fn_1_24028(thisP, 0);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_1166C(void)
 {
 }
 
-void fn_1_11670(M753TRAIL *this, Mtx mtx)
+void fn_1_11670(M753TRAIL *thisP, Mtx mtx)
 {
     GXLoadPosMtxImm(mtx, 0);
 }
@@ -7716,23 +7716,23 @@ void fn_1_1169C(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
     fn_1_11AA0(fx, mtx);
 }
 
-M753FX *fn_1_11890(M753FX *this, s16 del)
+M753FX *fn_1_11890(M753FX *thisP, s16 del)
 {
-    if (this != 0) {
-        this->particle->work = 0;
-        Hu3DModelKill(this->model);
+    if (thisP != 0) {
+        thisP->particle->work = 0;
+        Hu3DModelKill(thisP->model);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #undef fn_1_2B894
 #define fn_1_2B894(a0) fn_1_2B894(a0)
 #undef fn_1_2B8CC
 #define fn_1_2B8CC(a0, a1) fn_1_2B8CC(a0, a1)
-void fn_1_118F0(M753FX *this, HU3D_PARTICLE_DATA *d)
+void fn_1_118F0(M753FX *thisP, HU3D_PARTICLE_DATA *d)
 {
     s32 seed;
 
@@ -7741,10 +7741,10 @@ void fn_1_118F0(M753FX *this, HU3D_PARTICLE_DATA *d)
     d->vel.x = 0.0f;
     d->vel.y = (150.0f + fn_1_2B894(200.0f)) * (1.0 / 60.0);
     d->vel.z = 0.0f;
-    d->accel.x = 200.0f * this->scale;
-    d->pos.x = this->pos.x;
-    d->pos.y = this->pos.y;
-    d->pos.z = this->pos.z;
+    d->accel.x = 200.0f * thisP->scale;
+    d->pos.x = thisP->pos.x;
+    d->pos.y = thisP->pos.y;
+    d->pos.z = thisP->pos.z;
     d->pos.x += 100.0f * fn_1_2B8CC(-0.2f, 0.2f);
     d->pos.z += 100.0f * fn_1_2B8CC(-0.2f, 0.2f);
     d->scale = 100.0f * (0.2f + fn_1_2B894(0.2f));
@@ -7756,42 +7756,42 @@ void fn_1_118F0(M753FX *this, HU3D_PARTICLE_DATA *d)
 #undef fn_1_2B8CC
 
 
-void fn_1_11E24(M753FX *this, Vec *pos, f32 scale)
+void fn_1_11E24(M753FX *thisP, Vec *pos, f32 scale)
 {
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
-    this->active = 1;
-    this->stop = 0;
-    this->scale = scale;
-    Hu3DModelAttrReset(this->model, M753_ATTR_DISPOFF);
+    thisP->pos.x = pos->x;
+    thisP->pos.y = pos->y;
+    thisP->pos.z = pos->z;
+    thisP->active = 1;
+    thisP->stop = 0;
+    thisP->scale = scale;
+    Hu3DModelAttrReset(thisP->model, M753_ATTR_DISPOFF);
 }
 
-void fn_1_11E98(M753FX *this, Vec *pos)
+void fn_1_11E98(M753FX *thisP, Vec *pos)
 {
-    HU3D_PARTICLE *particle = this->particle;
+    HU3D_PARTICLE *particle = thisP->particle;
     HU3D_PARTICLE_DATA *d = particle->data;
     s32 i;
 
-    this->active = 1;
-    this->stop = 0;
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
+    thisP->active = 1;
+    thisP->stop = 0;
+    thisP->pos.x = pos->x;
+    thisP->pos.y = pos->y;
+    thisP->pos.z = pos->z;
     for (i = 0; i < particle->maxCnt; i++, d++) {
-        fn_1_118F0(this, d);
+        fn_1_118F0(thisP, d);
         d->color.a = RandNext();
     }
 }
 
-void fn_1_120A0(M753FX *this)
+void fn_1_120A0(M753FX *thisP)
 {
-    this->stop = 1;
+    thisP->stop = 1;
 }
 
-void fn_1_120AC(M753FX *this, s32 cam)
+void fn_1_120AC(M753FX *thisP, s32 cam)
 {
-    Hu3DModelCameraSet(this->model, cam);
+    Hu3DModelCameraSet(thisP->model, cam);
 }
 
 void fn_1_120F0(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
@@ -7801,18 +7801,18 @@ void fn_1_120F0(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
     fn_1_125B4(fx, mtx);
 }
 
-M753PARTICLE *fn_1_12348(M753PARTICLE *this, s16 del)
+M753PARTICLE *fn_1_12348(M753PARTICLE *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_998;
-        this->particle->work = NULL;
-        Hu3DModelKill(this->model);
-        fn_1_24028(this, 0);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_998;
+        thisP->particle->work = NULL;
+        Hu3DModelKill(thisP->model);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_123C0(void)
@@ -7821,7 +7821,7 @@ void fn_1_123C0(void)
 
 #undef fn_1_2B894
 #define fn_1_2B894(a0) fn_1_2B894(a0)
-void fn_1_123C4(M753FXOBJ *this, HU3D_PARTICLE_DATA *d)
+void fn_1_123C4(M753FXOBJ *thisP, HU3D_PARTICLE_DATA *d)
 {
     s32 seed;
     f32 r;
@@ -7832,12 +7832,12 @@ void fn_1_123C4(M753FXOBJ *this, HU3D_PARTICLE_DATA *d)
     d->vel.x = 0.0f;
     d->vel.y = (150.0f + fn_1_2B894(200.0f)) * (1.0 / 60.0);
     d->vel.z = fn_1_2B894(100.0f) * (1.0 / 60.0);
-    r = 100.0f * this->size.z;
+    r = 100.0f * thisP->size.z;
     a = M_PI * (30.0f + fn_1_2B894(120.0f)) / 180.0;
     d->pos.x = r * cos(a);
     d->pos.y = 0.0f;
     d->pos.z = r * sin(a);
-    d->scale = 0.5f * this->size.z * (100.0f * (0.4f + fn_1_2B894(0.2f)));
+    d->scale = 0.5f * thisP->size.z * (100.0f * (0.4f + fn_1_2B894(0.2f)));
     d->zRot = 0.017453292f * fn_1_2B894(360.0f);
     seed = RandNext();
     d->color.a = 0;
@@ -7845,14 +7845,14 @@ void fn_1_123C4(M753FXOBJ *this, HU3D_PARTICLE_DATA *d)
 #undef fn_1_2B894
 
 
-void fn_1_12BA4(M753FXOBJ *this)
+void fn_1_12BA4(M753FXOBJ *thisP)
 {
-    this->stop = 1;
+    thisP->stop = 1;
 }
 
-void fn_1_12BB0(M753FXOBJ *this, s32 cam)
+void fn_1_12BB0(M753FXOBJ *thisP, s32 cam)
 {
-    Hu3DModelCameraSet(this->model, cam);
+    Hu3DModelCameraSet(thisP->model, cam);
 }
 
 void fn_1_12BEC(HU3D_MODEL *model, Mtx mtx)
@@ -7862,54 +7862,54 @@ void fn_1_12BEC(HU3D_MODEL *model, Mtx mtx)
 
 #undef fn_1_28080
 #define fn_1_28080(a0, a1) fn_1_28080((void *)(a0), a1)
-M753RIPPLE *fn_1_12CF8(M753RIPPLE *this, s16 del)
+M753RIPPLE *fn_1_12CF8(M753RIPPLE *thisP, s16 del)
 {
-    if (this != 0) {
-        this->obj.vtbl = (void **)lbl_1_data_988;
-        if (&this->rec != 0) {
-            if (&this->rec != 0) {
-                fn_1_28080(&this->rec, -1);
+    if (thisP != 0) {
+        thisP->obj.vtbl = (void **)lbl_1_data_988;
+        if (&thisP->rec != 0) {
+            if (&thisP->rec != 0) {
+                fn_1_28080(&thisP->rec, -1);
             }
         }
-        fn_1_24028(this, 0);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #undef fn_1_28080
 
 
-void fn_1_12D80(M753RIPPLE *this, Vec *pos, Vec *rot, f32 alpha)
+void fn_1_12D80(M753RIPPLE *thisP, Vec *pos, Vec *rot, f32 alpha)
 {
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
-    this->pos.y -= 20.0f;
-    this->rot.x = rot->x;
-    this->rot.y = rot->y;
-    this->rot.z = rot->z;
-    this->alpha = alpha;
-    this->active = 1;
+    thisP->pos.x = pos->x;
+    thisP->pos.y = pos->y;
+    thisP->pos.z = pos->z;
+    thisP->pos.y -= 20.0f;
+    thisP->rot.x = rot->x;
+    thisP->rot.y = rot->y;
+    thisP->rot.z = rot->z;
+    thisP->alpha = alpha;
+    thisP->active = 1;
 }
 
 #undef fn_1_28494
 #define fn_1_28494(a0, a1) fn_1_28494((void *)(a0), a1)
-void fn_1_12DD8(M753RIPPLE *this, s32 cam)
+void fn_1_12DD8(M753RIPPLE *thisP, s32 cam)
 {
-    fn_1_28494(&this->rec, cam);
+    fn_1_28494(&thisP->rec, cam);
 }
 #undef fn_1_28494
 
 
-void fn_1_12E10(M753RIPPLE *this)
+void fn_1_12E10(M753RIPPLE *thisP)
 {
-    if (this->active) {
-        this->t += 1.0 / 60.0;
-        if (!(this->t < 1.0f)) {
-            this->t = 0.0f;
-            this->active = 0;
+    if (thisP->active) {
+        thisP->t += 1.0 / 60.0;
+        if (!(thisP->t < 1.0f)) {
+            thisP->t = 0.0f;
+            thisP->active = 0;
         }
     }
 }
@@ -7925,26 +7925,26 @@ void fn_1_13364(HU3D_MODEL *model, Mtx mtx)
 
 #undef fn_1_28080
 #define fn_1_28080(a0, a1) fn_1_28080((void *)(a0), a1)
-M753RIPPLE *fn_1_134FC(M753RIPPLE *this, s16 del)
+M753RIPPLE *fn_1_134FC(M753RIPPLE *thisP, s16 del)
 {
-    if (this != 0) {
-        this->obj.vtbl = (void **)lbl_1_data_978;
-        if (&this->rec != 0) {
-            if (&this->rec != 0) {
-                fn_1_28080(&this->rec, -1);
+    if (thisP != 0) {
+        thisP->obj.vtbl = (void **)lbl_1_data_978;
+        if (&thisP->rec != 0) {
+            if (&thisP->rec != 0) {
+                fn_1_28080(&thisP->rec, -1);
             }
         }
-        fn_1_24028(this, 0);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #undef fn_1_28080
 
 
-void fn_1_136E8(M753RINGS *this, Mtx cam)
+void fn_1_136E8(M753RINGS *thisP, Mtx cam)
 {
     Mtx mT;
     Mtx mR;
@@ -7954,9 +7954,9 @@ void fn_1_136E8(M753RINGS *this, Mtx cam)
     f32 r;
     f32 off;
 
-    PSMTXTrans(mT, this->pos.x, this->pos.y, this->pos.z);
-    PSMTXRotRad(mR, 'y', 0.017453292f * this->rot.y);
-    HuSprTexLoad(this->anim, 0, 0, 0, 0, 1);
+    PSMTXTrans(mT, thisP->pos.x, thisP->pos.y, thisP->pos.z);
+    PSMTXRotRad(mR, 'y', 0.017453292f * thisP->rot.y);
+    HuSprTexLoad(thisP->anim, 0, 0, 0, 0, 1);
     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
     GXSetZCompLoc(GX_TRUE);
@@ -7979,7 +7979,7 @@ void fn_1_136E8(M753RINGS *this, Mtx cam)
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     for (i = 0; i < 3; i++) {
-        alpha = 255.0f * (1.0f - this->t[i]);
+        alpha = 255.0f * (1.0f - thisP->t[i]);
         {
             GXColor color = { 0xE0, 0xFF, 0xFF, 0x00 };
 
@@ -7989,8 +7989,8 @@ void fn_1_136E8(M753RINGS *this, Mtx cam)
         PSMTXConcat(cam, mT, m);
         PSMTXConcat(m, mR, m);
         GXLoadPosMtxImm(m, 0);
-        r = 100.0f * (1.5f * (this->t[i] * this->size.z));
-        off = 100.0f * (-this->t[i] * this->size.z);
+        r = 100.0f * (1.5f * (thisP->t[i] * thisP->size.z));
+        off = 100.0f * (-thisP->t[i] * thisP->size.z);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXWGFifo.f32 = -r;
         GXWGFifo.f32 = 0.0f;
@@ -8022,30 +8022,30 @@ void fn_1_13BA4(HU3D_MODEL *model, Mtx mtx)
 
 #undef fn_1_28080
 #define fn_1_28080(a0, a1) fn_1_28080((void *)(a0), a1)
-M753RIPPLE *fn_1_13CC8(M753RIPPLE *this, s16 del)
+M753RIPPLE *fn_1_13CC8(M753RIPPLE *thisP, s16 del)
 {
-    if (this != 0) {
-        this->obj.vtbl = (void **)lbl_1_data_968;
-        if (&this->rec != 0) {
-            if (&this->rec != 0) {
-                fn_1_28080(&this->rec, -1);
+    if (thisP != 0) {
+        thisP->obj.vtbl = (void **)lbl_1_data_968;
+        if (&thisP->rec != 0) {
+            if (&thisP->rec != 0) {
+                fn_1_28080(&thisP->rec, -1);
             }
         }
-        fn_1_24028(this, 0);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #undef fn_1_28080
 
 
 #undef fn_1_28494
 #define fn_1_28494(a0, a1) fn_1_28494((void *)(a0), a1)
-void fn_1_13DB4(M753RIPPLE *this, s32 cam)
+void fn_1_13DB4(M753RIPPLE *thisP, s32 cam)
 {
-    fn_1_28494(&this->rec, cam);
+    fn_1_28494(&thisP->rec, cam);
 }
 #undef fn_1_28494
 
@@ -8057,23 +8057,23 @@ void fn_1_14344(HU3D_MODEL *model, HU3D_PARTICLE *particle, Mtx mtx)
     fn_1_1475C(fx, mtx);
 }
 
-M753FX *fn_1_14530(M753FX *this, s16 del)
+M753FX *fn_1_14530(M753FX *thisP, s16 del)
 {
-    if (this != 0) {
-        this->particle->work = 0;
-        Hu3DModelKill(this->model);
+    if (thisP != 0) {
+        thisP->particle->work = 0;
+        Hu3DModelKill(thisP->model);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #undef fn_1_2B894
 #define fn_1_2B894(a0) fn_1_2B894(a0)
 #undef fn_1_2B8CC
 #define fn_1_2B8CC(a0, a1) fn_1_2B8CC(a0, a1)
-void fn_1_14590(M753FX *this, HU3D_PARTICLE_DATA *d)
+void fn_1_14590(M753FX *thisP, HU3D_PARTICLE_DATA *d)
 {
     s32 seed;
     f32 scale;
@@ -8083,13 +8083,13 @@ void fn_1_14590(M753FX *this, HU3D_PARTICLE_DATA *d)
     d->vel.x = (100.0f * fn_1_2B8CC(-2.0f, 2.0f)) * (1.0 / 60.0);
     d->vel.y = (150.0f + fn_1_2B894(200.0f)) * (1.0 / 60.0);
     d->vel.z = (100.0f * fn_1_2B8CC(-2.0f, 2.0f)) * (1.0 / 60.0);
-    scale = this->scale;
+    scale = thisP->scale;
     PSVECScale(&d->vel, &d->vel, scale);
-    d->pos.x = this->pos.x;
-    d->pos.y = this->pos.y;
-    d->pos.z = this->pos.z;
+    d->pos.x = thisP->pos.x;
+    d->pos.y = thisP->pos.y;
+    d->pos.z = thisP->pos.z;
     d->pos.y = 0.0f;
-    d->scale = this->scale * (100.0f * (0.4f + fn_1_2B894(0.4f)));
+    d->scale = thisP->scale * (100.0f * (0.4f + fn_1_2B894(0.4f)));
     d->zRot = 0.017453292f * fn_1_2B894(360.0f);
     seed = RandNext();
     d->color.a = 0;
@@ -8098,23 +8098,23 @@ void fn_1_14590(M753FX *this, HU3D_PARTICLE_DATA *d)
 #undef fn_1_2B8CC
 
 
-void fn_1_14968(M753FX *this, Vec *pos, f32 scale)
+void fn_1_14968(M753FX *thisP, Vec *pos, f32 scale)
 {
-    HU3D_PARTICLE *particle = this->particle;
+    HU3D_PARTICLE *particle = thisP->particle;
     HU3D_PARTICLE_DATA *d = particle->data;
     s32 i;
 
-    this->active = 1;
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
-    this->scale = scale;
-    if (this->scale > 2.0f) {
-        this->scale = 2.0f;
+    thisP->active = 1;
+    thisP->pos.x = pos->x;
+    thisP->pos.y = pos->y;
+    thisP->pos.z = pos->z;
+    thisP->scale = scale;
+    if (thisP->scale > 2.0f) {
+        thisP->scale = 2.0f;
     }
-    Hu3DModelAttrReset(this->model, M753_ATTR_DISPOFF);
+    Hu3DModelAttrReset(thisP->model, M753_ATTR_DISPOFF);
     for (i = 0; i < particle->maxCnt; i++, d++) {
-        fn_1_14590(this, d);
+        fn_1_14590(thisP, d);
         d->color.a = RandNext();
     }
 }
@@ -8126,38 +8126,38 @@ void fn_1_14BC4(HU3D_MODEL *model, Mtx mtx)
 
 #undef fn_1_28080
 #define fn_1_28080(a0, a1) fn_1_28080((void *)(a0), a1)
-M753RIPPLE *fn_1_14D24(M753RIPPLE *this, s16 del)
+M753RIPPLE *fn_1_14D24(M753RIPPLE *thisP, s16 del)
 {
-    if (this != 0) {
-        this->obj.vtbl = (void **)lbl_1_data_958;
-        if (&this->rec != 0) {
-            if (&this->rec != 0) {
-                fn_1_28080(&this->rec, -1);
+    if (thisP != 0) {
+        thisP->obj.vtbl = (void **)lbl_1_data_958;
+        if (&thisP->rec != 0) {
+            if (&thisP->rec != 0) {
+                fn_1_28080(&thisP->rec, -1);
             }
         }
-        fn_1_24028(this, 0);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #undef fn_1_28080
 
 
 /* Blob shadow position. */
-void fn_1_14DAC(M753SHADOW *this, Vec *pos)
+void fn_1_14DAC(M753SHADOW *thisP, Vec *pos)
 {
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
+    thisP->pos.x = pos->x;
+    thisP->pos.y = pos->y;
+    thisP->pos.z = pos->z;
 }
 
 #undef fn_1_28494
 #define fn_1_28494(a0, a1) fn_1_28494((void *)(a0), a1)
-void fn_1_14DC8(M753RIPPLE *this, s32 cam)
+void fn_1_14DC8(M753RIPPLE *thisP, s32 cam)
 {
-    fn_1_28494(&this->rec, cam);
+    fn_1_28494(&thisP->rec, cam);
 }
 #undef fn_1_28494
 
@@ -8170,12 +8170,12 @@ void fn_1_14E48(void)
 #define fn_1_280C8(a0, a1) fn_1_280C8((void *)(a0), a1)
 #undef fn_1_28100
 #define fn_1_28100(a0, a1) fn_1_28100((void *)(a0), a1)
-void fn_1_14E4C(M753SHADOW *this, u8 show)
+void fn_1_14E4C(M753SHADOW *thisP, u8 show)
 {
     if (show == 1) {
-        fn_1_28100(&this->rec, M753_ATTR_DISPOFF);
+        fn_1_28100(&thisP->rec, M753_ATTR_DISPOFF);
     } else {
-        fn_1_280C8(&this->rec, M753_ATTR_DISPOFF);
+        fn_1_280C8(&thisP->rec, M753_ATTR_DISPOFF);
     }
 }
 #undef fn_1_280C8
@@ -9932,15 +9932,15 @@ void fn_1_1A34C(SPRNODE *x, SPRNODE **root)
 
 
 #pragma dont_inline reset
-M753VIEW *fn_1_1A414(M753VIEW *this, s16 del)
+M753VIEW *fn_1_1A414(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_148 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -10806,15 +10806,15 @@ f32 fn_1_1C0A8(M753LOOK *look, void *b, void *target)
 
 
 #pragma dont_inline reset
-M753INTVEC *fn_1_1C1E4(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_1C1E4(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -10822,30 +10822,30 @@ M753INTVEC *fn_1_1C1E4(M753INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_1C278(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_1C278(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -11318,77 +11318,77 @@ void fn_1_1D648(M753LOOK *out, M753LOOK *a, M753LOOK *b, f32 t)
 }
 
 #pragma dont_inline on
-M753CAMMOTION *fn_1_1D7B8(M753CAMMOTION *this, s32 dataNum, u16 bit)
+M753CAMMOTION *fn_1_1D7B8(M753CAMMOTION *thisP, s32 dataNum, u16 bit)
 {
-    this->model = -1;
-    fn_1_23F4C(this->base, 0x3EA);
-    this->vtbl2 = lbl_1_data_B70;
-    this->vtbl = lbl_1_data_B70 + 8;
-    this->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
-    fn_1_1D8E0(this, bit);
-    fn_1_280C8((M753MODELREC *)this, 0x40000002);
-    return this;
+    thisP->model = -1;
+    fn_1_23F4C(thisP->base, 0x3EA);
+    thisP->vtbl2 = lbl_1_data_B70;
+    thisP->vtbl = lbl_1_data_B70 + 8;
+    thisP->motion = Hu3DMotionCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2));
+    fn_1_1D8E0(thisP, bit);
+    fn_1_280C8((M753MODELREC *)thisP, 0x40000002);
+    return thisP;
 }
 
-M753CAMMOTION *fn_1_1D850(M753CAMMOTION *this, s16 del)
+M753CAMMOTION *fn_1_1D850(M753CAMMOTION *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl2 = lbl_1_data_B70;
-        this->vtbl = lbl_1_data_B70 + 8;
-        Hu3DMotionKill(this->motion);
-        fn_1_24028(this->base, 0);
-        if (this != 0) {
-            fn_1_28080((M753MODELREC *)this, -1);
+    if (thisP != 0) {
+        thisP->vtbl2 = lbl_1_data_B70;
+        thisP->vtbl = lbl_1_data_B70 + 8;
+        Hu3DMotionKill(thisP->motion);
+        fn_1_24028(thisP->base, 0);
+        if (thisP != 0) {
+            fn_1_28080((M753MODELREC *)thisP, -1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void fn_1_1D8E0(M753CAMMOTION *this, u16 bit)
+void fn_1_1D8E0(M753CAMMOTION *thisP, u16 bit)
 {
     s16 m;
 
-    fn_1_28080((M753MODELREC *)this, Hu3DModelCameraCreate(this->motion, bit));
-    m = (s16)(s32)this->model;
+    fn_1_28080((M753MODELREC *)thisP, Hu3DModelCameraCreate(thisP->motion, bit));
+    m = (s16)(s32)thisP->model;
     Hu3DCameraMotionStart(m, bit);
-    fn_1_2845C((M753MODELREC *)this, 0);
-    fn_1_29224((M753MODELREC *)this, lbl_1_rodata_CC0, 1);
+    fn_1_2845C((M753MODELREC *)thisP, 0);
+    fn_1_29224((M753MODELREC *)thisP, lbl_1_rodata_CC0, 1);
 }
 
-void fn_1_1D96C(M753CAMMOTION *this, u16 bit)
+void fn_1_1D96C(M753CAMMOTION *thisP, u16 bit)
 {
-    if ((u8)fn_1_1DA1C(this)) {
-        s16 m = (s16)(s32)((M751MODELREC *)this)->model;
+    if ((u8)fn_1_1DA1C(thisP)) {
+        s16 m = (s16)(s32)((M751MODELREC *)thisP)->model;
 
         Hu3DCameraMotionOn(m, bit);
     }
 }
 
-void fn_1_1D9C8(M753CAMMOTION *this)
+void fn_1_1D9C8(M753CAMMOTION *thisP)
 {
-    if ((u8)fn_1_1DA1C(this)) {
-        s16 m = (s16)(s32)((M751MODELREC *)this)->model;
+    if ((u8)fn_1_1DA1C(thisP)) {
+        s16 m = (s16)(s32)((M751MODELREC *)thisP)->model;
 
         Hu3DCameraMotionOff(m);
     }
 }
 
-s32 fn_1_1DA1C(M753CAMMOTION *this)
+s32 fn_1_1DA1C(M753CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     return m != (s16)-1;
 }
 
-void fn_1_1DAC8(M753CAMMOTION *this)
+void fn_1_1DAC8(M753CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
-    if (m != -1 && fn_1_293CC((M753MODELREC *)this)) {
-        fn_1_28080((M753MODELREC *)this, -1);
+    if (m != -1 && fn_1_293CC((M753MODELREC *)thisP)) {
+        fn_1_28080((M753MODELREC *)thisP, -1);
     }
 }
 
@@ -11408,15 +11408,15 @@ asm void fn_1_1DB30(void)
 }
 
 #pragma dont_inline on
-M753MODELREC *fn_1_1DB38(M753MODELREC *this, s16 del)
+M753MODELREC *fn_1_1DB38(M753MODELREC *thisP, s16 del)
 {
-    if (this != 0) {
-        fn_1_28080((M753MODELREC *)this, -1);
+    if (thisP != 0) {
+        fn_1_28080((M753MODELREC *)thisP, -1);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline reset
@@ -13589,15 +13589,15 @@ void *fn_1_21F10(void *sv, s16 del)
 }
 
 #pragma dont_inline reset
-M753VIEW *fn_1_21F94(M753VIEW *this, s16 del)
+M753VIEW *fn_1_21F94(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_2C = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -14658,7 +14658,7 @@ void *fn_1_24028(void *obj, s16 del)
 }
 
 /* Registry singleton (bss_20): type -> list head, type -> pre hook, type -> post hook. */
-void *fn_1_24094(M753REG *this)
+void *fn_1_24094(M753REG *thisP)
 {
     M753REG *self;
     REGMAP *pre;
@@ -14667,14 +14667,14 @@ void *fn_1_24094(M753REG *this)
     u8 preCmp[2];
     u8 postCmp[2];
 
-    lbl_1_bss_20 = this;
-    self = this;
+    lbl_1_bss_20 = thisP;
+    self = thisP;
     fn_1_25888(&self->types, &types[0], &types[1]);
-    pre = &this->pre;
+    pre = &thisP->pre;
     fn_1_25E88(pre, &preCmp[0], &preCmp[1]);
-    post = &this->post;
+    post = &thisP->post;
     fn_1_25E88(post, &postCmp[0], &postCmp[1]);
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -16043,15 +16043,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 
 #pragma dont_inline reset
 
-M753VIEW *fn_1_262D4(M753VIEW *this, s16 del)
+M753VIEW *fn_1_262D4(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_20 = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline off
@@ -16179,30 +16179,30 @@ void fn_1_264DC(void *alloc, void *p)
 }
 
 #pragma dont_inline reset
-void *fn_1_264E0(M753HOOK *this)
+void *fn_1_264E0(M753HOOK *thisP)
 {
 
-    fn_1_27D00((M753MODELREC *)this, fn_1_265A8);
-    this->vtbl = lbl_1_data_D08;
-    fn_1_28608((M753MODELREC *)this, this);
-    return this;
+    fn_1_27D00((M753MODELREC *)thisP, fn_1_265A8);
+    thisP->vtbl = lbl_1_data_D08;
+    fn_1_28608((M753MODELREC *)thisP, thisP);
+    return thisP;
 }
 
-void *fn_1_26534(M753HOOK *this, s16 del)
+void *fn_1_26534(M753HOOK *thisP, s16 del)
 {
 
-    if (this != 0) {
-        this->vtbl = lbl_1_data_D08;
-        if (this != 0) {
-            if (this != 0) {
-                fn_1_28080((M753MODELREC *)this, -1);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_D08;
+        if (thisP != 0) {
+            if (thisP != 0) {
+                fn_1_28080((M753MODELREC *)thisP, -1);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma cplusplus on
@@ -16273,20 +16273,20 @@ void fn_1_266B0(LNODE *n, LNODE *pos)
     p->prev = n;
 }
 
-void fn_1_266E0(LNODE *this, LNODE *other)
+void fn_1_266E0(LNODE *thisP, LNODE *other)
 {
     u8 empty = 0;
 
-    if (this->next == this && this->next == this->prev) {
+    if (thisP->next == thisP && thisP->next == thisP->prev) {
         empty = 1;
     }
     if (empty == 0) {
         LNODE *o = other;
-        LNODE *first = this->next;
-        LNODE *last = this->prev;
+        LNODE *first = thisP->next;
+        LNODE *last = thisP->prev;
 
-        this->next = this;
-        this->prev = this;
+        thisP->next = thisP;
+        thisP->prev = thisP;
         first->prev = o->prev;
         last->next = o;
         o->prev->next = first;
@@ -16294,28 +16294,28 @@ void fn_1_266E0(LNODE *this, LNODE *other)
     }
 }
 
-void fn_1_26768(LNODE *this, LSNCMP cmp)
+void fn_1_26768(LNODE *thisP, LSNCMP cmp)
 {
     u8 empty = 0;
 
-    if (this->next == this && this->next == this->prev) {
+    if (thisP->next == thisP && thisP->next == thisP->prev) {
         empty = 1;
     }
     if (empty == 0) {
         LSN *n;
         LNODE *p;
 
-        this->prev->next = NULL;
-        n = fn_1_26820(cmp, (LSN *)this->next);
-        this->next = (LNODE *)n;
-        p = this;
+        thisP->prev->next = NULL;
+        n = fn_1_26820(cmp, (LSN *)thisP->next);
+        thisP->next = (LNODE *)n;
+        p = thisP;
         while (n != 0) {
             ((LNODE *)n)->prev = p;
             p = (LNODE *)n;
             n = n->next;
         }
-        this->prev = p;
-        p->next = this;
+        thisP->prev = p;
+        p->next = thisP;
     }
 }
 
@@ -16382,25 +16382,25 @@ LSN *fn_1_26F1C(LSNCMP cmp, LSN *a, LSN *b)
 }
 
 #pragma dont_inline reset
-GAMESHELL *GameShell_ctor(GAMESHELL *this)
+GAMESHELL *GameShell_ctor(GAMESHELL *thisP)
 {
     s32 i;
 
-    ShellInst = this;
-    this->vtbl = &ShellBaseVtbl;
-    this->mode = 0;
-    this->retHis = 1;
+    ShellInst = thisP;
+    thisP->vtbl = &ShellBaseVtbl;
+    thisP->mode = 0;
+    thisP->retHis = 1;
     ThreadBaseNop();
     for (i = 0; i < 8; i++) {
-        this->winner[i] = -1;
+        thisP->winner[i] = -1;
     }
-    return this;
+    return thisP;
 }
 
-GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del)
+GAMESHELL *GameShell_dtor(GAMESHELL *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = &ShellBaseVtbl;
+    if (thisP != 0) {
+        thisP->vtbl = &ShellBaseVtbl;
         if (MgDataTbl[GwSystem.mgNo].type != MG_TYPE_BATTLE) {
             GAMESHELL *a = ShellInst;
             GAMESHELL *b = a;
@@ -16415,14 +16415,14 @@ GAMESHELL *GameShell_dtor(GAMESHELL *this, s16 del)
                 }
             }
         }
-        if (this != 0) {
+        if (thisP != 0) {
             ShellInst = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma dont_inline on
@@ -16712,15 +16712,15 @@ void GameShell_FadeInWait(void *thread)
     }
 }
 
-M753VIEW *fn_1_27A24(M753VIEW *this, s16 del)
+M753VIEW *fn_1_27A24(M753VIEW *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         ShellInst = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 void fn_1_27A80(void)
@@ -16734,47 +16734,47 @@ void fn_1_27B00(void)
 {
 }
 
-void fn_1_27B04(M753MODELREC *this)
+void fn_1_27B04(M753MODELREC *thisP)
 {
     if (lbl_1_bss_170 != 0) {
-        fn_1_280C8(this, 0x4000);
+        fn_1_280C8(thisP, 0x4000);
     }
     if (lbl_1_bss_171 != 0) {
-        fn_1_280C8(this, 0x40000040);
-        fn_1_280C8(this, 0x40000001);
+        fn_1_280C8(thisP, 0x40000040);
+        fn_1_280C8(thisP, 0x40000001);
     }
 }
 
-M753MODELREC *fn_1_27B80(M753MODELREC *this, void *data)
+M753MODELREC *fn_1_27B80(M753MODELREC *thisP, void *data)
 {
     s16 id = Hu3DModelCreate(data);
 
-    this->model = id;
-    fn_1_27B04(this);
-    return this;
+    thisP->model = id;
+    fn_1_27B04(thisP);
+    return thisP;
 }
 
-M753MODELREC *fn_1_27C1C(M753MODELREC *this, s32 dataNum)
+M753MODELREC *fn_1_27C1C(M753MODELREC *thisP, s32 dataNum)
 {
 
-    this->model = -1;
-    fn_1_27C60(this, dataNum);
-    return this;
+    thisP->model = -1;
+    fn_1_27C60(thisP, dataNum);
+    return thisP;
 }
 
-void fn_1_27C60(M753MODELREC *this, s32 dataNum)
+void fn_1_27C60(M753MODELREC *thisP, s32 dataNum)
 {
-    fn_1_28080(this, Hu3DModelCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2)));
-    fn_1_27B04(this);
+    fn_1_28080(thisP, Hu3DModelCreate(HuDataSelHeapReadNum(dataNum, 0x10000000, 2)));
+    fn_1_27B04(thisP);
 }
 
-void *fn_1_27D00(M753MODELREC *this, void *fn)
+void *fn_1_27D00(M753MODELREC *thisP, void *fn)
 {
     s16 id = Hu3DHookFuncCreate(fn);
 
-    this->model = id;
-    fn_1_27B04(this);
-    return this;
+    thisP->model = id;
+    fn_1_27B04(thisP);
+    return thisP;
 }
 
 s32 fn_1_27D9C(s32 n)
@@ -16801,202 +16801,202 @@ s32 fn_1_27D9C(s32 n)
     return flag;
 }
 
-M753MODELREC *fn_1_27E08(M753MODELREC *this, s32 charNo, s32 kind)
+M753MODELREC *fn_1_27E08(M753MODELREC *thisP, s32 charNo, s32 kind)
 {
     s16 id = CharModelCreate(charNo, fn_1_27D9C(kind));
 
-    this->model = id;
-    fn_1_27B04(this);
-    return this;
+    thisP->model = id;
+    fn_1_27B04(thisP);
+    return thisP;
 }
 
-M753MODELREC *fn_1_27F1C(M753MODELREC *this, M753MODELREC *volatile src)
+M753MODELREC *fn_1_27F1C(M753MODELREC *thisP, M753MODELREC *volatile src)
 {
     s16 link;
     s16 id = (s16)src->model;
 
     link = Hu3DModelLink(id);
 
-    this->model = link;
-    fn_1_27B04(this);
-    return this;
+    thisP->model = link;
+    fn_1_27B04(thisP);
+    return thisP;
 }
 
-M753MODELREC *fn_1_27FCC(M753MODELREC *this, M753MODELREC *src)
+M753MODELREC *fn_1_27FCC(M753MODELREC *thisP, M753MODELREC *src)
 {
     s16 link;
     s16 id = (s16)src->model;
     link = Hu3DModelLink(id);
 
-    this->model = link;
-    fn_1_27B04(this);
-    return this;
+    thisP->model = link;
+    fn_1_27B04(thisP);
+    return thisP;
 }
 
-s16 fn_1_28080(M753MODELREC *this, s16 id)
+s16 fn_1_28080(M753MODELREC *thisP, s16 id)
 {
 
-    if (this->model >= 0) {
-        Hu3DModelKill(this->model);
+    if (thisP->model >= 0) {
+        Hu3DModelKill(thisP->model);
     }
-    return this->model = id;
+    return thisP->model = id;
 }
 
-void fn_1_280C8(M753MODELREC *this, s32 attr)
+void fn_1_280C8(M753MODELREC *thisP, s32 attr)
 {
 
-    Hu3DModelAttrSet(this->model, attr);
+    Hu3DModelAttrSet(thisP->model, attr);
 }
 
-void fn_1_28100(M753MODELREC *this, s32 attr)
+void fn_1_28100(M753MODELREC *thisP, s32 attr)
 {
 
-    Hu3DModelAttrReset(this->model, attr);
+    Hu3DModelAttrReset(thisP->model, attr);
 }
 
-u32 fn_1_28138(M753MODELREC *this)
+u32 fn_1_28138(M753MODELREC *thisP)
 {
-    return Hu3DModelAttrGet((s16)this->model);
+    return Hu3DModelAttrGet((s16)thisP->model);
 }
 
-void fn_1_2816C(M753MODELREC *this, f32 *src)
+void fn_1_2816C(M753MODELREC *thisP, f32 *src)
 {
-    s16 id = this->model;
+    s16 id = thisP->model;
 
     Hu3DModelPosSet(id, src[6], src[7], src[8]);
     Hu3DModelRotSet(id, src[9], src[10], src[11]);
     Hu3DModelScaleSet(id, src[12], src[13], src[14]);
 }
 
-void fn_1_281E8(M753MODELREC *this, Vec *v)
+void fn_1_281E8(M753MODELREC *thisP, Vec *v)
 {
 
-    Hu3DModelPosSet(this->model, v->x, v->y, v->z);
+    Hu3DModelPosSet(thisP->model, v->x, v->y, v->z);
 }
 
-Vec *fn_1_28230(M753MODELREC *this, Vec *v)
+Vec *fn_1_28230(M753MODELREC *thisP, Vec *v)
 {
-    Hu3DModelPosGet((s16)this->model, v);
+    Hu3DModelPosGet((s16)thisP->model, v);
     return v;
 }
 
-void fn_1_28278(M753MODELREC *this, Vec *v)
+void fn_1_28278(M753MODELREC *thisP, Vec *v)
 {
 
-    Hu3DModelRotSet(this->model, v->x, v->y, v->z);
+    Hu3DModelRotSet(thisP->model, v->x, v->y, v->z);
 }
 
-Vec *fn_1_282C0(M753MODELREC *this, Vec *v)
+Vec *fn_1_282C0(M753MODELREC *thisP, Vec *v)
 {
-    Hu3DModelRotGet((s16)this->model, v);
+    Hu3DModelRotGet((s16)thisP->model, v);
     return v;
 }
 
-void fn_1_28308(M753MODELREC *this, f32 y)
+void fn_1_28308(M753MODELREC *thisP, f32 y)
 {
-    Hu3DModelRotSet(this->model, 0.0f, y, 0.0f);
+    Hu3DModelRotSet(thisP->model, 0.0f, y, 0.0f);
 }
 
-f32 fn_1_28358(M753MODELREC *this)
+f32 fn_1_28358(M753MODELREC *thisP)
 {
     Vec rot;
 
-    Hu3DModelRotGet((s16)this->model, &rot);
+    Hu3DModelRotGet((s16)thisP->model, &rot);
     return rot.y;
 }
 
-void fn_1_28394(M753MODELREC *this, Vec *v)
+void fn_1_28394(M753MODELREC *thisP, Vec *v)
 {
 
-    Hu3DModelScaleSet(this->model, v->x, v->y, v->z);
+    Hu3DModelScaleSet(thisP->model, v->x, v->y, v->z);
 }
 
-void fn_1_283DC(M753MODELREC *this, f32 s)
+void fn_1_283DC(M753MODELREC *thisP, f32 s)
 {
-    Hu3DModelScaleSet(this->model, s, s, s);
+    Hu3DModelScaleSet(thisP->model, s, s, s);
 }
 
-void fn_1_28424(M753MODELREC *this, f32 lvl)
+void fn_1_28424(M753MODELREC *thisP, f32 lvl)
 {
-    Hu3DModelTPLvlSet(this->model, lvl);
+    Hu3DModelTPLvlSet(thisP->model, lvl);
 }
 
-void fn_1_2845C(M753MODELREC *this, s16 layer)
+void fn_1_2845C(M753MODELREC *thisP, s16 layer)
 {
 
-    Hu3DModelLayerSet(this->model, layer);
+    Hu3DModelLayerSet(thisP->model, layer);
 }
 
-void fn_1_28494(M753MODELREC *this, u16 bit)
+void fn_1_28494(M753MODELREC *thisP, u16 bit)
 {
 
-    Hu3DModelCameraSet(this->model, bit);
+    Hu3DModelCameraSet(thisP->model, bit);
 }
 
-u8 fn_1_284CC(M753MODELREC *this, u16 bit)
+u8 fn_1_284CC(M753MODELREC *thisP, u16 bit)
 {
-    return Hu3DModelCameraInfoSet((s16)this->model, bit) != 0;
+    return Hu3DModelCameraInfoSet((s16)thisP->model, bit) != 0;
 }
 
-void fn_1_28518(M753MODELREC *this, char *objName, Vec *pos, Vec *dir, GXColor *color)
+void fn_1_28518(M753MODELREC *thisP, char *objName, Vec *pos, Vec *dir, GXColor *color)
 {
-    s16 light = Hu3DModelLightIdGet((s16)this->model, objName);
+    s16 light = Hu3DModelLightIdGet((s16)thisP->model, objName);
 
     Hu3DGLightParamGet((s16)light, pos, dir, color);
 }
 
-void fn_1_28580(M753MODELREC *this, u8 dynamicF)
+void fn_1_28580(M753MODELREC *thisP, u8 dynamicF)
 {
-    Hu3DModelLightInfoSet(this->model, (u8)!dynamicF);
+    Hu3DModelLightInfoSet(thisP->model, (u8)!dynamicF);
 }
 
-void fn_1_285C4(M753MODELREC *this, Vec *v)
+void fn_1_285C4(M753MODELREC *thisP, Vec *v)
 {
-    HU3D_MODEL *d = &Hu3DData[this->model];
+    HU3D_MODEL *d = &Hu3DData[thisP->model];
 
     d->ambR = v->x;
     d->ambG = v->y;
     d->ambB = v->z;
 }
 
-void fn_1_28608(M753MODELREC *this, void *p)
+void fn_1_28608(M753MODELREC *thisP, void *p)
 {
 
-    Hu3DData[this->model].hookData = p;
+    Hu3DData[thisP->model].hookData = p;
 }
 
-Mtx *fn_1_28628(M753MODELREC *this)
+Mtx *fn_1_28628(M753MODELREC *thisP)
 {
-    return &Hu3DData[this->model].mtx;
+    return &Hu3DData[thisP->model].mtx;
 }
 
-void fn_1_28648(M753MODELREC *this, Mtx src)
+void fn_1_28648(M753MODELREC *thisP, Mtx src)
 {
     Mtx *dst;
-    Mtx *d0 = &Hu3DData[this->model].mtx;
+    Mtx *d0 = &Hu3DData[thisP->model].mtx;
 
     dst = d0;
     PSMTXCopy(src, *dst);
 
 }
 
-void fn_1_286B0(M753MODELREC *this, char *objName, Mtx mtx)
+void fn_1_286B0(M753MODELREC *thisP, char *objName, Mtx mtx)
 {
-    Hu3DModelObjMtxGet((s16)this->model, objName, mtx);
+    Hu3DModelObjMtxGet((s16)thisP->model, objName, mtx);
 }
 
-M753NODE *fn_1_286F4(M753MODELREC *this, const char *name)
+M753NODE *fn_1_286F4(M753MODELREC *thisP, const char *name)
 {
-    M753NODE *obj = (M753NODE *)Hu3DModelObjPtrGet((s16)this->model, (char *)name);
+    M753NODE *obj = (M753NODE *)Hu3DModelObjPtrGet((s16)thisP->model, (char *)name);
 
     return obj;
 }
 
-void fn_1_28740(M753MODELREC *this, M753VEC *out)
+void fn_1_28740(M753MODELREC *thisP, M753VEC *out)
 {
     out->count = 0;
-    if (this->model >= 0) {
-        HSF_DATA *hsf = Hu3DData[this->model].hsf;
+    if (thisP->model >= 0) {
+        HSF_DATA *hsf = Hu3DData[thisP->model].hsf;
         HSF_OBJECT *obj = hsf->object;
         s32 i;
 
@@ -17009,7 +17009,7 @@ void fn_1_28740(M753MODELREC *this, M753VEC *out)
     }
 }
 
-void fn_1_287EC(M753MODELREC *this, M753VEC *out, char *name)
+void fn_1_287EC(M753MODELREC *thisP, M753VEC *out, char *name)
 {
     M753VEC tmp;
     M753VEC *a = &tmp;
@@ -17019,7 +17019,7 @@ void fn_1_287EC(M753MODELREC *this, M753VEC *out, char *name)
     b->count = 0;
     b->data = NULL;
     fn_1_1CFE4(b, 1, (s32 *)&name);
-    fn_1_289A4(this, out, &tmp);
+    fn_1_289A4(thisP, out, &tmp);
     if (tmp.data != 0) {
         void *d = tmp.data;
 
@@ -17027,15 +17027,15 @@ void fn_1_287EC(M753MODELREC *this, M753VEC *out, char *name)
     }
 }
 
-M753INTVEC *fn_1_28884(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_28884(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -17043,30 +17043,30 @@ M753INTVEC *fn_1_28884(M753INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753INTVEC *fn_1_28918(M753INTVEC *this, s16 del)
+M753INTVEC *fn_1_28918(M753INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 #pragma cplusplus on
@@ -17152,15 +17152,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 }
 #pragma cplusplus reset
 
-void fn_1_28B20(M753MODELREC *this)
+void fn_1_28B20(M753MODELREC *thisP)
 {
 
-    Hu3DModelShadowSet(this->model);
+    Hu3DModelShadowSet(thisP->model);
 }
 
-void fn_1_28B50(M753MODELREC *this, char *objName)
+void fn_1_28B50(M753MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17169,9 +17169,9 @@ void fn_1_28B50(M753MODELREC *this, char *objName)
     *flags |= 0x400;
 }
 
-void fn_1_28BB4(M753MODELREC *this, char *objName)
+void fn_1_28BB4(M753MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17180,27 +17180,27 @@ void fn_1_28BB4(M753MODELREC *this, char *objName)
     *flags &= ~0x400;
 }
 
-void fn_1_28C18(M753MODELREC *this)
+void fn_1_28C18(M753MODELREC *thisP)
 {
 
-    Hu3DModelShadowReset(this->model);
+    Hu3DModelShadowReset(thisP->model);
 }
 
-void fn_1_28C48(M753MODELREC *this)
+void fn_1_28C48(M753MODELREC *thisP)
 {
 
-    Hu3DModelShadowMapSet(this->model);
+    Hu3DModelShadowMapSet(thisP->model);
 }
 
-void fn_1_28CB0(M753MODELREC *this)
+void fn_1_28CB0(M753MODELREC *thisP)
 {
 
-    Hu3DModelShadowMapReset(this->model);
+    Hu3DModelShadowMapReset(thisP->model);
 }
 
-void fn_1_28CE0(M753MODELREC *this, char *objName)
+void fn_1_28CE0(M753MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17209,9 +17209,9 @@ void fn_1_28CE0(M753MODELREC *this, char *objName)
     *flags &= ~0x8;
 }
 
-void fn_1_28D44(M753MODELREC *this, char *objName)
+void fn_1_28D44(M753MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17219,9 +17219,9 @@ void fn_1_28D44(M753MODELREC *this, char *objName)
     obj->flags |= 0x400;
 }
 
-void fn_1_28DA4(M753MODELREC *this, char *objName)
+void fn_1_28DA4(M753MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17229,9 +17229,9 @@ void fn_1_28DA4(M753MODELREC *this, char *objName)
     obj->flags &= ~0x400;
 }
 
-void fn_1_28E04(M753MODELREC *this, char *objName)
+void fn_1_28E04(M753MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17244,9 +17244,9 @@ void fn_1_28E04(M753MODELREC *this, char *objName)
     t->scale.z = 0.0f;
 }
 
-void fn_1_28E98(M753MODELREC *this, char *objName)
+void fn_1_28E98(M753MODELREC *thisP, char *objName)
 {
-    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)this->model, objName);
+    HSF_OBJECT *o1 = Hu3DModelObjPtrGet((s16)thisP->model, objName);
     HSF_OBJECT *o2 = o1;
     HSF_OBJECT *o3 = o2;
     HSF_OBJECT *obj = o3;
@@ -17259,75 +17259,75 @@ void fn_1_28E98(M753MODELREC *this, char *objName)
     t->scale.z = 1.0f;
 }
 
-Vec *fn_1_28F2C(M753MODELREC *this, char *objName, Vec *out)
+Vec *fn_1_28F2C(M753MODELREC *thisP, char *objName, Vec *out)
 {
 
-    Hu3DModelObjPosGet((s16)this->model, objName, out);
+    Hu3DModelObjPosGet((s16)thisP->model, objName, out);
     return out;
 }
 
-void fn_1_28F7C(M753MODELREC *this, f32 lvl)
+void fn_1_28F7C(M753MODELREC *thisP, f32 lvl)
 {
-    Hu3DMotionTimeSet(this->model, lvl);
+    Hu3DMotionTimeSet(thisP->model, lvl);
 }
 
-void fn_1_28FB4(M753MODELREC *this, f32 lvl)
+void fn_1_28FB4(M753MODELREC *thisP, f32 lvl)
 {
-    Hu3DMotionOverlayTimeSet(this->model, lvl);
+    Hu3DMotionOverlayTimeSet(thisP->model, lvl);
 }
 
-void fn_1_28FEC(M753MODELREC *this, f32 lvl)
+void fn_1_28FEC(M753MODELREC *thisP, f32 lvl)
 {
-    Hu3DMotionShapeTimeSet(this->model, lvl);
+    Hu3DMotionShapeTimeSet(thisP->model, lvl);
 }
 
-void fn_1_29024(M753MODELREC *this, f32 start, f32 end)
+void fn_1_29024(M753MODELREC *thisP, f32 start, f32 end)
 {
-    if (Hu3DMotionShiftIDGet(this->model) < 0) {
-        Hu3DMotionStartEndSet(this->model, start, end);
+    if (Hu3DMotionShiftIDGet(thisP->model) < 0) {
+        Hu3DMotionStartEndSet(thisP->model, start, end);
     } else {
-        Hu3DMotionShiftStartEndSet(this->model, start, end);
+        Hu3DMotionShiftStartEndSet(thisP->model, start, end);
     }
 }
 
-f32 fn_1_2909C(M753MODELREC *this)
+f32 fn_1_2909C(M753MODELREC *thisP)
 {
     f32 t;
 
-    if (Hu3DMotionShiftIDGet((s16)this->model) < 0) {
-        t = Hu3DMotionTimeGet((s16)this->model);
+    if (Hu3DMotionShiftIDGet((s16)thisP->model) < 0) {
+        t = Hu3DMotionTimeGet((s16)thisP->model);
     } else {
-        t = Hu3DMotionShiftTimeGet((s16)this->model) - 1.0f;
+        t = Hu3DMotionShiftTimeGet((s16)thisP->model) - 1.0f;
     }
     return t;
 }
 
-f32 fn_1_29120(M753MODELREC *this)
+f32 fn_1_29120(M753MODELREC *thisP)
 {
-    return Hu3DMotionOverlayTimeGet((s16)this->model);
+    return Hu3DMotionOverlayTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_29154(M753MODELREC *this)
+f32 fn_1_29154(M753MODELREC *thisP)
 {
-    return Hu3DMotionShapeTimeGet((s16)this->model);
+    return Hu3DMotionShapeTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_29188(M753MODELREC *this)
+f32 fn_1_29188(M753MODELREC *thisP)
 {
-    return Hu3DMotionMaxTimeGet((s16)this->model);
+    return Hu3DMotionMaxTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_291BC(M753MODELREC *this)
+f32 fn_1_291BC(M753MODELREC *thisP)
 {
-    return Hu3DMotionOverlayMaxTimeGet((s16)this->model);
+    return Hu3DMotionOverlayMaxTimeGet((s16)thisP->model);
 }
 
-f32 fn_1_291F0(M753MODELREC *this)
+f32 fn_1_291F0(M753MODELREC *thisP)
 {
-    return Hu3DMotionShapeMaxTimeGet((s16)this->model);
+    return Hu3DMotionShapeMaxTimeGet((s16)thisP->model);
 }
 
-void fn_1_29224(M753MODELREC *this, f32 speed, u8 inFrames)
+void fn_1_29224(M753MODELREC *thisP, f32 speed, u8 inFrames)
 {
     f64 s;
     f32 sf;
@@ -17339,16 +17339,16 @@ void fn_1_29224(M753MODELREC *this, f32 speed, u8 inFrames)
         s = speed;
     }
     sf = s;
-    Hu3DMotionSpeedSet(this->model, sf);
-    Hu3DMotionShiftSpeedSet(this->model, sf);
+    Hu3DMotionSpeedSet(thisP->model, sf);
+    Hu3DMotionShiftSpeedSet(thisP->model, sf);
     for (i = 0; i < 4; i++) {
-        if (Hu3DData[this->model].motIdCluster[i] >= 0) {
-            Hu3DMotionClusterSpeedSet(this->model, i, sf);
+        if (Hu3DData[thisP->model].motIdCluster[i] >= 0) {
+            Hu3DMotionClusterSpeedSet(thisP->model, i, sf);
         }
     }
 }
 
-void fn_1_2932C(M753MODELREC *this, f32 speed, u8 inFrames)
+void fn_1_2932C(M753MODELREC *thisP, f32 speed, u8 inFrames)
 {
     f64 s;
 
@@ -17358,23 +17358,23 @@ void fn_1_2932C(M753MODELREC *this, f32 speed, u8 inFrames)
         s = speed;
     }
     {
-        s16 id = (s16)this->model;
+        s16 id = (s16)thisP->model;
 
         Hu3DMotionShapeSpeedSet(id, s);
     }
 }
 
-u8 fn_1_293CC(M753MODELREC *this)
+u8 fn_1_293CC(M753MODELREC *thisP)
 {
     u8 r = 0;
 
-    if (Hu3DMotionShiftIDGet((s16)this->model) < 0 && Hu3DMotionEndCheck((s16)this->model) != 0) {
+    if (Hu3DMotionShiftIDGet((s16)thisP->model) < 0 && Hu3DMotionEndCheck((s16)thisP->model) != 0) {
         r = 1;
     }
     return r;
 }
 
-s32 fn_1_29434(M753MODELREC *this)
+s32 fn_1_29434(M753MODELREC *thisP)
 {
     u32 attr;
     f32 mx;
@@ -17382,61 +17382,61 @@ s32 fn_1_29434(M753MODELREC *this)
     f32 t;
     f32 mx0;
 
-    if (Hu3DMotionShapeIDGet((s16)this->model) < 0) {
+    if (Hu3DMotionShapeIDGet((s16)thisP->model) < 0) {
         return 1;
     }
-    attr = Hu3DModelMotionAttrGet((s16)this->model) & ~0x40000000;
+    attr = Hu3DModelMotionAttrGet((s16)thisP->model) & ~0x40000000;
     if (attr & 0x40000040) {
         return 0;
     }
-    t0 = Hu3DMotionShapeTimeGet((s16)this->model);
+    t0 = Hu3DMotionShapeTimeGet((s16)thisP->model);
     t = t0;
     if (attr & 0x40000100) {
         return t <= 0.0f;
     }
-    mx0 = Hu3DMotionShapeMaxTimeGet((s16)this->model);
+    mx0 = Hu3DMotionShapeMaxTimeGet((s16)thisP->model);
     mx = mx0;
     return t >= mx;
 }
 
-u8 fn_1_2955C(M753MODELREC *this)
+u8 fn_1_2955C(M753MODELREC *thisP)
 {
-    return Hu3DMotionOverlayEndCheck((s16)this->model) != 0;
+    return Hu3DMotionOverlayEndCheck((s16)thisP->model) != 0;
 }
 
-void fn_1_295A0(M753MODELREC *this)
+void fn_1_295A0(M753MODELREC *thisP)
 {
 
-    Hu3DMotionCalc(this->model);
+    Hu3DMotionCalc(thisP->model);
 }
 
-void fn_1_295D0(M753MODELREC *this)
+void fn_1_295D0(M753MODELREC *thisP)
 {
 
-    Hu3DMotionOverlayReset(this->model);
+    Hu3DMotionOverlayReset(thisP->model);
 }
 
-void fn_1_29600(M753MODELREC *this, char *objName, u32 attr)
+void fn_1_29600(M753MODELREC *thisP, char *objName, u32 attr)
 {
-    Hu3DMotionNoMotSet(this->model, objName, attr);
+    Hu3DMotionNoMotSet(thisP->model, objName, attr);
 }
 
-void fn_1_29640(M753MODELREC *this, char *objName, s16 hookModel)
+void fn_1_29640(M753MODELREC *thisP, char *objName, s16 hookModel)
 {
-    Hu3DModelHookSet(this->model, objName, hookModel);
+    Hu3DModelHookSet(thisP->model, objName, hookModel);
 }
 
-void fn_1_29680(M753MODELREC *this)
+void fn_1_29680(M753MODELREC *thisP)
 {
 
-    Hu3DModelHookReset(this->model);
+    Hu3DModelHookReset(thisP->model);
 }
 
-void fn_1_296B0(M753MODELREC *this, char *objName, s16 dst)
+void fn_1_296B0(M753MODELREC *thisP, char *objName, s16 dst)
 {
     Vec pos;
 
-    Hu3DModelObjPosGet(this->model, objName, &pos);
+    Hu3DModelObjPosGet(thisP->model, objName, &pos);
     Hu3DModelPosSet(dst, pos.x, pos.y, pos.z);
 }
 
@@ -17479,18 +17479,18 @@ void **fn_1_2972C(M753VEC *v, void **it)
 #pragma dont_inline on
 #undef fn_1_27C1C
 #define fn_1_27C1C(a0, a1) ((void *)fn_1_27C1C((void *)(a0), a1))
-M753MOTMDL *fn_1_297BC(M753MOTMDL *this, s32 volatile file)
+M753MOTMDL *fn_1_297BC(M753MOTMDL *thisP, s32 volatile file)
 {
-    fn_1_27C1C(&this->rec, file);
+    fn_1_27C1C(&thisP->rec, file);
     {
-        M753INTVEC *a = &this->motions;
+        M753INTVEC *a = &thisP->motions;
         M753INTVEC *v = a;
 
         v->unk0 = 0;
         v->count = 0;
         v->data = NULL;
     }
-    return this;
+    return thisP;
 }
 #undef fn_1_27C1C
 
@@ -17533,24 +17533,24 @@ void *fn_1_29888(M753VEC *v, s16 del)
 #define fn_1_2A6D0(a0, a1) ((void *)fn_1_2A6D0((void *)(a0), a1))
 #undef fn_1_28080
 #define fn_1_28080(a0, a1) fn_1_28080((void *)(a0), a1)
-M753MOTMDL *fn_1_2994C(M753MOTMDL *this, s16 del)
+M753MOTMDL *fn_1_2994C(M753MOTMDL *thisP, s16 del)
 {
-    if (this != 0) {
-        if (&this->motions != 0) {
-            if (&this->motions != 0) {
-                fn_1_2A6D0((M753VEC *)&this->motions, 0);
+    if (thisP != 0) {
+        if (&thisP->motions != 0) {
+            if (&thisP->motions != 0) {
+                fn_1_2A6D0((M753VEC *)&thisP->motions, 0);
             }
         }
-        if (this != 0) {
-            if (this != 0) {
-                fn_1_28080(&this->rec, -1);
+        if (thisP != 0) {
+            if (thisP != 0) {
+                fn_1_28080(&thisP->rec, -1);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #undef fn_1_2A6D0
 #undef fn_1_28080
@@ -17559,7 +17559,7 @@ M753MOTMDL *fn_1_2994C(M753MOTMDL *this, s16 del)
 #undef fn_1_2A098
 #define fn_1_2A098(a0, a1, a2, a3) fn_1_2A098((void *)(a0), a1, a2, a3)
 #pragma dont_inline on
-void fn_1_299D8(M753MOTMDL *this, u32 key)
+void fn_1_299D8(M753MOTMDL *thisP, u32 key)
 {
     void **pd;
     void *d;
@@ -17571,15 +17571,15 @@ void fn_1_299D8(M753MOTMDL *this, u32 key)
     M753MOTENT ent;
 
     d = HuDataSelHeapReadNum(key, 0x10000000, 2);
-    mid = (s16)this->rec.model;
+    mid = (s16)thisP->rec.model;
     mot = Hu3DJointMotion(mid, d);
     m2 = (s16)(s32)mot;
     k2 = key;
     ent.key = k2;
     ent.mot = (s16)m2;
-    pd = (void **)&this->motions.data;
-    pos = (M753MOTENT *)*pd + this->motions.count;
-    fn_1_2A098((M753VEC *)&this->motions, (void *)pos, 1, (void *)(&ent));
+    pd = (void **)&thisP->motions.data;
+    pos = (M753MOTENT *)*pd + thisP->motions.count;
+    fn_1_2A098((M753VEC *)&thisP->motions, (void *)pos, 1, (void *)(&ent));
 }
 #pragma dont_inline off
 #undef fn_1_2A098
@@ -17588,7 +17588,7 @@ void fn_1_299D8(M753MOTMDL *this, u32 key)
 #undef fn_1_2A098
 #define fn_1_2A098(a0, a1, a2, a3) fn_1_2A098((void *)(a0), a1, a2, a3)
 #pragma dont_inline on
-void fn_1_29A74(M753MOTMDL *this, s32 *files, s32 n)
+void fn_1_29A74(M753MOTMDL *thisP, s32 *files, s32 n)
 {
     s32 *end = files + n;
     s32 *p;
@@ -17605,15 +17605,15 @@ void fn_1_29A74(M753MOTMDL *this, s32 *files, s32 n)
         M753MOTENT *pos;
 
         d = HuDataSelHeapReadNum(key, 0x10000000, 2);
-        mid = (s16)this->rec.model;
+        mid = (s16)thisP->rec.model;
         mot = Hu3DJointMotion(mid, d);
         m2 = (s16)(s32)mot;
         k2 = key;
         ent.key = k2;
         ent.mot = (s16)m2;
-        pd = (void **)&this->motions.data;
-        pos = (M753MOTENT *)*pd + this->motions.count;
-        fn_1_2A098((M753VEC *)&this->motions, pos, 1, &ent);
+        pd = (void **)&thisP->motions.data;
+        pos = (M753MOTENT *)*pd + thisP->motions.count;
+        fn_1_2A098((M753VEC *)&thisP->motions, pos, 1, &ent);
     }
 }
 #pragma dont_inline reset
@@ -17626,7 +17626,7 @@ void fn_1_29A74(M753MOTMDL *this, s32 *files, s32 n)
 #undef fn_1_280C8
 #define fn_1_280C8(a0, a1) fn_1_280C8((void *)(a0), a1)
 #pragma dont_inline on
-void fn_1_29B38(M753MOTMDL *this, u32 volatile key, u32 attr)
+void fn_1_29B38(M753MOTMDL *thisP, u32 volatile key, u32 attr)
 {
     s16 mot;
     s16 t;
@@ -17638,24 +17638,24 @@ void fn_1_29B38(M753MOTMDL *this, u32 volatile key, u32 attr)
     s16 e1;
     s16 e2;
 
-    e0 = (s16)(s32)this->rec.model;
+    e0 = (s16)(s32)thisP->rec.model;
     if (Hu3DMotionEndCheck(e0)) {
         t = -1;
     } else {
-        mdl = (s16)(s32)this->rec.model;
+        mdl = (s16)(s32)thisP->rec.model;
         t = (s16)(s32)Hu3DMotionIDGet(mdl);
     }
     cur = (s16)(s32)t;
-    mot = fn_1_29F1C(this, key);
+    mot = fn_1_29F1C(thisP, key);
     if (mot != cur) {
-        e1 = (s16)(s32)this->rec.model;
+        e1 = (s16)(s32)thisP->rec.model;
         Hu3DMotionSet(e1, (s16)mot);
-        e2 = (s16)(s32)this->rec.model;
+        e2 = (s16)(s32)thisP->rec.model;
         Hu3DMotionSpeedSet(e2, 1.0f);
         setBits = attr & 0x40000007;
         resetBits = (0x40000007 & ~attr) | 0x40000000;
-        fn_1_28100((M753MODELREC *)(&this->rec), resetBits);
-        fn_1_280C8((M753MODELREC *)(&this->rec), setBits);
+        fn_1_28100((M753MODELREC *)(&thisP->rec), resetBits);
+        fn_1_280C8((M753MODELREC *)(&thisP->rec), setBits);
     }
 }
 #pragma dont_inline off
@@ -17666,7 +17666,7 @@ void fn_1_29B38(M753MOTMDL *this, u32 volatile key, u32 attr)
 #undef fn_1_280C8
 #define fn_1_280C8(a0, a1) fn_1_280C8((void *)(a0), a1)
 #pragma dont_inline on
-void fn_1_29C2C(M753MOTMDL *this, s32 volatile file, f32 volatile shift, f32 volatile start, u32 volatile attr)
+void fn_1_29C2C(M753MOTMDL *thisP, s32 volatile file, f32 volatile shift, f32 volatile start, u32 volatile attr)
 {
     s16 sh;
     s16 mot;
@@ -17680,15 +17680,15 @@ void fn_1_29C2C(M753MOTMDL *this, s32 volatile file, f32 volatile shift, f32 vol
     s16 e3;
     s16 e4;
 
-    e0 = (s16)(s32)this->rec.model;
+    e0 = (s16)(s32)thisP->rec.model;
     if (Hu3DMotionEndCheck(e0)) {
         t = -1;
     } else {
-        mdl = (s16)(s32)this->rec.model;
+        mdl = (s16)(s32)thisP->rec.model;
         t = (s16)(s32)Hu3DMotionIDGet(mdl);
     }
     cur = (s16)(s32)t;
-    e2 = (s16)(s32)this->rec.model;
+    e2 = (s16)(s32)thisP->rec.model;
     sh = Hu3DMotionShiftIDGet(e2);
     if (sh > 0) {
         sel = sh;
@@ -17696,12 +17696,12 @@ void fn_1_29C2C(M753MOTMDL *this, s32 volatile file, f32 volatile shift, f32 vol
         sel = cur;
     }
     target = sel;
-    mot = fn_1_29F1C(this, file);
+    mot = fn_1_29F1C(thisP, file);
     if (mot != target) {
-        fn_1_280C8((M753MODELREC *)(&this->rec), 0x40000002);
-        e3 = (s16)(s32)this->rec.model;
+        fn_1_280C8((M753MODELREC *)(&thisP->rec), 0x40000002);
+        e3 = (s16)(s32)thisP->rec.model;
         Hu3DMotionShiftSet(e3, (s16)mot, start, shift, attr);
-        e4 = (s16)(s32)this->rec.model;
+        e4 = (s16)(s32)thisP->rec.model;
         Hu3DMotionShiftSpeedSet(e4, 1.0f);
     }
 }
@@ -17710,15 +17710,15 @@ void fn_1_29C2C(M753MOTMDL *this, s32 volatile file, f32 volatile shift, f32 vol
 
 
 #pragma dont_inline on
-void fn_1_29D40(M753MOTMDL *this, u32 volatile key)
+void fn_1_29D40(M753MOTMDL *thisP, u32 volatile key)
 {
     {
-        s16 mdl = (s16)(s32)this->rec.model;
+        s16 mdl = (s16)(s32)thisP->rec.model;
 
-        Hu3DMotionOverlaySet(mdl, fn_1_29F1C(this, key));
+        Hu3DMotionOverlaySet(mdl, fn_1_29F1C(thisP, key));
     }
     {
-        s16 mdl = (s16)(s32)this->rec.model;
+        s16 mdl = (s16)(s32)thisP->rec.model;
 
         Hu3DMotionOverlaySpeedSet(mdl, 1.0f);
     }
@@ -17733,18 +17733,18 @@ void fn_1_29D40(M753MOTMDL *this, u32 volatile key)
 #undef fn_1_28FEC
 #define fn_1_28FEC(a0, a1) fn_1_28FEC((void *)(a0), a1)
 #pragma dont_inline on
-void fn_1_29DB8(M751MOTMDL *this, u32 volatile key, u32 attr)
+void fn_1_29DB8(M751MOTMDL *thisP, u32 volatile key, u32 attr)
 {
-    s16 id1 = (s16)(s32)this->rec.model;
+    s16 id1 = (s16)(s32)thisP->rec.model;
     s16 id2;
 
-    Hu3DMotionShapeSet(id1, fn_1_29F1C((M753MOTMDL *)this, key));
-    id2 = (s16)(s32)this->rec.model;
+    Hu3DMotionShapeSet(id1, fn_1_29F1C((M753MOTMDL *)thisP, key));
+    id2 = (s16)(s32)thisP->rec.model;
     Hu3DMotionShapeSpeedSet(id2, 1.0f);
-    fn_1_28100((M753MODELREC *)(&this->rec), 0x400001C0);
-    fn_1_280C8((M753MODELREC *)(&this->rec), attr & 0x400001C0);
+    fn_1_28100((M753MODELREC *)(&thisP->rec), 0x400001C0);
+    fn_1_280C8((M753MODELREC *)(&thisP->rec), attr & 0x400001C0);
     if ((attr & ~0x40000000) & 0x40000100) {
-        fn_1_28FEC((M753MODELREC *)(&this->rec), fn_1_291F0((M753MODELREC *)(&this->rec)));
+        fn_1_28FEC((M753MODELREC *)(&thisP->rec), fn_1_291F0((M753MODELREC *)(&thisP->rec)));
     }
 }
 #pragma dont_inline off
@@ -17754,9 +17754,9 @@ void fn_1_29DB8(M751MOTMDL *this, u32 volatile key, u32 attr)
 
 
 #pragma dont_inline on
-s32 fn_1_29EC4(M753MOTMDL *volatile this)
+s32 fn_1_29EC4(M753MOTMDL *volatile thisP)
 {
-    s16 mdl = (s16)(s32)this->rec.model;
+    s16 mdl = (s16)(s32)thisP->rec.model;
 
     return Hu3DMotionShiftIDGet(mdl) < 0;
 }
@@ -18290,14 +18290,14 @@ extern s32 lbl_1_bss_80;
 extern s32 lbl_1_bss_84;
 extern s32 lbl_1_bss_88;
 
-s32 *fn_1_2294(M753INTVEC *this, u32 idx)
+s32 *fn_1_2294(M753INTVEC *thisP, u32 idx)
 {
-    if (idx >= this->count) {
+    if (idx >= thisP->count) {
         fprintf(&__files[2], "vector::at index out of range");
         fn_800F6464();
     }
     {
-        s32 **dp = &this->data;
+        s32 **dp = &thisP->data;
 
         return *dp + idx;
     }
@@ -18316,26 +18316,26 @@ void fn_1_16748(s32 id)
 }
 
 #pragma dont_inline on
-f32 fn_1_1DA50(M753CAMMOTION *this)
+f32 fn_1_1DA50(M753CAMMOTION *thisP)
 {
-    s16 m = (s16)(s32)this->model;
+    s16 m = (s16)(s32)thisP->model;
 
     if (m == -1) {
         return 0.0f;
     }
-    return fn_1_2909C((M753MODELREC *)this) / fn_1_29188((M753MODELREC *)this);
+    return fn_1_2909C((M753MODELREC *)thisP) / fn_1_29188((M753MODELREC *)thisP);
 }
 
 #pragma dont_inline reset
-void fn_1_28C78(M753MODELREC *this, char *objName)
+void fn_1_28C78(M753MODELREC *thisP, char *objName)
 {
-    Hu3DModelShadowMapObjSet(this->model, objName);
+    Hu3DModelShadowMapObjSet(thisP->model, objName);
 }
 
 extern u8 fn_1_2CEE0(void *p);
-u8 fn_1_CD24(u8 *this)
+u8 fn_1_CD24(u8 *thisP)
 {
-    return fn_1_2CEE0(this + 4);
+    return fn_1_2CEE0(thisP + 4);
 }
 
 struct M753CamRigR1_s;
@@ -18355,49 +18355,49 @@ extern u8 lbl_1_data_284[];
 extern u8 lbl_1_data_480[];
 
 /* Destructors of three classes with the same layout: vtable at +8, listener at +0x4C/+0x54, motion model at +0x10. */
-void *fn_1_F00(u8 *this, s16 del)
+void *fn_1_F00(u8 *thisP, s16 del)
 {
-    if (this != 0) {
-        *(void **)(this + 8) = lbl_1_data_120;
-        fn_1_23310((M753LISTENER *)(this + 0x4C), -1);
-        fn_1_2994C((M753MOTMDL *)(this + 0x10), 0);
-        fn_1_24028(this, 0);
+    if (thisP != 0) {
+        *(void **)(thisP + 8) = lbl_1_data_120;
+        fn_1_23310((M753LISTENER *)(thisP + 0x4C), -1);
+        fn_1_2994C((M753MOTMDL *)(thisP + 0x10), 0);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-void *fn_1_33D4(u8 *this, s16 del)
+void *fn_1_33D4(u8 *thisP, s16 del)
 {
-    if (this != 0) {
-        *(void **)(this + 8) = lbl_1_data_284;
-        fn_1_23310((M753LISTENER *)(this + 0x54), -1);
-        fn_1_2994C((M753MOTMDL *)(this + 0x10), 0);
-        fn_1_24028(this, 0);
+    if (thisP != 0) {
+        *(void **)(thisP + 8) = lbl_1_data_284;
+        fn_1_23310((M753LISTENER *)(thisP + 0x54), -1);
+        fn_1_2994C((M753MOTMDL *)(thisP + 0x10), 0);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753MARK *fn_1_6DE0(M753MARK *this, s16 del)
+M753MARK *fn_1_6DE0(M753MARK *thisP, s16 del)
 {
-    if (this != 0) {
-        *(void **)((u8 *)this + 8) = lbl_1_data_480;
-        *(void **)((u8 *)this + 0x10) = lbl_1_data_480 + 0x10;
-        fn_1_1EA34((u8 *)this + 0x10, 0);
-        fn_1_24028(this, 0);
-        if (this != 0) {
+    if (thisP != 0) {
+        *(void **)((u8 *)thisP + 8) = lbl_1_data_480;
+        *(void **)((u8 *)thisP + 0x10) = lbl_1_data_480 + 0x10;
+        fn_1_1EA34((u8 *)thisP + 0x10, 0);
+        fn_1_24028(thisP, 0);
+        if (thisP != 0) {
             lbl_1_bss_48 = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 
@@ -18613,7 +18613,7 @@ f64 SecToFramesF(f64 sec)
 }
 
 /* Message handlers of small objects: the engine passes the object and a message with the type at +4. */
-void fn_1_750(void *this, M753MSG *msg)
+void fn_1_750(void *thisP, M753MSG *msg)
 {
     switch (msg->type) {
         case 4:
@@ -18623,57 +18623,57 @@ void fn_1_750(void *this, M753MSG *msg)
 }
 
 extern M753DELEGATE lbl_1_data_33C;
-void fn_1_5140(u8 *this, M753MSG *msg)
+void fn_1_5140(u8 *thisP, M753MSG *msg)
 {
     switch (msg->type) {
         case 9:
-            M753_SET_CB(*(M753DELEGATE *)(this + 0x5C), lbl_1_data_33C);
+            M753_SET_CB(*(M753DELEGATE *)(thisP + 0x5C), lbl_1_data_33C);
             break;
     }
 }
 
 
-void fn_1_3348(M753SPECT *this, u32 mot, u8 loop, f32 start, f32 shift)
+void fn_1_3348(M753SPECT *thisP, u32 mot, u8 loop, f32 start, f32 shift)
 {
-    if (this->mot != mot) {
-        fn_1_29C2C(&this->mdl, mot, shift, start, !loop ? 0 : 0x40000001);
-        this->mot = mot;
+    if (thisP->mot != mot) {
+        fn_1_29C2C(&thisP->mdl, mot, shift, start, !loop ? 0 : 0x40000001);
+        thisP->mot = mot;
     }
 }
 
-u32 fn_1_7124(u8 *this)
+u32 fn_1_7124(u8 *thisP)
 {
-    return *(s32 *)(this + 0x98) > *(s32 *)(this + 0x94);
+    return *(s32 *)(thisP + 0x98) > *(s32 *)(thisP + 0x94);
 }
 
-extern void fn_1_7648(f32 *this, f32 a, f32 b, s32 mode);
-void fn_1_7604(f32 *this, f32 b, s32 mode)
+extern void fn_1_7648(f32 *thisP, f32 a, f32 b, s32 mode);
+void fn_1_7604(f32 *thisP, f32 b, s32 mode)
 {
-    fn_1_7648(this, this[2], b, mode);
+    fn_1_7648(thisP, thisP[2], b, mode);
 }
 
-void fn_1_7648(f32 *this, f32 a, f32 b, s32 mode)
+void fn_1_7648(f32 *thisP, f32 a, f32 b, s32 mode)
 {
-    *(s32 *)this = mode;
-    *(s32 *)(this + 1) = 0;
+    *(s32 *)thisP = mode;
+    *(s32 *)(thisP + 1) = 0;
     if (mode == 0) {
-        this[2] = b;
-        this[3] = b;
-        this[4] = b;
+        thisP[2] = b;
+        thisP[3] = b;
+        thisP[4] = b;
     } else {
-        this[2] = a;
-        this[3] = a;
-        this[4] = b;
+        thisP[2] = a;
+        thisP[3] = a;
+        thisP[4] = b;
     }
 }
 
-void fn_1_7D00(s32 *this)
+void fn_1_7D00(s32 *thisP)
 {
-    this[0x94 / 4] = 0;
-    this[0x98 / 4] = 0;
-    this[0x9C / 4] = 0;
-    this[0xA0 / 4] = 0;
-    this[0xA4 / 4] = 0;
+    thisP[0x94 / 4] = 0;
+    thisP[0x98 / 4] = 0;
+    thisP[0x9C / 4] = 0;
+    thisP[0xA0 / 4] = 0;
+    thisP[0xA4 / 4] = 0;
 }
 
 
@@ -18714,32 +18714,32 @@ void fn_1_204(M753GAME *game)
 extern void *fn_1_2CB98(void *obj, s16 del);
 extern u8 lbl_1_data_7D8[];
 
-void *fn_1_CC98(u8 *this, s16 del)
+void *fn_1_CC98(u8 *thisP, s16 del)
 {
-    if (this != 0) {
-        *(void **)this = lbl_1_data_7D8;
-        fn_1_2CB98(this + 4, -1);
-        if (this + 4 != 0) {
+    if (thisP != 0) {
+        *(void **)thisP = lbl_1_data_7D8;
+        fn_1_2CB98(thisP + 4, -1);
+        if (thisP + 4 != 0) {
             lbl_1_bss_24 = NULL;
         }
-        fn_1_1EA34(this, 0);
+        fn_1_1EA34(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M753GAMEDATA *fn_1_9284(M753GAMEDATA *this, s16 del)
+M753GAMEDATA *fn_1_9284(M753GAMEDATA *thisP, s16 del)
 {
-    if (this != 0) {
-        if ((u8 *)this + 0x18 != 0) {
-            if ((u8 *)this + 0x18 != 0) {
-                if ((u8 *)this + 0x18 != 0) {
-                    s32 *const *p = (s32 *const *)((u8 *)this + 0x20);
+    if (thisP != 0) {
+        if ((u8 *)thisP + 0x18 != 0) {
+            if ((u8 *)thisP + 0x18 != 0) {
+                if ((u8 *)thisP + 0x18 != 0) {
+                    s32 *const *p = (s32 *const *)((u8 *)thisP + 0x20);
 
                     if (*p != 0) {
-                        s32 **q = (s32 **)((u8 *)this + 0x20);
+                        s32 **q = (s32 **)((u8 *)thisP + 0x20);
                         s32 *d = *q;
 
                         OpDelete(d);
@@ -18747,18 +18747,18 @@ M753GAMEDATA *fn_1_9284(M753GAMEDATA *this, s16 del)
                 }
             }
         }
-        if ((u8 *)this + 0xC != 0) {
-            if ((u8 *)this + 0xC != 0) {
-                fn_1_4404((struct M753Vec_s *)((u8 *)this + 0xC), 0);
+        if ((u8 *)thisP + 0xC != 0) {
+            if ((u8 *)thisP + 0xC != 0) {
+                fn_1_4404((struct M753Vec_s *)((u8 *)thisP + 0xC), 0);
             }
         }
-        if (this != 0) {
-            if (this != 0) {
-                if (this != 0) {
-                    s32 *const *p = (s32 *const *)((u8 *)this + 8);
+        if (thisP != 0) {
+            if (thisP != 0) {
+                if (thisP != 0) {
+                    s32 *const *p = (s32 *const *)((u8 *)thisP + 8);
 
                     if (*p != 0) {
-                        s32 **q = (s32 **)((u8 *)this + 8);
+                        s32 **q = (s32 **)((u8 *)thisP + 8);
                         s32 *d = *q;
 
                         OpDelete(d);
@@ -18766,14 +18766,14 @@ M753GAMEDATA *fn_1_9284(M753GAMEDATA *this, s16 del)
                 }
             }
         }
-        if (this != 0) {
+        if (thisP != 0) {
             lbl_1_bss_28 = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 
@@ -18997,73 +18997,73 @@ typedef struct M752Water_s {
 
 extern f32 lbl_1_rodata_2C8;
 
-void fn_1_62B8(f32 *this)
+void fn_1_62B8(f32 *thisP)
 {
-    this[9] = this[9] - 0.01f;
-    if (this[9] < 0.0f) {
-        this[9] = this[9] + lbl_1_rodata_2C8;
+    thisP[9] = thisP[9] - 0.01f;
+    if (thisP[9] < 0.0f) {
+        thisP[9] = thisP[9] + lbl_1_rodata_2C8;
     }
-    this[10] = this[10] - 0.01f;
-    if (this[10] < 0.0f) {
-        this[10] = this[10] + lbl_1_rodata_2C8;
+    thisP[10] = thisP[10] - 0.01f;
+    if (thisP[10] < 0.0f) {
+        thisP[10] = thisP[10] + lbl_1_rodata_2C8;
     }
 }
 
 #pragma dont_inline on
-void fn_1_4F3C(register u8 *this)
+void fn_1_4F3C(register u8 *thisP)
 {
-    fn_1_577C((struct M753Course5194_s *)this);
-    if (fn_1_1A5F4((M753DELEGATE *)(this + 0x5C))) {
+    fn_1_577C((struct M753Course5194_s *)thisP);
+    if (fn_1_1A5F4((M753DELEGATE *)(thisP + 0x5C))) {
         asm {
-            mr r3, this
-            addi r12, this, 0x5C
+            mr r3, thisP
+            addi r12, thisP, 0x5C
             bl __ptmf_scall
             nop
         }
     }
-    fn_1_5844((struct M753Course5194_s *)this);
+    fn_1_5844((struct M753Course5194_s *)thisP);
 }
 
-void fn_1_6E78(register u8 *this)
+void fn_1_6E78(register u8 *thisP)
 {
-    if (fn_1_1A5F4((M753DELEGATE *)(this + 0xE4))) {
+    if (fn_1_1A5F4((M753DELEGATE *)(thisP + 0xE4))) {
         asm {
-            mr r3, this
-            addi r12, this, 0xE4
+            mr r3, thisP
+            addi r12, thisP, 0xE4
             bl __ptmf_scall
             nop
         }
     }
-    if (this[0xE0] != 0) {
-        fn_1_6EDC((struct M753CamRigR1_s *)this);
+    if (thisP[0xE0] != 0) {
+        fn_1_6EDC((struct M753CamRigR1_s *)thisP);
     }
 }
 #pragma dont_inline reset
 
-f32 fn_1_7454(u8 *this, Vec *target)
+f32 fn_1_7454(u8 *thisP, Vec *target)
 {
     Vec v;
 
-    PSVECSubtract((Vec *)(this + 0x38), target, &v);
+    PSVECSubtract((Vec *)(thisP + 0x38), target, &v);
     PSVECNormalize(&v, &v);
     return 180.0 * atan2(v.x, v.z) / 3.141592653589793;
 }
 
-void *fn_1_8B4C(u8 *this, s16 del)
+void *fn_1_8B4C(u8 *thisP, s16 del)
 {
-    if (this != 0) {
-        *(void **)this = lbl_1_data_558;
-        *(void **)(this + 0x48) = lbl_1_data_558 + 0x14;
-        fn_1_1EA34(this + 0x48, 0);
-        if (this != 0) {
-            *(void **)this = (void *)&lbl_1_data_594;
-            fn_1_1ACDC(this + 0x24, -1);
+    if (thisP != 0) {
+        *(void **)thisP = lbl_1_data_558;
+        *(void **)(thisP + 0x48) = lbl_1_data_558 + 0x14;
+        fn_1_1EA34(thisP + 0x48, 0);
+        if (thisP != 0) {
+            *(void **)thisP = (void *)&lbl_1_data_594;
+            fn_1_1ACDC(thisP + 0x24, -1);
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Player object fields its controllers read (the full class is handled through byte offsets elsewhere). */
@@ -19072,18 +19072,18 @@ typedef struct M753CtrlPlayer_s {
     /* 0x38 */ s32 idx; /* player index */
 } M753CTRLPLAYER;
 
-void *fn_1_7850(M753HUMANCTRL *this, M753CTRLPLAYER *owner)
+void *fn_1_7850(M753HUMANCTRL *thisP, M753CTRLPLAYER *owner)
 {
-    M753PCTRL *base = &this->base;
+    M753PCTRL *base = &thisP->base;
     s32 idx;
 
     base->vtbl = (M753PCTRLVTBL *)&lbl_1_data_594;
     base->owner = (M753CTRLOWNER *)owner;
     fn_1_1AC48(&base->vpad, 1, 0.0f);
-    this->base.vtbl = (M753PCTRLVTBL *)&lbl_1_data_580;
+    thisP->base.vtbl = (M753PCTRLVTBL *)&lbl_1_data_580;
     idx = owner->idx;
-    this->padNo = GwPlayerConf[idx].padNo;
-    return this;
+    thisP->padNo = GwPlayerConf[idx].padNo;
+    return thisP;
 }
 
 
@@ -19129,60 +19129,60 @@ void fn_1_947C(void *data)
 }
 
 #pragma dont_inline reset
-Vec fn_1_993C(u8 *this, s32 i)
+Vec fn_1_993C(u8 *thisP, s32 i)
 {
-    Vec **p = (Vec **)(this + 0x14);
+    Vec **p = (Vec **)(thisP + 0x14);
     Vec *e = *p + i;
 
     return *e;
 }
 
-f32 fn_1_9980(u8 *this, s32 i)
+f32 fn_1_9980(u8 *thisP, s32 i)
 {
-    f32 **p = (f32 **)(this + 0x20);
+    f32 **p = (f32 **)(thisP + 0x20);
     f32 *e = *p + i;
     f32 *e2 = e;
 
     return *e2;
 }
 
-void *fn_1_99BC(u8 *this)
+void *fn_1_99BC(u8 *thisP)
 {
-    void *p = *(void **)(this + 0x10);
+    void *p = *(void **)(thisP + 0x10);
 
     return p;
 }
 
 
 /* Trivial setters. */
-void fn_1_120E8(u8 *this, f32 v) { *(f32 *)(this + 0x1C) = v; }
-void fn_1_13DEC(u8 *this, f32 v) { *(f32 *)(this + 0x30) = v; }
-void fn_1_13DF4(u8 *this) { *(u8 *)(this + 0x40) = 1; }
-void fn_1_13E00(u8 *this, f32 v) { *(f32 *)(this + 0x3C) = v; }
-void fn_1_14E00(u8 *this, f32 v) { *(f32 *)(this + 0x28) = v; }
-void fn_1_14E40(u8 *this, u8 v) { *(u8 *)(this + 0x2C) = v; }
-void fn_1_14EA0(u8 *this, f32 v) { *(f32 *)(this + 0x24) = v; }
+void fn_1_120E8(u8 *thisP, f32 v) { *(f32 *)(thisP + 0x1C) = v; }
+void fn_1_13DEC(u8 *thisP, f32 v) { *(f32 *)(thisP + 0x30) = v; }
+void fn_1_13DF4(u8 *thisP) { *(u8 *)(thisP + 0x40) = 1; }
+void fn_1_13E00(u8 *thisP, f32 v) { *(f32 *)(thisP + 0x3C) = v; }
+void fn_1_14E00(u8 *thisP, f32 v) { *(f32 *)(thisP + 0x28) = v; }
+void fn_1_14E40(u8 *thisP, u8 v) { *(u8 *)(thisP + 0x2C) = v; }
+void fn_1_14EA0(u8 *thisP, f32 v) { *(f32 *)(thisP + 0x24) = v; }
 
-#define M753_B424_OBJ(this) (*(u8 **)(*(u8 **)((this) + 0xA8) + 0x3C))
-void fn_1_B424(u8 *this)
+#define M753_B424_OBJ(thisP) (*(u8 **)(*(u8 **)((thisP) + 0xA8) + 0x3C))
+void fn_1_B424(u8 *thisP)
 {
-    *(f32 *)(M753_B424_OBJ(this) + 0x70) += *(f32 *)(M753_B424_OBJ(this) + 0x6C);
+    *(f32 *)(M753_B424_OBJ(thisP) + 0x70) += *(f32 *)(M753_B424_OBJ(thisP) + 0x6C);
 }
 
 #pragma dont_inline on
-void fn_1_14E08(u8 *this, s32 v)
+void fn_1_14E08(u8 *thisP, s32 v)
 {
-    fn_1_2845C((struct M753ModelRec_s *)(this + 0x10), (s16)v);
+    fn_1_2845C((struct M753ModelRec_s *)(thisP + 0x10), (s16)v);
 }
 #pragma dont_inline reset
 
-void fn_1_A684(u8 *this, s32 file)
+void fn_1_A684(u8 *thisP, s32 file)
 {
-    s16 mot = CharMotionCreate(*(s16 *)(this + 0x76), file);
-    u16 **pd = (u16 **)(this + 0xBC);
-    u16 *pos = *pd + *(s32 *)(this + 0xB8);
+    s16 mot = CharMotionCreate(*(s16 *)(thisP + 0x76), file);
+    u16 **pd = (u16 **)(thisP + 0xBC);
+    u16 *pos = *pd + *(s32 *)(thisP + 0xB8);
 
-    fn_1_C090((M753S16VEC *)(this + 0xB4), pos, 1, (u16 *)&mot);
+    fn_1_C090((M753S16VEC *)(thisP + 0xB4), pos, 1, (u16 *)&mot);
 }
 
 
@@ -19210,23 +19210,23 @@ void fn_1_BDF0(M753PLAYERB *self)
 
 extern void fn_1_2CD94(void *p, s32 arg);
 extern void fn_1_2CE48(void *p);
-void fn_1_CD50(u8 *this, M753MSG *msg)
+void fn_1_CD50(u8 *thisP, M753MSG *msg)
 {
     switch (msg->type) {
         case 3:
             break;
         case 4:
-            fn_1_2CD94(this + 4, 1);
+            fn_1_2CD94(thisP + 4, 1);
             break;
         case 8:
-            fn_1_2CE48(this + 4);
+            fn_1_2CE48(thisP + 4);
             break;
     }
 }
 
-void fn_1_D794(u8 *this, s32 index, u8 *src)
+void fn_1_D794(u8 *thisP, s32 index, u8 *src)
 {
-    u8 **pd = (u8 **)(this + 0x28);
+    u8 **pd = (u8 **)(thisP + 0x28);
     u8 *dst = *pd + index * 0x1C;
     u8 *d = dst;
 
@@ -19240,9 +19240,9 @@ void fn_1_D794(u8 *this, s32 index, u8 *src)
 }
 
 #pragma dont_inline on
-M753OBSTINFO fn_1_D804(u8 *this, s32 index)
+M753OBSTINFO fn_1_D804(u8 *thisP, s32 index)
 {
-    u8 **pd = (u8 **)(this + 0x28);
+    u8 **pd = (u8 **)(thisP + 0x28);
     M753OBSTINFO *e = (M753OBSTINFO *)(*pd + index * 0x1C);
 
     return *e;
@@ -19250,7 +19250,7 @@ M753OBSTINFO fn_1_D804(u8 *this, s32 index)
 #pragma dont_inline reset
 
 /* Position of entry index. */
-Vec *fn_1_D868(Vec *volatile out, M753OBSTSET *this, s32 index) // MATCH HACK
+Vec *fn_1_D868(Vec *volatile out, M753OBSTSET *thisP, s32 index) // MATCH HACK
 {
     M753OBST *obj;
     M753OBST ***pp;
@@ -19258,7 +19258,7 @@ Vec *fn_1_D868(Vec *volatile out, M753OBSTSET *this, s32 index) // MATCH HACK
     Vec *volatile *po; // MATCH HACK
     M753OBST **e;
 
-    pp = (M753OBST ***)&this->objs.data;
+    pp = (M753OBST ***)&thisP->objs.data;
     e = *pp + index;
     e2 = e;
     obj = *e2;
@@ -19268,20 +19268,20 @@ Vec *fn_1_D868(Vec *volatile out, M753OBSTSET *this, s32 index) // MATCH HACK
 }
 
 extern f64 lbl_1_rodata_940;
-void fn_1_F3E4(f32 *this)
+void fn_1_F3E4(f32 *thisP)
 {
-    if (this[9] < lbl_1_rodata_880) {
-        this[9] = (f32)(this[9] + lbl_1_rodata_940);
+    if (thisP[9] < lbl_1_rodata_880) {
+        thisP[9] = (f32)(thisP[9] + lbl_1_rodata_940);
     } else {
-        this[9] = lbl_1_rodata_880;
+        thisP[9] = lbl_1_rodata_880;
     }
 }
 
 
 #pragma dont_inline on
-void fn_1_13610(u8 *this)
+void fn_1_13610(u8 *thisP)
 {
-    u8 *p = this;
+    u8 *p = thisP;
     s16 *q;
     s16 id;
     s16 id2;
@@ -19295,9 +19295,9 @@ void fn_1_13610(u8 *this)
     Hu3DModelAttrReset(id2, 1);
 }
 
-void fn_1_1367C(u8 *this)
+void fn_1_1367C(u8 *thisP)
 {
-    u8 *p = this;
+    u8 *p = thisP;
     s16 *q;
     s16 id;
     s16 id2;
@@ -19311,36 +19311,36 @@ void fn_1_1367C(u8 *this)
     Hu3DModelAttrSet(id2, 1);
 }
 
-void fn_1_29E88(M753MOTMDL *this, u32 key, u16 attr)
+void fn_1_29E88(M753MOTMDL *thisP, u32 key, u16 attr)
 {
-    Hu3DMotionAttrSet(fn_1_29F1C(this, key), attr);
+    Hu3DMotionAttrSet(fn_1_29F1C(thisP, key), attr);
 }
 #pragma dont_inline reset
 
-void fn_1_13D50(u8 *this, f32 *a, f32 *b, f32 v)
+void fn_1_13D50(u8 *thisP, f32 *a, f32 *b, f32 v)
 {
-    if (this[0x40] != 0) {
-        *(f32 *)(this + 0x18) = a[0];
-        *(f32 *)(this + 0x1C) = a[1];
-        *(f32 *)(this + 0x20) = a[2];
-        *(f32 *)(this + 0x1C) = *(f32 *)(this + 0x1C) - 20.0f;
-        *(f32 *)(this + 0x24) = b[0];
-        *(f32 *)(this + 0x28) = b[1];
-        *(f32 *)(this + 0x2C) = b[2];
-        *(f32 *)(this + 0x3C) = v;
-        this[0x34] = 1;
+    if (thisP[0x40] != 0) {
+        *(f32 *)(thisP + 0x18) = a[0];
+        *(f32 *)(thisP + 0x1C) = a[1];
+        *(f32 *)(thisP + 0x20) = a[2];
+        *(f32 *)(thisP + 0x1C) = *(f32 *)(thisP + 0x1C) - 20.0f;
+        *(f32 *)(thisP + 0x24) = b[0];
+        *(f32 *)(thisP + 0x28) = b[1];
+        *(f32 *)(thisP + 0x2C) = b[2];
+        *(f32 *)(thisP + 0x3C) = v;
+        thisP[0x34] = 1;
     }
 }
 
 extern f64 lbl_1_rodata_9B8;
 extern f32 lbl_1_rodata_A20;
-void fn_1_13E08(u8 *this)
+void fn_1_13E08(u8 *thisP)
 {
-    if (this[0x34] != 0) {
-        *(f32 *)(this + 0x38) = (f32)(*(f32 *)(this + 0x38) + lbl_1_rodata_9B8);
-        if (!(*(f32 *)(this + 0x38) < lbl_1_rodata_A20)) {
-            *(f32 *)(this + 0x38) = 0.0f;
-            this[0x34] = 0;
+    if (thisP[0x34] != 0) {
+        *(f32 *)(thisP + 0x38) = (f32)(*(f32 *)(thisP + 0x38) + lbl_1_rodata_9B8);
+        if (!(*(f32 *)(thisP + 0x38) < lbl_1_rodata_A20)) {
+            *(f32 *)(thisP + 0x38) = 0.0f;
+            thisP[0x34] = 0;
         }
     }
 }
@@ -19416,35 +19416,35 @@ extern f32 lbl_1_rodata_478;
 extern void *lbl_1_bss_48;
 
 /* Camera blend constructor: registers itself in bss_48, loads the two poses, creates Hu3D camera 1 and sets the viewport. */
-void *fn_1_6B94(M753CAMRIGR1 *this)
+void *fn_1_6B94(M753CAMRIGR1 *thisP)
 {
     M753DELEGATE v;
 
-    lbl_1_bss_48 = this;
-    fn_1_23F4C(this, 5);
-    fn_1_1EA18(&this->vtbl10);
-    this->vtbl = lbl_1_data_480;
-    this->vtbl10 = lbl_1_data_480 + 0x10;
-    fn_1_1DB98(&this->cam);
-    this->unk84 = 0;
-    this->unk88 = -1;
-    this->unk90 = 0;
-    fn_1_7604((f32 *)&this->ramp, lbl_1_rodata_45C, 0);
-    this->from = lbl_1_rodata_408[0];
-    this->to = this->from;
-    this->unkE0 = 1;
+    lbl_1_bss_48 = thisP;
+    fn_1_23F4C(thisP, 5);
+    fn_1_1EA18(&thisP->vtbl10);
+    thisP->vtbl = lbl_1_data_480;
+    thisP->vtbl10 = lbl_1_data_480 + 0x10;
+    fn_1_1DB98(&thisP->cam);
+    thisP->unk84 = 0;
+    thisP->unk88 = -1;
+    thisP->unk90 = 0;
+    fn_1_7604((f32 *)&thisP->ramp, lbl_1_rodata_45C, 0);
+    thisP->from = lbl_1_rodata_408[0];
+    thisP->to = thisP->from;
+    thisP->unkE0 = 1;
     v = lbl_1_data_438;
-    this->state = v;
-    fn_1_1EB20(&this->vtbl10, 0);
+    thisP->state = v;
+    fn_1_1EB20(&thisP->vtbl10, 0);
     Hu3DCameraCreate(1);
     Hu3DCameraPerspectiveSet(1, lbl_1_rodata_460, lbl_1_rodata_464, lbl_1_rodata_468, lbl_1_rodata_46C);
     Hu3DCameraViewportSet(1, lbl_1_rodata_45C, lbl_1_rodata_45C, lbl_1_rodata_470, lbl_1_rodata_474, lbl_1_rodata_45C, lbl_1_rodata_478);
     Hu3DCameraScissorSet(1, 0, 0, 640, 480);
     Hu3DBGColorSet(0, 0, 0);
-    fn_1_1D434(&this->look, &lbl_1_rodata_408[0]);
-    fn_1_1D434(&this->cam.look, &lbl_1_rodata_408[1]);
-    fn_1_1BE58((M753CAMENT *)&this->look, 1);
-    return this;
+    fn_1_1D434(&thisP->look, &lbl_1_rodata_408[0]);
+    fn_1_1D434(&thisP->cam.look, &lbl_1_rodata_408[1]);
+    fn_1_1BE58((M753CAMENT *)&thisP->look, 1);
+    return thisP;
 }
 
 extern char lbl_1_data_3FB[];
@@ -19518,11 +19518,11 @@ extern f32 lbl_1_rodata_A38;
 extern f64 lbl_1_rodata_9E8;
 
 /* Switches to motion file `mot` (looping when `loop`) unless it is already playing. */
-void fn_1_EC28(M753MOTOBJ *this, u32 mot, u8 loop)
+void fn_1_EC28(M753MOTOBJ *thisP, u32 mot, u8 loop)
 {
-    if (this->mot != mot) {
-        fn_1_29C2C(&this->mdl, mot, lbl_1_rodata_924, lbl_1_rodata_880, !loop ? 0 : 0x40000001);
-        this->mot = mot;
+    if (thisP->mot != mot) {
+        fn_1_29C2C(&thisP->mdl, mot, lbl_1_rodata_924, lbl_1_rodata_880, !loop ? 0 : 0x40000001);
+        thisP->mot = mot;
     }
 }
 
@@ -19562,78 +19562,78 @@ typedef struct M753Wave_s {
     /* 0x40 */ u8 unk40;
 } M753WAVE;
 
-M753WAVE *fn_1_13BDC(M753WAVE *this)
+M753WAVE *fn_1_13BDC(M753WAVE *thisP)
 {
-    fn_1_23F4C(this, 7);
-    fn_1_27D00(&this->rec, fn_1_13BA4);
-    this->obj.vtbl = (void **)lbl_1_data_968;
-    this->unk30 = lbl_1_rodata_A4C;
-    this->unk34 = 0;
-    this->unk38 = lbl_1_rodata_9B0;
-    this->unk3C = lbl_1_rodata_9B0;
-    this->unk40 = 0;
-    M753_STAGE_ANIM(this->anim, 1);
-    fn_1_28608(&this->rec, this);
-    fn_1_2845C(&this->rec, 5);
-    fn_1_28494(&this->rec, 1);
-    return this;
+    fn_1_23F4C(thisP, 7);
+    fn_1_27D00(&thisP->rec, fn_1_13BA4);
+    thisP->obj.vtbl = (void **)lbl_1_data_968;
+    thisP->unk30 = lbl_1_rodata_A4C;
+    thisP->unk34 = 0;
+    thisP->unk38 = lbl_1_rodata_9B0;
+    thisP->unk3C = lbl_1_rodata_9B0;
+    thisP->unk40 = 0;
+    M753_STAGE_ANIM(thisP->anim, 1);
+    fn_1_28608(&thisP->rec, thisP);
+    fn_1_2845C(&thisP->rec, 5);
+    fn_1_28494(&thisP->rec, 1);
+    return thisP;
 }
 
-M753RIPPLE *fn_1_12C24(M753RIPPLE *this, s32 cam)
+M753RIPPLE *fn_1_12C24(M753RIPPLE *thisP, s32 cam)
 {
-    fn_1_23F4C(this, 7);
-    fn_1_27D00(&this->rec, fn_1_12BEC);
-    this->obj.vtbl = (void **)lbl_1_data_988;
-    this->active = 0;
-    this->t = lbl_1_rodata_9B0;
-    this->alpha = lbl_1_rodata_9B0;
-    M753_STAGE_ANIM(this->anim, 1);
-    fn_1_28608(&this->rec, this);
-    fn_1_2845C(&this->rec, 1);
-    fn_1_28494(&this->rec, 1);
-    return this;
+    fn_1_23F4C(thisP, 7);
+    fn_1_27D00(&thisP->rec, fn_1_12BEC);
+    thisP->obj.vtbl = (void **)lbl_1_data_988;
+    thisP->active = 0;
+    thisP->t = lbl_1_rodata_9B0;
+    thisP->alpha = lbl_1_rodata_9B0;
+    M753_STAGE_ANIM(thisP->anim, 1);
+    fn_1_28608(&thisP->rec, thisP);
+    fn_1_2845C(&thisP->rec, 1);
+    fn_1_28494(&thisP->rec, 1);
+    return thisP;
 }
 
-M753RINGS *fn_1_1339C(M753RINGS *this, s32 cam, Vec *pos, Vec *rot, Vec *size)
+M753RINGS *fn_1_1339C(M753RINGS *thisP, s32 cam, Vec *pos, Vec *rot, Vec *size)
 {
     s32 i;
 
-    fn_1_23F4C(this, 7);
-    fn_1_27D00(&this->rec, fn_1_13364);
-    this->obj.vtbl = (void **)lbl_1_data_978;
-    this->pos = *pos;
-    this->rot = *rot;
-    this->size = *size;
-    this->cam = cam;
-    M753_STAGE_ANIM(this->anim, 1);
-    fn_1_28608(&this->rec, this);
-    fn_1_2845C(&this->rec, 5);
-    fn_1_28494(&this->rec, 1);
+    fn_1_23F4C(thisP, 7);
+    fn_1_27D00(&thisP->rec, fn_1_13364);
+    thisP->obj.vtbl = (void **)lbl_1_data_978;
+    thisP->pos = *pos;
+    thisP->rot = *rot;
+    thisP->size = *size;
+    thisP->cam = cam;
+    M753_STAGE_ANIM(thisP->anim, 1);
+    fn_1_28608(&thisP->rec, thisP);
+    fn_1_2845C(&thisP->rec, 5);
+    fn_1_28494(&thisP->rec, 1);
     for (i = 0; i < 3; i++) {
-        this->t[i] = lbl_1_rodata_A38 * i;
+        thisP->t[i] = lbl_1_rodata_A38 * i;
     }
-    return this;
+    return thisP;
 }
 
 /* Shadow of a racer (vtable data_958); size at +0x24 is the half width. */
-M753SHADOW *fn_1_14BFC(M753SHADOW *this, s32 cam, f32 size, s32 layer)
+M753SHADOW *fn_1_14BFC(M753SHADOW *thisP, s32 cam, f32 size, s32 layer)
 {
-    fn_1_23F4C(this, 7);
-    fn_1_27D00(&this->rec, fn_1_14BC4);
-    this->obj.vtbl = (void **)lbl_1_data_958;
-    this->size = size;
-    *(f32 *)((u8 *)this + 0x28) = lbl_1_rodata_A20;
-    *((u8 *)this + 0x2C) = 0;
-    M753_STAGE_ANIM(this->anim, 2);
-    fn_1_28100(&this->rec, 1);
-    fn_1_280C8(&this->rec, 0x4000);
-    this->pos.x = lbl_1_rodata_9B0;
-    this->pos.y = lbl_1_rodata_9B0;
-    this->pos.z = lbl_1_rodata_9B0;
-    fn_1_28608(&this->rec, this);
-    fn_1_2845C(&this->rec, (s16)layer);
-    fn_1_28494(&this->rec, (u16)cam);
-    return this;
+    fn_1_23F4C(thisP, 7);
+    fn_1_27D00(&thisP->rec, fn_1_14BC4);
+    thisP->obj.vtbl = (void **)lbl_1_data_958;
+    thisP->size = size;
+    *(f32 *)((u8 *)thisP + 0x28) = lbl_1_rodata_A20;
+    *((u8 *)thisP + 0x2C) = 0;
+    M753_STAGE_ANIM(thisP->anim, 2);
+    fn_1_28100(&thisP->rec, 1);
+    fn_1_280C8(&thisP->rec, 0x4000);
+    thisP->pos.x = lbl_1_rodata_9B0;
+    thisP->pos.y = lbl_1_rodata_9B0;
+    thisP->pos.z = lbl_1_rodata_9B0;
+    fn_1_28608(&thisP->rec, thisP);
+    fn_1_2845C(&thisP->rec, (s16)layer);
+    fn_1_28494(&thisP->rec, (u16)cam);
+    return thisP;
 }
 
 /* M753_LISTEN variant that copies the delegate through a pointer (m761 style). */
@@ -19663,7 +19663,7 @@ extern f32 lbl_1_rodata_384;
 extern f32 lbl_1_rodata_394;
 extern f32 lbl_1_rodata_2C4;
 
-void fn_1_638C(M753WATERFX *this, HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *mat)
+void fn_1_638C(M753WATERFX *thisP, HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *mat)
 {
     Mtx trans;
     Mtx tex;
@@ -19671,14 +19671,14 @@ void fn_1_638C(M753WATERFX *this, HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *mat)
     HU3D_CAMERA *cam;
 
     {
-        M753GRAB *grab = this->grab;
+        M753GRAB *grab = thisP->grab;
         GXTexObj *a = &grab->tex;
         GXTexObj *t = a;
 
         GXLoadTexObj(t, GX_TEXMAP0);
     }
-    HuSprTexLoad(this->texA, 0, GX_TEXMAP1, GX_REPEAT, GX_REPEAT, GX_LINEAR);
-    HuSprTexLoad(this->texB, 0, GX_TEXMAP3, GX_REPEAT, GX_REPEAT, GX_LINEAR);
+    HuSprTexLoad(thisP->texA, 0, GX_TEXMAP1, GX_REPEAT, GX_REPEAT, GX_LINEAR);
+    HuSprTexLoad(thisP->texB, 0, GX_TEXMAP3, GX_REPEAT, GX_REPEAT, GX_LINEAR);
     GXSetTevColor(GX_TEVREG0, lbl_1_rodata_3A4);
     GXSetCullMode(GX_CULL_BACK);
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
@@ -19706,10 +19706,10 @@ void fn_1_638C(M753WATERFX *this, HU3D_DRAW_OBJ *drawObj, HSF_MATERIAL *mat)
     PSMTXConcat(proj, drawObj->matrix, tex);
     GXLoadTexMtxImm(tex, GX_TEXMTX0, GX_MTX3x4);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_POS, GX_TEXMTX0, GX_FALSE, GX_PTIDENTITY);
-    PSMTXTrans(trans, lbl_1_rodata_2C4, this->scrollA, lbl_1_rodata_2C4);
+    PSMTXTrans(trans, lbl_1_rodata_2C4, thisP->scrollA, lbl_1_rodata_2C4);
     GXLoadTexMtxImm(trans, GX_TEXMTX1, GX_MTX2x4);
     GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX1, GX_FALSE, GX_PTIDENTITY);
-    PSMTXTrans(trans, this->scrollB, this->scrollB, lbl_1_rodata_2C4);
+    PSMTXTrans(trans, thisP->scrollB, thisP->scrollB, lbl_1_rodata_2C4);
     GXLoadTexMtxImm(trans, GX_TEXMTX2, GX_MTX2x4);
     GXSetTexCoordGen2(GX_TEXCOORD2, GX_TG_MTX2x4, GX_TG_TEX0, GX_TEXMTX2, GX_FALSE, GX_PTIDENTITY);
     GXSetNumIndStages(1);
@@ -19728,45 +19728,45 @@ extern s8 lbl_1_data_348;
 #pragma dont_inline reset
 
 #pragma dont_inline off
-void fn_1_12950(M753FXOBJ *this, Vec *pos)
+void fn_1_12950(M753FXOBJ *thisP, Vec *pos)
 {
-    HU3D_PARTICLE *particle = this->particle;
+    HU3D_PARTICLE *particle = thisP->particle;
     HU3D_PARTICLE_DATA *d = particle->data;
     s32 i;
 
-    this->active = 1;
-    this->stop = 0;
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
-    Hu3DModelAttrReset(this->model, M753_ATTR_DISPOFF);
+    thisP->active = 1;
+    thisP->stop = 0;
+    thisP->pos.x = pos->x;
+    thisP->pos.y = pos->y;
+    thisP->pos.z = pos->z;
+    Hu3DModelAttrReset(thisP->model, M753_ATTR_DISPOFF);
     for (i = 0; i < particle->maxCnt; i++, d++) {
-        fn_1_123C4(this, d);
+        fn_1_123C4(thisP, d);
         d->color.a = RandNext();
     }
 }
 #pragma dont_inline on
 
-M753FXOBJ *fn_1_12134(M753FXOBJ *this, s32 cam, Vec *pos, Vec *size, Vec *rot)
+M753FXOBJ *fn_1_12134(M753FXOBJ *thisP, s32 cam, Vec *pos, Vec *size, Vec *rot)
 {
     s32 id;
     s32 cnt;
 
-    fn_1_23F4C(this, 7);
-    this->obj.vtbl = (void **)lbl_1_data_998;
-    this->pos = *pos;
-    this->rot = *rot;
-    this->size = *size;
-    this->active = 0;
-    this->stop = 0;
-    this->cam = cam;
+    fn_1_23F4C(thisP, 7);
+    thisP->obj.vtbl = (void **)lbl_1_data_998;
+    thisP->pos = *pos;
+    thisP->rot = *rot;
+    thisP->size = *size;
+    thisP->active = 0;
+    thisP->stop = 0;
+    thisP->cam = cam;
     {
         M753STAGEANIMS *res;
         M753STAGEANIMS *r0 = lbl_1_bss_28;
         M753STAGEANIMS *r1 = r0;
 
         res = r1;
-        cnt = 32.0f * this->size.z;
+        cnt = 32.0f * thisP->size.z;
         if (cnt > 0x40) {
             cnt = 0x40;
         }
@@ -19776,13 +19776,13 @@ M753FXOBJ *fn_1_12134(M753FXOBJ *this, s32 cam, Vec *pos, Vec *size, Vec *rot)
             ANIMDATA **at2 = at;
             ANIMDATA *a = *at2;
 
-            this->anim = a;
+            thisP->anim = a;
         }
     }
-    id = Hu3DParticleCreate(this->anim, cnt);
-    this->model = (s16)id;
-    this->particle = Hu3DData[(s16)id].hookData;
-    this->particle->work = this;
+    id = Hu3DParticleCreate(thisP->anim, cnt);
+    thisP->model = (s16)id;
+    thisP->particle = Hu3DData[(s16)id].hookData;
+    thisP->particle->work = thisP;
     Hu3DParticleHookSet(id, fn_1_120F0);
     Hu3DParticleColSet(id, 0xE0, 0xFF, 0xFF);
     Hu3DParticleTPLvlSet(id, 0.0f);
@@ -19790,23 +19790,23 @@ M753FXOBJ *fn_1_12134(M753FXOBJ *this, s32 cam, Vec *pos, Vec *size, Vec *rot)
     Hu3DParticleHookSet(id, fn_1_120F0);
     Hu3DModelLayerSet(id, 5);
     Hu3DModelCameraSet(id, 1);
-    Hu3DModelPosSetV(id, &this->pos);
-    Hu3DModelRotSetV(id, &this->rot);
-    this->active = 1;
-    this->stop = 0;
+    Hu3DModelPosSetV(id, &thisP->pos);
+    Hu3DModelRotSetV(id, &thisP->rot);
+    thisP->active = 1;
+    thisP->stop = 0;
     Hu3DModelAttrReset(id, M753_ATTR_DISPOFF);
-    this->rot.x = rot->x;
-    this->rot.y = rot->y;
-    this->rot.z = rot->z;
-    fn_1_12950(this, pos);
-    return this;
+    thisP->rot.x = rot->x;
+    thisP->rot.y = rot->y;
+    thisP->rot.z = rot->z;
+    fn_1_12950(thisP, pos);
+    return thisP;
 }
 
 extern f32 lbl_1_bss_130;
 
 /* Particle hook of the mist ring: fades, grows and respawns every particle; switches the model off when idle. */
 #pragma dont_inline off
-void fn_1_125B4(M753FXOBJ *this, Mtx mtx)
+void fn_1_125B4(M753FXOBJ *thisP, Mtx mtx)
 {
     HU3D_MODEL *model;
     HU3D_PARTICLE *particle;
@@ -19817,18 +19817,18 @@ void fn_1_125B4(M753FXOBJ *this, Mtx mtx)
     f32 vy;
     f32 dy;
 
-    if (this->active) {
-        model = &Hu3DData[this->model];
-        particle = this->particle;
+    if (thisP->active) {
+        model = &Hu3DData[thisP->model];
+        particle = thisP->particle;
         idle = 1;
         i = 0;
         d = particle->data;
         for (; i < particle->maxCnt; i++, d++) {
             if (d->time == 0xFF) {
-                if (this->stop) {
+                if (thisP->stop) {
                     continue;
                 }
-                fn_1_123C4(this, d);
+                fn_1_123C4(thisP, d);
             }
             alpha = d->color.a;
             if (d->time == 0) {
@@ -19858,15 +19858,15 @@ void fn_1_125B4(M753FXOBJ *this, Mtx mtx)
             idle = 0;
         }
         if (idle == 1) {
-            this->stop = 1;
-            Hu3DModelAttrSet(this->model, M753_ATTR_DISPOFF);
+            thisP->stop = 1;
+            Hu3DModelAttrSet(thisP->model, M753_ATTR_DISPOFF);
         }
     }
 }
 #pragma dont_inline on
 
 /* Ripple decal draw: textured quad that grows and fades. */
-void fn_1_12E6C(M753RIPPLE *this, Mtx cam)
+void fn_1_12E6C(M753RIPPLE *thisP, Mtx cam)
 {
     Mtx mT;
     Mtx mS;
@@ -19874,20 +19874,20 @@ void fn_1_12E6C(M753RIPPLE *this, Mtx cam)
     f32 alpha;
     f32 s;
 
-    if (this->active) {
-        alpha = 255.0f * (1.0f - this->t) * this->alpha;
+    if (thisP->active) {
+        alpha = 255.0f * (1.0f - thisP->t) * thisP->alpha;
         if (alpha <= 0.0f) {
             return;
         }
-        PSMTXTrans(mT, this->pos.x, this->pos.y, this->pos.z);
-        s = 1.0f + 1.5f * this->t;
+        PSMTXTrans(mT, thisP->pos.x, thisP->pos.y, thisP->pos.z);
+        s = 1.0f + 1.5f * thisP->t;
         PSMTXScale(mS, s, 1.0f, s);
-        PSMTXRotRad(mR, 'y', 0.017453292f * (180.0f + this->rot.y));
+        PSMTXRotRad(mR, 'y', 0.017453292f * (180.0f + thisP->rot.y));
         PSMTXConcat(cam, mT, mT);
         PSMTXConcat(mT, mR, mR);
         PSMTXConcat(mR, mS, mS);
         GXLoadPosMtxImm(mS, 0);
-        HuSprTexLoad(this->anim, 0, 0, 0, 0, 1);
+        HuSprTexLoad(thisP->anim, 0, 0, 0, 0, 1);
         GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
         GXSetZCompLoc(GX_TRUE);
@@ -19942,7 +19942,7 @@ void fn_1_12E6C(M753RIPPLE *this, Mtx cam)
 
 #pragma dont_inline off
 /* Particle hook of the burst effect: fades in, rises, shrinks out and respawns. */
-void fn_1_11AA0(M753FX *this, Mtx mtx)
+void fn_1_11AA0(M753FX *thisP, Mtx mtx)
 {
     HU3D_MODEL *model;
     HU3D_PARTICLE *particle;
@@ -19953,18 +19953,18 @@ void fn_1_11AA0(M753FX *this, Mtx mtx)
     f32 vy;
     f32 dy;
 
-    if (this->active) {
-        model = &Hu3DData[this->model];
-        particle = this->particle;
+    if (thisP->active) {
+        model = &Hu3DData[thisP->model];
+        particle = thisP->particle;
         idle = 1;
         i = 0;
         d = particle->data;
         for (; i < particle->maxCnt; i++, d++) {
             if (d->time == 0xFF) {
-                if (this->stop) {
+                if (thisP->stop) {
                     continue;
                 }
-                fn_1_118F0(this, d);
+                fn_1_118F0(thisP, d);
             }
             alpha = d->color.a;
             if (d->time == 0) {
@@ -19994,8 +19994,8 @@ void fn_1_11AA0(M753FX *this, Mtx mtx)
             idle = 0;
         }
         if (idle == 1) {
-            this->stop = 1;
-            Hu3DModelAttrSet(this->model, M753_ATTR_DISPOFF);
+            thisP->stop = 1;
+            Hu3DModelAttrSet(thisP->model, M753_ATTR_DISPOFF);
         }
     }
 }
@@ -20014,38 +20014,38 @@ extern void fn_1_2CBEC(M753MGTIMER *t, s32 frames, s32 a, s32 b);
 extern void fn_1_2CCA4(M753MGTIMER *t, s32 mode, s32 on);
 extern u8 lbl_1_data_7D8[];
 
-M753CLOCKOBJ *fn_1_CBE8(M753CLOCKOBJ *this)
+M753CLOCKOBJ *fn_1_CBE8(M753CLOCKOBJ *thisP)
 {
-    fn_1_1EA18(this);
+    fn_1_1EA18(thisP);
     {
-        M753MGTIMER *t = &this->timeout;
+        M753MGTIMER *t = &thisP->timeout;
 
         if (t != 0) {
             t = (M753MGTIMER *)((u8 *)t - 4);
         }
         lbl_1_bss_24 = t;
     }
-    this->vtbl = lbl_1_data_7D8;
-    fn_1_2CB00(&this->timeout, 0);
-    this->timeoutOn = 0;
-    fn_1_1EB20(this, 0);
-    fn_1_2CBEC(&this->timeout, SecToFrames(30), 0, 0);
-    fn_1_2CCA4(&this->timeout, 1, 0);
-    return this;
+    thisP->vtbl = lbl_1_data_7D8;
+    fn_1_2CB00(&thisP->timeout, 0);
+    thisP->timeoutOn = 0;
+    fn_1_1EB20(thisP, 0);
+    fn_1_2CBEC(&thisP->timeout, SecToFrames(30), 0, 0);
+    fn_1_2CCA4(&thisP->timeout, 1, 0);
+    return thisP;
 }
 
 /* Burst effect constructor (0x30 particles, res anim 0). */
-M753FX *fn_1_116E0(M753FX *this, s32 cam)
+M753FX *fn_1_116E0(M753FX *thisP, s32 cam)
 {
     s32 id;
 
-    this->active = 0;
-    this->stop = 0;
-    this->scale = lbl_1_rodata_9B0;
-    M753_STAGE_ANIM(this->anim, 0);
-    id = Hu3DParticleCreate(this->anim, 0x30);
-    this->particle = Hu3DData[(s16)id].hookData;
-    this->particle->work = this;
+    thisP->active = 0;
+    thisP->stop = 0;
+    thisP->scale = lbl_1_rodata_9B0;
+    M753_STAGE_ANIM(thisP->anim, 0);
+    id = Hu3DParticleCreate(thisP->anim, 0x30);
+    thisP->particle = Hu3DData[(s16)id].hookData;
+    thisP->particle->work = thisP;
     Hu3DParticleHookSet(id, fn_1_1169C);
     Hu3DParticleColSet(id, 0xE0, 0xFF, 0xFF);
     Hu3DParticleTPLvlSet(id, lbl_1_rodata_9B0);
@@ -20055,22 +20055,22 @@ M753FX *fn_1_116E0(M753FX *this, s32 cam)
     Hu3DModelCameraSet(id, 1);
     Hu3DModelPosSet(id, lbl_1_rodata_9B0, lbl_1_rodata_9B0, lbl_1_rodata_9B0);
     Hu3DModelRotSet(id, lbl_1_rodata_9B0, lbl_1_rodata_9B0, lbl_1_rodata_9B0);
-    this->pos.x = lbl_1_rodata_9B0;
-    this->pos.y = lbl_1_rodata_9B0;
-    this->pos.z = lbl_1_rodata_9B0;
-    this->model = id;
-    return this;
+    thisP->pos.x = lbl_1_rodata_9B0;
+    thisP->pos.y = lbl_1_rodata_9B0;
+    thisP->pos.z = lbl_1_rodata_9B0;
+    thisP->model = id;
+    return thisP;
 }
 
-M753FX *fn_1_14388(M753FX *this)
+M753FX *fn_1_14388(M753FX *thisP)
 {
     s32 id;
 
-    this->active = 0;
-    M753_STAGE_ANIM(this->anim, 0);
-    id = Hu3DParticleCreate(this->anim, 0x20);
-    this->particle = Hu3DData[(s16)id].hookData;
-    this->particle->work = this;
+    thisP->active = 0;
+    M753_STAGE_ANIM(thisP->anim, 0);
+    id = Hu3DParticleCreate(thisP->anim, 0x20);
+    thisP->particle = Hu3DData[(s16)id].hookData;
+    thisP->particle->work = thisP;
     Hu3DParticleHookSet(id, fn_1_14344);
     Hu3DParticleColSet(id, 0xE0, 0xFF, 0xFF);
     Hu3DParticleTPLvlSet(id, lbl_1_rodata_9B0);
@@ -20080,12 +20080,12 @@ M753FX *fn_1_14388(M753FX *this)
     Hu3DModelCameraSet(id, 1);
     Hu3DModelPosSet(id, lbl_1_rodata_9B0, lbl_1_rodata_9B0, lbl_1_rodata_9B0);
     Hu3DModelRotSet(id, lbl_1_rodata_9B0, lbl_1_rodata_9B0, lbl_1_rodata_9B0);
-    this->pos.x = lbl_1_rodata_9B0;
-    this->pos.y = lbl_1_rodata_9B0;
-    this->pos.z = lbl_1_rodata_9B0;
-    this->scale = lbl_1_rodata_A20;
-    this->model = id;
-    return this;
+    thisP->pos.x = lbl_1_rodata_9B0;
+    thisP->pos.y = lbl_1_rodata_9B0;
+    thisP->pos.z = lbl_1_rodata_9B0;
+    thisP->scale = lbl_1_rodata_A20;
+    thisP->model = id;
+    return thisP;
 }
 #pragma dont_inline on
 
@@ -20097,7 +20097,7 @@ extern GXColor lbl_1_rodata_A50;
 
 /* Wave decal draw: quad that slides forward while it fades. */
 #pragma dont_inline off
-void fn_1_13E64(M753WAVE *this, Mtx cam)
+void fn_1_13E64(M753WAVE *thisP, Mtx cam)
 {
     Mtx mT;
     Mtx mS;
@@ -20107,22 +20107,22 @@ void fn_1_13E64(M753WAVE *this, Mtx cam)
     f32 off;
     f32 half;
 
-    if (this->unk40) {
-        if (this->unk34) {
-            alpha = 255.0f * (1.0f - this->unk38) * this->unk3C;
+    if (thisP->unk40) {
+        if (thisP->unk34) {
+            alpha = 255.0f * (1.0f - thisP->unk38) * thisP->unk3C;
             if (alpha <= lbl_1_rodata_9B0) {
                 return;
             }
-            off = lbl_1_rodata_9C8 * this->unk38;
-            PSMTXTrans(mT, *(f32 *)((u8 *)this + 0x18), *(f32 *)((u8 *)this + 0x1C), *(f32 *)((u8 *)this + 0x20) + off);
-            s = lbl_1_rodata_A20 + lbl_1_rodata_A2C * this->unk38;
+            off = lbl_1_rodata_9C8 * thisP->unk38;
+            PSMTXTrans(mT, *(f32 *)((u8 *)thisP + 0x18), *(f32 *)((u8 *)thisP + 0x1C), *(f32 *)((u8 *)thisP + 0x20) + off);
+            s = lbl_1_rodata_A20 + lbl_1_rodata_A2C * thisP->unk38;
             PSMTXScale(mS, s, lbl_1_rodata_A20, s);
-            PSMTXRotRad(mR, 'y', lbl_1_rodata_9D4 * *(f32 *)((u8 *)this + 0x28));
+            PSMTXRotRad(mR, 'y', lbl_1_rodata_9D4 * *(f32 *)((u8 *)thisP + 0x28));
             PSMTXConcat(cam, mT, mT);
             PSMTXConcat(mT, mR, mR);
             PSMTXConcat(mR, mS, mS);
         GXLoadPosMtxImm(mS, 0);
-        HuSprTexLoad(this->anim, 0, 0, 0, 0, 1);
+        HuSprTexLoad(thisP->anim, 0, 0, 0, 0, 1);
         GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
         GXSetZCompLoc(GX_TRUE);
@@ -20150,7 +20150,7 @@ void fn_1_13E64(M753WAVE *this, Mtx cam)
         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
         GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-        half = this->unk30;
+        half = thisP->unk30;
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXWGFifo.f32 = -half;
         GXWGFifo.f32 = lbl_1_rodata_9B0;
@@ -20181,16 +20181,16 @@ extern GXColor lbl_1_rodata_A5C;
 
 /* Shadow draw: textured square under the racer, optionally depth tested, alpha scaled by a field. */
 #pragma dont_inline off
-void fn_1_14EA8(M753SHADOW *this, Mtx cam)
+void fn_1_14EA8(M753SHADOW *thisP, Mtx cam)
 {
     Mtx m;
     f32 s;
 
-    PSMTXTrans(m, this->pos.x, this->pos.y, this->pos.z);
+    PSMTXTrans(m, thisP->pos.x, thisP->pos.y, thisP->pos.z);
     PSMTXConcat(cam, m, m);
     GXLoadPosMtxImm(m, 0);
-    HuSprTexLoad(this->anim, 0, 0, 0, 0, 1);
-    if (*((u8 *)this + 0x2C) == 0) {
+    HuSprTexLoad(thisP->anim, 0, 0, 0, 0, 1);
+    if (*((u8 *)thisP + 0x2C) == 0) {
         GXSetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     } else {
         GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
@@ -20207,7 +20207,7 @@ void fn_1_14EA8(M753SHADOW *this, Mtx cam)
     {
         GXColor color = lbl_1_rodata_A5C;
 
-        color.a = color.a * *(f32 *)((u8 *)this + 0x28);
+        color.a = color.a * *(f32 *)((u8 *)thisP + 0x28);
         GXSetTevColor(GX_TEVREG0, color);
     }
     GXSetNumTevStages(1);
@@ -20221,7 +20221,7 @@ void fn_1_14EA8(M753SHADOW *this, Mtx cam)
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-    s = this->size;
+    s = thisP->size;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     GXWGFifo.f32 = -s;
     GXWGFifo.f32 = lbl_1_rodata_9B0;
@@ -20253,7 +20253,7 @@ extern f32 lbl_1_rodata_9E0;
 extern f32 lbl_1_rodata_A58;
 
 #pragma dont_inline off
-void fn_1_1475C(M753FX *this, Mtx mtx)
+void fn_1_1475C(M753FX *thisP, Mtx mtx)
 {
     HU3D_MODEL *model;
     HU3D_PARTICLE *particle;
@@ -20264,9 +20264,9 @@ void fn_1_1475C(M753FX *this, Mtx mtx)
     f32 vy;
     f32 dy;
 
-    if (this->active) {
-        model = &Hu3DData[this->model];
-        particle = this->particle;
+    if (thisP->active) {
+        model = &Hu3DData[thisP->model];
+        particle = thisP->particle;
         idle = 1;
         i = 0;
         d = particle->data;
@@ -20304,8 +20304,8 @@ void fn_1_1475C(M753FX *this, Mtx mtx)
             idle = 0;
         }
         if (idle == 1) {
-            this->active = 0;
-            Hu3DModelAttrSet(this->model, M753_ATTR_DISPOFF);
+            thisP->active = 0;
+            Hu3DModelAttrSet(thisP->model, M753_ATTR_DISPOFF);
         }
     }
 }
@@ -20329,27 +20329,27 @@ extern f32 lbl_1_rodata_920;
 extern f32 lbl_1_rodata_908;
 
 /* Places an obstacle: position, rotation and scale, with its shadow and rings following. */
-void fn_1_10904(M753OBST *this, Vec *pos, Vec *rot, f32 scale)
+void fn_1_10904(M753OBST *thisP, Vec *pos, Vec *rot, f32 scale)
 {
     s32 i;
 
-    if (this->s74 == 0) {
-        this->pos.x = pos->x;
-        this->pos.y = pos->y;
-        this->pos.z = pos->z;
-        this->rot.x = rot->x;
-        this->rot.y = rot->y;
-        this->rot.z = rot->z;
-        this->scale = scale;
-        this->f8C = lbl_1_rodata_8CC * this->scale;
-        this->f78 = lbl_1_rodata_900;
-        fn_1_283DC(&this->mdl.rec, scale);
-        fn_1_14EA0((u8 *)this->shadow, lbl_1_rodata_8EC * scale);
+    if (thisP->s74 == 0) {
+        thisP->pos.x = pos->x;
+        thisP->pos.y = pos->y;
+        thisP->pos.z = pos->z;
+        thisP->rot.x = rot->x;
+        thisP->rot.y = rot->y;
+        thisP->rot.z = rot->z;
+        thisP->scale = scale;
+        thisP->f8C = lbl_1_rodata_8CC * thisP->scale;
+        thisP->f78 = lbl_1_rodata_900;
+        fn_1_283DC(&thisP->mdl.rec, scale);
+        fn_1_14EA0((u8 *)thisP->shadow, lbl_1_rodata_8EC * scale);
         {
-            Vec v = this->pos;
+            Vec v = thisP->pos;
 
             v.y -= lbl_1_rodata_920;
-            fn_1_14DAC(this->shadow, &v);
+            fn_1_14DAC(thisP->shadow, &v);
         }
         {
             f32 ringScale = lbl_1_rodata_8CC * scale;
@@ -20358,7 +20358,7 @@ void fn_1_10904(M753OBST *this, Vec *pos, Vec *rot, f32 scale)
                 ringScale = lbl_1_rodata_8AC;
             }
             for (i = 0; i < 6; i++) {
-                fn_1_13DEC((u8 *)this->ring[i], ringScale);
+                fn_1_13DEC((u8 *)thisP->ring[i], ringScale);
             }
         }
     }
@@ -20375,7 +20375,7 @@ extern M753DELEGATE lbl_1_data_834;
 extern M753DELEGATE lbl_1_data_840;
 
 /* Tries to make this obstacle the active one; only one may be active (gate in bss_128). Returns 1 on success. */
-u8 fn_1_E964(M753OBST *this)
+u8 fn_1_E964(M753OBST *thisP)
 {
     s32 i;
     f32 ringScale;
@@ -20387,43 +20387,43 @@ u8 fn_1_E964(M753OBST *this)
     if (lbl_1_bss_128 == 1) {
         return 0;
     }
-    if (this->type != 1) {
+    if (thisP->type != 1) {
         return 0;
     }
     lbl_1_bss_128 = 1;
-    this->type = 3;
-    this->v44.y = lbl_1_rodata_914 * this->f78;
-    this->f58 = lbl_1_rodata_880;
-    this->f5c = fn_1_2B894(lbl_1_rodata_8D8);
-    this->active = 1;
-    this->s74 = 2;
-    this->pos.x = lbl_1_rodata_918;
-    this->pos.y = lbl_1_rodata_880;
-    this->pos.z = lbl_1_rodata_91C;
-    fn_1_28100(&this->mdl.rec, 1);
-    this->f60 = lbl_1_rodata_880;
-    this->s80 = 0;
-    this->f94 = lbl_1_rodata_8C8;
-    this->scale = lbl_1_rodata_8C8;
-    this->f8C = lbl_1_rodata_8CC * this->scale;
-    this->f78 = lbl_1_rodata_900;
-    fn_1_283DC(&this->mdl.rec, this->scale);
-    fn_1_14EA0((u8 *)this->shadow, lbl_1_rodata_8EC * this->scale);
+    thisP->type = 3;
+    thisP->v44.y = lbl_1_rodata_914 * thisP->f78;
+    thisP->f58 = lbl_1_rodata_880;
+    thisP->f5c = fn_1_2B894(lbl_1_rodata_8D8);
+    thisP->active = 1;
+    thisP->s74 = 2;
+    thisP->pos.x = lbl_1_rodata_918;
+    thisP->pos.y = lbl_1_rodata_880;
+    thisP->pos.z = lbl_1_rodata_91C;
+    fn_1_28100(&thisP->mdl.rec, 1);
+    thisP->f60 = lbl_1_rodata_880;
+    thisP->s80 = 0;
+    thisP->f94 = lbl_1_rodata_8C8;
+    thisP->scale = lbl_1_rodata_8C8;
+    thisP->f8C = lbl_1_rodata_8CC * thisP->scale;
+    thisP->f78 = lbl_1_rodata_900;
+    fn_1_283DC(&thisP->mdl.rec, thisP->scale);
+    fn_1_14EA0((u8 *)thisP->shadow, lbl_1_rodata_8EC * thisP->scale);
     {
-        Vec v = this->pos;
+        Vec v = thisP->pos;
 
         v.y -= lbl_1_rodata_920;
-        fn_1_14DAC(this->shadow, &v);
+        fn_1_14DAC(thisP->shadow, &v);
     }
-    ringScale = lbl_1_rodata_8CC * this->scale;
+    ringScale = lbl_1_rodata_8CC * thisP->scale;
     if (ringScale > lbl_1_rodata_8AC) {
         ringScale = lbl_1_rodata_8AC;
     }
     for (i = 0; i < 6; i++) {
-        fn_1_13DEC((u8 *)this->ring[i], ringScale);
+        fn_1_13DEC((u8 *)thisP->ring[i], ringScale);
     }
-    this->stateNext = lbl_1_data_834;
-    M753_SET_CB(this->state, lbl_1_data_840);
+    thisP->stateNext = lbl_1_data_834;
+    M753_SET_CB(thisP->state, lbl_1_data_840);
     return 1;
 }
 
@@ -20481,55 +20481,55 @@ extern M753DELEGATE lbl_1_data_50C;
 extern f32 lbl_1_rodata_4F0;
 
 /* COM controller (vtable data_558, size 0xB4): the steering controller of a computer player. */
-void *fn_1_7B50(u8 *this, u8 *owner, s32 a, s32 dif)
+void *fn_1_7B50(u8 *thisP, u8 *owner, s32 a, s32 dif)
 {
-    u8 *t = this;
+    u8 *t = thisP;
 
     *(void **)t = (void *)&lbl_1_data_594;
     *(u8 **)(t + 0x20) = owner;
     fn_1_1AC48((M753VPAD *)(t + 0x24), 1, lbl_1_rodata_4F0);
-    fn_1_1EA18(this + 0x48);
-    *(void **)this = lbl_1_data_558;
-    *(void **)(this + 0x48) = lbl_1_data_558 + 0x14;
-    *(s32 *)(this + 0x7C) = 0;
-    *(s32 *)(this + 0x80) = 0;
-    this[0x84] = 1;
-    this[0x85] = 0;
-    this[0x86] = 0;
-    *(s32 *)(this + 0x88) = dif;
-    *(s32 *)(this + 0x8C) = 0;
-    *(s32 *)(this + 0x90) = 0;
-    fn_1_1EB20(this + 0x48, 0);
+    fn_1_1EA18(thisP + 0x48);
+    *(void **)thisP = lbl_1_data_558;
+    *(void **)(thisP + 0x48) = lbl_1_data_558 + 0x14;
+    *(s32 *)(thisP + 0x7C) = 0;
+    *(s32 *)(thisP + 0x80) = 0;
+    thisP[0x84] = 1;
+    thisP[0x85] = 0;
+    thisP[0x86] = 0;
+    *(s32 *)(thisP + 0x88) = dif;
+    *(s32 *)(thisP + 0x8C) = 0;
+    *(s32 *)(thisP + 0x90) = 0;
+    fn_1_1EB20(thisP + 0x48, 0);
     {
         s32 slot = *(s32 *)(owner + 0x38);
 
-        *(s32 *)(this + 0x70) = GwPlayerConf[slot].padNo;
+        *(s32 *)(thisP + 0x70) = GwPlayerConf[slot].padNo;
     }
-    *(s32 *)(this + 0x74) = a;
-    *(void **)(this + 0x1C) = *(void **)(owner + 0xA8);
-    *(f32 *)(this + 0x4C) = lbl_1_rodata_4F0;
-    *(f32 *)(this + 0x50) = lbl_1_rodata_4F0;
-    *(f32 *)(this + 0x54) = lbl_1_rodata_4F0;
-    fn_1_7D00((s32 *)this);
-    M753_SET_CB(*(M753DELEGATE *)(this + 0xA8), lbl_1_data_50C);
-    return this;
+    *(s32 *)(thisP + 0x74) = a;
+    *(void **)(thisP + 0x1C) = *(void **)(owner + 0xA8);
+    *(f32 *)(thisP + 0x4C) = lbl_1_rodata_4F0;
+    *(f32 *)(thisP + 0x50) = lbl_1_rodata_4F0;
+    *(f32 *)(thisP + 0x54) = lbl_1_rodata_4F0;
+    fn_1_7D00((s32 *)thisP);
+    M753_SET_CB(*(M753DELEGATE *)(thisP + 0xA8), lbl_1_data_50C);
+    return thisP;
 }
 
 /* Creates the controller of a player: a COM steering controller or the human pad controller. */
-void *fn_1_A260(u8 *this, s32 idx)
+void *fn_1_A260(u8 *thisP, s32 idx)
 {
     if (GwPlayerConf[idx].iscom != 0) {
         void *o = OpNew(0xB4);
 
         if (o != 0) {
-            o = fn_1_7B50(o, this, *(s32 *)(this + 0x3C), GwPlayerConf[idx].dif);
+            o = fn_1_7B50(o, thisP, *(s32 *)(thisP + 0x3C), GwPlayerConf[idx].dif);
         }
         return o;
     } else {
         void *o = OpNew(0x4C);
 
         if (o != 0) {
-            o = fn_1_7850(o, (M753CTRLPLAYER *)this);
+            o = fn_1_7850(o, (M753CTRLPLAYER *)thisP);
         }
         return o;
     }
@@ -20668,9 +20668,9 @@ class __done; /* instantiates the templates above, while C++ is on */
 
 /* Records the current position of the first 15 objects of the node model (twice) and the object pointers. */
 #pragma dont_inline off
-void fn_1_5194(M753COURSE5194 *this)
+void fn_1_5194(M753COURSE5194 *thisP)
 {
-    s16 id = M753_ModelId(this->nodes);
+    s16 id = M753_ModelId(thisP->nodes);
     HSF_DATA *hsf;
     HSF_OBJECT *obj;
     void *constData; /* read from the first object and never used */
@@ -20683,9 +20683,9 @@ void fn_1_5194(M753COURSE5194 *this)
     Hu3DMotionCalc(id);
     for (i = 0; i < 15; i++, obj++) {
         M753_VecSetD(&p, obj->mesh.curr.pos.x, obj->mesh.curr.pos.y, obj->mesh.curr.pos.z);
-        fn_1_3E54(&this->vecA, M753_VecVecEnd(&this->vecA), 1, &p);
-        fn_1_3E54(&this->vecB, M753_VecVecEnd(&this->vecB), 1, &p);
-        VecInsert(&this->objs, M753_IntVecEnd(&this->objs), 1, (s32 *)&obj);
+        fn_1_3E54(&thisP->vecA, M753_VecVecEnd(&thisP->vecA), 1, &p);
+        fn_1_3E54(&thisP->vecB, M753_VecVecEnd(&thisP->vecB), 1, &p);
+        VecInsert(&thisP->objs, M753_IntVecEnd(&thisP->objs), 1, (s32 *)&obj);
         Hu3DMotionNoMotSet(id, obj->name, 0x220);
     }
 }
@@ -20874,7 +20874,7 @@ typedef struct M753RaceState_s {
     /* 0x80 */ M753DELEGATE cb;
 } M753RACESTATE;
 extern M753DELEGATE lbl_1_data_178;
-extern void fn_1_1E44(M753RACESTATE *this);
+extern void fn_1_1E44(M753RACESTATE *thisP);
 
 /* Getters of the registered actor. */
 static inline M753REGACTOR **M753_ActorSlot(M753INTVEC *v, s32 i)
@@ -20931,7 +20931,7 @@ static inline Vec M753_SlotActorPos(M753REGACTOR *const &slot)
 #pragma cplusplus reset
 
 #pragma dont_inline off
-void fn_1_1E44(M753RACESTATE *this)
+void fn_1_1E44(M753RACESTATE *thisP)
 {
     M753INTVEC list;
     M753REGACTOR *actor;
@@ -20941,7 +20941,7 @@ void fn_1_1E44(M753RACESTATE *this)
     M753_IntVecInit(&list);
     fn_1_24B98(1, &list);
     for (i = 0; i < 2; i++) {
-        M753REC *rec = &this->rec[i];
+        M753REC *rec = &thisP->rec[i];
 
         actor = *M753_ActorSlot(&list, i);
         rec->id = M753_ActorId(actor);
@@ -20954,7 +20954,7 @@ void fn_1_1E44(M753RACESTATE *this)
         rec->unk25 = 0;
         rec->unk1C = 0;
         rec->unk20 = 0;
-        VecInsert(&this->actors, M753_IntVecEnd(&this->actors), 1, (s32 *)&actor);
+        VecInsert(&thisP->actors, M753_IntVecEnd(&thisP->actors), 1, (s32 *)&actor);
     }
     if (list.data != 0) {
         M753_Delete(list.data);
@@ -20962,33 +20962,33 @@ void fn_1_1E44(M753RACESTATE *this)
 }
 #pragma dont_inline reset
 
-M753RACESTATE *fn_1_1B04(M753RACESTATE *this)
+M753RACESTATE *fn_1_1B04(M753RACESTATE *thisP)
 {
     M753INTVEC *base;
     M753INTVEC *vec;
     M753INTVEC *vec2;
 
-    fn_1_23F4C(this, 4);
-    base = &this->actors;
+    fn_1_23F4C(thisP, 4);
+    base = &thisP->actors;
     if (base != 0) {
         base = (M753INTVEC *)((u8 *)base - 0x10);
     }
     lbl_1_bss_1C = base;
-    this->vtbl = lbl_1_data_184;
-    vec2 = &this->actors;
+    thisP->vtbl = lbl_1_data_184;
+    vec2 = &thisP->actors;
     vec = vec2;
     vec->unk0 = 0;
     vec->count = 0;
     vec->data = 0;
-    fn_1_1E44(this);
-    this->unk6C = 99;
-    this->unk70 = 0;
-    this->unk74 = 0;
-    this->unk78 = 0;
-    this->unk7D = 0;
-    this->unk7C = 0;
-    M753_SET_CB(this->cb, lbl_1_data_178);
-    return this;
+    fn_1_1E44(thisP);
+    thisP->unk6C = 99;
+    thisP->unk70 = 0;
+    thisP->unk74 = 0;
+    thisP->unk78 = 0;
+    thisP->unk7D = 0;
+    thisP->unk7C = 0;
+    M753_SET_CB(thisP->cb, lbl_1_data_178);
+    return thisP;
 }
 
 /* ===== Look-at character (M753NPC) state handlers ===== */
@@ -21015,11 +21015,11 @@ extern f32 lbl_1_rodata_F8;
 extern Vec lbl_1_rodata_FC;
 extern Vec lbl_1_rodata_108;
 /* Plays a looping motion on the NPC unless it is already the current one. */
-#define M753_NPC_MOT(this, m, shift, start) \
+#define M753_NPC_MOT(thisP, m, shift, start) \
     do { \
-        if ((this)->mot != (m)) { \
-            fn_1_29C2C(&(this)->mdl, (m), (shift), (start), 0x40000001); \
-            (this)->mot = (m); \
+        if ((thisP)->mot != (m)) { \
+            fn_1_29C2C(&(thisP)->mdl, (m), (shift), (start), 0x40000001); \
+            (thisP)->mot = (m); \
         } \
     } while (0)
 /* Message of the NPC listener: the argument pointer is at +8. */
@@ -21031,83 +21031,83 @@ typedef struct M753NpcMsg_s {
 #pragma dont_inline on
 
 /* Walks along -z until the stop line, then waits for a random time. pos.z is the walk position. */
-void fn_1_1228(M753NPC *this)
+void fn_1_1228(M753NPC *thisP)
 {
     f32 start;
 
-    this->pos.z = this->pos.z + lbl_1_rodata_E0;
-    if (!(this->pos.z < lbl_1_rodata_E8)) {
-        this->frozen = 1;
-        this->pos.z = lbl_1_rodata_E8;
-        this->t = lbl_1_rodata_A8;
-        this->u = lbl_1_rodata_D0 + fn_1_2B894(lbl_1_rodata_D4);
+    thisP->pos.z = thisP->pos.z + lbl_1_rodata_E0;
+    if (!(thisP->pos.z < lbl_1_rodata_E8)) {
+        thisP->frozen = 1;
+        thisP->pos.z = lbl_1_rodata_E8;
+        thisP->t = lbl_1_rodata_A8;
+        thisP->u = lbl_1_rodata_D0 + fn_1_2B894(lbl_1_rodata_D4);
         start = fn_1_2B894(lbl_1_rodata_EC);
-        M753_NPC_MOT(this, 0x83000A, lbl_1_rodata_C8, start);
-        M753_SET_CB(this->state, lbl_1_data_E4);
+        M753_NPC_MOT(thisP, 0x83000A, lbl_1_rodata_C8, start);
+        M753_SET_CB(thisP->state, lbl_1_data_E4);
     }
 }
 
-void fn_1_1370(M753NPC *this)
+void fn_1_1370(M753NPC *thisP)
 {
-    this->t = this->t + lbl_1_rodata_F0;
-    if (!(this->t < lbl_1_rodata_F8)) {
-        this->t = lbl_1_rodata_A8;
-        M753_NPC_MOT(this, 0x83000A, lbl_1_rodata_C8, lbl_1_rodata_A8);
-        M753_SET_CB(this->state, lbl_1_data_F0);
+    thisP->t = thisP->t + lbl_1_rodata_F0;
+    if (!(thisP->t < lbl_1_rodata_F8)) {
+        thisP->t = lbl_1_rodata_A8;
+        M753_NPC_MOT(thisP, 0x83000A, lbl_1_rodata_C8, lbl_1_rodata_A8);
+        M753_SET_CB(thisP->state, lbl_1_data_F0);
     }
 }
 
-void fn_1_1460(M753NPC *this)
+void fn_1_1460(M753NPC *thisP)
 {
-    this->t = this->t + lbl_1_rodata_F0;
-    if (!(this->t < this->u)) {
-        this->t = lbl_1_rodata_A8;
-        this->u = lbl_1_rodata_D0 + fn_1_2B894(lbl_1_rodata_D4);
-        M753_NPC_MOT(this, 0x83000D, lbl_1_rodata_C8, lbl_1_rodata_A8);
-        M753_SET_CB(this->state, lbl_1_data_FC);
+    thisP->t = thisP->t + lbl_1_rodata_F0;
+    if (!(thisP->t < thisP->u)) {
+        thisP->t = lbl_1_rodata_A8;
+        thisP->u = lbl_1_rodata_D0 + fn_1_2B894(lbl_1_rodata_D4);
+        M753_NPC_MOT(thisP, 0x83000D, lbl_1_rodata_C8, lbl_1_rodata_A8);
+        M753_SET_CB(thisP->state, lbl_1_data_FC);
     }
 }
 
 /* Listener message 9: put the NPC back at its start and face the stage. */
-void fn_1_156C(M753NPC *this)
+void fn_1_156C(M753NPC *thisP)
 {
     Vec p = lbl_1_rodata_FC;
     Vec at = lbl_1_rodata_108;
     Vec d;
     f32 yaw;
 
-    this->pos.x = p.x;
-    this->pos.y = p.y;
-    this->pos.z = p.z;
-    PSVECSubtract(&at, &this->pos, &d);
+    thisP->pos.x = p.x;
+    thisP->pos.y = p.y;
+    thisP->pos.z = p.z;
+    PSVECSubtract(&at, &thisP->pos, &d);
     PSVECNormalize(&d, &d);
     yaw = lbl_1_rodata_B8 * atan2(d.x, d.z) / lbl_1_rodata_C0;
-    this->rot.x = lbl_1_rodata_A8;
-    this->rot.y = (f32)(f64)yaw;
-    this->rot.z = lbl_1_rodata_A8;
-    fn_1_281E8(&this->mdl.rec, &this->pos);
-    fn_1_28278(&this->mdl.rec, &this->rot);
-    fn_1_14DAC(this->shadow, &this->pos);
-    this->frozen = 0;
-    M753_NPC_MOT(this, 0x83000A, lbl_1_rodata_A8, lbl_1_rodata_A8);
-    M753_SET_CB(this->state, lbl_1_data_108);
+    thisP->rot.x = lbl_1_rodata_A8;
+    thisP->rot.y = (f32)(f64)yaw;
+    thisP->rot.z = lbl_1_rodata_A8;
+    fn_1_281E8(&thisP->mdl.rec, &thisP->pos);
+    fn_1_28278(&thisP->mdl.rec, &thisP->rot);
+    fn_1_14DAC(thisP->shadow, &thisP->pos);
+    thisP->frozen = 0;
+    M753_NPC_MOT(thisP, 0x83000A, lbl_1_rodata_A8, lbl_1_rodata_A8);
+    M753_SET_CB(thisP->state, lbl_1_data_108);
 }
 
 /* Listener message 10 (argument != -1): switch to the second motion. */
-void fn_1_1720(M753NPC *this, M753NPCMSG *msg)
+void fn_1_1720(M753NPC *thisP, M753NPCMSG *msg)
 {
     s32 v = *msg->arg;
 
     if (v != -1) {
-        M753_NPC_MOT(this, 0x83000D, lbl_1_rodata_C8, lbl_1_rodata_A8);
-        M753_SET_CB(this->state, lbl_1_data_114);
+        M753_NPC_MOT(thisP, 0x83000D, lbl_1_rodata_C8, lbl_1_rodata_A8);
+        M753_SET_CB(thisP->state, lbl_1_data_114);
     }
 }
 #pragma dont_inline reset
 
 /* Race state: refresh the racer positions from the registry actors (key 1). */
 #pragma dont_inline off
-void fn_1_20E4(M753RACESTATE *this)
+void fn_1_20E4(M753RACESTATE *thisP)
 {
     M753INTVEC list;
     Vec pos;
@@ -21116,7 +21116,7 @@ void fn_1_20E4(M753RACESTATE *this)
     M753_IntVecInit(&list);
     fn_1_24B98(1, &list);
     for (i = 0; i < 2; i++) {
-        M753REC *rec = &this->rec[i];
+        M753REC *rec = &thisP->rec[i];
         M753REGACTOR *actor = *M753_ActorSlot(&list, i);
 
         pos = M753_ActorPos(actor);
@@ -21129,35 +21129,35 @@ void fn_1_20E4(M753RACESTATE *this)
 #pragma dont_inline reset
 
 /* Race state update (vtable data_184): refresh the positions and count the frame. */
-void fn_1_1E08(M753RACESTATE *this)
+void fn_1_1E08(M753RACESTATE *thisP)
 {
-    fn_1_20E4(this);
-    this->unk70 = this->unk70 + 1;
+    fn_1_20E4(thisP);
+    thisP->unk70 = thisP->unk70 + 1;
 }
 
-M753SPOTS29D0 *fn_1_2E64(M753SPOTS29D0 *this, s16 del)
+M753SPOTS29D0 *fn_1_2E64(M753SPOTS29D0 *thisP, s16 del)
 {
-    if (this != 0) {
-        this->obj.vtbl = (void **)lbl_1_data_294;
-        if (&this->rot != 0) {
-            if (&this->rot != 0) {
-                fn_1_4404((M753VEC *)&this->rot, 0);
+    if (thisP != 0) {
+        thisP->obj.vtbl = (void **)lbl_1_data_294;
+        if (&thisP->rot != 0) {
+            if (&thisP->rot != 0) {
+                fn_1_4404((M753VEC *)&thisP->rot, 0);
             }
         }
-        if (&this->pos != 0) {
-            if (&this->pos != 0) {
-                fn_1_4404((M753VEC *)&this->pos, 0);
+        if (&thisP->pos != 0) {
+            if (&thisP->pos != 0) {
+                fn_1_4404((M753VEC *)&thisP->pos, 0);
             }
         }
-        fn_1_24028(this, 0);
-        if (this != 0) {
+        fn_1_24028(thisP, 0);
+        if (thisP != 0) {
             lbl_1_bss_78 = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* ===== Spectator (M753SPECT) state handlers ===== */
@@ -21188,50 +21188,50 @@ extern Vec lbl_1_rodata_240;
 #pragma dont_inline on
 
 /* Walks (pos.z is the walk position) until the stop line, then idles with a random wait. */
-void fn_1_3684(M753SPECT *this)
+void fn_1_3684(M753SPECT *thisP)
 {
     f32 start;
 
-    this->pos.z = this->pos.z + lbl_1_rodata_200;
-    if (!(this->pos.z > lbl_1_rodata_208)) {
-        this->pos.z = lbl_1_rodata_208;
-        this->unk4C = lbl_1_rodata_1A0;
-        this->unk48 = lbl_1_rodata_1E8 + fn_1_2B894(lbl_1_rodata_1EC);
+    thisP->pos.z = thisP->pos.z + lbl_1_rodata_200;
+    if (!(thisP->pos.z > lbl_1_rodata_208)) {
+        thisP->pos.z = lbl_1_rodata_208;
+        thisP->unk4C = lbl_1_rodata_1A0;
+        thisP->unk48 = lbl_1_rodata_1E8 + fn_1_2B894(lbl_1_rodata_1EC);
         start = fn_1_2B894(lbl_1_rodata_1F0);
-        M753_NPC_MOT(this, 0x83000F, lbl_1_rodata_1F4, start);
-        M753_SET_CB(this->state, lbl_1_data_248);
+        M753_NPC_MOT(thisP, 0x83000F, lbl_1_rodata_1F4, start);
+        M753_SET_CB(thisP->state, lbl_1_data_248);
     }
 }
 
-void fn_1_37C4(M753SPECT *this)
+void fn_1_37C4(M753SPECT *thisP)
 {
     f32 start;
 
-    this->unk4C = this->unk4C + lbl_1_rodata_210;
-    if (!(this->unk4C < this->unk48)) {
-        this->unk4C = lbl_1_rodata_1A0;
-        this->unk48 = lbl_1_rodata_1E8 + fn_1_2B894(lbl_1_rodata_1EC);
+    thisP->unk4C = thisP->unk4C + lbl_1_rodata_210;
+    if (!(thisP->unk4C < thisP->unk48)) {
+        thisP->unk4C = lbl_1_rodata_1A0;
+        thisP->unk48 = lbl_1_rodata_1E8 + fn_1_2B894(lbl_1_rodata_1EC);
         start = fn_1_2B894(lbl_1_rodata_1F0);
-        M753_NPC_MOT(this, 0x830011, lbl_1_rodata_1F4, start);
-        M753_SET_CB(this->state, lbl_1_data_254);
+        M753_NPC_MOT(thisP, 0x830011, lbl_1_rodata_1F4, start);
+        M753_SET_CB(thisP->state, lbl_1_data_254);
     }
 }
 
-void fn_1_38EC(M753SPECT *this)
+void fn_1_38EC(M753SPECT *thisP)
 {
     f32 start;
 
-    this->unk4C = this->unk4C + lbl_1_rodata_210;
-    if (!(this->unk4C < lbl_1_rodata_218)) {
-        this->unk4C = lbl_1_rodata_1A0;
+    thisP->unk4C = thisP->unk4C + lbl_1_rodata_210;
+    if (!(thisP->unk4C < lbl_1_rodata_218)) {
+        thisP->unk4C = lbl_1_rodata_1A0;
         start = fn_1_2B894(lbl_1_rodata_1F0);
-        M753_NPC_MOT(this, 0x83000F, lbl_1_rodata_1F4, start);
-        M753_SET_CB(this->state, lbl_1_data_260);
+        M753_NPC_MOT(thisP, 0x83000F, lbl_1_rodata_1F4, start);
+        M753_SET_CB(thisP->state, lbl_1_data_260);
     }
 }
 
 /* Listener message (spot index < 3): place the spectator on its spot and face the stage. */
-void fn_1_39F8(M753SPECT *this)
+void fn_1_39F8(M753SPECT *thisP)
 {
     M753VEC3 pts = lbl_1_rodata_21C;
     Vec at = lbl_1_rodata_240;
@@ -21239,36 +21239,36 @@ void fn_1_39F8(M753SPECT *this)
     f32 yaw;
     f32 start;
 
-    if (this->idx < 3) {
-        Vec *p = &pts.v[this->idx];
+    if (thisP->idx < 3) {
+        Vec *p = &pts.v[thisP->idx];
 
-        this->pos.x = p->x;
-        this->pos.y = p->y;
-        this->pos.z = p->z;
-        PSVECSubtract(&at, &this->pos, &d);
+        thisP->pos.x = p->x;
+        thisP->pos.y = p->y;
+        thisP->pos.z = p->z;
+        PSVECSubtract(&at, &thisP->pos, &d);
         PSVECNormalize(&d, &d);
         yaw = lbl_1_rodata_1B0 * atan2(d.x, d.z) / lbl_1_rodata_1B8;
-        this->rot.x = lbl_1_rodata_1A0;
-        this->rot.y = (f32)(f64)yaw;
-        this->rot.z = lbl_1_rodata_1A0;
-        fn_1_14DAC(this->shadow, &this->pos);
-        this->unk50 = 0;
+        thisP->rot.x = lbl_1_rodata_1A0;
+        thisP->rot.y = (f32)(f64)yaw;
+        thisP->rot.z = lbl_1_rodata_1A0;
+        fn_1_14DAC(thisP->shadow, &thisP->pos);
+        thisP->unk50 = 0;
         start = fn_1_2B894(lbl_1_rodata_1F0);
-        M753_NPC_MOT(this, 0x83000F, lbl_1_rodata_1A0, start);
-        M753_SET_CB(this->state, lbl_1_data_26C);
+        M753_NPC_MOT(thisP, 0x83000F, lbl_1_rodata_1A0, start);
+        M753_SET_CB(thisP->state, lbl_1_data_26C);
     }
 }
 
 /* Listener message (argument != -1, spot index < 3): start cheering. */
-void fn_1_3C04(M753SPECT *this, M753NPCMSG *msg)
+void fn_1_3C04(M753SPECT *thisP, M753NPCMSG *msg)
 {
     s32 v = *msg->arg;
     f32 start;
 
-    if (v != -1 && this->idx < 3) {
+    if (v != -1 && thisP->idx < 3) {
         start = fn_1_2B894(lbl_1_rodata_1F0);
-        M753_NPC_MOT(this, 0x830011, lbl_1_rodata_1F4, start);
-        M753_SET_CB(this->state, lbl_1_data_278);
+        M753_NPC_MOT(thisP, 0x830011, lbl_1_rodata_1F4, start);
+        M753_SET_CB(thisP->state, lbl_1_data_278);
     }
 }
 #pragma dont_inline reset
@@ -21282,18 +21282,18 @@ extern f32 lbl_1_rodata_2E8;
 extern f32 lbl_1_rodata_38C;
 extern f32 lbl_1_rodata_390;
 #pragma dont_inline on
-M753COURSE5194 *fn_1_4DD8(M753COURSE5194 *this, s16 del)
+M753COURSE5194 *fn_1_4DD8(M753COURSE5194 *thisP, s16 del)
 {
-    if (this != 0) {
-        this->obj.vtbl = (void **)lbl_1_data_3A0;
-        this->vtbl10 = lbl_1_data_3A0 + 0x10;
-        if (&this->objs != 0) {
-            if (&this->objs != 0) {
-                if (&this->objs != 0) {
-                    s32 *const *p = &this->objs.data;
+    if (thisP != 0) {
+        thisP->obj.vtbl = (void **)lbl_1_data_3A0;
+        thisP->vtbl10 = lbl_1_data_3A0 + 0x10;
+        if (&thisP->objs != 0) {
+            if (&thisP->objs != 0) {
+                if (&thisP->objs != 0) {
+                    s32 *const *p = &thisP->objs.data;
 
                     if (*p != 0) {
-                        s32 **q = &this->objs.data;
+                        s32 **q = &thisP->objs.data;
                         s32 *d = *q;
 
                         OpDelete(d);
@@ -21301,43 +21301,43 @@ M753COURSE5194 *fn_1_4DD8(M753COURSE5194 *this, s16 del)
                 }
             }
         }
-        if (&this->vecC != 0) {
-            if (&this->vecC != 0) {
-                fn_1_4404((M753VEC *)&this->vecC, 0);
+        if (&thisP->vecC != 0) {
+            if (&thisP->vecC != 0) {
+                fn_1_4404((M753VEC *)&thisP->vecC, 0);
             }
         }
-        if (&this->vecB != 0) {
-            if (&this->vecB != 0) {
-                fn_1_4404((M753VEC *)&this->vecB, 0);
+        if (&thisP->vecB != 0) {
+            if (&thisP->vecB != 0) {
+                fn_1_4404((M753VEC *)&thisP->vecB, 0);
             }
         }
-        if (&this->vecA != 0) {
-            if (&this->vecA != 0) {
-                fn_1_4404((M753VEC *)&this->vecA, 0);
+        if (&thisP->vecA != 0) {
+            if (&thisP->vecA != 0) {
+                fn_1_4404((M753VEC *)&thisP->vecA, 0);
             }
         }
-        if (&this->mdl14 != 0) {
+        if (&thisP->mdl14 != 0) {
             lbl_1_bss_A0 = NULL;
         }
-        fn_1_1EA34(&this->vtbl10, 0);
-        fn_1_24028(this, 0);
+        fn_1_1EA34(&thisP->vtbl10, 0);
+        fn_1_24028(thisP, 0);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Copies the world position of each recorded object into the position vector. */
 #pragma dont_inline off
-void fn_1_577C(M753COURSE5194 *this)
+void fn_1_577C(M753COURSE5194 *thisP)
 {
-    s32 n = M753_VecVecSize(&this->vecB);
+    s32 n = M753_VecVecSize(&thisP->vecB);
     s32 i;
 
     for (i = 0; i < n; i++) {
-        HSF_OBJECT *obj = *M753_NodeSlot(&this->objs, i);
-        Vec *dst = M753_VecVecSlot(&this->vecB, i);
+        HSF_OBJECT *obj = *M753_NodeSlot(&thisP->objs, i);
+        Vec *dst = M753_VecVecSlot(&thisP->vecB, i);
 
         M753_VecSetD(dst, obj->mesh.curr.pos.x, obj->mesh.curr.pos.y, obj->mesh.curr.pos.z);
     }
@@ -21345,16 +21345,16 @@ void fn_1_577C(M753COURSE5194 *this)
 #pragma dont_inline reset
 
 /* Springs each recorded object back towards its recorded position. */
-void fn_1_5844(M753COURSE5194 *this)
+void fn_1_5844(M753COURSE5194 *thisP)
 {
     s32 n;
-    s32 n0 = this->objs.count;
+    s32 n0 = thisP->objs.count;
     s32 i;
 
     n = n0;
 
     for (i = 0; i < n; i++) {
-        s32 **pd = (s32 **)&this->objs.data;
+        s32 **pd = (s32 **)&thisP->objs.data;
         s32 *e = *pd + i;
         s32 *e2 = e;
         u8 *obj = (u8 *)*e2;
@@ -21364,7 +21364,7 @@ void fn_1_5844(M753COURSE5194 *this)
         Vec v;
 
         *(f32 *)(obj + 0x54) = *(f32 *)(obj + 0x54) + lbl_1_rodata_38C * -*(f32 *)(obj + 0x54);
-        pv = &this->vecA.data;
+        pv = &thisP->vecA.data;
         d1 = *pv + i;
         src = d1;
         v.x = src->x;
@@ -21375,7 +21375,7 @@ void fn_1_5844(M753COURSE5194 *this)
 }
 
 /* State entered on the first message: aim the shadow camera and hide the water model's parts. */
-void fn_1_4F9C(M753COURSE5194 *this)
+void fn_1_4F9C(M753COURSE5194 *thisP)
 {
     Vec camPos = lbl_1_rodata_2D0;
     Vec lightPos = lbl_1_rodata_2DC;
@@ -21396,23 +21396,23 @@ void fn_1_4F9C(M753COURSE5194 *this)
     Hu3DShadowColSet(0, 0, 0x40);
     Hu3DShadowSizeSet(0xC0);
     Hu3DShadowTPLvlSet(lbl_1_rodata_2CC);
-    fn_1_28C48(this->mdl14);
-    fn_1_28CE0(this->mdl14, lbl_1_data_330);
-    fn_1_28C48(this->mdl18);
-    fn_1_2845C(this->mdl18, 0);
+    fn_1_28C48(thisP->mdl14);
+    fn_1_28CE0(thisP->mdl14, lbl_1_data_330);
+    fn_1_28C48(thisP->mdl18);
+    fn_1_2845C(thisP->mdl18, 0);
     cbTmp = lbl_1_data_324;
-    this->cb = cbTmp;
+    thisP->cb = cbTmp;
 }
 
 /* Draw hook of the screen grab: projects the grab camera onto the texture and copies the screen half. */
-void fn_1_5D04(M753GRAB *this, Mtx mtx)
+void fn_1_5D04(M753GRAB *thisP, Mtx mtx)
 {
     HU3D_CAMERA *cam;
     Mtx tm;
     Mtx proj;
 
     GXLoadPosMtxImm(mtx, GX_PNMTX0);
-    cam = &Hu3DCamera[this->side];
+    cam = &Hu3DCamera[thisP->side];
     GXSetNumTexGens(1);
     C_MTXLightPerspective(proj, cam->fov, cam->aspect, lbl_1_rodata_384, lbl_1_rodata_394, lbl_1_rodata_384, lbl_1_rodata_384);
     PSMTXConcat(proj, mtx, tm);
@@ -21421,7 +21421,7 @@ void fn_1_5D04(M753GRAB *this, Mtx mtx)
     GXSetTexCopySrc(0, 0, 640, 480);
     GXSetTexCopyDst(320, 240, GX_TF_RGB565, GX_TRUE);
     {
-        u8 **pd = &this->buf.data;
+        u8 **pd = &thisP->buf.data;
         u8 *d0 = *pd;
         u8 *d = d0;
 
@@ -21444,21 +21444,21 @@ extern f64 lbl_1_rodata_490;
         (dst).pos = (src).pos; \
         (dst).q = (src).q; \
     } while (0)
-#define M753_CAMRIG_ENT(this) ((M753LOOK *)((u8 *)(this) + 0x14))
+#define M753_CAMRIG_ENT(thisP) ((M753LOOK *)((u8 *)(thisP) + 0x14))
 #pragma dont_inline on
 /* Advances the ramp by one frame and returns its value. */
-f32 fn_1_7524(M753RAMP *this)
+f32 fn_1_7524(M753RAMP *thisP)
 {
-    f32 v = this->value;
+    f32 v = thisP->value;
 
-    if (this->step <= this->total) {
+    if (thisP->step <= thisP->total) {
         f64 num;
         f64 t;
 
-        num = (f64)(this->step = this->step + 1);
-        t = num / (f64)(this->total + 1);
-        v = this->a * (1.0 - t) + this->b * t;
-        this->value = v;
+        num = (f64)(thisP->step = thisP->step + 1);
+        t = num / (f64)(thisP->total + 1);
+        v = thisP->a * (1.0 - t) + thisP->b * t;
+        thisP->value = v;
     }
     return v;
 }
@@ -21473,82 +21473,82 @@ static inline f64 M753_Sq(const f64 &x)
 
 #pragma dont_inline off
 /* Per-frame blend: ease-in squared cosine, pushed into the Hu3D camera. */
-void fn_1_6EDC(M753CAMRIGR1 *this)
+void fn_1_6EDC(M753CAMRIGR1 *thisP)
 {
     extern void fn_1_1D538(M753LOOK *out, M753POSE *a, M753POSE *b, f32 t); /* camera code: another source file */
-    f64 t = M753_Sq(lbl_1_rodata_480 - cos(lbl_1_rodata_488 * fn_1_7524(&this->ramp))) / 4.0;
+    f64 t = M753_Sq(lbl_1_rodata_480 - cos(lbl_1_rodata_488 * fn_1_7524(&thisP->ramp))) / 4.0;
 
-    fn_1_1D538(M753_CAMRIG_ENT(this), &this->from, &this->to, t);
-    fn_1_1BE58((M753CAMENT *)M753_CAMRIG_ENT(this), 1);
+    fn_1_1D538(M753_CAMRIG_ENT(thisP), &thisP->from, &thisP->to, t);
+    fn_1_1BE58((M753CAMENT *)M753_CAMRIG_ENT(thisP), 1);
 }
 #pragma dont_inline on
 
 /* Starts a blend from the current pose to `to` over `sec` seconds. */
-void fn_1_6FA4(M753CAMRIGR1 *this, M753POSE *to, f32 sec)
+void fn_1_6FA4(M753CAMRIGR1 *thisP, M753POSE *to, f32 sec)
 {
-    fn_1_1D4D4(M753_CAMRIG_ENT(this), &this->from);
-    M753_POSE_SET(this->to, *to);
-    fn_1_7648((f32 *)&this->ramp, lbl_1_rodata_45C, lbl_1_rodata_478, (s32)SecToFramesF32(sec));
+    fn_1_1D4D4(M753_CAMRIG_ENT(thisP), &thisP->from);
+    M753_POSE_SET(thisP->to, *to);
+    fn_1_7648((f32 *)&thisP->ramp, lbl_1_rodata_45C, lbl_1_rodata_478, (s32)SecToFramesF32(sec));
 }
 
 /* Starts a blend from the current pose to preset pose `idx`. */
-void fn_1_7054(M753CAMRIGR1 *this, s32 idx, f32 sec)
+void fn_1_7054(M753CAMRIGR1 *thisP, s32 idx, f32 sec)
 {
-    fn_1_1D4D4(M753_CAMRIG_ENT(this), &this->from);
-    M753_POSE_SET(this->to, lbl_1_rodata_408[idx]);
-    fn_1_7648((f32 *)&this->ramp, lbl_1_rodata_45C, lbl_1_rodata_478, (s32)SecToFramesF32(sec));
+    fn_1_1D4D4(M753_CAMRIG_ENT(thisP), &thisP->from);
+    M753_POSE_SET(thisP->to, lbl_1_rodata_408[idx]);
+    fn_1_7648((f32 *)&thisP->ramp, lbl_1_rodata_45C, lbl_1_rodata_478, (s32)SecToFramesF32(sec));
 }
 
 /* Counts down unk90; when it reaches 0 starts the blend to preset pose 1. */
-void fn_1_7144(M753CAMRIGR1 *this)
+void fn_1_7144(M753CAMRIGR1 *thisP)
 {
     u8 fire = 0;
 
-    if (this->unk90 > 0) {
-        if (--this->unk90 == 0) {
+    if (thisP->unk90 > 0) {
+        if (--thisP->unk90 == 0) {
             fire = 1;
         }
     }
     if (fire) {
-        fn_1_1D4D4(M753_CAMRIG_ENT(this), &this->from);
-        M753_POSE_SET(this->to, lbl_1_rodata_408[1]);
-        fn_1_7648((f32 *)&this->ramp, lbl_1_rodata_45C, lbl_1_rodata_478, (s32)SecToFramesF32(lbl_1_rodata_46C));
-        if (this->ramp.step > this->ramp.total) {
-            M753_SET_CB(this->state, lbl_1_data_444);
+        fn_1_1D4D4(M753_CAMRIG_ENT(thisP), &thisP->from);
+        M753_POSE_SET(thisP->to, lbl_1_rodata_408[1]);
+        fn_1_7648((f32 *)&thisP->ramp, lbl_1_rodata_45C, lbl_1_rodata_478, (s32)SecToFramesF32(lbl_1_rodata_46C));
+        if (thisP->ramp.step > thisP->ramp.total) {
+            M753_SET_CB(thisP->state, lbl_1_data_444);
         }
     }
 }
 
 /* Jumps to preset pose 2. */
-void fn_1_7284(M753CAMRIGR1 *this)
+void fn_1_7284(M753CAMRIGR1 *thisP)
 {
-    M753_POSE_SET(this->to, lbl_1_rodata_408[2]);
-    M753_SET_CB(this->state, lbl_1_data_450);
+    M753_POSE_SET(thisP->to, lbl_1_rodata_408[2]);
+    M753_SET_CB(thisP->state, lbl_1_data_450);
 }
 #pragma dont_inline reset
 
 /* Camera blend message handler (vtable data_480): 0 start, 4 stop, 9 resume. */
 extern f32 lbl_1_rodata_498;
-static inline void M753_CamRigSetWait(M753CAMRIGR1 *this, s32 frames)
+static inline void M753_CamRigSetWait(M753CAMRIGR1 *thisP, s32 frames)
 {
-    this->unk90 = frames;
+    thisP->unk90 = frames;
 }
 
 #pragma dont_inline off
-void fn_1_7310(M753CAMRIGR1 *this, M753MSG *msg)
+void fn_1_7310(M753CAMRIGR1 *thisP, M753MSG *msg)
 {
     switch (msg->type) {
         case 0:
-            M753_CamRigSetWait(this, (s32)SecToFramesF32(lbl_1_rodata_498));
-            M753_SET_CB(this->state, lbl_1_data_45C);
+            M753_CamRigSetWait(thisP, (s32)SecToFramesF32(lbl_1_rodata_498));
+            M753_SET_CB(thisP->state, lbl_1_data_45C);
             break;
         case 4:
-            this->unkE0 = 0;
-            M753_SET_CB(this->state, lbl_1_data_468);
+            thisP->unkE0 = 0;
+            M753_SET_CB(thisP->state, lbl_1_data_468);
             break;
         case 9:
-            this->unkE0 = 1;
-            M753_SET_CB(this->state, lbl_1_data_474);
+            thisP->unkE0 = 1;
+            M753_SET_CB(thisP->state, lbl_1_data_474);
             break;
     }
 }
@@ -21584,30 +21584,30 @@ extern Vec lbl_1_rodata_514;
 extern Vec lbl_1_rodata_520;
 extern Vec lbl_1_rodata_52C;
 extern f32 lbl_1_rodata_538;
-extern void fn_1_7FF8(M753COMB *this);
+extern void fn_1_7FF8(M753COMB *thisP);
 
 #pragma dont_inline on
-void fn_1_7D2C(register M753COMB *this)
+void fn_1_7D2C(register M753COMB *thisP)
 {
-    this->unk94[0] = 0;
-    this->unk94[1] = 0;
-    this->unk94[2] = 0;
-    this->unk94[3] = 0;
-    this->unk94[4] = 0;
-    fn_1_1B010(&this->base.vpad, this->base.player);
-    if (fn_1_1A5F4(&this->cb)) {
+    thisP->unk94[0] = 0;
+    thisP->unk94[1] = 0;
+    thisP->unk94[2] = 0;
+    thisP->unk94[3] = 0;
+    thisP->unk94[4] = 0;
+    fn_1_1B010(&thisP->base.vpad, thisP->base.player);
+    if (fn_1_1A5F4(&thisP->cb)) {
         asm {
-            mr r3, this
-            addi r12, this, 0xA8
+            mr r3, thisP
+            addi r12, thisP, 0xA8
             bl __ptmf_scall
             nop
         }
     }
-    fn_1_1ADE0(&this->base.vpad, &this->dir, lbl_1_rodata_510);
+    fn_1_1ADE0(&thisP->base.vpad, &thisP->dir, lbl_1_rodata_510);
 }
 
 /* State: builds the steering inputs for the racer's current position and runs the decision. */
-void fn_1_7DC4(M753COMB *this)
+void fn_1_7DC4(M753COMB *thisP)
 {
     void *c;
     void *a = lbl_1_bss_1C;
@@ -21617,7 +21617,7 @@ void fn_1_7DC4(M753COMB *this)
     Vec v1;
 
     c = b;
-    rec = &((M753RACESTATE *)c)->rec[this->racer];
+    rec = &((M753RACESTATE *)c)->rec[thisP->racer];
     v0 = lbl_1_rodata_514;
     v1 = lbl_1_rodata_520;
 
@@ -21626,7 +21626,7 @@ void fn_1_7DC4(M753COMB *this)
     {
         Vec v2 = lbl_1_rodata_52C;
 
-        fn_1_7FF8(this);
+        fn_1_7FF8(thisP);
     }
 }
 
@@ -21652,7 +21652,7 @@ extern f32 lbl_1_rodata_5A4;
 extern f32 lbl_1_rodata_5A8;
 extern f64 lbl_1_rodata_5B0;
 extern f32 lbl_1_rodata_4F0;
-extern M753OBSTINFO fn_1_D804(u8 *this, s32 index);
+extern M753OBSTINFO fn_1_D804(u8 *thisP, s32 index);
 extern f32 fn_1_2B8CC(f32 a, f32 b);
 extern void fn_1_1ADC0(M753VPAD *o);
 
@@ -21689,7 +21689,7 @@ static inline M753OBSTSET *M753_ObstSet(void)
     return (M753OBSTSET *)M753_ObstSetInstance();
 }
 
-void fn_1_7FF8(M753COMB *this)
+void fn_1_7FF8(M753COMB *thisP)
 {
     M753REC *rec;
     s32 i;
@@ -21703,7 +21703,7 @@ void fn_1_7FF8(M753COMB *this)
     Vec tmp;
 
     st = M753_RaceState();
-    rec = &st->rec[this->racer];
+    rec = &st->rec[thisP->racer];
     best = lbl_1_rodata_56C;
     unused = lbl_1_rodata_570;
     sel = 0;
@@ -21711,13 +21711,13 @@ void fn_1_7FF8(M753COMB *this)
     flag = 0;
     out = lbl_1_rodata_53C;
     tmp = lbl_1_rodata_548;
-    if (this->unk86 == 0) {
-        if (lbl_1_rodata_578 * st->unk70 >= lbl_1_rodata_4E0[this->dif]) {
+    if (thisP->unk86 == 0) {
+        if (lbl_1_rodata_578 * st->unk70 >= lbl_1_rodata_4E0[thisP->dif]) {
             flag = 0;
-            this->unk86 = 1;
+            thisP->unk86 = 1;
         }
     }
-    if (this->unk86 == 0) {
+    if (thisP->unk86 == 0) {
         for (i = 0; i < 14; i++) {
             u8 *c1 = M753_ObstSetBytes();
             M753OBSTINFO w = fn_1_D804(c1, i);
@@ -21729,10 +21729,10 @@ void fn_1_7FF8(M753COMB *this)
                     best = dist;
                     sel = i;
                     rec->unk20 = sel;
-                    this->unk90 = i;
+                    thisP->unk90 = i;
                     flag = 1;
-                    this->unk84 = 0;
-                    this->unk85 = 0;
+                    thisP->unk84 = 0;
+                    thisP->unk85 = 0;
                 }
             }
         }
@@ -21778,31 +21778,31 @@ void fn_1_7FF8(M753COMB *this)
 
             rx = M753_RandScaled(fn_1_2B8CC(lbl_1_rodata_5A8, lbl_1_rodata_5A0));
 
-            this->aim.x = rx;
-            this->aim.y = lbl_1_rodata_4F0;
-            this->aim.z = rz;
+            thisP->aim.x = rx;
+            thisP->aim.y = lbl_1_rodata_4F0;
+            thisP->aim.z = rz;
             rec->unk25 = 0;
-            this->unk85 = 1;
+            thisP->unk85 = 1;
         }
-        if (this->unk85 == 0) {
+        if (thisP->unk85 == 0) {
             f64 rx;
             f64 rz = M753_RandScaled(fn_1_2B8CC(lbl_1_rodata_59C, lbl_1_rodata_5A0));
 
             rx = M753_RandScaled(fn_1_2B8CC(lbl_1_rodata_5A8, lbl_1_rodata_5A0));
 
-            this->aim.x = rx;
-            this->aim.y = lbl_1_rodata_4F0;
-            this->aim.z = rz;
-            this->unk85 = 1;
+            thisP->aim.x = rx;
+            thisP->aim.y = lbl_1_rodata_4F0;
+            thisP->aim.z = rz;
+            thisP->unk85 = 1;
         } else {
-            PSVECSubtract(&this->aim, &cur, &step);
+            PSVECSubtract(&thisP->aim, &cur, &step);
             PSVECNormalize(&step, &step);
             PSVECScale(&step, &step, lbl_1_rodata_598);
-            if (sqrt(PSVECSquareDistance(&cur, &this->aim)) < lbl_1_rodata_5B0) {
+            if (sqrt(PSVECSquareDistance(&cur, &thisP->aim)) < lbl_1_rodata_5B0) {
                 step.x = lbl_1_rodata_4F0;
                 step.y = lbl_1_rodata_4F0;
                 step.z = lbl_1_rodata_4F0;
-                this->unk85 = 0;
+                thisP->unk85 = 0;
             }
             out.x = step.x;
             out.y = step.y;
@@ -21810,36 +21810,36 @@ void fn_1_7FF8(M753COMB *this)
         }
     }
     if (flag && cnt >= 1) {
-        fn_1_1ADC0(&this->base.vpad);
+        fn_1_1ADC0(&thisP->base.vpad);
     }
-    this->dir.x = out.x;
-    this->dir.y = out.y;
-    this->dir.z = out.z;
+    thisP->dir.x = out.x;
+    thisP->dir.y = out.y;
+    thisP->dir.z = out.z;
 }
-static inline void M753_CombSetWait(M753COMB *this, s32 frames)
+static inline void M753_CombSetWait(M753COMB *thisP, s32 frames)
 {
-    this->wait = frames;
+    thisP->wait = frames;
 }
 
 #pragma dont_inline off
 /* Message handler: 0 latch the racer position, 4 wait one second, 9 stand still. */
-void fn_1_7E9C(M753COMB *this, M753MSG *msg)
+void fn_1_7E9C(M753COMB *thisP, M753MSG *msg)
 {
     M753RACESTATE *st = M753_RaceState();
 
     switch (msg->type) {
         case 0:
-            M753_VecCopy3(&this->target, &st->rec[this->racer].pos);
+            M753_VecCopy3(&thisP->target, &st->rec[thisP->racer].pos);
             break;
         case 4:
-            M753_CombSetWait(this, (s32)SecToFramesF32(lbl_1_rodata_538));
-            M753_SET_CB(this->cb, lbl_1_data_518);
+            M753_CombSetWait(thisP, (s32)SecToFramesF32(lbl_1_rodata_538));
+            M753_SET_CB(thisP->cb, lbl_1_data_518);
             break;
         case 9:
-            this->dir.x = lbl_1_rodata_4F0;
-            this->dir.y = lbl_1_rodata_4F0;
-            this->dir.z = lbl_1_rodata_4F0;
-            M753_SET_CB(this->cb, lbl_1_data_524);
+            thisP->dir.x = lbl_1_rodata_4F0;
+            thisP->dir.y = lbl_1_rodata_4F0;
+            thisP->dir.z = lbl_1_rodata_4F0;
+            M753_SET_CB(thisP->cb, lbl_1_data_524);
             /* fall through: the remaining messages do nothing */
         case 1:
             (void)0; // MATCH HACK
@@ -21865,7 +21865,7 @@ extern f32 lbl_1_rodata_8D8;
 extern f32 lbl_1_rodata_8DC;
 #pragma dont_inline off
 /* Pushes obstacle j apart from every other active obstacle it overlaps (each moves half of the overlap). */
-void fn_1_D8D4(M753OBSTSET *this, s32 j)
+void fn_1_D8D4(M753OBSTSET *thisP, s32 j)
 {
     Vec pa;
     Vec pb;
@@ -21897,7 +21897,7 @@ void fn_1_D8D4(M753OBSTSET *this, s32 j)
     f32 sc2;
     f32 mag;
 
-    pd = (M753OBST ***)&this->objs.data;
+    pd = (M753OBST ***)&thisP->objs.data;
     p0 = *pd + j;
     pp = p0;
     a = *pp;
@@ -21910,7 +21910,7 @@ void fn_1_D8D4(M753OBSTSET *this, s32 j)
         pa = *pt;
         for (i = 0; i < 14; i++) {
             if (j != i) {
-                pd2 = (M753OBST ***)&this->objs.data;
+                pd2 = (M753OBST ***)&thisP->objs.data;
                 q0 = *pd2 + i;
                 qq = q0;
                 b = *qq;
@@ -21988,35 +21988,35 @@ extern "C" M753OBST *fn_1_ECBC(M753OBST *self, s16 del)
 #pragma cplusplus reset
 
 /* Obstacle: while waiting (s74 == 0) the state is the idle one. */
-void fn_1_1079C(M753OBST *this)
+void fn_1_1079C(M753OBST *thisP)
 {
-    if (this->s74 == 0) {
-        M753_SET_CB(this->state, lbl_1_data_8B8);
+    if (thisP->s74 == 0) {
+        M753_SET_CB(thisP->state, lbl_1_data_8B8);
     }
 }
 
-M753TRAIL *fn_1_11544(M753TRAIL *this)
+M753TRAIL *fn_1_11544(M753TRAIL *thisP)
 {
-    M753TRAIL *base = this;
+    M753TRAIL *base = thisP;
 
     fn_1_23F4C(base, 7);
     fn_1_264E0((struct M753Hook_s *)base->sub10);
     base->vtbl = lbl_1_data_380;
     base->vtbl14 = lbl_1_data_380 + 0x10;
-    this->vtbl = lbl_1_data_9A8;
-    this->vtbl14 = lbl_1_data_9A8 + 0x10;
-    return this;
+    thisP->vtbl = lbl_1_data_9A8;
+    thisP->vtbl14 = lbl_1_data_9A8 + 0x10;
+    return thisP;
 }
 
 /* Scrolls the three ring phases and wraps them at 1. */
-void fn_1_13584(M753RINGS *this)
+void fn_1_13584(M753RINGS *thisP)
 {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        this->t[i] += lbl_1_rodata_A40;
-        if (this->t[i] > lbl_1_rodata_A20) {
-            this->t[i] -= lbl_1_rodata_A20;
+        thisP->t[i] += lbl_1_rodata_A40;
+        if (thisP->t[i] > lbl_1_rodata_A20) {
+            thisP->t[i] -= lbl_1_rodata_A20;
         }
     }
 }
@@ -22034,20 +22034,20 @@ extern u8 fn_1_531C(struct M753Course5194_s *course, Vec *pos, f32 radius, Vec *
 #pragma dont_inline on
 
 /* Clamps the obstacle into the lane (z limits grow with its radius f8C); returns 1 when z was clamped. */
-u8 fn_1_EF98(M753OBST *this)
+u8 fn_1_EF98(M753OBST *thisP)
 {
     u8 hit = 0;
 
-    if (this->pos.z < lbl_1_rodata_930 + this->f8C) {
-        this->pos.z = lbl_1_rodata_930 + this->f8C;
+    if (thisP->pos.z < lbl_1_rodata_930 + thisP->f8C) {
+        thisP->pos.z = lbl_1_rodata_930 + thisP->f8C;
         hit = 1;
     }
-    if (this->pos.z > lbl_1_rodata_934 - this->f8C) {
-        this->pos.z = lbl_1_rodata_934 - this->f8C;
+    if (thisP->pos.z > lbl_1_rodata_934 - thisP->f8C) {
+        thisP->pos.z = lbl_1_rodata_934 - thisP->f8C;
         hit = 1;
     }
-    if (this->pos.y < -this->f8C) {
-        this->pos.y = -this->f8C;
+    if (thisP->pos.y < -thisP->f8C) {
+        thisP->pos.y = -thisP->f8C;
     }
     return hit;
 }
@@ -22142,34 +22142,34 @@ extern Vec lbl_1_rodata_794;
 extern f32 lbl_1_rodata_754;
 #pragma dont_inline on
 /* Respawn: puts the racer at its position and clears the player's motion and rotation state. */
-void fn_1_B25C(u8 *this)
+void fn_1_B25C(u8 *thisP)
 {
     Vec zero = lbl_1_rodata_794;
 
-    MgActorPosSetHit(*(MGPLAYER **)(this + 0xA8), (HuVecF *)(this + 0x1C));
-    MgActorPosSet(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), (HuVecF *)(this + 0x1C));
-    Hu3DModelPosSetV(*(s16 *)(this + 0x74), (Vec *)(this + 0x1C));
-    Hu3DModelRotSet(*(s16 *)(this + 0x74), lbl_1_rodata_720, *(f32 *)(this + 0x88), lbl_1_rodata_720);
-    MgActorRotYSet(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), *(f32 *)(this + 0x88));
-    MgPlayerModeAttrReset(*(MGPLAYER **)(this + 0xA8), 0x1F);
-    MgPlayerAttrReset(*(MGPLAYER **)(this + 0xA8), 0x304);
-    Hu3DModelScaleSet(*(s16 *)(this + 0x74), lbl_1_rodata_754, lbl_1_rodata_754, lbl_1_rodata_754);
-    Hu3DModelAttrReset(*(s16 *)(this + 0x74), 1);
-    (*(u8 **)(this + 0xA8))[0x12] = 0;
-    *(f32 *)(*(u8 **)(this + 0xA8) + 0x14) = lbl_1_rodata_720;
-    *(f32 *)(*(u8 **)(this + 0xA8) + 0x18) = lbl_1_rodata_720;
-    *(f32 *)(*(u8 **)(*(u8 **)(this + 0xA8) + 0x3C) + 0x68) = lbl_1_rodata_720;
-    *(f32 *)(*(u8 **)(*(u8 **)(this + 0xA8) + 0x3C) + 0x70) = lbl_1_rodata_720;
-    *(f32 *)(*(u8 **)(*(u8 **)(this + 0xA8) + 0x3C) + 0x38) = lbl_1_rodata_720;
+    MgActorPosSetHit(*(MGPLAYER **)(thisP + 0xA8), (HuVecF *)(thisP + 0x1C));
+    MgActorPosSet(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), (HuVecF *)(thisP + 0x1C));
+    Hu3DModelPosSetV(*(s16 *)(thisP + 0x74), (Vec *)(thisP + 0x1C));
+    Hu3DModelRotSet(*(s16 *)(thisP + 0x74), lbl_1_rodata_720, *(f32 *)(thisP + 0x88), lbl_1_rodata_720);
+    MgActorRotYSet(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), *(f32 *)(thisP + 0x88));
+    MgPlayerModeAttrReset(*(MGPLAYER **)(thisP + 0xA8), 0x1F);
+    MgPlayerAttrReset(*(MGPLAYER **)(thisP + 0xA8), 0x304);
+    Hu3DModelScaleSet(*(s16 *)(thisP + 0x74), lbl_1_rodata_754, lbl_1_rodata_754, lbl_1_rodata_754);
+    Hu3DModelAttrReset(*(s16 *)(thisP + 0x74), 1);
+    (*(u8 **)(thisP + 0xA8))[0x12] = 0;
+    *(f32 *)(*(u8 **)(thisP + 0xA8) + 0x14) = lbl_1_rodata_720;
+    *(f32 *)(*(u8 **)(thisP + 0xA8) + 0x18) = lbl_1_rodata_720;
+    *(f32 *)(*(u8 **)(*(u8 **)(thisP + 0xA8) + 0x3C) + 0x68) = lbl_1_rodata_720;
+    *(f32 *)(*(u8 **)(*(u8 **)(thisP + 0xA8) + 0x3C) + 0x70) = lbl_1_rodata_720;
+    *(f32 *)(*(u8 **)(*(u8 **)(thisP + 0xA8) + 0x3C) + 0x38) = lbl_1_rodata_720;
     {
-        Vec *d = (Vec *)(*(u8 **)(*(u8 **)(this + 0xA8) + 0x3C) + 0x20);
+        Vec *d = (Vec *)(*(u8 **)(*(u8 **)(thisP + 0xA8) + 0x3C) + 0x20);
 
         d->x = zero.x;
         d->y = zero.y;
         d->z = zero.z;
     }
     {
-        Vec *d = (Vec *)(*(u8 **)(*(u8 **)(this + 0xA8) + 0x3C) + 0x2C);
+        Vec *d = (Vec *)(*(u8 **)(*(u8 **)(thisP + 0xA8) + 0x3C) + 0x2C);
 
         d->x = zero.x;
         d->y = zero.y;
@@ -22186,54 +22186,54 @@ extern f32 lbl_1_rodata_750;
 extern f32 lbl_1_rodata_774;
 #pragma dont_inline on
 /* Emits a puff behind position `pos` every 0.2 s, cycling through the three effect slots. */
-void fn_1_A32C(u8 *this, Vec *pos)
+void fn_1_A32C(u8 *thisP, Vec *pos)
 {
     Vec p = *pos;
     Vec back = lbl_1_rodata_738;
     Vec out;
     Mtx m;
 
-    PSMTXRotRad(m, 'y', lbl_1_rodata_744 * *(f32 *)(this + 0x94));
+    PSMTXRotRad(m, 'y', lbl_1_rodata_744 * *(f32 *)(thisP + 0x94));
     PSMTXMultVec(m, &back, &out);
     PSVECAdd(&p, &out, &out);
-    *(f32 *)(this + 0x64) = *(f32 *)(this + 0x64) + lbl_1_rodata_748;
-    if (*(f32 *)(this + 0x64) > lbl_1_rodata_750) {
-        fn_1_12D80(*(M753RIPPLE **)(this + 0x54 + *(s32 *)(this + 0x60) * 4), &p, (Vec *)(this + 0x90), lbl_1_rodata_754);
-        *(s32 *)(this + 0x60) = *(s32 *)(this + 0x60) + 1;
-        *(s32 *)(this + 0x60) = *(s32 *)(this + 0x60) % 3;
-        *(f32 *)(this + 0x64) = lbl_1_rodata_720;
+    *(f32 *)(thisP + 0x64) = *(f32 *)(thisP + 0x64) + lbl_1_rodata_748;
+    if (*(f32 *)(thisP + 0x64) > lbl_1_rodata_750) {
+        fn_1_12D80(*(M753RIPPLE **)(thisP + 0x54 + *(s32 *)(thisP + 0x60) * 4), &p, (Vec *)(thisP + 0x90), lbl_1_rodata_754);
+        *(s32 *)(thisP + 0x60) = *(s32 *)(thisP + 0x60) + 1;
+        *(s32 *)(thisP + 0x60) = *(s32 *)(thisP + 0x60) % 3;
+        *(f32 *)(thisP + 0x64) = lbl_1_rodata_720;
     }
 }
 
 /* Falling racer: damps the height, then spawns the same puffs while the counter at +0x48 runs down. */
-void fn_1_AF70(u8 *this)
+void fn_1_AF70(u8 *thisP)
 {
     Vec ofs; /* the rotated offset; the puff is spawned at the racer position itself */
     Vec back;
     Vec p;
     Mtx m;
 
-    *(f32 *)(this + 0x20) = *(f32 *)(this + 0x20) + lbl_1_rodata_774 * -*(f32 *)(this + 0x20);
-    Hu3DModelPosSetV(*(s16 *)(this + 0x74), (Vec *)(this + 0x1C));
-    if (*(s32 *)(this + 0x48) > 0) {
-        p = *(Vec *)(this + 0x1C);
+    *(f32 *)(thisP + 0x20) = *(f32 *)(thisP + 0x20) + lbl_1_rodata_774 * -*(f32 *)(thisP + 0x20);
+    Hu3DModelPosSetV(*(s16 *)(thisP + 0x74), (Vec *)(thisP + 0x1C));
+    if (*(s32 *)(thisP + 0x48) > 0) {
+        p = *(Vec *)(thisP + 0x1C);
         back = lbl_1_rodata_738;
-        PSMTXRotRad(m, 'y', lbl_1_rodata_744 * *(f32 *)(this + 0x94));
+        PSMTXRotRad(m, 'y', lbl_1_rodata_744 * *(f32 *)(thisP + 0x94));
         PSMTXMultVec(m, &back, &ofs);
         PSVECAdd(&p, &ofs, &ofs);
-        *(f32 *)(this + 0x64) = *(f32 *)(this + 0x64) + lbl_1_rodata_748;
-        if (*(f32 *)(this + 0x64) > lbl_1_rodata_750) {
-            fn_1_12D80(*(M753RIPPLE **)(this + 0x54 + *(s32 *)(this + 0x60) * 4), &p, (Vec *)(this + 0x90), lbl_1_rodata_754);
-            *(s32 *)(this + 0x60) = *(s32 *)(this + 0x60) + 1;
-            *(s32 *)(this + 0x60) = *(s32 *)(this + 0x60) % 3;
-            *(f32 *)(this + 0x64) = lbl_1_rodata_720;
+        *(f32 *)(thisP + 0x64) = *(f32 *)(thisP + 0x64) + lbl_1_rodata_748;
+        if (*(f32 *)(thisP + 0x64) > lbl_1_rodata_750) {
+            fn_1_12D80(*(M753RIPPLE **)(thisP + 0x54 + *(s32 *)(thisP + 0x60) * 4), &p, (Vec *)(thisP + 0x90), lbl_1_rodata_754);
+            *(s32 *)(thisP + 0x60) = *(s32 *)(thisP + 0x60) + 1;
+            *(s32 *)(thisP + 0x60) = *(s32 *)(thisP + 0x60) % 3;
+            *(f32 *)(thisP + 0x64) = lbl_1_rodata_720;
         }
-        *(s32 *)(this + 0x48) = *(s32 *)(this + 0x48) - 1;
+        *(s32 *)(thisP + 0x48) = *(s32 *)(thisP + 0x48) - 1;
     }
 }
 #pragma dont_inline reset
 
-extern u8 fn_1_DF5C(M753OBSTSET *this, u8 *pl, M753OBSTINFO *out);
+extern u8 fn_1_DF5C(M753OBSTSET *thisP, u8 *pl, M753OBSTINFO *out);
 
 /* ===== Racer motion and fall state ===== */
 extern f64 lbl_1_rodata_778;
@@ -22243,42 +22243,42 @@ extern f32 lbl_1_rodata_78C;
 extern f32 lbl_1_rodata_790;
 extern M753DELEGATE lbl_1_data_710;
 #pragma dont_inline off
-static inline s16 *M753_MotionAt(u8 *this, u32 idx)
+static inline s16 *M753_MotionAt(u8 *thisP, u32 idx)
 {
-    return (s16 *)fn_1_C018((M753S16VEC *)(this + 0xB4), idx);
+    return (s16 *)fn_1_C018((M753S16VEC *)(thisP + 0xB4), idx);
 }
 
 /* Switches the racer's character motion to entry `idx` of its motion list (mode 1: no blend). */
-void fn_1_A598(u8 *this, u32 idx, u8 mode, u8 loop, f32 shift)
+void fn_1_A598(u8 *thisP, u32 idx, u8 mode, u8 loop, f32 shift)
 {
-    if (*(u32 *)(this + 0xB0) != idx || mode != 0) {
+    if (*(u32 *)(thisP + 0xB0) != idx || mode != 0) {
         s16 mot;
-        mot = *M753_MotionAt(this, idx);
+        mot = *M753_MotionAt(thisP, idx);
 
-        CharModelAttrSet(*(s16 *)(this + 0x76), 0x40000002);
+        CharModelAttrSet(*(s16 *)(thisP + 0x76), 0x40000002);
         if (mode == 1) {
-            CharMotionSet(*(s16 *)(this + 0x76), mot);
+            CharMotionSet(*(s16 *)(thisP + 0x76), mot);
         } else {
-            CharMotionShiftSet(*(s16 *)(this + 0x76), mot, lbl_1_rodata_720, shift, loop == 0 ? 0x40000001 : 0);
+            CharMotionShiftSet(*(s16 *)(thisP + 0x76), mot, lbl_1_rodata_720, shift, loop == 0 ? 0x40000001 : 0);
         }
-        CharMotionSpeedSet(*(s16 *)(this + 0x76), lbl_1_rodata_754);
-        *(u32 *)(this + 0xB0) = idx;
+        CharMotionSpeedSet(*(s16 *)(thisP + 0x76), lbl_1_rodata_754);
+        *(u32 *)(thisP + 0xB0) = idx;
     }
 }
 #pragma dont_inline on
 
 /* Fall state: spins and sinks the racer; once low enough the state switches to the finished one. */
-void fn_1_B0F4(u8 *this)
+void fn_1_B0F4(u8 *thisP)
 {
-    *(f32 *)(this + 0x88) = *(f32 *)(this + 0x88) + lbl_1_rodata_778;
-    *(f32 *)(this + 0x20) = *(f32 *)(this + 0x20) + lbl_1_rodata_780;
-    *(f32 *)(this + 0x1C) = *(f32 *)(this + 0x1C) + lbl_1_rodata_748 * (lbl_1_rodata_788 * (lbl_1_rodata_78C * (f32)*(s32 *)(this + 0x44)));
-    MgActorPosSetRaw(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), (HuVecF *)(this + 0x1C));
-    Hu3DModelPosSetV(*(s16 *)(this + 0x74), (Vec *)(this + 0x1C));
-    MgActorRotYSet(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), *(f32 *)(this + 0x88));
-    Hu3DModelRotSet(*(s16 *)(this + 0x74), lbl_1_rodata_720, *(f32 *)(this + 0x88), lbl_1_rodata_720);
-    if (!(*(f32 *)(this + 0x20) < lbl_1_rodata_790)) {
-        M753_SET_CB(*(M753DELEGATE *)(this + 0x68), lbl_1_data_710);
+    *(f32 *)(thisP + 0x88) = *(f32 *)(thisP + 0x88) + lbl_1_rodata_778;
+    *(f32 *)(thisP + 0x20) = *(f32 *)(thisP + 0x20) + lbl_1_rodata_780;
+    *(f32 *)(thisP + 0x1C) = *(f32 *)(thisP + 0x1C) + lbl_1_rodata_748 * (lbl_1_rodata_788 * (lbl_1_rodata_78C * (f32)*(s32 *)(thisP + 0x44)));
+    MgActorPosSetRaw(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), (HuVecF *)(thisP + 0x1C));
+    Hu3DModelPosSetV(*(s16 *)(thisP + 0x74), (Vec *)(thisP + 0x1C));
+    MgActorRotYSet(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), *(f32 *)(thisP + 0x88));
+    Hu3DModelRotSet(*(s16 *)(thisP + 0x74), lbl_1_rodata_720, *(f32 *)(thisP + 0x88), lbl_1_rodata_720);
+    if (!(*(f32 *)(thisP + 0x20) < lbl_1_rodata_790)) {
+        M753_SET_CB(*(M753DELEGATE *)(thisP + 0x68), lbl_1_data_710);
     }
 }
 #pragma dont_inline reset
@@ -22295,7 +22295,7 @@ extern f32 lbl_1_rodata_5DC;
 extern f32 lbl_1_rodata_5E0;
 #pragma dont_inline on
 /* Looks ahead along `dir`; returns which course edge (1 z-, 2 x-, 3 z+, 4 x+) the racer would leave through, 0 for none. */
-s32 fn_1_89BC(M753COMB *this, Vec *dir)
+s32 fn_1_89BC(M753COMB *thisP, Vec *dir)
 {
     void *c;
     void *a = lbl_1_bss_1C;
@@ -22307,7 +22307,7 @@ s32 fn_1_89BC(M753COMB *this, Vec *dir)
     M753F4 lim;
 
     c = b;
-    rec = &((M753RACESTATE *)c)->rec[this->racer];
+    rec = &((M753RACESTATE *)c)->rec[thisP->racer];
     d = *dir;
     q = rec->pos;
     res = 0;
@@ -22341,22 +22341,22 @@ s32 fn_1_89BC(M753COMB *this, Vec *dir)
 
 /* ===== Obstacle manager destructor ===== */
 #pragma dont_inline on
-M753OBSTSET *fn_1_D670(M753OBSTSET *this, s16 del)
+M753OBSTSET *fn_1_D670(M753OBSTSET *thisP, s16 del)
 {
-    if (this != 0) {
-        this->obj.vtbl = (void **)lbl_1_data_8D4;
-        if (&this->infos != 0) {
-            if (&this->infos != 0) {
-                fn_1_11144(&this->infos, 0);
+    if (thisP != 0) {
+        thisP->obj.vtbl = (void **)lbl_1_data_8D4;
+        if (&thisP->infos != 0) {
+            if (&thisP->infos != 0) {
+                fn_1_11144(&thisP->infos, 0);
             }
         }
-        if (&this->objs != 0) {
-            if (&this->objs != 0) {
-                if (&this->objs != 0) {
-                    s32 *const *p = &this->objs.data;
+        if (&thisP->objs != 0) {
+            if (&thisP->objs != 0) {
+                if (&thisP->objs != 0) {
+                    s32 *const *p = &thisP->objs.data;
 
                     if (*p != 0) {
-                        s32 **q = &this->objs.data;
+                        s32 **q = &thisP->objs.data;
                         s32 *d = *q;
 
                         OpDelete(d);
@@ -22364,73 +22364,73 @@ M753OBSTSET *fn_1_D670(M753OBSTSET *this, s16 del)
                 }
             }
         }
-        if (&this->tmpl != 0) {
-            if (&this->tmpl != 0) {
-                fn_1_28080(&this->tmpl, -1);
+        if (&thisP->tmpl != 0) {
+            if (&thisP->tmpl != 0) {
+                fn_1_28080(&thisP->tmpl, -1);
             }
         }
-        fn_1_24028(this, 0);
-        if (this != 0) {
+        fn_1_24028(thisP, 0);
+        if (thisP != 0) {
             lbl_1_bss_64 = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 #pragma dont_inline reset
 
 /* ===== Obstacle step and reset ===== */
 extern f64 lbl_1_rodata_940;
-extern void fn_1_13DEC(u8 *this, f32 v);
-extern void fn_1_14E40(u8 *this, u8 v);
-extern void fn_1_14EA0(u8 *this, f32 v);
+extern void fn_1_13DEC(u8 *thisP, f32 v);
+extern void fn_1_14E40(u8 *thisP, u8 v);
+extern void fn_1_14EA0(u8 *thisP, f32 v);
 #pragma dont_inline on
 /* Moves the obstacle sideways by f88 * f78, lets it fall back to the ground and keeps it inside the lane. */
-void fn_1_FEAC(M753OBST *this)
+void fn_1_FEAC(M753OBST *thisP)
 {
     u8 hit;
 
-    this->pos.x = this->pos.x + this->f88 * this->f78;
-    if (this->pos.y < lbl_1_rodata_880) {
-        this->pos.y = this->pos.y + lbl_1_rodata_940;
+    thisP->pos.x = thisP->pos.x + thisP->f88 * thisP->f78;
+    if (thisP->pos.y < lbl_1_rodata_880) {
+        thisP->pos.y = thisP->pos.y + lbl_1_rodata_940;
     } else {
-        this->pos.y = lbl_1_rodata_880;
+        thisP->pos.y = lbl_1_rodata_880;
     }
     hit = 0;
-    if (this->pos.z < lbl_1_rodata_930 + this->f8C) {
-        this->pos.z = lbl_1_rodata_930 + this->f8C;
+    if (thisP->pos.z < lbl_1_rodata_930 + thisP->f8C) {
+        thisP->pos.z = lbl_1_rodata_930 + thisP->f8C;
         hit = 1;
     }
-    if (this->pos.z > lbl_1_rodata_934 - this->f8C) {
-        this->pos.z = lbl_1_rodata_934 - this->f8C;
+    if (thisP->pos.z > lbl_1_rodata_934 - thisP->f8C) {
+        thisP->pos.z = lbl_1_rodata_934 - thisP->f8C;
         hit = 1;
     }
-    if (this->pos.y < -this->f8C) {
-        this->pos.y = -this->f8C;
+    if (thisP->pos.y < -thisP->f8C) {
+        thisP->pos.y = -thisP->f8C;
     }
 }
 
 /* Resets the obstacle to a fresh size: type drops by 2, rotation clears, scale is 1 to 1.5. */
-void fn_1_107EC(M753OBST *this)
+void fn_1_107EC(M753OBST *thisP)
 {
     f32 sc;
     s32 i;
 
-    this->type = this->type - 2;
-    this->pos.y = lbl_1_rodata_880;
-    this->rot.x = lbl_1_rodata_880;
-    this->rot.y = lbl_1_rodata_880;
-    this->rot.z = lbl_1_rodata_880;
+    thisP->type = thisP->type - 2;
+    thisP->pos.y = lbl_1_rodata_880;
+    thisP->rot.x = lbl_1_rodata_880;
+    thisP->rot.y = lbl_1_rodata_880;
+    thisP->rot.z = lbl_1_rodata_880;
     sc = lbl_1_rodata_900 + fn_1_2B894(lbl_1_rodata_8D8);
-    fn_1_14EA0((u8 *)this->shadow, lbl_1_rodata_8EC * sc);
-    fn_1_14E40((u8 *)this->shadow, 1);
+    fn_1_14EA0((u8 *)thisP->shadow, lbl_1_rodata_8EC * sc);
+    fn_1_14E40((u8 *)thisP->shadow, 1);
     for (i = 0; i < 6; i++) {
-        fn_1_13DEC((u8 *)this->ring[i], lbl_1_rodata_8CC * sc);
+        fn_1_13DEC((u8 *)thisP->ring[i], lbl_1_rodata_8CC * sc);
     }
-    fn_1_283DC(&this->mdl.rec, sc);
-    this->b85 = 1;
+    fn_1_283DC(&thisP->mdl.rec, sc);
+    thisP->b85 = 1;
 }
 #pragma dont_inline reset
 
@@ -22459,7 +22459,7 @@ extern s32 lbl_1_rodata_2EC[][2];
 #pragma dont_inline off
 /* Tests a point against the movable course nodes (objects 1 and 6 are skipped). On a hit the node is pushed (flag 0:
  * tilt by side; flag 1: sink by the point) and *out gets the contact position; returns 1 on a hit. */
-u8 fn_1_531C(M753COURSE5194 *this, Vec *pos, f32 radius, Vec *out, u8 flag)
+u8 fn_1_531C(M753COURSE5194 *thisP, Vec *pos, f32 radius, Vec *out, u8 flag)
 {
     s32 n;
     HSF_OBJECT *base;
@@ -22468,8 +22468,8 @@ u8 fn_1_531C(M753COURSE5194 *this, Vec *pos, f32 radius, Vec *out, u8 flag)
     out->x = pos->x;
     out->y = pos->y;
     out->z = pos->z;
-    n = M753_IntVecSize(&this->objs);
-    base = *M753_NodeSlot(&this->objs, 0);
+    n = M753_IntVecSize(&thisP->objs);
+    base = *M753_NodeSlot(&thisP->objs, 0);
     for (i = 0; i < n; i++) {
         Mtx mt;
         Mtx m;
@@ -22482,8 +22482,8 @@ u8 fn_1_531C(M753COURSE5194 *this, Vec *pos, f32 radius, Vec *out, u8 flag)
         if (i == 1 || i == 6) {
             continue;
         }
-        obj = *M753_NodeSlot(&this->objs, i);
-        vp = M753_VecVecSlot(&this->vecA, i);
+        obj = *M753_NodeSlot(&thisP->objs, i);
+        vp = M753_VecVecSlot(&thisP->vecA, i);
         rp.x = vp->x;
         rp.y = vp->y;
         rp.z = vp->z;
@@ -22524,13 +22524,13 @@ u8 fn_1_531C(M753COURSE5194 *this, Vec *pos, f32 radius, Vec *out, u8 flag)
                 s32 k = lbl_1_rodata_2EC[i][j];
 
                 if (k != 0) {
-                    Vec q = *M753_VecVecSlot(&this->vecA, k);
+                    Vec q = *M753_VecVecSlot(&thisP->vecA, k);
 
                     base[k].mesh.curr.pos.y = q.y - lbl_1_rodata_380;
                 }
             }
             {
-                Vec e = *M753_VecVecSlot(&this->vecB, i);
+                Vec e = *M753_VecVecSlot(&thisP->vecB, i);
 
                 out->x = obj->mesh.curr.pos.x - e.x;
             }
@@ -22544,40 +22544,40 @@ u8 fn_1_531C(M753COURSE5194 *this, Vec *pos, f32 radius, Vec *out, u8 flag)
 
 extern f32 lbl_1_rodata_758;
 /* The racer's controller. */
-static inline M753PCTRL *M753_RacerCtrl(u8 *this)
+static inline M753PCTRL *M753_RacerCtrl(u8 *thisP)
 {
-    return *(M753PCTRL **)(this + 0xAC);
+    return *(M753PCTRL **)(thisP + 0xAC);
 }
 
 #pragma dont_inline off
 /* Racer per-frame (vtable data_734): controller update, state delegate, position/rotation from the actor, then the
  * course probe pushes the racer sideways. */
-void fn_1_A474(register u8 *this)
+void fn_1_A474(register u8 *thisP)
 {
     M753RACESTATE *state = M753_RaceState();
-    M753PCTRL *q = M753_RacerCtrl(this);
+    M753PCTRL *q = M753_RacerCtrl(thisP);
     M753COURSE5194 *course;
     Vec out;
 
     fn_1_77E0(q);
-    if (fn_1_1A5F4((M753DELEGATE *)(this + 0x68))) {
+    if (fn_1_1A5F4((M753DELEGATE *)(thisP + 0x68))) {
         asm {
             opword 0x7FE3FB78
-            addi r12, this, 0x68
+            addi r12, thisP, 0x68
             bl __ptmf_scall
             nop
         }
     }
-    if (state->rec[*(s32 *)(this + 0x3C)].hit == 0) {
-        MgActorPosGet(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), (HuVecF *)(this + 0x1C));
+    if (state->rec[*(s32 *)(thisP + 0x3C)].hit == 0) {
+        MgActorPosGet(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), (HuVecF *)(thisP + 0x1C));
     }
-    MgActorRotYGet(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), (f32 *)(this + 0x88));
+    MgActorRotYGet(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), (f32 *)(thisP + 0x88));
     course = M753_Course();
-    if (this[0x4D] != 0) {
-        if (fn_1_531C(course, (Vec *)(this + 0x1C), lbl_1_rodata_758, &out, 1)) {
-            *(f32 *)(this + 0x1C) = *(f32 *)(this + 0x1C) + out.x;
-            MgActorPosSetRaw(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), (HuVecF *)(this + 0x1C));
-            Hu3DModelPosSetV(*(s16 *)(this + 0x74), (Vec *)(this + 0x1C));
+    if (thisP[0x4D] != 0) {
+        if (fn_1_531C(course, (Vec *)(thisP + 0x1C), lbl_1_rodata_758, &out, 1)) {
+            *(f32 *)(thisP + 0x1C) = *(f32 *)(thisP + 0x1C) + out.x;
+            MgActorPosSetRaw(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), (HuVecF *)(thisP + 0x1C));
+            Hu3DModelPosSetV(*(s16 *)(thisP + 0x74), (Vec *)(thisP + 0x1C));
         }
     }
 }
@@ -22590,78 +22590,78 @@ extern M753DELEGATE lbl_1_data_6CC;
 extern f32 lbl_1_rodata_75C;
 extern f32 lbl_1_rodata_760;
 /* Plays entry idx of the racer's motion list and records it at +0xB0. */
-#define M753_ENT_MOTION(this, idx, shift, attr) \
+#define M753_ENT_MOTION(thisP, idx, shift, attr) \
     do { \
-        s16 *e_ = (s16 *)fn_1_C018((M753S16VEC *)((this) + 0xB4), (idx)); \
+        s16 *e_ = (s16 *)fn_1_C018((M753S16VEC *)((thisP) + 0xB4), (idx)); \
         s16 id_ = *e_; \
-        CharModelAttrSet(*(s16 *)((this) + 0x76), 0x40000002); \
-        CharMotionShiftSet(*(s16 *)((this) + 0x76), id_, lbl_1_rodata_720, (shift), (attr)); \
-        CharMotionSpeedSet(*(s16 *)((this) + 0x76), lbl_1_rodata_754); \
-        *(s32 *)((this) + 0xB0) = (idx); \
+        CharModelAttrSet(*(s16 *)((thisP) + 0x76), 0x40000002); \
+        CharMotionShiftSet(*(s16 *)((thisP) + 0x76), id_, lbl_1_rodata_720, (shift), (attr)); \
+        CharMotionSpeedSet(*(s16 *)((thisP) + 0x76), lbl_1_rodata_754); \
+        *(s32 *)((thisP) + 0xB0) = (idx); \
     } while (0)
 /* Hands the racer over to its next state handler (the delegate at +0x68). */
-static inline void M753_SetState(u8 *this, M753DELEGATE *state)
+static inline void M753_SetState(u8 *thisP, M753DELEGATE *state)
 {
     M753DELEGATE cb = *state;
 
-    *(M753DELEGATE *)(this + 0x68) = cb;
+    *(M753DELEGATE *)(thisP + 0x68) = cb;
 }
 
-static inline void M753_SetWait50(u8 *this, s32 frames)
+static inline void M753_SetWait50(u8 *thisP, s32 frames)
 {
-    *(s32 *)(this + 0x50) = frames;
+    *(s32 *)(thisP + 0x50) = frames;
 }
 
-static inline void M753_SetWait18(u8 *this, s32 frames)
+static inline void M753_SetWait18(u8 *thisP, s32 frames)
 {
-    *(s32 *)(this + 0x18) = frames;
+    *(s32 *)(thisP + 0x18) = frames;
 }
 
 #pragma dont_inline off
-void fn_1_A6F8(u8 *this, M753MSG *msg)
+void fn_1_A6F8(u8 *thisP, M753MSG *msg)
 {
     M753RACESTATE *state = M753_RaceState();
-    M753REC *rec = &state->rec[*(s32 *)(this + 0x3C)];
+    M753REC *rec = &state->rec[*(s32 *)(thisP + 0x3C)];
 
     switch ((u32)msg->type) {
         case 0:
-            fn_1_A598(this, 5, 0, 0, 8.0f);
-            M753_SetWait50(this, (s32)SecToFramesF32(lbl_1_rodata_760));
-            M753_SetState(this, &lbl_1_data_6B4);
+            fn_1_A598(thisP, 5, 0, 0, 8.0f);
+            M753_SetWait50(thisP, (s32)SecToFramesF32(lbl_1_rodata_760));
+            M753_SetState(thisP, &lbl_1_data_6B4);
             break;
         case 4:
-            MgPlayerSpawn(*(MGPLAYER **)(this + 0xA8), (HuVecF *)(this + 0x1C));
-            MgPlayerAttrReset(*(MGPLAYER **)(this + 0xA8), 1);
-            MgActorColMaskSet(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), 0xFF00FF);
-            M753_SetState(this, &lbl_1_data_6C0);
+            MgPlayerSpawn(*(MGPLAYER **)(thisP + 0xA8), (HuVecF *)(thisP + 0x1C));
+            MgPlayerAttrReset(*(MGPLAYER **)(thisP + 0xA8), 1);
+            MgActorColMaskSet(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), 0xFF00FF);
+            M753_SetState(thisP, &lbl_1_data_6C0);
             break;
         case 8:
             state->unk7C = 1;
-            MgPlayerAttrSet(*(MGPLAYER **)(this + 0xA8), 1);
-            if (state->rec[*(s32 *)(this + 0x3C)].hit == 0) {
-                this[0x4E] = 1;
+            MgPlayerAttrSet(*(MGPLAYER **)(thisP + 0xA8), 1);
+            if (state->rec[*(s32 *)(thisP + 0x3C)].hit == 0) {
+                thisP[0x4E] = 1;
             }
             break;
         case 9: {
-            Vec home = ((Vec *)lbl_1_data_690)[*(s32 *)(this + 0x3C)];
+            Vec home = ((Vec *)lbl_1_data_690)[*(s32 *)(thisP + 0x3C)];
 
-            M753_SetWait18(this, (s32)SecToFramesF32(lbl_1_rodata_754));
-            this[0x4D] = 0;
-            MgPlayerDespawnSet(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C));
-            fn_1_B25C(this);
-            Hu3DModelLayerSet(*(s16 *)(this + 0x74), 7);
-            Hu3DModelPosSetV(*(s16 *)(this + 0x74), &home);
-            Hu3DModelRotSet(*(s16 *)(this + 0x74), lbl_1_rodata_720, lbl_1_rodata_720, lbl_1_rodata_720);
-            Hu3DModelShadowSet(*(s16 *)(this + 0x74));
-            fn_1_A598(this, 0, 0, 0, 0.0f);
-            M753_SetState(this, &lbl_1_data_6CC);
+            M753_SetWait18(thisP, (s32)SecToFramesF32(lbl_1_rodata_754));
+            thisP[0x4D] = 0;
+            MgPlayerDespawnSet(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C));
+            fn_1_B25C(thisP);
+            Hu3DModelLayerSet(*(s16 *)(thisP + 0x74), 7);
+            Hu3DModelPosSetV(*(s16 *)(thisP + 0x74), &home);
+            Hu3DModelRotSet(*(s16 *)(thisP + 0x74), lbl_1_rodata_720, lbl_1_rodata_720, lbl_1_rodata_720);
+            Hu3DModelShadowSet(*(s16 *)(thisP + 0x74));
+            fn_1_A598(thisP, 0, 0, 0, 0.0f);
+            M753_SetState(thisP, &lbl_1_data_6CC);
             break;
         }
         case 10:
             if (!rec->hit && state->unk7D != 0) {
-                fn_1_A598(this, 9, 0, 1, 8.0f);
+                fn_1_A598(thisP, 9, 0, 1, 8.0f);
             } else {
-                fn_1_A598(this, 8, 0, 1, 8.0f);
+                fn_1_A598(thisP, 8, 0, 1, 8.0f);
             }
             break;
     }
@@ -22676,92 +22676,92 @@ extern f32 lbl_1_rodata_7A0;
 /* Per frame: falling into the water (y <= 0) or touching an obstacle makes the racer eliminated: the entity flag
  * is set, the player is despawned and put back at the origin, and the racer plays the hit motion (6 water, 0xB obstacle). */
 /* Puts the eliminated racer back in place: stops the actor, clears the stun and the two push forces. */
-static inline void M753_RacerKnockOut(u8 *this)
+static inline void M753_RacerKnockOut(u8 *thisP)
 {
     Vec home;
     Vec *pb;
     Vec *pa;
 
     home = lbl_1_rodata_794;
-    MgActorPosSetHit(*(MGPLAYER **)(this + 0xA8), (HuVecF *)(this + 0x1C));
-    MgActorPosSet((*(MGPLAYER **)(this + 0xA8))->actor, (HuVecF *)(this + 0x1C));
-    Hu3DModelPosSetV(*(s16 *)(this + 0x74), (Vec *)(this + 0x1C));
-    Hu3DModelRotSet(*(s16 *)(this + 0x74), lbl_1_rodata_720, *(f32 *)(this + 0x88), lbl_1_rodata_720);
-    MgActorRotYSet((*(MGPLAYER **)(this + 0xA8))->actor, *(f32 *)(this + 0x88));
-    MgPlayerModeAttrReset(*(MGPLAYER **)(this + 0xA8), 0x1F);
-    MgPlayerAttrReset(*(MGPLAYER **)(this + 0xA8), 0x304);
-    Hu3DModelScaleSet(*(s16 *)(this + 0x74), lbl_1_rodata_754, lbl_1_rodata_754, lbl_1_rodata_754);
-    Hu3DModelAttrReset(*(s16 *)(this + 0x74), 1);
-    (*(MGPLAYER **)(this + 0xA8))->stunType = 0;
-    (*(MGPLAYER **)(this + 0xA8))->stunAngle = lbl_1_rodata_720;
-    (*(MGPLAYER **)(this + 0xA8))->stunTime = lbl_1_rodata_720;
-    (*(MGPLAYER **)(this + 0xA8))->actor->rotY = lbl_1_rodata_720;
-    (*(MGPLAYER **)(this + 0xA8))->actor->velY = lbl_1_rodata_720;
-    (*(MGPLAYER **)(this + 0xA8))->actor->terminalVelY = lbl_1_rodata_720;
-    pa = &(*(MGPLAYER **)(this + 0xA8))->actor->forceA;
+    MgActorPosSetHit(*(MGPLAYER **)(thisP + 0xA8), (HuVecF *)(thisP + 0x1C));
+    MgActorPosSet((*(MGPLAYER **)(thisP + 0xA8))->actor, (HuVecF *)(thisP + 0x1C));
+    Hu3DModelPosSetV(*(s16 *)(thisP + 0x74), (Vec *)(thisP + 0x1C));
+    Hu3DModelRotSet(*(s16 *)(thisP + 0x74), lbl_1_rodata_720, *(f32 *)(thisP + 0x88), lbl_1_rodata_720);
+    MgActorRotYSet((*(MGPLAYER **)(thisP + 0xA8))->actor, *(f32 *)(thisP + 0x88));
+    MgPlayerModeAttrReset(*(MGPLAYER **)(thisP + 0xA8), 0x1F);
+    MgPlayerAttrReset(*(MGPLAYER **)(thisP + 0xA8), 0x304);
+    Hu3DModelScaleSet(*(s16 *)(thisP + 0x74), lbl_1_rodata_754, lbl_1_rodata_754, lbl_1_rodata_754);
+    Hu3DModelAttrReset(*(s16 *)(thisP + 0x74), 1);
+    (*(MGPLAYER **)(thisP + 0xA8))->stunType = 0;
+    (*(MGPLAYER **)(thisP + 0xA8))->stunAngle = lbl_1_rodata_720;
+    (*(MGPLAYER **)(thisP + 0xA8))->stunTime = lbl_1_rodata_720;
+    (*(MGPLAYER **)(thisP + 0xA8))->actor->rotY = lbl_1_rodata_720;
+    (*(MGPLAYER **)(thisP + 0xA8))->actor->velY = lbl_1_rodata_720;
+    (*(MGPLAYER **)(thisP + 0xA8))->actor->terminalVelY = lbl_1_rodata_720;
+    pa = &(*(MGPLAYER **)(thisP + 0xA8))->actor->forceA;
     pa->x = home.x;
     pa->y = home.y;
     pa->z = home.z;
-    pb = &(*(MGPLAYER **)(this + 0xA8))->actor->forceB;
+    pb = &(*(MGPLAYER **)(thisP + 0xA8))->actor->forceB;
     pb->x = home.x;
     pb->y = home.y;
     pb->z = home.z;
 }
 
-static inline void M753_RacerReset(u8 *this)
+static inline void M753_RacerReset(u8 *thisP)
 {
-    M753_RacerKnockOut(this);
+    M753_RacerKnockOut(thisP);
 }
 
-void fn_1_B448(u8 *this)
+void fn_1_B448(u8 *thisP)
 {
     M753RACESTATE *state = M753_RaceState();
 
-    if (*(f32 *)(this + 0x20) <= lbl_1_rodata_720) {
+    if (*(f32 *)(thisP + 0x20) <= lbl_1_rodata_720) {
         Vec saved;
 
-        omVibrate((s16)*(s32 *)(this + 0x38), 0x14, 0x14, 0);
-        fn_1_179AC(1, 0x697, (Vec *)(this + 0x1C));
-        state->rec[*(s32 *)(this + 0x3C)].hit = 1;
-        saved = *(Vec *)(this + 0x1C);
-        MgPlayerDespawnSet((*(MGPLAYER **)(this + 0xA8))->actor);
-        M753_RacerReset(this);
-        fn_1_A598(this, 6, 0, 0, 8.0f);
+        omVibrate((s16)*(s32 *)(thisP + 0x38), 0x14, 0x14, 0);
+        fn_1_179AC(1, 0x697, (Vec *)(thisP + 0x1C));
+        state->rec[*(s32 *)(thisP + 0x3C)].hit = 1;
+        saved = *(Vec *)(thisP + 0x1C);
+        MgPlayerDespawnSet((*(MGPLAYER **)(thisP + 0xA8))->actor);
+        M753_RacerReset(thisP);
+        fn_1_A598(thisP, 6, 0, 0, 8.0f);
         state->unk7D = 1;
-        Hu3DModelLayerSet(*(s16 *)(this + 0x74), 3);
-        M753_SetState(this, &lbl_1_data_71C);
+        Hu3DModelLayerSet(*(s16 *)(thisP + 0x74), 3);
+        M753_SetState(thisP, &lbl_1_data_71C);
     }
-    if (*(f32 *)(this + 0x20) <= lbl_1_rodata_7A0) {
-        Hu3DModelShadowReset(*(s16 *)(this + 0x74));
+    if (*(f32 *)(thisP + 0x20) <= lbl_1_rodata_7A0) {
+        Hu3DModelShadowReset(*(s16 *)(thisP + 0x74));
     }
     {
         M753OBSTSET *c1 = M753_ObstSet();
         M753OBSTINFO out;
 
-        if (fn_1_DF5C(c1, this, &out) && this[0x4E] == 0) {
+        if (fn_1_DF5C(c1, thisP, &out) && thisP[0x4E] == 0) {
             Vec hit = out.pos;
             Vec hit2;
 
-            PSVECSubtract((Vec *)(this + 0x1C), &hit, &hit);
+            PSVECSubtract((Vec *)(thisP + 0x1C), &hit, &hit);
             hit2 = out.pos;
-            if (*(f32 *)(this + 0x1C) < hit2.x) {
-                *(s32 *)(this + 0x44) = -1;
+            if (*(f32 *)(thisP + 0x1C) < hit2.x) {
+                *(s32 *)(thisP + 0x44) = -1;
             }
-            omVibrate((s16)*(s32 *)(this + 0x38), 0x14, 0x14, 0);
-            state->rec[*(s32 *)(this + 0x3C)].hit = 1;
-            MgPlayerDespawnSet((*(MGPLAYER **)(this + 0xA8))->actor);
-            MgPlayerAttrSet(*(MGPLAYER **)(this + 0xA8), 1);
-            M753_RacerReset(this);
-            Hu3DModelLayerSet(*(s16 *)(this + 0x74), 2);
+            omVibrate((s16)*(s32 *)(thisP + 0x38), 0x14, 0x14, 0);
+            state->rec[*(s32 *)(thisP + 0x3C)].hit = 1;
+            MgPlayerDespawnSet((*(MGPLAYER **)(thisP + 0xA8))->actor);
+            MgPlayerAttrSet(*(MGPLAYER **)(thisP + 0xA8), 1);
+            M753_RacerReset(thisP);
+            Hu3DModelLayerSet(*(s16 *)(thisP + 0x74), 2);
             state->unk7D = 1;
-            fn_1_A598(this, 0xB, 0, 0, 8.0f);
-            M753_SetState(this, &lbl_1_data_728);
+            fn_1_A598(thisP, 0xB, 0, 0, 8.0f);
+            M753_SetState(thisP, &lbl_1_data_728);
         }
     }
 }
 #pragma dont_inline reset
 
-extern u8 fn_1_BAB4(u8 *this, Vec *target);
+extern u8 fn_1_BAB4(u8 *thisP, Vec *target);
 /* ===== Racer finish walk (state data_6B4) ===== */
 extern M753DELEGATE lbl_1_data_704;
 extern f32 lbl_1_rodata_764[3];
@@ -22773,9 +22773,9 @@ typedef struct M753FaceTbl_s {
 } M753FACETBL;
 
 /* Counts the wait at +0x50 down; true on the frame it reaches zero. */
-static inline u8 M753_WaitTick(u8 *this)
+static inline u8 M753_WaitTick(u8 *thisP)
 {
-    return *(s32 *)(this + 0x50) > 0 && --*(s32 *)(this + 0x50) == 0;
+    return *(s32 *)(thisP + 0x50) > 0 && --*(s32 *)(thisP + 0x50) == 0;
 }
 
 static inline s32 M753_Abs(s32 v)
@@ -22789,30 +22789,30 @@ static inline s32 M753_Abs(s32 v)
 
 #pragma dont_inline off
 /* Finish sequence by phase (+0x40): 0 cheer, 1 idle, 2 walk home, 3 turn to face the stage (then despawn). */
-void fn_1_AB68(u8 *this)
+void fn_1_AB68(u8 *thisP)
 {
-    switch (*(s32 *)(this + 0x40)) {
+    switch (*(s32 *)(thisP + 0x40)) {
         case 0: {
-            if (M753_WaitTick(this)) {
-                omVibrate(*(s32 *)(this + 0x38), 0x14, 7, 3);
-                fn_1_A598(this, 10, 0, 1, 8.0f);
-                M753_SetWait50(this, (s32)SecToFramesF32(lbl_1_rodata_76C));
-                *(s32 *)(this + 0x40) = 1;
+            if (M753_WaitTick(thisP)) {
+                omVibrate(*(s32 *)(thisP + 0x38), 0x14, 7, 3);
+                fn_1_A598(thisP, 10, 0, 1, 8.0f);
+                M753_SetWait50(thisP, (s32)SecToFramesF32(lbl_1_rodata_76C));
+                *(s32 *)(thisP + 0x40) = 1;
             }
             break;
         }
         case 1: {
-            if (M753_WaitTick(this)) {
-                fn_1_A598(this, 2, 0, 0, 8.0f);
-                *(s32 *)(this + 0x40) = 2;
+            if (M753_WaitTick(thisP)) {
+                fn_1_A598(thisP, 2, 0, 0, 8.0f);
+                *(s32 *)(thisP + 0x40) = 2;
             }
             break;
         }
         case 2: {
-            Vec home = ((Vec *)lbl_1_data_678)[*(s32 *)(this + 0x3C)];
+            Vec home = ((Vec *)lbl_1_data_678)[*(s32 *)(thisP + 0x3C)];
 
-            if (fn_1_BAB4(this, &home)) {
-                *(s32 *)(this + 0x40) = 3;
+            if (fn_1_BAB4(thisP, &home)) {
+                *(s32 *)(thisP + 0x40) = 3;
             }
             break;
         }
@@ -22820,22 +22820,22 @@ void fn_1_AB68(u8 *this)
             M753FACETBL tbl = *(M753FACETBL *)lbl_1_rodata_764;
             s32 diff;
 
-            diff = (s32)(tbl.yaw[*(s32 *)(this + 0x3C)] - *(f32 *)(this + 0x88));
+            diff = (s32)(tbl.yaw[*(s32 *)(thisP + 0x3C)] - *(f32 *)(thisP + 0x88));
             if (M753_Abs(diff) >= 6) {
                 if (diff > 0) {
-                    *(f32 *)(this + 0x88) = *(f32 *)(this + 0x88) + lbl_1_rodata_770;
+                    *(f32 *)(thisP + 0x88) = *(f32 *)(thisP + 0x88) + lbl_1_rodata_770;
                 }
                 if (diff < 0) {
-                    *(f32 *)(this + 0x88) = *(f32 *)(this + 0x88) - lbl_1_rodata_770;
+                    *(f32 *)(thisP + 0x88) = *(f32 *)(thisP + 0x88) - lbl_1_rodata_770;
                 }
-                Hu3DModelRotSet(*(s16 *)(this + 0x74), lbl_1_rodata_720, *(f32 *)(this + 0x88), lbl_1_rodata_720);
-                MgActorRotYSet(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), *(f32 *)(this + 0x88));
+                Hu3DModelRotSet(*(s16 *)(thisP + 0x74), lbl_1_rodata_720, *(f32 *)(thisP + 0x88), lbl_1_rodata_720);
+                MgActorRotYSet(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), *(f32 *)(thisP + 0x88));
             } else {
-                *(f32 *)(this + 0x88) = tbl.yaw[*(s32 *)(this + 0x3C)];
-                *(s32 *)(this + 0x40) = 4;
-                fn_1_A598(this, 0, 0, 0, 8.0f);
-                MgPlayerDespawnSet(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C));
-                M753_SetState(this, &lbl_1_data_704);
+                *(f32 *)(thisP + 0x88) = tbl.yaw[*(s32 *)(thisP + 0x3C)];
+                *(s32 *)(thisP + 0x40) = 4;
+                fn_1_A598(thisP, 0, 0, 0, 8.0f);
+                MgPlayerDespawnSet(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C));
+                M753_SetState(thisP, &lbl_1_data_704);
             }
             break;
         }
@@ -22850,15 +22850,15 @@ extern f64 lbl_1_rodata_7C8;
 extern f32 lbl_1_rodata_7D0;
 #pragma dont_inline off
 /* Moves the racer one step (7D0 units) towards `target`, facing it; returns 1 when closer than 50 units. */
-u8 fn_1_BAB4(u8 *this, Vec *target)
+u8 fn_1_BAB4(u8 *thisP, Vec *target)
 {
     Vec dir;
     f32 yaw;
 
-    if (sqrt(PSVECSquareDistance(target, (Vec *)(this + 0x1C))) < lbl_1_rodata_7B8) {
+    if (sqrt(PSVECSquareDistance(target, (Vec *)(thisP + 0x1C))) < lbl_1_rodata_7B8) {
         return 1;
     }
-    dir = *(Vec *)(this + 0x1C);
+    dir = *(Vec *)(thisP + 0x1C);
     PSVECSubtract(target, &dir, &dir);
     if (PSVECSquareMag(&dir) == lbl_1_rodata_720) {
         return 0;
@@ -22866,11 +22866,11 @@ u8 fn_1_BAB4(u8 *this, Vec *target)
     PSVECNormalize(&dir, &dir);
     yaw = lbl_1_rodata_7C0 * (atan2(dir.x, dir.z) / lbl_1_rodata_7C8);
     PSVECScale(&dir, &dir, lbl_1_rodata_7D0);
-    PSVECAdd((Vec *)(this + 0x1C), &dir, (Vec *)(this + 0x1C));
-    MgActorPosSetRaw(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), (HuVecF *)(this + 0x1C));
-    Hu3DModelPosSetV(*(s16 *)(this + 0x74), (Vec *)(this + 0x1C));
-    MgActorRotYSet(*(MGACTOR **)(*(u8 **)(this + 0xA8) + 0x3C), yaw);
-    Hu3DModelRotSet(*(s16 *)(this + 0x74), lbl_1_rodata_720, yaw, lbl_1_rodata_720);
+    PSVECAdd((Vec *)(thisP + 0x1C), &dir, (Vec *)(thisP + 0x1C));
+    MgActorPosSetRaw(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), (HuVecF *)(thisP + 0x1C));
+    Hu3DModelPosSetV(*(s16 *)(thisP + 0x74), (Vec *)(thisP + 0x1C));
+    MgActorRotYSet(*(MGACTOR **)(*(u8 **)(thisP + 0xA8) + 0x3C), yaw);
+    Hu3DModelRotSet(*(s16 *)(thisP + 0x74), lbl_1_rodata_720, yaw, lbl_1_rodata_720);
     return 0;
 }
 #pragma dont_inline reset
@@ -22888,20 +22888,20 @@ static inline void M753_InfoAssign(M753OBSTINFO *dst, M753OBSTINFO *src)
 
 #pragma dont_inline off
 /* Finds the first active obstacle in the near field that touches the racer; copies its info record to *out. */
-u8 fn_1_DF5C(M753OBSTSET *this, u8 *pl, M753OBSTINFO *out)
+u8 fn_1_DF5C(M753OBSTSET *thisP, u8 *pl, M753OBSTINFO *out)
 {
     s32 i;
 
     for (i = 0; i < 14; i++) {
-        M753OBST *o = *M753_ObstSlot(&this->objs, i);
+        M753OBST *o = *M753_ObstSlot(&thisP->objs, i);
 
         if (M753_ObstActive(o) != 0) {
-            M753OBSTINFO info = *M753_InfoVecSlot(&this->infos, i);
+            M753OBSTINFO info = *M753_InfoVecSlot(&thisP->infos, i);
 
             if (info.unk0 == 2) {
                 if (!(fabs(info.pos.x) > lbl_1_rodata_8E0)) {
-                    if (fn_1_E0E8(this, o, (M753RACERHEAD *)pl)) {
-                        M753_InfoAssign(out, M753_InfoVecSlot(&this->infos, i));
+                    if (fn_1_E0E8(thisP, o, (M753RACERHEAD *)pl)) {
+                        M753_InfoAssign(out, M753_InfoVecSlot(&thisP->infos, i));
                         return 1;
                     }
                 }
@@ -22951,70 +22951,70 @@ extern f32 lbl_1_bss_118;
 extern s32 lbl_1_data_894[];
 extern s32 lbl_1_data_8A0[];
 #pragma dont_inline on
-void fn_1_FFBC(M753OBST *this)
+void fn_1_FFBC(M753OBST *thisP)
 {
     f32 vy0;
     u8 hit;
     s32 na;
     s32 nb;
 
-    if (this->b85 == 1) {
-        this->pos.x = this->pos.x + this->f88 * this->f78;
+    if (thisP->b85 == 1) {
+        thisP->pos.x = thisP->pos.x + thisP->f88 * thisP->f78;
         return;
     }
-    switch (this->s80) {
+    switch (thisP->s80) {
         case 0:
-            if (this->pos.y < lbl_1_rodata_880) {
-                this->pos.y = this->pos.y + lbl_1_rodata_940;
+            if (thisP->pos.y < lbl_1_rodata_880) {
+                thisP->pos.y = thisP->pos.y + lbl_1_rodata_940;
             } else {
-                this->pos.y = lbl_1_rodata_880;
+                thisP->pos.y = lbl_1_rodata_880;
             }
-            this->f60 = this->f60 + lbl_1_rodata_960;
-            if (this->f60 < this->f94) {
+            thisP->f60 = thisP->f60 + lbl_1_rodata_960;
+            if (thisP->f60 < thisP->f94) {
                 break;
             }
-            na = (s32)(this->scale - lbl_1_rodata_8C8);
-            fn_1_179AC(1, lbl_1_data_894[na], &this->pos);
-            this->s80++;
+            na = (s32)(thisP->scale - lbl_1_rodata_8C8);
+            fn_1_179AC(1, lbl_1_data_894[na], &thisP->pos);
+            thisP->s80++;
         case 1:
-            vy0 = this->v44.y;
-            this->v44.y = this->v44.y - lbl_1_bss_118;
-            vy0 = lbl_1_rodata_8D8 * (this->v44.y + vy0);
-            this->pos.y = this->pos.y + vy0;
-            if (this->v44.y > lbl_1_rodata_880) {
-                this->v38.x = lbl_1_rodata_97C;
+            vy0 = thisP->v44.y;
+            thisP->v44.y = thisP->v44.y - lbl_1_bss_118;
+            vy0 = lbl_1_rodata_8D8 * (thisP->v44.y + vy0);
+            thisP->pos.y = thisP->pos.y + vy0;
+            if (thisP->v44.y > lbl_1_rodata_880) {
+                thisP->v38.x = lbl_1_rodata_97C;
             } else {
-                this->v38.x = lbl_1_rodata_904;
+                thisP->v38.x = lbl_1_rodata_904;
             }
-            if (this->b84 == 0 && this->pos.y < lbl_1_rodata_880) {
-                fn_1_14968(this->fx2, &this->pos, this->scale);
-                this->b84 = 1;
+            if (thisP->b84 == 0 && thisP->pos.y < lbl_1_rodata_880) {
+                fn_1_14968(thisP->fx2, &thisP->pos, thisP->scale);
+                thisP->b84 = 1;
             }
-            if (this->pos.y > -this->f8C) {
+            if (thisP->pos.y > -thisP->f8C) {
                 break;
             }
-            nb = (s32)(this->scale - lbl_1_rodata_8C8);
-            fn_1_179AC(1, lbl_1_data_8A0[nb], &this->pos);
-            this->v38.x = lbl_1_rodata_880;
-            this->b84 = 0;
-            this->v44.y = lbl_1_rodata_914 * this->f78;
-            this->f60 = lbl_1_rodata_880;
-            this->s80 = 0;
+            nb = (s32)(thisP->scale - lbl_1_rodata_8C8);
+            fn_1_179AC(1, lbl_1_data_8A0[nb], &thisP->pos);
+            thisP->v38.x = lbl_1_rodata_880;
+            thisP->b84 = 0;
+            thisP->v44.y = lbl_1_rodata_914 * thisP->f78;
+            thisP->f60 = lbl_1_rodata_880;
+            thisP->s80 = 0;
             break;
     }
-    this->rot.x = this->rot.x + lbl_1_rodata_950 * (this->v38.x - this->rot.x);
-    this->pos.x = this->pos.x + this->f88 * this->f78;
+    thisP->rot.x = thisP->rot.x + lbl_1_rodata_950 * (thisP->v38.x - thisP->rot.x);
+    thisP->pos.x = thisP->pos.x + thisP->f88 * thisP->f78;
     hit = 0;
-    if (this->pos.z < lbl_1_rodata_930 + this->f8C) {
-        this->pos.z = lbl_1_rodata_930 + this->f8C;
+    if (thisP->pos.z < lbl_1_rodata_930 + thisP->f8C) {
+        thisP->pos.z = lbl_1_rodata_930 + thisP->f8C;
         hit = 1;
     }
-    if (this->pos.z > lbl_1_rodata_934 - this->f8C) {
-        this->pos.z = lbl_1_rodata_934 - this->f8C;
+    if (thisP->pos.z > lbl_1_rodata_934 - thisP->f8C) {
+        thisP->pos.z = lbl_1_rodata_934 - thisP->f8C;
         hit = 1;
     }
-    if (this->pos.y < -this->f8C) {
-        this->pos.y = -this->f8C;
+    if (thisP->pos.y < -thisP->f8C) {
+        thisP->pos.y = -thisP->f8C;
     }
 }
 #pragma dont_inline reset

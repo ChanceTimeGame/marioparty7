@@ -250,7 +250,7 @@ char lbl_1_data_834[] = "vector::insert length error\n";
 char lbl_1_data_851[] = "Memory allocation failure";
 char lbl_1_data_86B[] = "vector::assign length error\n";
 
-M756INTVEC *fn_1_4A20(M756INTVEC *this, s16 del);
+M756INTVEC *fn_1_4A20(M756INTVEC *thisP, s16 del);
 void OpDelete(void *ptr);
 void *fn_1_1B090(void *obj, s16 del);
 void *fn_1_12208(u32 size);
@@ -278,10 +278,10 @@ void fn_1_2322C(M781SHADOW *s, s32 val, u16 mask);
 void fn_1_232F0(M781SHADOW *s, M781INTVEC *src, u16 mask);
 void fn_1_23490(M781SHADOW *s);
 void fn_1_2386C(void);
-void fn_1_23870(M741INTVEC *this);
-M756INTVEC *fn_1_238A0(M756INTVEC *this, s16 del);
-void fn_1_23934(M741INTVEC *this);
-M756INTVEC *fn_1_23964(M756INTVEC *this, s16 del);
+void fn_1_23870(M741INTVEC *thisP);
+M756INTVEC *fn_1_238A0(M756INTVEC *thisP, s16 del);
+void fn_1_23934(M741INTVEC *thisP);
+M756INTVEC *fn_1_23964(M756INTVEC *thisP, s16 del);
 void fn_1_239F0();
 void fn_1_23EE8();
 INTVEC *fn_1_243E0(INTVEC *v, INTVEC *src);
@@ -974,9 +974,9 @@ void fn_1_2386C(void)
 }
 
 /* fn_1_250E0 <- m741DLL:fn_1_263A8 (100%) */
-void fn_1_23870(M741INTVEC *this)
+void fn_1_23870(M741INTVEC *thisP)
 {
-    M741INTVEC *self = this;
+    M741INTVEC *self = thisP;
 
     self->unk0 = 0;
     self->count = 0;
@@ -984,15 +984,15 @@ void fn_1_23870(M741INTVEC *this)
 }
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M756INTVEC *fn_1_238A0(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_238A0(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     OpDelete(d);
@@ -1000,40 +1000,40 @@ M756INTVEC *fn_1_238A0(M756INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_251A4 <- m741DLL:fn_1_263A8 (100%) */
-void fn_1_23934(M741INTVEC *this)
+void fn_1_23934(M741INTVEC *thisP)
 {
-    M741INTVEC *self = this;
+    M741INTVEC *self = thisP;
 
     self->unk0 = 0;
     self->count = 0;
     self->data = NULL;
 }
 
-M756INTVEC *fn_1_23964(M756INTVEC *this, s16 del)
+M756INTVEC *fn_1_23964(M756INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_25260 <- m781DLL:fn_1_24F50 (42%) */

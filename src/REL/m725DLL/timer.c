@@ -9,7 +9,7 @@ typedef struct M783Timer_s {
 } M783TIMER;
 
 M783TIMER *fn_1_324F0(M783TIMER *t, s32 kind);
-MGTIMER **fn_1_32588(MGTIMER **this, s16 volatile del);
+MGTIMER **fn_1_32588(MGTIMER **self, s16 volatile del);
 void fn_1_325DC(M783TIMER *t, s32 volatile maxTime, s32 volatile endTime, s32 volatile recordTime);
 s32 fn_1_32624(M783TIMER *t);
 void fn_1_32654(M783TIMER *t, f32 x, f32 y);
@@ -82,15 +82,15 @@ class __done; /* instantiates the templates above, while C++ is on */
 
 /* fn_1_32588 <- m783DLL:fn_1_27094 (100%) */
 /* MgTimer wrapper destructor: kills the wrapped timer. */
-MGTIMER **fn_1_32588(MGTIMER **this, s16 volatile del)
+MGTIMER **fn_1_32588(MGTIMER **self, s16 volatile del)
 {
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (self != 0) {
+        MgTimerKill(*self);
         if (del > 0) {
-            fn_1_1BA10(this);
+            fn_1_1BA10(self);
         }
     }
-    return this;
+    return self;
 }
 
 /* fn_1_325DC <- m783DLL:fn_1_270E8 (100%) */

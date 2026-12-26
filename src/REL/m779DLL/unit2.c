@@ -682,9 +682,9 @@ void fn_1_250DC(void)
 }
 
 /* fn_1_250E0 <- m741DLL:fn_1_263A8 (100%) */
-void fn_1_250E0(M741INTVEC *this)
+void fn_1_250E0(M741INTVEC *thisP)
 {
-    M741INTVEC *self = this;
+    M741INTVEC *self = thisP;
 
     self->unk0 = 0;
     self->count = 0;
@@ -692,15 +692,15 @@ void fn_1_250E0(M741INTVEC *this)
 }
 
 /* Vector buffer owners: free the buffer, then the object itself. */
-M784INTVEC *fn_1_25110(M784INTVEC *this, s16 del)
+M784INTVEC *fn_1_25110(M784INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                s32 *const *p = &thisP->data;
 
                 if (*p != 0) {
-                    s32 **q = &this->data;
+                    s32 **q = &thisP->data;
                     s32 *d = *q;
 
                     fn_1_13A6C(d);
@@ -708,40 +708,40 @@ M784INTVEC *fn_1_25110(M784INTVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            fn_1_13A6C(this);
+            fn_1_13A6C(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_251A4 <- m741DLL:fn_1_263A8 (100%) */
-void fn_1_251A4(M741INTVEC *this)
+void fn_1_251A4(M741INTVEC *thisP)
 {
-    M741INTVEC *self = this;
+    M741INTVEC *self = thisP;
 
     self->unk0 = 0;
     self->count = 0;
     self->data = NULL;
 }
 
-M784INTVEC *fn_1_251D4(M784INTVEC *this, s16 del)
+M784INTVEC *fn_1_251D4(M784INTVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            s32 *const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            s32 *const *p = &thisP->data;
 
             if (*p != 0) {
-                s32 **q = &this->data;
+                s32 **q = &thisP->data;
                 s32 *d = *q;
 
                 fn_1_13A6C(d);
             }
         }
         if (del > 0) {
-            fn_1_13A6C(this);
+            fn_1_13A6C(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_25260 <- m781DLL:fn_1_24F50 (42%) */
@@ -1244,36 +1244,36 @@ class __done; /* instantiates the templates above, while C++ is on */
 
 /* fn_1_25E68 <- m741DLL:fn_1_27130 (100%) */
 /* Score box ctor: the box is 0x10 wider than asked; size is rounded up to 16 with a 0x30 minimum. */
-M741SCOREBOX *fn_1_25E68(M741SCOREBOX *this, s32 w, s32 h)
+M741SCOREBOX *fn_1_25E68(M741SCOREBOX *thisP, s32 w, s32 h)
 {
     u32 w3;
     u32 h3;
 
-    this->vtbl = lbl_1_data_908;
-    this->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
-    this->f8 = 0;
+    thisP->vtbl = lbl_1_data_908;
+    thisP->box = MgScoreBoxCreate((s16)(w + 0x10), (s16)h);
+    thisP->f8 = 0;
     w3 = ((u32)((w + 0x1F) & ~0xF) < 0x30) ? 0x30 : ((w + 0x1F) & ~0xF);
-    this->w = w3;
+    thisP->w = w3;
     h3 = ((u32)((h + 0xF) & ~0xF) < 0x30) ? 0x30 : ((h + 0xF) & ~0xF);
-    this->h = h3;
-    fn_1_260BC(this);
-    return this;
+    thisP->h = h3;
+    fn_1_260BC(thisP);
+    return thisP;
 }
 
 /* fn_1_25F24 <- m708DLL:fn_1_218D0 (93%) */
 #pragma dont_inline on
-M708SBOX *fn_1_25F24(M708SBOX *this, s32 n, s32 unused, s32 charNo)
+M708SBOX *fn_1_25F24(M708SBOX *thisP, s32 n, s32 unused, s32 charNo)
 {
     s32 w;
 
-    this->vtbl = lbl_1_data_908;
-    this->gid = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
-    this->visible = 1;
+    thisP->vtbl = lbl_1_data_908;
+    thisP->gid = MgScoreBoxCreateChar(n + 0x2F, 0x30, charNo);
+    thisP->visible = 1;
     w = ((u32)((n + 0x3E) & ~0xF) < 0x30) ? 0x30 : ((n + 0x3E) & ~0xF);
-    this->w = w;
-    this->h = 0x30;
-    fn_1_260BC((M741SCOREBOX *)this);
-    return this;
+    thisP->w = w;
+    thisP->h = 0x30;
+    fn_1_260BC((M741SCOREBOX *)thisP);
+    return thisP;
 }
 
 #pragma dont_inline reset
@@ -1307,32 +1307,32 @@ class __done; /* instantiates the templates above, while C++ is on */
 
 /* fn_1_260BC <- m741DLL:fn_1_27384 (100%) */
 /* Reset to the default layout: hidden, margins 0x10/0x230/0x28/0x1B8, at the origin. */
-void fn_1_260BC(M741SCOREBOX *this)
+void fn_1_260BC(M741SCOREBOX *thisP)
 {
-    fn_1_2674C(this, lbl_1_rodata_BC0);
-    fn_1_265A8(this, 0x10, 0x230, 0x28, 0x1B8);
-    this->x = lbl_1_rodata_BC0;
-    this->y = lbl_1_rodata_BC0;
-    MgScoreBoxPosSet((s16)this->box, lbl_1_rodata_BC0, lbl_1_rodata_BC0);
+    fn_1_2674C(thisP, lbl_1_rodata_BC0);
+    fn_1_265A8(thisP, 0x10, 0x230, 0x28, 0x1B8);
+    thisP->x = lbl_1_rodata_BC0;
+    thisP->y = lbl_1_rodata_BC0;
+    MgScoreBoxPosSet((s16)thisP->box, lbl_1_rodata_BC0, lbl_1_rodata_BC0);
 }
 
 /* Score box dtor. */
-M741SCOREBOX *fn_1_26154(M741SCOREBOX *this, s16 del)
+M741SCOREBOX *fn_1_26154(M741SCOREBOX *thisP, s16 del)
 {
-    if (this != 0) {
-        this->vtbl = lbl_1_data_908;
-        MgScoreBoxKill((s16)this->box);
+    if (thisP != 0) {
+        thisP->vtbl = lbl_1_data_908;
+        MgScoreBoxKill((s16)thisP->box);
         if (del > 0) {
-            fn_1_13A6C(this);
+            fn_1_13A6C(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* fn_1_261B8 <- m741DLL:fn_1_27480 (100%) */
-f32 fn_1_261B8(M741SCOREBOX *this)
+f32 fn_1_261B8(M741SCOREBOX *thisP)
 {
-    return this->y;
+    return thisP->y;
 }
 
 /* fn_1_261C0 <- m741DLL:fn_1_27488 (64%) */
@@ -1363,9 +1363,9 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma dont_inline reset
 
 /* Right end of the content: box x plus half the width minus 8. */
-f32 fn_1_2628C(M741SCOREBOX *this)
+f32 fn_1_2628C(M741SCOREBOX *thisP)
 {
-    return this->x + (this->w / 2) - 8.0f;
+    return thisP->x + (thisP->w / 2) - 8.0f;
 }
 
 /* Content width: the box width minus the face column (or a 16 pixel margin without faces). */
@@ -1396,7 +1396,7 @@ class __done; /* instantiates the templates above, while C++ is on */
 
 /* fn_1_26354 <- m741DLL:fn_1_2761C (100%) */
 /* Move the box, clamped to the margins. */
-void fn_1_26354(M741SCOREBOX *this, f32 x, f32 y)
+void fn_1_26354(M741SCOREBOX *thisP, f32 x, f32 y)
 {
     f32 minX;
     f32 maxX;
@@ -1409,28 +1409,28 @@ void fn_1_26354(M741SCOREBOX *this, f32 x, f32 y)
     f32 nx;
     f32 ny;
 
-    if (this->lim[0] < 0) {
+    if (thisP->lim[0] < 0) {
         a = x;
     } else {
-        a = (f32)this->lim[0];
+        a = (f32)thisP->lim[0];
     }
     minX = a;
-    if (this->lim[1] < 0) {
+    if (thisP->lim[1] < 0) {
         b = x;
     } else {
-        b = (f32)this->lim[1];
+        b = (f32)thisP->lim[1];
     }
     maxX = b;
-    if (this->lim[2] < 0) {
+    if (thisP->lim[2] < 0) {
         c = y;
     } else {
-        c = (f32)this->lim[2];
+        c = (f32)thisP->lim[2];
     }
     minY = c;
-    if (this->lim[3] < 0) {
+    if (thisP->lim[3] < 0) {
         d = y;
     } else {
-        d = (f32)this->lim[3];
+        d = (f32)thisP->lim[3];
     }
     maxY = d;
     if (x < minX) {
@@ -1440,7 +1440,7 @@ void fn_1_26354(M741SCOREBOX *this, f32 x, f32 y)
     } else {
         nx = x;
     }
-    this->x = nx;
+    thisP->x = nx;
     if (y < minY) {
         ny = minY;
     } else if (y > maxY) {
@@ -1448,84 +1448,84 @@ void fn_1_26354(M741SCOREBOX *this, f32 x, f32 y)
     } else {
         ny = y;
     }
-    this->y = ny;
-    MgScoreBoxPosSet((s16)this->box, this->x, this->y);
+    thisP->y = ny;
+    MgScoreBoxPosSet((s16)thisP->box, thisP->x, thisP->y);
 }
 
 /* fn_1_265A8 <- m741DLL:fn_1_27870 (100%) */
 /* Margins: left/right/top/bottom screen limits for the box centre. */
-void fn_1_265A8(M741SCOREBOX *this, s32 a, s32 b, s32 c, s32 d)
+void fn_1_265A8(M741SCOREBOX *thisP, s32 a, s32 b, s32 c, s32 d)
 {
-    fn_1_26610(this, *(s32 volatile *)&a);
-    fn_1_2664C(this, *(s32 volatile *)&b);
-    fn_1_2668C(this, *(s32 volatile *)&c);
-    fn_1_266CC(this, *(s32 volatile *)&d);
+    fn_1_26610(thisP, *(s32 volatile *)&a);
+    fn_1_2664C(thisP, *(s32 volatile *)&b);
+    fn_1_2668C(thisP, *(s32 volatile *)&c);
+    fn_1_266CC(thisP, *(s32 volatile *)&d);
 }
 
 /* fn_1_26610 <- m741DLL:fn_1_278D8 (100%) */
-void fn_1_26610(M741SCOREBOX *this, s32 x)
+void fn_1_26610(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = x + this->w / 2;
+        r = x + thisP->w / 2;
     }
-    this->lim[0] = r;
+    thisP->lim[0] = r;
 }
 
 /* fn_1_2664C <- m741DLL:fn_1_27914 (100%) */
-void fn_1_2664C(M741SCOREBOX *this, s32 x)
+void fn_1_2664C(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = (x - this->w / 2) + 2;
+        r = (x - thisP->w / 2) + 2;
     }
-    this->lim[1] = r;
+    thisP->lim[1] = r;
 }
 
 /* fn_1_2668C <- m741DLL:fn_1_27954 (100%) */
-void fn_1_2668C(M741SCOREBOX *this, s32 x)
+void fn_1_2668C(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = this->h / 2 - 4;
+        r = thisP->h / 2 - 4;
         r = x + r;
     }
-    this->lim[2] = r;
+    thisP->lim[2] = r;
 }
 
 /* fn_1_266CC <- m741DLL:fn_1_27994 (100%) */
-void fn_1_266CC(M741SCOREBOX *this, s32 x)
+void fn_1_266CC(M741SCOREBOX *thisP, s32 x)
 {
     s32 r;
 
     if (x < 0) {
         r = -1;
     } else {
-        r = (x - this->h / 2) + 5;
+        r = (x - thisP->h / 2) + 5;
     }
-    this->lim[3] = r;
+    thisP->lim[3] = r;
 }
 
 /* fn_1_2670C <- m741DLL:fn_1_279D4 (100%) */
-void fn_1_2670C(M741SCOREBOX *this, s32 color)
+void fn_1_2670C(M741SCOREBOX *thisP, s32 color)
 {
-    MgScoreBoxCharColorSet((s16)this->box, (s16)*(s32 volatile *)&color);
+    MgScoreBoxCharColorSet((s16)thisP->box, (s16)*(s32 volatile *)&color);
 }
 
 /* fn_1_2674C <- m741DLL:fn_1_27A14 (100%) */
-void fn_1_2674C(M741SCOREBOX *this, f32 level)
+void fn_1_2674C(M741SCOREBOX *thisP, f32 level)
 {
-    MgScoreBoxTPLvlSet((s16)this->box, level);
-    MgScoreBoxDispSet((s16)this->box, (u8)(level > lbl_1_rodata_BC0));
+    MgScoreBoxTPLvlSet((s16)thisP->box, level);
+    MgScoreBoxDispSet((s16)thisP->box, (u8)(level > lbl_1_rodata_BC0));
 }
 
 #pragma cplusplus on
@@ -1754,9 +1754,9 @@ class __done; /* instantiates the templates above, while C++ is on */
 #pragma dont_inline reset
 
 /* Lit icons of a life box. */
-s32 fn_1_26CF0(M725LIFEBOX *this)
+s32 fn_1_26CF0(M725LIFEBOX *thisP)
 {
-    return this->count;
+    return thisP->count;
 }
 #pragma dont_inline off
 

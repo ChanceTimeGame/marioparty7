@@ -393,7 +393,7 @@ void fn_1_88C8(M747PLAYER *self);
 void fn_1_89B8(M747PLAYER *self);
 void fn_1_8E8C(M747PLAYER *self);
 void fn_1_8FF4(M747PLAYER *self);
-void fn_1_9190(register M747PLAYER *this);
+void fn_1_9190(register M747PLAYER *thisP);
 s32 fn_1_AA08(void);
 void fn_1_AA10(M747PLAYER *self);
 void fn_1_AAAC(M747PLAYER *self);
@@ -415,7 +415,7 @@ void fn_1_C47C(M747OBJ *self);
 void fn_1_C70C(M747OBJ *self, Vec from, Vec p);
 void fn_1_C7F8(M747OBJ *self);
 void fn_1_C838(M747OBJ *self);
-void fn_1_CAC8(register M747OBJ *this);
+void fn_1_CAC8(register M747OBJ *thisP);
 asm s32 fn_1_EE44(M747PMF *pmf);
 asm s32 fn_1_EE74(M747PMF *a, M747PMF *b);
 asm void fn_1_EEB0(void);
@@ -2934,12 +2934,12 @@ static inline void M747PlayerPushOutHalf(M747PLAYER *self)
 }
 
 /* Static object update: run the state function when one is set. */
-void fn_1_9190(register M747PLAYER *this)
+void fn_1_9190(register M747PLAYER *thisP)
 {
-    if (fn_1_EE44(&this->state)) {
+    if (fn_1_EE44(&thisP->state)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x10
+            mr r3, thisP
+            addi r12, thisP, 0x10
             bl fn_1_EF18
             nop
         }
@@ -3905,20 +3905,20 @@ void fn_1_C838(M747OBJ *self)
 }
 #pragma dont_inline reset
 
-void fn_1_CAC8(register M747OBJ *this)
+void fn_1_CAC8(register M747OBJ *thisP)
 {
-    this->prevPos.x = this->vel.x;
-    this->prevPos.y = this->vel.y;
-    this->prevPos.z = this->vel.z;
-    if (fn_1_EE44(&this->state)) {
+    thisP->prevPos.x = thisP->vel.x;
+    thisP->prevPos.y = thisP->vel.y;
+    thisP->prevPos.z = thisP->vel.z;
+    if (fn_1_EE44(&thisP->state)) {
         asm {
-            mr r3, this
-            addi r12, this, 0x10
+            mr r3, thisP
+            addi r12, thisP, 0x10
             bl fn_1_EF18
             nop
         }
     }
-    this->unk74 = 0;
+    thisP->unk74 = 0;
 }
 
 #pragma dont_inline on

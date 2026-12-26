@@ -4124,13 +4124,13 @@ lbl_FE34:
 }
 
 /* Runs the state delegate of the player. */
-void fn_1_3284(register M713PLAYER *this)
+void fn_1_3284(register M713PLAYER *thisP)
 {
-    if (fn_1_FD40(&this->state)) {
+    if (fn_1_FD40(&thisP->state)) {
         // MATCH HACK
         asm {
             opword 0x7FE3FB78
-            addi r12, this, 0x58
+            addi r12, thisP, 0x58
             bl fn_1_FE14
             nop
         }
@@ -4598,33 +4598,33 @@ void fn_1_E4DC(M713FXHOST *self)
 #pragma dont_inline reset
 
 /* Effect host update: run the state, spin and place the lines. */
-void fn_1_E65C(register M713FXHOST *this)
+void fn_1_E65C(register M713FXHOST *thisP)
 {
     Vec v;
     Mtx tr;
     Mtx rot;
     f32 zoff;
 
-    if (fn_1_FD40(&this->state)) {
+    if (fn_1_FD40(&thisP->state)) {
         asm {
             opword 0x7FE3FB78 // MATCH HACK
-            addi r12, this, 0x468
+            addi r12, thisP, 0x468
             bl fn_1_FE14
             nop
         }
     }
-    this->pos.z += this->spin;
+    thisP->pos.z += thisP->spin;
     zoff = lbl_1_rodata_980;
-    PSMTXTrans(tr, this->base.x + this->vz, this->base.y, this->base.z - zoff);
-    PSMTXRotRad(rot, 'y', 0.017453292f * this->pos.y);
-    PSMTXConcat(tr, rot, this->mtx);
-    v = this->base;
-    v.x += this->vz;
+    PSMTXTrans(tr, thisP->base.x + thisP->vz, thisP->base.y, thisP->base.z - zoff);
+    PSMTXRotRad(rot, 'y', 0.017453292f * thisP->pos.y);
+    PSMTXConcat(tr, rot, thisP->mtx);
+    v = thisP->base;
+    v.x += thisP->vz;
     v.y = lbl_1_rodata_914;
-    this->col.trans.x = v.x;
-    this->col.trans.y = v.y;
-    this->col.trans.z = v.z;
-    this->frame++;
+    thisP->col.trans.x = v.x;
+    thisP->col.trans.y = v.y;
+    thisP->col.trans.z = v.z;
+    thisP->frame++;
 }
 
 /* Effect host state: idle until switched on. */
@@ -4937,19 +4937,19 @@ void fn_1_F5E4(M713FX *self)
 }
 
 /* Effect class update: run the state, fade the models with tpLvl. */
-void fn_1_FBA0(register M713FX *this)
+void fn_1_FBA0(register M713FX *thisP)
 {
-    if (fn_1_FD40(&this->state)) {
+    if (fn_1_FD40(&thisP->state)) {
         asm {
             opword 0x7FE3FB78 // MATCH HACK
-            addi r12, this, 0x5c
+            addi r12, thisP, 0x5c
             bl fn_1_FE14
             nop
         }
     }
-    if (lbl_1_rodata_908 != this->tpLvl) {
-        Hu3DModelTPLvlSet(this->mdl[0], this->tpLvl);
-        Hu3DModelTPLvlSet(this->mdl[1], this->tpLvl);
+    if (lbl_1_rodata_908 != thisP->tpLvl) {
+        Hu3DModelTPLvlSet(thisP->mdl[0], thisP->tpLvl);
+        Hu3DModelTPLvlSet(thisP->mdl[1], thisP->tpLvl);
     }
 }
 
@@ -5201,23 +5201,23 @@ void fn_1_72E0(M713OBJA *self)
 }
 
 /* Class A update: run the state, then place the models and the shadow. */
-void fn_1_6994(register M713OBJA *this)
+void fn_1_6994(register M713OBJA *thisP)
 {
     f32 s;
 
-    if (fn_1_FD40(&this->state)) {
+    if (fn_1_FD40(&thisP->state)) {
         asm {
             opword 0x7FE3FB78 // MATCH HACK
-            addi r12, this, 0x8
+            addi r12, thisP, 0x8
             bl fn_1_FE14
             nop
         }
     }
-    Hu3DModelPosSetV(this->mdl[0], &this->pos);
-    Hu3DModelRotSetV(this->mdl[0], &this->rot);
-    s = lbl_1_rodata_6CC + lbl_1_rodata_764 * (this->pos.y / lbl_1_rodata_768);
-    M713DrawScaleSet(this->holder, s);
-    M713DrawAlphaSet(this->holder, this->scale);
+    Hu3DModelPosSetV(thisP->mdl[0], &thisP->pos);
+    Hu3DModelRotSetV(thisP->mdl[0], &thisP->rot);
+    s = lbl_1_rodata_6CC + lbl_1_rodata_764 * (thisP->pos.y / lbl_1_rodata_768);
+    M713DrawScaleSet(thisP->holder, s);
+    M713DrawAlphaSet(thisP->holder, thisP->scale);
 }
 
 /* Class A init (vtbl[2]): create the models, the light, the shadow and the effect host. */
@@ -5424,34 +5424,34 @@ void fn_1_75B8(M713OBJB *self)
     }
 }
 
-void fn_1_78F0(register M713OBJB *this)
+void fn_1_78F0(register M713OBJB *thisP)
 {
     f32 y;
     f32 z;
 
-    if (fn_1_FD40(&this->state)) {
+    if (fn_1_FD40(&thisP->state)) {
         // MATCH HACK
         asm {
             opword 0x7FE3FB78
-            addi r12, this, 0x58
+            addi r12, thisP, 0x58
             bl fn_1_FE14
             nop
         }
     }
-    z = this->pos.z + lbl_1_rodata_7A0 * frandf();
-    y = lbl_1_rodata_7A4 + this->pos.y + lbl_1_rodata_7A0 * frandf();
-    Hu3DModelPosSet(this->mdl, this->pos.x + lbl_1_rodata_7A0 * frandf(), y, z);
-    Hu3DModelRotSetV(this->mdl, &this->rot);
-    this->col.trans.x = this->pos.x;
-    this->col.trans.y = this->pos.y;
-    this->col.trans.z = this->pos.z;
+    z = thisP->pos.z + lbl_1_rodata_7A0 * frandf();
+    y = lbl_1_rodata_7A4 + thisP->pos.y + lbl_1_rodata_7A0 * frandf();
+    Hu3DModelPosSet(thisP->mdl, thisP->pos.x + lbl_1_rodata_7A0 * frandf(), y, z);
+    Hu3DModelRotSetV(thisP->mdl, &thisP->rot);
+    thisP->col.trans.x = thisP->pos.x;
+    thisP->col.trans.y = thisP->pos.y;
+    thisP->col.trans.z = thisP->pos.z;
     {
         Vec v;
 
-        v.x = this->pos.x;
+        v.x = thisP->pos.x;
         v.y = lbl_1_rodata_780;
-        v.z = this->pos.z;
-        M713DrawPosSet(this->holder, v);
+        v.z = thisP->pos.z;
+        M713DrawPosSet(thisP->holder, v);
     }
 }
 

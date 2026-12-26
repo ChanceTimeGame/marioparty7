@@ -54,9 +54,9 @@ extern void fn_1_2DF04(M730SHADOW *s, u8 r, u8 g, u8 b, u8 a);
 extern void fn_1_2DF98(M730SHADOW *s, f32 tpLvl);
 extern void fn_1_2DFD4(M730SHADOW *s, Vec *dir);
 /* Zeroes a slot (ctor for the slotB array). */
-void fn_1_2EA00(M730SHADOWSLOT *this)
+void fn_1_2EA00(M730SHADOWSLOT *self)
 {
-    M730SHADOWSLOT *s = this;
+    M730SHADOWSLOT *s = self;
 
     s->unk0 = 0;
     s->num = 0;

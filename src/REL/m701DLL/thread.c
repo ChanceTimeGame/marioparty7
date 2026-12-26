@@ -60,7 +60,7 @@ s32 fn_1_23880(M701OSTHREAD *os);
 s32 fn_1_23920(u32 *stack, s32 mode);
 void fn_1_23994(u32 *stack, s32 words);
 MGTIMER **fn_1_239E0(MGTIMER **t, s32 kind);
-MGTIMER **fn_1_23A78(MGTIMER **this, s16 del);
+MGTIMER **fn_1_23A78(MGTIMER **self, s16 del);
 void fn_1_23ACC(MGTIMER **t, s32 maxTime, s32 endTime, s32 recordTime);
 s32 fn_1_23B14(MGTIMER **t);
 void fn_1_23B44(MGTIMER **t, f32 x, f32 y);
@@ -354,16 +354,16 @@ class __done; /* instantiates the templates above, while C++ is on */
 
 
 /* MgTimer wrapper destructor: kills the wrapped timer. */
-MGTIMER **fn_1_23A78(MGTIMER **this, s16 del)
+MGTIMER **fn_1_23A78(MGTIMER **self, s16 del)
 {
 
-    if (this != 0) {
-        MgTimerKill(*this);
+    if (self != 0) {
+        MgTimerKill(*self);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(self);
         }
     }
-    return this;
+    return self;
 }
 
 

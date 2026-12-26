@@ -159,12 +159,12 @@ extern void __ptmf_scall(void);
 extern void *fn_1_261A4(void *obj, s32 type);
 extern void *fn_1_26280(void *obj, s16 del);
 
-M745OVL *fn_1_32220(M745OVL *this);
-M745OVL *fn_1_322CC(M745OVL *this, s16 del);
-void fn_1_3236C(M745OVL *this);
+M745OVL *fn_1_32220(M745OVL *thisP);
+M745OVL *fn_1_322CC(M745OVL *thisP, s16 del);
+void fn_1_3236C(M745OVL *thisP);
 void fn_1_32484(void);
 void fn_1_328F0(M745SPRQ *item);
-void fn_1_32B70(M745SPRQ *this, s32 dataNum, u8 volatile flag);
+void fn_1_32B70(M745SPRQ *thisP, s32 dataNum, u8 volatile flag);
 void fn_1_32DBC(f32 target, f32 sec);
 s32 fn_1_32EAC(M745SPRQ *a, M745SPRQ *b);
 void fn_1_32ECC(void);
@@ -177,7 +177,7 @@ M745SPRQ **fn_1_337CC(M745SPRQ **first, M745SPRQ **last, M745SPRQ **out);
 void fn_1_33810(M745SPRQ **first, M745SPRQ **last, M745SPRCMP cmp);
 void fn_1_33BF0(M745SPRQ **a, M745SPRQ **b, M745SPRQ **c, M745SPRCMP cmp);
 void fn_1_33D10(M745SPRQ **first, M745SPRQ **last, M745SPRCMP cmp);
-M745SPRQVEC *fn_1_33EC4(M745SPRQVEC *this, s16 del);
+M745SPRQVEC *fn_1_33EC4(M745SPRQVEC *thisP, s16 del);
 M745SPRQ **fn_1_33FE4(M745SPRQVEC *v, M745SPRQ **first, M745SPRQ **last);
 
 
@@ -275,39 +275,39 @@ extern "C" void *ThreadEntry(void *volatile arg)
 #pragma cplusplus reset
 
 /* Overlay constructor: becomes the singleton, creates the sprite group with the queue draw func, clears the queue. */
-M745OVL *fn_1_32220(M745OVL *this)
+M745OVL *fn_1_32220(M745OVL *thisP)
 {
-    lbl_1_bss_AAC = this;
-    fn_1_261A4(this, 0x3EB);
-    this->base.vtbl = (void **)lbl_1_data_1A78;
-    this->grp = HuSprGrpCreate(1);
-    HuSprGrpMemberSet(this->grp, 0, HuSprFuncCreate((HUSPR_FUNC)fn_1_32484, 0x63));
+    lbl_1_bss_AAC = thisP;
+    fn_1_261A4(thisP, 0x3EB);
+    thisP->base.vtbl = (void **)lbl_1_data_1A78;
+    thisP->grp = HuSprGrpCreate(1);
+    HuSprGrpMemberSet(thisP->grp, 0, HuSprFuncCreate((HUSPR_FUNC)fn_1_32484, 0x63));
     fn_1_1AF58();
     lbl_1_bss_AA0.count = 0;
     fn_1_32DBC(lbl_1_rodata_1288, lbl_1_rodata_1288);
-    return this;
+    return thisP;
 }
 
 /* Overlay destructor: frees every queued record, kills the sprite group. */
-M745OVL *fn_1_322CC(M745OVL *this, s16 del)
+M745OVL *fn_1_322CC(M745OVL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         M745SPRQVEC *q;
 
-        this->base.vtbl = (void **)lbl_1_data_1A78;
+        thisP->base.vtbl = (void **)lbl_1_data_1A78;
         q = &lbl_1_bss_AA0;
         fn_1_33594(q);
-        HuSprGrpKill(this->grp);
+        HuSprGrpKill(thisP->grp);
         fn_1_1AFD8();
-        fn_1_26280(&this->base, 0);
-        if (this != 0) {
+        fn_1_26280(&thisP->base, 0);
+        if (thisP != 0) {
             lbl_1_bss_AAC = NULL;
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 static M745SPRQ **SprqBegin(M745SPRQVEC *v)
@@ -425,64 +425,64 @@ extern "C" void fn_1_32484(void)
 #pragma cplusplus reset
 
 
-M745SPRQ *fn_1_32630(M745SPRQ *this, s32 dataNum, s32 arg)
+M745SPRQ *fn_1_32630(M745SPRQ *thisP, s32 dataNum, s32 arg)
 {
-    this->f4 = arg;
-    this->sx = lbl_1_rodata_1290;
-    this->sy = lbl_1_rodata_1290;
-    this->color = lbl_1_rodata_128C;
-    fn_1_3343C(&this->tween, lbl_1_rodata_1290, 0);
-    fn_1_328F0(this);
-    fn_1_32B70(this, dataNum, 1);
-    return this;
+    thisP->f4 = arg;
+    thisP->sx = lbl_1_rodata_1290;
+    thisP->sy = lbl_1_rodata_1290;
+    thisP->color = lbl_1_rodata_128C;
+    fn_1_3343C(&thisP->tween, lbl_1_rodata_1290, 0);
+    fn_1_328F0(thisP);
+    fn_1_32B70(thisP, dataNum, 1);
+    return thisP;
 }
 
 /* Untextured record (id -1) of size w x h with a color, full alpha. */
-M745SPRQ *fn_1_326E4(M745SPRQ *this, GXColor *color, f32 w, f32 h, s32 prio)
+M745SPRQ *fn_1_326E4(M745SPRQ *thisP, GXColor *color, f32 w, f32 h, s32 prio)
 {
-    this->id = -1;
-    this->f4 = prio;
-    this->bmpNum = 0;
-    this->f0C = 0;
-    this->u0 = lbl_1_rodata_1288;
-    this->u1 = lbl_1_rodata_1290;
-    this->v0 = lbl_1_rodata_1288;
-    this->v1 = lbl_1_rodata_1290;
-    this->w = w;
-    this->h = h;
-    this->sx = lbl_1_rodata_1290;
-    this->sy = lbl_1_rodata_1290;
-    this->color = *color;
-    fn_1_3343C(&this->tween, lbl_1_rodata_1290, 0);
-    fn_1_328F0(this);
-    return this;
+    thisP->id = -1;
+    thisP->f4 = prio;
+    thisP->bmpNum = 0;
+    thisP->f0C = 0;
+    thisP->u0 = lbl_1_rodata_1288;
+    thisP->u1 = lbl_1_rodata_1290;
+    thisP->v0 = lbl_1_rodata_1288;
+    thisP->v1 = lbl_1_rodata_1290;
+    thisP->w = w;
+    thisP->h = h;
+    thisP->sx = lbl_1_rodata_1290;
+    thisP->sy = lbl_1_rodata_1290;
+    thisP->color = *color;
+    fn_1_3343C(&thisP->tween, lbl_1_rodata_1290, 0);
+    fn_1_328F0(thisP);
+    return thisP;
 }
 
 
-M745SPRQ *fn_1_327F8(M745SPRQ *this, M745SPRQ *src)
+M745SPRQ *fn_1_327F8(M745SPRQ *thisP, M745SPRQ *src)
 {
-    this->id = src->id;
-    this->f4 = src->f4;
-    this->bmpNum = src->bmpNum;
-    this->f0C = src->f0C;
-    this->u0 = src->u0;
-    this->u1 = src->u1;
-    this->v0 = src->v0;
-    this->v1 = src->v1;
-    this->w = src->w;
-    this->h = src->h;
-    this->f28 = src->f28;
-    this->f2C = src->f2C;
-    this->sx = src->sx;
-    this->sy = src->sy;
-    this->color = src->color;
-    this->tween.total = src->tween.total;
-    this->tween.frame = src->tween.frame;
-    this->tween.cur = src->tween.cur;
-    this->tween.a = src->tween.a;
-    this->tween.b = src->tween.b;
-    fn_1_328F0(this);
-    return this;
+    thisP->id = src->id;
+    thisP->f4 = src->f4;
+    thisP->bmpNum = src->bmpNum;
+    thisP->f0C = src->f0C;
+    thisP->u0 = src->u0;
+    thisP->u1 = src->u1;
+    thisP->v0 = src->v0;
+    thisP->v1 = src->v1;
+    thisP->w = src->w;
+    thisP->h = src->h;
+    thisP->f28 = src->f28;
+    thisP->f2C = src->f2C;
+    thisP->sx = src->sx;
+    thisP->sy = src->sy;
+    thisP->color = src->color;
+    thisP->tween.total = src->tween.total;
+    thisP->tween.frame = src->tween.frame;
+    thisP->tween.cur = src->tween.cur;
+    thisP->tween.a = src->tween.a;
+    thisP->tween.b = src->tween.b;
+    fn_1_328F0(thisP);
+    return thisP;
 }
 
 
@@ -517,7 +517,7 @@ void fn_1_328F0(M745SPRQ *item)
 }
 
 /* Record destructor: removes the record from the queue (std::remove + erase). */
-M745SPRQ *fn_1_32A0C(M745SPRQ *this, s16 del)
+M745SPRQ *fn_1_32A0C(M745SPRQ *thisP, s16 del)
 {
     M745SPRQ **it;
     M745SPRQ **first;
@@ -535,7 +535,7 @@ M745SPRQ *fn_1_32A0C(M745SPRQ *this, s16 del)
     M745SPRQ **e2;
     M745SPRQ **b0;
 
-    if (this != 0) {
+    if (thisP != 0) {
         e1 = lbl_1_bss_AA0.data + lbl_1_bss_AA0.count;
         q1 = e1;
         qend = q1;
@@ -546,7 +546,7 @@ M745SPRQ *fn_1_32A0C(M745SPRQ *this, s16 del)
         b1 = b0;
         first = b1;
         it = first;
-        for (; it != last && *it != this; it++) {
+        for (; it != last && *it != thisP; it++) {
         }
         f = it;
         first = f;
@@ -555,114 +555,114 @@ M745SPRQ *fn_1_32A0C(M745SPRQ *this, s16 del)
             res = first;
         } else {
             i++;
-            res = fn_1_33798(i, last, first, &this);
+            res = fn_1_33798(i, last, first, &thisP);
         }
         res2 = res;
         res3 = res2;
         fn_1_33FE4(&lbl_1_bss_AA0, res3, qend);
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Drawn width. */
-f32 fn_1_32B40(M745SPRQ *this)
+f32 fn_1_32B40(M745SPRQ *thisP)
 {
-    return this->w * this->sx;
+    return thisP->w * thisP->sx;
 }
 
 /* Drawn height. */
-f32 fn_1_32B50(M745SPRQ *this)
+f32 fn_1_32B50(M745SPRQ *thisP)
 {
-    return this->h * this->sy;
+    return thisP->h * thisP->sy;
 }
 
 /* Current alpha. */
-f32 fn_1_32B60(M745SPRQ *this)
+f32 fn_1_32B60(M745SPRQ *thisP)
 {
-    return this->tween.cur;
+    return thisP->tween.cur;
 }
 
-s32 fn_1_32B68(M745SPRQ *this)
+s32 fn_1_32B68(M745SPRQ *thisP)
 {
-    return this->bmpNum;
+    return thisP->bmpNum;
 }
 
 
-void fn_1_32B70(M745SPRQ *this, s32 dataNum, u8 volatile flag) // MATCH HACK
+void fn_1_32B70(M745SPRQ *thisP, s32 dataNum, u8 volatile flag) // MATCH HACK
 {
 
-    this->id = dataNum;
-    this->bmpNum = fn_1_1B164(dataNum)->bmpNum;
-    this->f0C = 0;
-    this->u0 = lbl_1_rodata_1288;
-    this->u1 = lbl_1_rodata_1290;
-    this->v0 = lbl_1_rodata_1288;
-    this->v1 = lbl_1_rodata_1290;
+    thisP->id = dataNum;
+    thisP->bmpNum = fn_1_1B164(dataNum)->bmpNum;
+    thisP->f0C = 0;
+    thisP->u0 = lbl_1_rodata_1288;
+    thisP->u1 = lbl_1_rodata_1290;
+    thisP->v0 = lbl_1_rodata_1288;
+    thisP->v1 = lbl_1_rodata_1290;
     if (flag != 0) {
-        this->w = fn_1_1B164(dataNum)->bmp->sizeX;
-        this->h = fn_1_1B164(dataNum)->bmp->sizeY;
+        thisP->w = fn_1_1B164(dataNum)->bmp->sizeX;
+        thisP->h = fn_1_1B164(dataNum)->bmp->sizeY;
     }
 }
 
-void fn_1_32C80(M745SPRQ *this, s32 bmp)
+void fn_1_32C80(M745SPRQ *thisP, s32 bmp)
 {
-    this->f0C = bmp;
+    thisP->f0C = bmp;
 }
 
-void fn_1_32C88(M745SPRQ *this, f32 u0, f32 u1, f32 v0, f32 v1)
+void fn_1_32C88(M745SPRQ *thisP, f32 u0, f32 u1, f32 v0, f32 v1)
 {
-    this->u0 = u0;
-    this->u1 = u1;
-    this->v0 = v0;
-    this->v1 = v1;
+    thisP->u0 = u0;
+    thisP->u1 = u1;
+    thisP->v0 = v0;
+    thisP->v1 = v1;
 }
 
-void fn_1_32C9C(M745SPRQ *this, GXColor *color)
+void fn_1_32C9C(M745SPRQ *thisP, GXColor *color)
 {
-    this->color.r = color->r;
-    this->color.g = color->g;
-    this->color.b = color->b;
-    this->color.a = color->a;
+    thisP->color.r = color->r;
+    thisP->color.g = color->g;
+    thisP->color.b = color->b;
+    thisP->color.a = color->a;
 }
 
-void fn_1_32CC0(M745SPRQ *this, u8 r, u8 g, u8 b, u8 a)
+void fn_1_32CC0(M745SPRQ *thisP, u8 r, u8 g, u8 b, u8 a)
 {
-    this->color.r = r;
-    this->color.g = g;
-    this->color.b = b;
-    this->color.a = a;
+    thisP->color.r = r;
+    thisP->color.g = g;
+    thisP->color.b = b;
+    thisP->color.a = a;
 }
 
-void fn_1_32CD4(M745SPRQ *this, f32 x, f32 y)
+void fn_1_32CD4(M745SPRQ *thisP, f32 x, f32 y)
 {
-    this->f28 = x;
-    this->f2C = y;
+    thisP->f28 = x;
+    thisP->f2C = y;
 }
 
-void fn_1_32CE0(M745SPRQ *this, f32 w, f32 h)
+void fn_1_32CE0(M745SPRQ *thisP, f32 w, f32 h)
 {
-    this->w = w;
-    this->h = h;
-}
-
-
-void fn_1_32CEC(M745SPRQ *this, f32 scale)
-{
-    this->sx = scale;
-    this->sy = scale;
-}
-
-void fn_1_32CF8(M745SPRQ *this, f32 sx, f32 sy)
-{
-    this->sx = sx;
-    this->sy = sy;
+    thisP->w = w;
+    thisP->h = h;
 }
 
 
-void fn_1_32D04(M745SPRQ *this, f32 target, f32 sec)
+void fn_1_32CEC(M745SPRQ *thisP, f32 scale)
+{
+    thisP->sx = scale;
+    thisP->sy = scale;
+}
+
+void fn_1_32CF8(M745SPRQ *thisP, f32 sx, f32 sy)
+{
+    thisP->sx = sx;
+    thisP->sy = sy;
+}
+
+
+void fn_1_32D04(M745SPRQ *thisP, f32 target, f32 sec)
 {
     f32 v;
 
@@ -673,7 +673,7 @@ void fn_1_32D04(M745SPRQ *this, f32 target, f32 sec)
     } else {
         v = target;
     }
-    fn_1_3343C(&this->tween, v, (s32)SecToFramesF32(sec));
+    fn_1_3343C(&thisP->tween, v, (s32)SecToFramesF32(sec));
 }
 
 
@@ -698,9 +698,9 @@ f32 fn_1_32E70(void)
 }
 
 /* Per-record update (delegate data_C90): steps the alpha tween. */
-void fn_1_32E80(M745SPRQ *this)
+void fn_1_32E80(M745SPRQ *thisP)
 {
-    fn_1_334B4(&this->tween);
+    fn_1_334B4(&thisP->tween);
 }
 
 
@@ -737,7 +737,7 @@ void fn_1_32ECC(void)
 }
 
 /* Per-record draw (delegate data_C9C): textured or flat quad with alpha = color.a * alpha * global fade. */
-void fn_1_32FFC(M745SPRQ *this)
+void fn_1_32FFC(M745SPRQ *thisP)
 {
     GXColor col;
     f32 hw;
@@ -747,50 +747,50 @@ void fn_1_32FFC(M745SPRQ *this)
     f32 y0;
     f32 y1;
 
-    if (lbl_1_rodata_1288 == this->sx || lbl_1_rodata_1288 == this->sy || Tween_Get(&this->tween) <= 0.0 || this->color.a == 0) {
+    if (lbl_1_rodata_1288 == thisP->sx || lbl_1_rodata_1288 == thisP->sy || Tween_Get(&thisP->tween) <= 0.0 || thisP->color.a == 0) {
         return;
     }
     col = lbl_1_rodata_12E8;
-    col.r = (s32)this->color.r;
-    col.g = (s32)this->color.g;
-    col.b = (s32)this->color.b;
-    col.a = (f64)this->color.a * Tween_Get(&this->tween) * Tween_Get(&lbl_1_bss_A80);
+    col.r = (s32)thisP->color.r;
+    col.g = (s32)thisP->color.g;
+    col.b = (s32)thisP->color.b;
+    col.a = (f64)thisP->color.a * Tween_Get(&thisP->tween) * Tween_Get(&lbl_1_bss_A80);
     GXSetTevColor(GX_TEVREG0, col);
-    if (this->bmpNum > 0) {
-        fn_1_1B240(this->id, this->f0C, 0, 0, 0);
+    if (thisP->bmpNum > 0) {
+        fn_1_1B240(thisP->id, thisP->f0C, 0, 0, 0);
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_C0, GX_CC_ZERO);
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_A0, GX_CA_ZERO);
     } else {
         GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
         GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
     }
-    hw = 0.5 * (this->w * this->sx);
-    hh = 0.5 * (this->h * this->sy);
-    x0 = this->f28 - hw;
-    x1 = this->f28 + hw;
-    y0 = this->f2C - hh;
-    y1 = this->f2C + hh;
+    hw = 0.5 * (thisP->w * thisP->sx);
+    hh = 0.5 * (thisP->h * thisP->sy);
+    x0 = thisP->f28 - hw;
+    x1 = thisP->f28 + hw;
+    y0 = thisP->f2C - hh;
+    y1 = thisP->f2C + hh;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     GXPosition2f32(x0, y0);
-    GXTexCoord2f32(this->u0, this->v0);
+    GXTexCoord2f32(thisP->u0, thisP->v0);
     GXPosition2f32(x1, y0);
-    GXTexCoord2f32(this->u1, this->v0);
+    GXTexCoord2f32(thisP->u1, thisP->v0);
     GXPosition2f32(x1, y1);
-    GXTexCoord2f32(this->u1, this->v1);
+    GXTexCoord2f32(thisP->u1, thisP->v1);
     GXPosition2f32(x0, y1);
-    GXTexCoord2f32(this->u0, this->v1);
+    GXTexCoord2f32(thisP->u0, thisP->v1);
 }
 
 /* Overlay singleton deleter used by the base class. */
-M745OVL *fn_1_333E0(M745OVL *this, s16 del)
+M745OVL *fn_1_333E0(M745OVL *thisP, s16 del)
 {
-    if (this != 0) {
+    if (thisP != 0) {
         lbl_1_bss_AAC = NULL;
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 /* Tween from the current value to end over total frames. */
@@ -1120,15 +1120,15 @@ void fn_1_33DCC(void)
 }
 
 /* Queue vector destructor (registered by the static constructor). */
-M745SPRQVEC *fn_1_33EC4(M745SPRQVEC *this, s16 del)
+M745SPRQVEC *fn_1_33EC4(M745SPRQVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            if (this != 0) {
-                M745SPRQ **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            if (thisP != 0) {
+                M745SPRQ **const *p = &thisP->data;
 
                 if (*p != 0) {
-                    M745SPRQ ***q = &this->data;
+                    M745SPRQ ***q = &thisP->data;
                     M745SPRQ **d = *q;
 
                     OpDelete(d);
@@ -1136,30 +1136,30 @@ M745SPRQVEC *fn_1_33EC4(M745SPRQVEC *this, s16 del)
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
-M745SPRQVEC *fn_1_33F58(M745SPRQVEC *this, s16 del)
+M745SPRQVEC *fn_1_33F58(M745SPRQVEC *thisP, s16 del)
 {
-    if (this != 0) {
-        if (this != 0) {
-            M745SPRQ **const *p = &this->data;
+    if (thisP != 0) {
+        if (thisP != 0) {
+            M745SPRQ **const *p = &thisP->data;
 
             if (*p != 0) {
-                M745SPRQ ***q = &this->data;
+                M745SPRQ ***q = &thisP->data;
                 M745SPRQ **d = *q;
 
                 OpDelete(d);
             }
         }
         if (del > 0) {
-            OpDelete(this);
+            OpDelete(thisP);
         }
     }
-    return this;
+    return thisP;
 }
 
 
