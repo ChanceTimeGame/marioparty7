@@ -9738,11 +9738,11 @@ void *fn_1_A628(void *thisP, s16 del)
     return thisP;
 }
 
-/* Releases the bss_10 singleton and deletes. */
+/* Releases the bss_4C singleton and deletes. */
 void *fn_1_A694(void *thisP, s16 del)
 {
     if (thisP != 0) {
-        lbl_1_bss_10 = NULL;
+        lbl_1_bss_4C = NULL;
         if (del > 0) {
             OpDelete(thisP);
         }
