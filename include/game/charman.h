@@ -66,7 +66,7 @@ unsigned int CharModelFileNumGet(s16 charNo, s16 model);
 unsigned int CharMotionFileNumGet(s16 charNo, u16 motId);
 /* m725DLL passes charNo as a full word (no extsh): its TU saw an int charNo. */
 /* m725DLL and m761DLL pass charNo as a full word (no extsh): their TUs saw an int charNo. */
-#if defined(M725DLL_IMPL) || defined(M727DLL_IMPL) || defined(M708DLL_IMPL) || defined(M745DLL_IMPL) || defined(M761DLL_IMPL) || defined(M741DLL_IMPL) || defined(M735DLL_IMPL) || defined(M737DLL_IMPL) || defined(M702DLL_IMPL)
+#if defined(M725DLL_IMPL) || defined(M727DLL_IMPL) || defined(M708DLL_IMPL) || defined(M745DLL_IMPL) || defined(M761DLL_IMPL) || defined(M741DLL_IMPL) || defined(M735DLL_IMPL) || defined(M737DLL_IMPL) || defined(M702DLL_IMPL) || defined(M732DLL_IMPL)
 void CharModelVoicePanSet(int charNo, s16 pan);
 #elif defined(M701DLL_IMPL) || defined(M779DLL_IMPL) || defined(M751DLL_IMPL) || defined(M756DLL_IMPL) || defined(M709DLL_IMPL) || defined(M748DLL_IMPL) || defined(M782DLL_IMPL) || defined(M752DLL_IMPL) || defined(M784DLL_IMPL) || defined(M753DLL_IMPL) || defined(M783DLL_IMPL) || defined(M749DLL_IMPL) || defined(M711DLL_IMPL) || defined(M777DLL_IMPL) || defined(M726DLL_IMPL) || defined(M722DLL_IMPL) || defined(M739DLL_IMPL) /* m779DLL, m751DLL, m709DLL, m748DLL, m782DLL, m753DLL (C++) pass charNo as int: no extsh at the call */
 void CharModelVoicePanSet(s32 charNo, s16 pan);

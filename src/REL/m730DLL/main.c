@@ -1489,7 +1489,7 @@ extern void fn_1_13CA8(void *alloc, void *p, s32 n);
 extern void fn_1_13CD0(void *alloc, void *p);
 extern void *fn_1_13CD4(s32 size);
 extern void fn_1_13D58(void);
-extern u8 fn_1_13E24(M730DELEGATE *m);
+extern s32 fn_1_13E24(M730DELEGATE *m);
 extern void *fn_1_13E4(void *thisP, s16 del);
 extern u8 fn_1_13E54(M730DELEGATE *a, M730DELEGATE *b);
 extern asm void fn_1_13E90(void);
@@ -1657,7 +1657,7 @@ extern void *fn_1_1A8B4(M730VEC *v, s16 del);
 extern void *fn_1_1A90C(M730VEC *v, s16 del);
 extern void *fn_1_1A96C(M730VEC *v, s16 del);
 extern M730DEBUG **fn_1_1A9C4(M730DEBUG **h, s16 del);
-extern void *fn_1_1AA4(void *thisP, s16 del);
+extern void *fn_1_1AA4(u8 *thisP, s16 del);
 extern M730VIEW *fn_1_1AB38(M730VIEW *thisP, s16 del);
 extern void fn_1_1AB94(M730SVEC *v, u32 *pos, u32 n, u32 *val);
 extern void fn_1_1B1B8(M730SVEC *v, u32 n);
@@ -2104,11 +2104,11 @@ extern asm void fn_1_9C28(void);
 extern M730INTVEC *fn_1_A130(M730INTVEC *thisP, s16 del);
 extern M730INTVEC *fn_1_A1C4(M730INTVEC *thisP, s16 del);
 extern u8 *fn_1_A250(u8 *thisP, s16 del);
-extern u8 fn_1_A4D8(M730CHAR *c);
+extern u8 fn_1_A4D8(M730CHAR *volatile c);
 extern void fn_1_AC4C(u8 *thisP);
 extern f64 fn_1_AE0(f64 sec);
 extern f32 fn_1_AF4(f32 sec);
-extern void fn_1_B114(M730EMITTER *thisP);
+extern void fn_1_B114(u8 *thisP);
 extern void fn_1_B3F0(u8 *thisP);
 extern void fn_1_B4C8(u8 *thisP);
 extern void fn_1_B6C4(M730MARK *thisP);
@@ -3341,19 +3341,21 @@ f32 fn_1_AF4(f32 sec)
 }
 
 #pragma dont_inline reset
-/* Emitter state: counts down, then re-enables the model and goes idle. */
-void fn_1_B114(M730EMITTER *thisP)
+/* Counts down, then starts the second model set and waits for both to finish. */
+void fn_1_B114(u8 *thisP)
 {
     u8 done = 0;
+    M730MODELSET *set;
 
-    if (thisP->unk84 > 0) {
-        if (--thisP->unk84 == 0) {
+    if (((M730FRASH *)thisP)->unk34 > 0) {
+        if (--((M730FRASH *)thisP)->unk34 == 0) {
             done = 1;
         }
     }
-    if (done) {
-        Hu3DModelAttrReset((s16)(s32)thisP->p.model, 1);
-        M730_SET_CB(thisP->cb, lbl_1_data_660);
+    if (((M730FRASH *)thisP)->unk34 <= 0) {
+        set = (*(M730MODELSET **)&((M730FRASH *)thisP)->unk24);
+        fn_1_C0BC(set);
+        M730_SET_CB(((M730FRASH *)thisP)->unk10, lbl_1_data_660);
     }
 }
 
@@ -4328,8 +4330,9 @@ void fn_1_5DBC(void)
     lbl_1_bss_68 = fn_1_B90(2);
     lbl_1_bss_6C = (s32)fn_1_AE0(3.5);
     lbl_1_bss_70 = (s32)fn_1_AE0(3.5);
-    lbl_1_bss_6C = 0.27240694f;
-    lbl_1_bss_7C = 100.0f;
+    lbl_1_bss_74 = fn_1_B64(5);
+    lbl_1_bss_78 = fn_1_B90(30);
+    lbl_1_bss_7C = 0.27240694f;
 }
 
 #pragma dont_inline on
@@ -8167,16 +8170,17 @@ void *fn_1_EB24(M730VEC *v, s16 del)
     return v;
 }
 
+#pragma dont_inline on
 void *fn_1_1450C(M730VEC *v, s16 del)
 {
     if (v != 0) {
-        fn_1_E818(v, 0);
         if (del > 0) {
             fn_1_1406C(v);
         }
     }
     return v;
 }
+#pragma dont_inline reset
 
 #pragma dont_inline on
 void fn_1_145C0(ANGLEOBJ *thisP, u32 btn)
@@ -9864,9 +9868,9 @@ void fn_1_25E78(M730DLCACHE *c)
 }
 
 #pragma dont_inline on
-u8 fn_1_A4D8(M730CHAR *c)
+u8 fn_1_A4D8(M730CHAR *volatile c)
 {
-    return CharMotionEndCheck((s16)c->id) != 0;
+    return fn_1_13E24(&((M730FRASH *)c)->unk10) != 0;
 }
 
 /* Marker object constructor: model a, a 0x1E/0x1F pair of child models (+0x18/+0x1A) and the zeroed motion state. */
@@ -15968,10 +15972,8 @@ void *fn_1_13E4(void *this_, s16 del)
     return thisP;
 }
 
-void *fn_1_1AA4(void *this_, s16 del)
+void *fn_1_1AA4(u8 *thisP, s16 del)
 {
-    u8 *thisP = this_;
-
     if (thisP != 0) {
         *(void **)thisP = lbl_1_data_1F0;
         *(void **)(thisP + 8) = lbl_1_data_1F0 + 0x14;
@@ -16721,7 +16723,7 @@ M730FOCUS *fn_1_17180(M730FOCUS *dst, M730FOCUS *src)
 #pragma dont_inline off
 
 /* Bound member function pointer is set: any of its three words is non-zero. */
-asm u8 fn_1_13E24(M730DELEGATE *m)
+asm s32 fn_1_13E24(M730DELEGATE *m)
 {
     nofralloc
     lwz r5, 0(r3)

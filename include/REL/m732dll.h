@@ -1078,7 +1078,7 @@ void fn_1_FE58(u16 mask, s32 id, Vec *pos, u16 delay); /* 0xFE58 */
 void fn_1_10120(u16 mask, s32 id, Vec *pos); /* 0x10120 */
 void fn_1_10518(u16 mask, s32 id, Vec *pos, u16 delay); /* 0x10518 */
 s16 fn_1_10918(u16 mask, s32 id, Vec *pos); /* 0x10918 */
-void fn_1_10BE8(u16 mask, s32 id, Vec *pos); /* 0x10BE8 */
+void fn_1_10BE8(u16 mask, s32 charNo, Vec *pos); /* 0x10BE8 */
 s32 fn_1_10EA8(u16 mask, s32 id, Vec *pos); /* 0x10EA8 */
 void fn_1_11048(u16 mask, s32 charNo, Vec *pos); /* 0x11048 */
 void fn_1_111E0(u16 mask, s32 charNo, Vec *pos); /* 0x111E0 */

@@ -1,3 +1,4 @@
+#define M732DLL_IMPL
 #include "REL/m732dll.h"
 #include "game/mic.h"
 
@@ -11280,13 +11281,14 @@ s16 fn_1_10918(u16 mask, s32 id, Vec *pos)
     return pan;
 }
 
-void fn_1_10BE8(u16 mask, s32 id, Vec *pos)
+/* Pan of a character voice at a position. */
+void fn_1_10BE8(u16 mask, s32 charNo, Vec *pos)
 {
     s16 pan;
 
     SND_PREP0
     pan = SndPan(&out.x, (s32 *)view);
-    HuAudFXPlayPan(id, pan);
+    CharModelVoicePanSet(charNo, pan);
 }
 
 s32 fn_1_10EA8(u16 mask, s32 id, Vec *pos)
