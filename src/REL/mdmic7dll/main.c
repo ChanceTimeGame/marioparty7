@@ -1,1126 +1,798 @@
 #include "dolphin.h"
 #include "math.h"
-#include "game/animdata.h"
-#include "game/armem.h"
-#include "game/audio.h"
-#include "game/charman.h"
-#include "game/data.h"
-#include "game/flag.h"
-#include "game/frand.h"
-#include "game/gamework.h"
-#include "game/hu3d.h"
-#include "game/main.h"
-#include "game/misc.h"
-#include "game/object.h"
-#include "game/pad.h"
-#include "game/process.h"
-#include "game/saveload.h"
-#include "game/sprite.h"
-#include "game/window.h"
-#include "game/wipe.h"
+#include "REL/mdmic7dll.h"
 
-/* mdmic7dll: MP7 REL module, overlay entry point, object setup and per-frame states. Split:
- * main.c (this file, .text up to 0x1F8C4) and runtime.c. Names, flow and roles. */
+/* mdmic7dll: the Deluxe Cruise menu (eight players in four teams of two). It asks for the number of controllers, the
+ * characters and one of two modes, then calls the overlay of that mode. Most of it is shared with the Minigame Cruise
+ * menu (mdmini7dll) and the party setup (mdparty7dll). main.c is the menu; sub.c has
+ * easing and model movement, message windows and the particle model. Functions are in address
+ * order. */
 
-/* Entry points called by the REL loader (_prolog runs the constructors, then ObjectSetup). */
-typedef void (*VoidFunc)(void);
-extern const VoidFunc _ctors[];
-extern const VoidFunc _dtors[];
-
-/* Slot table at lbl_1_bss_660: 32 entries, matched by two keys. */
-typedef struct MdmicSlot_s {
-    /* 0x00 */ s16 active;
-    /* 0x02 */ s16 value;
-    /* 0x04 */ s16 keyA;
-    /* 0x06 */ s16 keyB;
-    /* 0x08 */ f32 fA;
-    /* 0x0C */ f32 fB;
-} MDMICSLOT; /* size 0x10 */
-
-/* Model record, eight of them at lbl_1_bss_A0. Only the model id at 0x0 is read so far (fn_1_5330). */
-typedef struct MdmicModelRec_s {
-    /* 0x00 */ s16 modelId;
-    /* 0x02 */ u8 unk02[0x5C - 0x02];
-} MDMIC_MODEL_REC; /* size 0x5C */
-
-/* Pair of floats, eight of them at lbl_1_bss_380. */
-typedef struct MdmicPair_s {
-    /* 0x0 */ f32 a;
-    /* 0x4 */ f32 b;
-} MDMICPAIR; /* size 0x8 */
-
-/* Per-player record in lbl_1_bss_426, eight of them. Written by fn_1_44C. */
-typedef struct MdmicPlayerRec_s {
-    /* 0x0 */ s8 index;
-    /* 0x1 */ s8 team;
-    /* 0x2 */ s8 comF;
-    /* 0x3 */ s8 comDif;
-    /* 0x4 */ s8 padNo;
-    /* 0x5 */ s8 charNo;
-    /* 0x6 */ u8 unk06;
-    /* 0x7 */ s8 unk07;
-    /* 0x8 */ u8 count;
-    /* 0x9 */ u8 unk09;
-} MDMIC_PLAYER_REC; /* size 0xA */
-
-/* Sound effect IDs, twelve u32 at lbl_1_rodata_10. */
-typedef struct MdmicSeTable_s {
-    /* 0x00 */ u32 value[12];
-} MDMIC_SE_TABLE; /* size 0x30 */
-
-/* Three camera vectors, copied from lbl_1_rodata_4C for the shadow. */
-typedef struct MdmicVecSet_s {
-    /* 0x00 */ HuVecF vec[3];
-} MDMIC_VEC_SET; /* size 0x24 */
-
-/* Data, as dtk emitted it. Element types come from the data hints; see the notes for open ones. */
-/* rodata: 95 objects */
-const u32 pad_03_00000000_rodata[4] = { 0x3FE00000, 0x00000000, 0x40080000, 0x00000000 };
-const u32 lbl_1_rodata_10[12] = { 0x00000209, 0x000001F1, 0x00000251, 0x000002B1, 0x00000281, 0x000001A9, 0x00000299, 0x000001C1, 0x00000269, 0x000001D9, 0x00000221, 0x00000239 };
-const f32 lbl_1_rodata_40 = 0;
-const f32 lbl_1_rodata_44 = 100;
-const f32 lbl_1_rodata_48 = -1;
-const u32 lbl_1_rodata_4C[9] = { 0x00000000, 0x453B8000, 0x453B8000, 0x00000000, 0x3F800000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 };
-const f32 lbl_1_rodata_70 = 30;
-const f32 lbl_1_rodata_74 = 10;
-const f32 lbl_1_rodata_78 = 10000;
-const f32 lbl_1_rodata_7C = 1;
-const f32 lbl_1_rodata_80 = 0.9;
-const u32 gap_03_00000084_rodata = 0x00000000;
-const f64 lbl_1_rodata_88 = 4503599627370496;
-const f32 lbl_1_rodata_90 = 288;
-const f32 lbl_1_rodata_94 = 164;
-const f32 lbl_1_rodata_98 = 372;
-const f32 lbl_1_rodata_9C = 92;
-const u32 lbl_1_rodata_A0[3] = { 0x00000000, 0x00000000, 0x00000000 };
-const f32 lbl_1_rodata_AC = 2;
-const f32 lbl_1_rodata_B0 = 26;
-const f32 lbl_1_rodata_B4 = 32;
-const f32 lbl_1_rodata_B8 = -52;
-const f32 lbl_1_rodata_BC = -48;
-const f32 lbl_1_rodata_C0 = 52;
-const u32 gap_03_000000C4_rodata = 0x00000000;
-const f64 lbl_1_rodata_C8 = 4503601774854144;
-const u16 lbl_1_rodata_D0[6] = { 0x000C, 0x000C, 0x000C, 0x000C, 0x000C, 0x0022 };
-const f32 lbl_1_rodata_DC = 242;
-const f32 lbl_1_rodata_E0 = 306;
-const f32 lbl_1_rodata_E4 = 326;
-const u32 lbl_1_rodata_E8[6] = { 0x00000000, 0x00000000, 0x43960000, 0xC3910000, 0x00000000, 0x44480000 };
-const f32 lbl_1_rodata_100 = 60;
-const f32 lbl_1_rodata_104 = 300;
-const f32 lbl_1_rodata_108 = 1.45;
-const f32 lbl_1_rodata_10C = -290;
-const f32 lbl_1_rodata_110 = 800;
-const f32 lbl_1_rodata_114 = 360;
-const f32 lbl_1_rodata_118 = 50;
-const u32 gap_03_0000011C_rodata = 0x00000000;
-const f64 lbl_1_rodata_120 = 3.141592653589793;
-const f64 lbl_1_rodata_128 = 180;
-const f32 lbl_1_rodata_130 = 180;
-const f32 lbl_1_rodata_134 = 90;
-const f64 lbl_1_rodata_138 = 0.5;
-const f64 lbl_1_rodata_140 = 3;
-const f32 lbl_1_rodata_148 = 0.75;
-const f32 lbl_1_rodata_14C = 0.2;
-const f32 lbl_1_rodata_150 = 40;
-const f32 lbl_1_rodata_154 = 20;
-const f32 lbl_1_rodata_158 = -300;
-const f32 lbl_1_rodata_15C = 450;
-const f32 lbl_1_rodata_160 = 255;
-const f32 lbl_1_rodata_164 = 480;
-const f32 lbl_1_rodata_168 = 640;
-const f32 lbl_1_rodata_16C = -30;
-const f32 lbl_1_rodata_170 = 0.45;
-const f32 lbl_1_rodata_174 = -4;
-const f32 lbl_1_rodata_178 = 36;
-const f32 lbl_1_rodata_17C = 84;
-const f32 lbl_1_rodata_180 = 24;
-const f32 lbl_1_rodata_184 = -32;
-const f32 lbl_1_rodata_188 = -26;
-const u16 lbl_1_rodata_18C[24] = { 0x0000, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007, 0x0000, 0x0001, 0x0002, 0x0003, 0x0004, 0x0005, 0x0006, 0x0007, 0x0000, 0x0004, 0x0001, 0x0005, 0x0002, 0x0006, 0x0003, 0x0007 };
-const f32 lbl_1_rodata_1BC = 999;
-const f32 lbl_1_rodata_1C0 = 864;
-const f32 lbl_1_rodata_1C4 = 200;
-const f32 lbl_1_rodata_1C8[2] = { -288, 0 };
-const f32 lbl_1_rodata_1D0 = 1;
-const f32 lbl_1_rodata_1D4 = 2;
-const f64 lbl_1_rodata_1D8 = 4503601774854144;
-const f32 lbl_1_rodata_1E0 = 0;
-const u32 gap_03_000001E4_rodata = 0x00000000;
-const f64 lbl_1_rodata_1E8 = 3.141592653589793;
-const f32 lbl_1_rodata_1F0 = 90;
-const u32 gap_03_000001F4_rodata = 0x00000000;
-const f64 lbl_1_rodata_1F8 = 180;
-const f32 lbl_1_rodata_200 = 180;
-const f32 lbl_1_rodata_204 = 360;
-const f64 lbl_1_rodata_208 = 1;
-const f32 lbl_1_rodata_210 = -180;
-const f32 lbl_1_rodata_214 = 9;
-const f32 lbl_1_rodata_218 = 10;
-const f32 lbl_1_rodata_21C = 16;
-const f32 lbl_1_rodata_220 = 346;
-const f32 lbl_1_rodata_224 = 380;
-const f32 lbl_1_rodata_228 = 103;
-const u32 gap_03_0000022C_rodata = 0x00000000;
-const f64 lbl_1_rodata_230 = 1.2000000476837158;
-const f32 lbl_1_rodata_238 = 0.5;
-const f32 lbl_1_rodata_23C = 320;
-const f32 lbl_1_rodata_240 = 640;
-const f32 lbl_1_rodata_244 = 240;
-const f32 lbl_1_rodata_248 = 480;
-const u32 gap_03_0000024C_rodata = 0x00000000;
-const f64 lbl_1_rodata_250[3] = { 0, 4294967296, 2147483648 };
-
-/* data: 21 objects */
-u32 lbl_1_data_0[39] = { 0x00B30014, 0x00B30015, 0x00B30016, 0x00B30017, 0x00B30018, 0x00B30019, 0x00B3001A, 0x00B3001B, 0x00B3001C, 0x00B3001D, 0x00B3001E, 0x00B3001F, 0x00B30020, 0x00B30021, 0x00B30022, 0x00B30023, 0x00B30024, 0x00B30025, 0x00B30026, 0x00B30014, 0x00B30014, 0x00B30014, 0x00B30014, 0x00B30027, 0x00B30028, 0x00B30029, 0x00B3002A, 0x00B3002B, 0x00B3002C, 0x00B3002D, 0x00B30014, 0x00B30014, 0x00B30014, 0x00B30014, 0x00B3002F, 0x00B30030, 0x00B30031, 0x00B30014, 0x00B3002E };
-u32 lbl_1_data_9C[11] = { 0x01010101, 0x03030303, 0x03030303, 0x02020101, 0x01010202, 0x02020202, 0x02020202, 0x02020102, 0x04100204, 0x04040404, 0x04040401 };
-u8 lbl_1_data_C8[0x24E] = { 0x00, 0x00, 0x17, 0x5A, 0x00, 0x01, 0x00, 0x18, 0x5A, 0x00, 0x02, 0x00, 0x19, 0x5A, 0x00, 0x03, 0x00, 0x1A, 0x5A, 0x00, 0x04, 0x00, 0x00, 0x50, 0x00, 0x04, 0x01, 0x01, 0x50, 0x00, 0x04, 0x02, 0x02, 0x50, 0x00, 0x05, 0x00, 0x00, 0x50, 0x00, 0x05, 0x01, 0x01, 0x50, 0x00, 0x05, 0x02, 0x02, 0x50, 0x00, 0x06, 0x00, 0x00, 0x50, 0x00, 0x06, 0x01, 0x01, 0x50, 0x00, 0x06, 0x02, 0x02, 0x50, 0x00, 0x07, 0x00, 0x00, 0x50, 0x00, 0x07, 0x01, 0x01, 0x50, 0x00, 0x07, 0x02, 0x02, 0x50, 0x00, 0x08, 0x00, 0x00, 0x50, 0x00, 0x08, 0x01, 0x01, 0x50, 0x00, 0x08, 0x02, 0x02, 0x50, 0x00, 0x09, 0x00, 0x00, 0x50, 0x00, 0x09, 0x01, 0x01, 0x50, 0x00, 0x09, 0x02, 0x02, 0x50, 0x00, 0x0A, 0x00, 0x00, 0x50, 0x00, 0x0A, 0x01, 0x01, 0x50, 0x00, 0x0A, 0x02, 0x02, 0x50, 0x00, 0x0B, 0x00, 0x00, 0x50, 0x00, 0x0B, 0x01, 0x01, 0x50, 0x00, 0x0B, 0x02, 0x02, 0x50, 0x00, 0x0C, 0x00, 0x00, 0x50, 0x00, 0x0C, 0x01, 0x11, 0x50, 0x00, 0x0D, 0x00, 0x00, 0x50, 0x00, 0x0D, 0x01, 0x12, 0x50, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x50, 0x00, 0x12, 0x01, 0x03, 0x50, 0x00, 0x13, 0x00, 0x00, 0x50, 0x00, 0x13, 0x01, 0x04, 0x50, 0x00, 0x14, 0x00, 0x00, 0x50, 0x00, 0x14, 0x01, 0x05, 0x50, 0x00, 0x15, 0x00, 0x00, 0x50, 0x00, 0x15, 0x01, 0x06, 0x50, 0x00, 0x16, 0x00, 0x00, 0x50, 0x00, 0x16, 0x01, 0x07, 0x50, 0x00, 0x17, 0x00, 0x00, 0x50, 0x00, 0x17, 0x01, 0x08, 0x50, 0x00, 0x18, 0x00, 0x00, 0x50, 0x00, 0x18, 0x01, 0x09, 0x50, 0x00, 0x19, 0x00, 0x00, 0x50, 0x00, 0x19, 0x01, 0x0A, 0x50, 0x00, 0x1A, 0x00, 0x00, 0x50, 0x00, 0x1A, 0x01, 0x0B, 0x50, 0x00, 0x1B, 0x00, 0x00, 0x50, 0x00, 0x1B, 0x01, 0x0C, 0x50, 0x00, 0x1C, 0x00, 0x00, 0x50, 0x00, 0x1C, 0x01, 0x0D, 0x50, 0x00, 0x1D, 0x00, 0x00, 0x50, 0x00, 0x1D, 0x01, 0x0E, 0x50, 0x00, 0x1E, 0x00, 0x1B, 0x46, 0x00, 0x1F, 0x00, 0x1C, 0x46, 0x00, 0x1F, 0x01, 0x1D, 0x46, 0x00, 0x20, 0x00, 0x22, 0x00, 0x00, 0x20, 0x01, 0x22, 0x00, 0x01, 0x20, 0x02, 0x22, 0x00, 0x02, 0x20, 0x03, 0x22, 0x00, 0x03, 0x21, 0x00, 0x23, 0x05, 0x00, 0x21, 0x01, 0x23, 0x05, 0x00, 0x21, 0x02, 0x23, 0x05, 0x00, 0x21, 0x03, 0x23, 0x05, 0x00, 0x21, 0x04, 0x23, 0x05, 0x00, 0x21, 0x05, 0x23, 0x05, 0x00, 0x21, 0x06, 0x23, 0x05, 0x00, 0x21, 0x07, 0x23, 0x05, 0x00, 0x21, 0x08, 0x23, 0x05, 0x00, 0x21, 0x09, 0x23, 0x05, 0x00, 0x21, 0x0A, 0x23, 0x05, 0x00, 0x21, 0x0B, 0x23, 0x05, 0x00, 0x21, 0x0C, 0x23, 0x05, 0x00, 0x21, 0x0D, 0x23, 0x05, 0x00, 0x21, 0x0E, 0x23, 0x05, 0x00, 0x21, 0x0F, 0x23, 0x05, 0x00, 0x22, 0x00, 0x24, 0x14, 0x00, 0x22, 0x01, 0x24, 0x14, 0x00, 0x23, 0x00, 0x24, 0x0C, 0x00, 0x23, 0x01, 0x24, 0x0F, 0x00, 0x23, 0x02, 0x22, 0x0A, 0x02, 0x23, 0x03, 0x22, 0x0A, 0x03, 0x24, 0x00, 0x24, 0x0C, 0x00, 0x24, 0x01, 0x24, 0x0F, 0x00, 0x24, 0x02, 0x22, 0x0A, 0x02, 0x24, 0x03, 0x22, 0x0A, 0x03, 0x25, 0x00, 0x24, 0x0C, 0x00, 0x25, 0x01, 0x24, 0x0F, 0x00, 0x25, 0x02, 0x22, 0x0A, 0x02, 0x25, 0x03, 0x22, 0x0A, 0x03, 0x26, 0x00, 0x24, 0x0C, 0x00, 0x26, 0x01, 0x24, 0x0F, 0x00, 0x26, 0x02, 0x22, 0x0A, 0x02, 0x26, 0x03, 0x22, 0x0A, 0x03, 0x27, 0x00, 0x24, 0x0C, 0x00, 0x27, 0x01, 0x24, 0x0F, 0x00, 0x27, 0x02, 0x22, 0x0A, 0x02, 0x27, 0x03, 0x22, 0x0A, 0x03, 0x28, 0x00, 0x24, 0x0C, 0x00, 0x28, 0x01, 0x24, 0x0F, 0x00, 0x28, 0x02, 0x22, 0x0A, 0x02, 0x28, 0x03, 0x22, 0x0A, 0x03, 0x29, 0x00, 0x24, 0x0C, 0x00, 0x29, 0x01, 0x24, 0x0F, 0x00, 0x29, 0x02, 0x22, 0x0A, 0x02, 0x29, 0x03, 0x22, 0x0A, 0x03, 0x2A, 0x00, 0x24, 0x0C, 0x00, 0x2A, 0x01, 0x24, 0x0F, 0x00, 0x2A, 0x02, 0x22, 0x0A, 0x02, 0x2A, 0x03, 0x22, 0x0A, 0x03, 0x2B, 0x00, 0x26, 0x00, 0x00 };
-/* Two rows of eight bank numbers: row 0 for the normal layout, row 1 when lbl_1_bss_476[1] is 2. */
-s8 lbl_1_data_316[2][8] = {
-    { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 },
-    { 0x04, 0x06, 0x08, 0x0A, 0x05, 0x07, 0x09, 0x0B },
+/* Sprite sheets of the menu, in the order of DlxAnim. */
+s32 DlxSprFileTbl[39] = {
+    0x00B30014, 0x00B30015, 0x00B30016, 0x00B30017, 0x00B30018, 0x00B30019,
+    0x00B3001A, 0x00B3001B, 0x00B3001C, 0x00B3001D, 0x00B3001E, 0x00B3001F,
+    0x00B30020, 0x00B30021, 0x00B30022, 0x00B30023, 0x00B30024, 0x00B30025,
+    0x00B30026, 0x00B30014, 0x00B30014, 0x00B30014, 0x00B30014, 0x00B30027,
+    0x00B30028, 0x00B30029, 0x00B3002A, 0x00B3002B, 0x00B3002C, 0x00B3002D,
+    0x00B30014, 0x00B30014, 0x00B30014, 0x00B30014, 0x00B3002F, 0x00B30030,
+    0x00B30031, 0x00B30014, 0x00B3002E,
 };
-u8 lbl_1_data_326[0x86] = { 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xB2, 0xB4, 0x00, 0xFF, 0x0F, 0x14, 0x00, 0xFF, 0x0F, 0x14, 0x00, 0xAE, 0xDC, 0xFF, 0x00, 0x10, 0x97, 0xFF, 0x00, 0x10, 0x97, 0xFF, 0x00, 0xB0, 0xF6, 0xB3, 0x00, 0x00, 0xF6, 0x0C, 0x00, 0x00, 0xF6, 0x0C, 0x00, 0xFC, 0xF4, 0xB3, 0x00, 0xFC, 0xE4, 0x19, 0x00, 0xFC, 0xE4, 0x19, 0x00, 0xA9, 0x26, 0xFF, 0x00, 0xE4, 0xBA, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xA9, 0x26, 0xFF, 0x00, 0xE4, 0xBA, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xA9, 0x26, 0xFF, 0x00, 0xE4, 0xBA, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xA9, 0x26, 0xFF, 0x00, 0xE4, 0xBA, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xA9, 0x26, 0xFF, 0x00, 0xE4, 0xBA, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00 };
-u32 lbl_1_data_3AC[5] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF };
-u32 lbl_1_data_3C0[2] = { 0x0000006B, 0x0000006D };
-u32 lbl_1_data_3C8[2] = { 0x00BC0000, 0x00BE0000 };
-char lbl_1_data_3D0[] = "# --------------------------------------------------\n";
-u8 lbl_1_data_406[0x1] = { 0x00 };
-u8 gap_04_00000407_data[0x1] = { 0x00 };
-s16 lbl_1_data_408 = -1;
-s16 lbl_1_data_40A = -1;
-u32 lbl_1_data_40C[6] = { 0x447A0000, 0x00000000, 0x00000000, 0xC47A0000, 0x00000000, 0x00000000 };
-u32 lbl_1_data_424[9] = { 0x42700000, 0x44318000, 0xC46B0000, 0xC2FA0000, 0x00000000, 0xC432C000, 0xC3F50000, 0x00000000, 0xC3C80000 };
-char lbl_1_data_448[] = "\n# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
-char lbl_1_data_47F[] = "# SAVE :: Mileage point (%5d)\n";
-char lbl_1_data_49E[] = "# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\n";
-char lbl_1_data_4D5[43] = "# MARIO PARTY 7 :: MP7-SYS-\?\?\? MIC MODE\n\0\0\0";
-f32 lbl_1_data_500[156] = { 288, 92, 1, 288, 164, 1, 288, 236, 1, 288, 308, 1, 100, 92, 1, 100, 164, 1, 100, 236, 1, 100, 308, 1, 246, 104, 0.65, 330, 104, 0.65, 414, 104, 0.65, 498, 104, 0.65, 246, 182, 0.65, 330, 182, 0.65, 414, 182, 0.65, 498, 182, 0.65, 246, 260, 0.65, 330, 260, 0.65, 414, 260, 0.65, 498, 260, 0.65, 70, 92, 0.45, 70, 164, 0.45, 70, 236, 0.45, 70, 308, 0.45, 130, 92, 0.45, 130, 164, 0.45, 130, 236, 0.45, 130, 308, 0.45, 316, 236, 0.85, 428, 236, 0.85, 316, 236, 0.85, 428, 236, 0.85, 316, 236, 0.85, 428, 236, 0.85, 744, 92, 1, 744, 164, 1, 744, 236, 1, 744, 308, 1, 708, 182, 0.65, 372, 182, 0.65, 708, 236, 0.85, 372, 236, 0.85, 160, 92, 1, 160, 164, 1, 160, 236, 1, 160, 308, 1, 372, 236, 1.25, -168, 92, 1, -168, 164, 1, -168, 236, 1, -168, 308, 1, 708, 236, 1.25 };
-u32 lbl_1_data_770[12] = { 0xBF000000, 0x3F000000, 0x00000000, 0x3F000000, 0x3F000000, 0x00000000, 0x3F000000, 0xBF000000, 0x00000000, 0xBF000000, 0xBF000000, 0x00000000 };
+s8 DlxGrpMemberNumTbl[44] = {
+    1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 4, 16, 2, 4, 4,
+    4, 4, 4, 4, 4, 4, 1,
+};
+MDMIC_SPRENTRY DlxSprTbl[118] = {
+    { 0, 0, 23, 90, 0 }, { 1, 0, 24, 90, 0 }, { 2, 0, 25, 90, 0 }, { 3, 0, 26, 90, 0 }, { 4, 0, 0, 80, 0 },
+    { 4, 1, 1, 80, 0 }, { 4, 2, 2, 80, 0 }, { 5, 0, 0, 80, 0 }, { 5, 1, 1, 80, 0 }, { 5, 2, 2, 80, 0 },
+    { 6, 0, 0, 80, 0 }, { 6, 1, 1, 80, 0 }, { 6, 2, 2, 80, 0 }, { 7, 0, 0, 80, 0 }, { 7, 1, 1, 80, 0 },
+    { 7, 2, 2, 80, 0 }, { 8, 0, 0, 80, 0 }, { 8, 1, 1, 80, 0 }, { 8, 2, 2, 80, 0 }, { 9, 0, 0, 80, 0 },
+    { 9, 1, 1, 80, 0 }, { 9, 2, 2, 80, 0 }, { 10, 0, 0, 80, 0 }, { 10, 1, 1, 80, 0 }, { 10, 2, 2, 80, 0 },
+    { 11, 0, 0, 80, 0 }, { 11, 1, 1, 80, 0 }, { 11, 2, 2, 80, 0 }, { 12, 0, 0, 80, 0 }, { 12, 1, 17, 80, 0 },
+    { 13, 0, 0, 80, 0 }, { 13, 1, 18, 80, 0 }, { 14, 0, 0, 0, 0 }, { 15, 0, 0, 0, 0 }, { 16, 0, 0, 0, 0 },
+    { 17, 0, 0, 0, 0 }, { 18, 0, 0, 80, 0 }, { 18, 1, 3, 80, 0 }, { 19, 0, 0, 80, 0 }, { 19, 1, 4, 80, 0 },
+    { 20, 0, 0, 80, 0 }, { 20, 1, 5, 80, 0 }, { 21, 0, 0, 80, 0 }, { 21, 1, 6, 80, 0 }, { 22, 0, 0, 80, 0 },
+    { 22, 1, 7, 80, 0 }, { 23, 0, 0, 80, 0 }, { 23, 1, 8, 80, 0 }, { 24, 0, 0, 80, 0 }, { 24, 1, 9, 80, 0 },
+    { 25, 0, 0, 80, 0 }, { 25, 1, 10, 80, 0 }, { 26, 0, 0, 80, 0 }, { 26, 1, 11, 80, 0 }, { 27, 0, 0, 80, 0 },
+    { 27, 1, 12, 80, 0 }, { 28, 0, 0, 80, 0 }, { 28, 1, 13, 80, 0 }, { 29, 0, 0, 80, 0 }, { 29, 1, 14, 80, 0 },
+    { 30, 0, 27, 70, 0 }, { 31, 0, 28, 70, 0 }, { 31, 1, 29, 70, 0 }, { 32, 0, 34, 0, 0 }, { 32, 1, 34, 0, 1 },
+    { 32, 2, 34, 0, 2 }, { 32, 3, 34, 0, 3 }, { 33, 0, 35, 5, 0 }, { 33, 1, 35, 5, 0 }, { 33, 2, 35, 5, 0 },
+    { 33, 3, 35, 5, 0 }, { 33, 4, 35, 5, 0 }, { 33, 5, 35, 5, 0 }, { 33, 6, 35, 5, 0 }, { 33, 7, 35, 5, 0 },
+    { 33, 8, 35, 5, 0 }, { 33, 9, 35, 5, 0 }, { 33, 10, 35, 5, 0 }, { 33, 11, 35, 5, 0 }, { 33, 12, 35, 5, 0 },
+    { 33, 13, 35, 5, 0 }, { 33, 14, 35, 5, 0 }, { 33, 15, 35, 5, 0 }, { 34, 0, 36, 20, 0 }, { 34, 1, 36, 20, 0 },
+    { 35, 0, 36, 12, 0 }, { 35, 1, 36, 15, 0 }, { 35, 2, 34, 10, 2 }, { 35, 3, 34, 10, 3 }, { 36, 0, 36, 12, 0 },
+    { 36, 1, 36, 15, 0 }, { 36, 2, 34, 10, 2 }, { 36, 3, 34, 10, 3 }, { 37, 0, 36, 12, 0 }, { 37, 1, 36, 15, 0 },
+    { 37, 2, 34, 10, 2 }, { 37, 3, 34, 10, 3 }, { 38, 0, 36, 12, 0 }, { 38, 1, 36, 15, 0 }, { 38, 2, 34, 10, 2 },
+    { 38, 3, 34, 10, 3 }, { 39, 0, 36, 12, 0 }, { 39, 1, 36, 15, 0 }, { 39, 2, 34, 10, 2 }, { 39, 3, 34, 10, 3 },
+    { 40, 0, 36, 12, 0 }, { 40, 1, 36, 15, 0 }, { 40, 2, 34, 10, 2 }, { 40, 3, 34, 10, 3 }, { 41, 0, 36, 12, 0 },
+    { 41, 1, 36, 15, 0 }, { 41, 2, 34, 10, 2 }, { 41, 3, 34, 10, 3 }, { 42, 0, 36, 12, 0 }, { 42, 1, 36, 15, 0 },
+    { 42, 2, 34, 10, 2 }, { 42, 3, 34, 10, 3 }, { 43, 0, 38, 0, 0 },
+};
+s8 DlxPlayerBankTbl[2][8] = {
+    { 0, 1, 2, 3, 4, 5, 6, 7 }, { 4, 6, 8, 10, 5, 7, 9, 11 },
+};
+/* Team and member colors. */
+GXColor DlxColorTbl[11][3] = {
+    { { 255, 255, 255, 0 }, { 255, 255, 255, 0 }, { 255, 255, 255, 0 } },
+    { { 255, 255, 255, 0 }, { 255, 255, 255, 0 }, { 255, 255, 255, 0 } },
+    { { 255, 178, 180, 0 }, { 255, 15, 20, 0 }, { 255, 15, 20, 0 } },
+    { { 174, 220, 255, 0 }, { 16, 151, 255, 0 }, { 16, 151, 255, 0 } },
+    { { 176, 246, 179, 0 }, { 0, 246, 12, 0 }, { 0, 246, 12, 0 } },
+    { { 252, 244, 179, 0 }, { 252, 228, 25, 0 }, { 252, 228, 25, 0 } },
+    { { 169, 38, 255, 0 }, { 228, 186, 255, 0 }, { 255, 255, 255, 0 } },
+    { { 169, 38, 255, 0 }, { 228, 186, 255, 0 }, { 255, 255, 255, 0 } },
+    { { 169, 38, 255, 0 }, { 228, 186, 255, 0 }, { 255, 255, 255, 0 } },
+    { { 169, 38, 255, 0 }, { 228, 186, 255, 0 }, { 255, 255, 255, 0 } },
+    { { 169, 38, 255, 0 }, { 228, 186, 255, 0 }, { 255, 255, 255, 0 } },
+};
+s32 DlxSeId[5] = { -1, -1, -1, -1, -1 }; /* looping sounds of the menu, -1 when off */
+s32 DlxOvlTbl[2] = {
+    107, 109,
+};
+u32 DlxDirTbl[2] = {
+    0x00BC0000, 0x00BE0000,
+};
 
-/* bss: 41 objects */
-s32 lbl_1_bss_0; /* size 0x4 */
-s32 lbl_1_bss_4; /* size 0x4 */
-HUPROCESS *lbl_1_bss_8; /* size 0x4 */
-OMOBJ *lbl_1_bss_C; /* size 0x4 */
-OMOBJ *lbl_1_bss_10; /* size 0x4 */
-OMOBJ *lbl_1_bss_14; /* size 0x4 */
-OMOBJ *lbl_1_bss_18; /* size 0x4 */
-OMOBJ *lbl_1_bss_1C; /* size 0x4 */
-OMOBJ *lbl_1_bss_20; /* size 0x4 */
-u32 lbl_1_bss_24; /* size 0x4 */
-s16 lbl_1_bss_28; /* size 0x2 */
-u8 lbl_1_bss_2A[0x1];
-u8 lbl_1_bss_2B[0x1];
-u8 lbl_1_bss_2C[0x1];
-u8 lbl_1_bss_2D[0x1];
-u8 lbl_1_bss_2E[0x50];
-u8 lbl_1_bss_7E[0x8];
-s8 lbl_1_bss_86[0x10];
-s16 lbl_1_bss_96[2]; /* size 0x4 */
-u8 gap_05_00000098_bss[0x2];
-s16 lbl_1_bss_9A; /* size 0x2 */
-void *lbl_1_bss_9C; /* size 0x4 */
-MDMIC_MODEL_REC lbl_1_bss_A0[8]; /* size 0x2E0 */
-MDMICPAIR lbl_1_bss_380[8]; /* size 0x40 */
-f32 lbl_1_bss_3C0; /* size 0x4 */
-f32 lbl_1_bss_3C4[4]; /* size 0x10 */
-s16 lbl_1_bss_3D4[16]; /* size 0x20 */
-u8 lbl_1_bss_3F4[0x18];
-u16 lbl_1_bss_40C; /* size 0x2 */
-u8 lbl_1_bss_40E[0x18];
-MDMIC_PLAYER_REC lbl_1_bss_426[8]; /* size 0x50 */
-s8 lbl_1_bss_476[0x8];
-u8 lbl_1_bss_47E[0xEC];
-s16 lbl_1_bss_56A[45]; /* size 0x5A */
-u8 lbl_1_bss_5C4[0x9C];
-MDMICSLOT lbl_1_bss_660[32]; /* size 0x200 */
-void *lbl_1_bss_860; /* size 0x4 */
-f32 lbl_1_bss_864; /* size 0x4 */
-f32 lbl_1_bss_868; /* size 0x4 */
-u8 lbl_1_bss_86C[0x30];
-s16 lbl_1_bss_89C[44]; /* size 0x58 */
+MDMIC_SPROFS DlxSprOfs[32];
+ANIMDATA *DlxAnim[39];
+s16 DlxGrp[45];
+s16 DlxSpr[118];
+MDMIC_SETTING DlxSetting;
+MDMIC_PLAYER DlxPlayer[8];
+s16 DlxCharUsedF[12];
+s16 DlxComNum;
+s16 DlxComOrder[12];
+s16 lbl_1_bss_3EC[4]; /* used by nothing, like 3DC */
+s32 lbl_1_bss_3DC[4];
+s16 DlxArrowF[4];
+f32 DlxArrowScale[4];
+f32 DlxArrowScaleHome;
+f32 DlxDifScale[8][2];
+MDMIC_WALKER DlxWalker[8];
+void *DlxWarpBuf;
+s16 DlxWarpCopyF;
+s16 DlxWarpMdl[2]; /* particle model and screen copy model */
+s8 DlxSlotMove[8][2];
+u8 DlxSettingBackup[8];
+u8 DlxPlayerBackup[80];
+u8 DlxComDifMaxF;
+u8 DlxChar11OpenF;
+u8 DlxChar10OpenF;
+s8 DlxOvlReadF;
+s16 DlxColorTimer;
+OMOBJ *DlxSprOfsObj;
+OMOBJ *DlxCursorObj;
+OMOBJ *DlxSlotObj;
+OMOBJ *DlxPageObj;
+OMOBJ *DlxWalkerObj;
+OMOBJ *DlxGuideObj;
+OMOBJ *DlxStageObj;
+OMOBJMAN *DlxObjMan;
+s32 DlxEvtStat;
+s32 DlxEvtNo;
 
-
-/* Functions, in address order. Arg names are placeholders; see the notes. */
-/* 0x00000, 156 bytes */ void fn_1_0(s16 cueIndex);
-/* 0x0009C, 120 bytes */ void fn_1_9C(s32 dataNo);
-/* 0x00114, 256 bytes */ void fn_1_114(void);
-/* 0x00214, 124 bytes */ void fn_1_214(void);
-/* 0x00290, 180 bytes */ void fn_1_290(void);
-/* 0x00344, 56 bytes */ void fn_1_344(void);
-/* 0x0037C, 204 bytes */ void fn_1_37C(void);
-/* 0x00448, 4 bytes */ void fn_1_448(void);
-/* 0x0044C, 508 bytes */ void fn_1_44C(void);
-/* 0x00648, 948 bytes */ void fn_1_648(void);
-/* 0x009FC, 664 bytes */ void fn_1_9FC(void);
-/* 0x00C94, 36 bytes */ void fn_1_C94(void);
-/* 0x00CB8, 148 bytes */ void fn_1_CB8(void);
-/* 0x00D4C, 164 bytes */ void fn_1_D4C(void);
-/* 0x00DF0, 116 bytes */ void fn_1_DF0(s16 grpNo, HuVecF *pos, s16 *prio);
-/* 0x00E64, 216 bytes */ void fn_1_E64(s16 keyA, s16 keyB, s16 value, f32 fA, f32 fB);
-/* 0x00F3C, 124 bytes */ void fn_1_F3C(s16 keyA, s16 keyB);
-/* 0x00FB8, 72 bytes */ void fn_1_FB8(void);
-/* 0x01000, 304 bytes */ void fn_1_1000(OMOBJ *obj);
-/* 0x01130, 84 bytes */ void fn_1_1130(OMOBJ *obj);
-/* 0x01184, 964 bytes */ void fn_1_1184(void);
-/* 0x01548, 232 bytes */ void fn_1_1548(OMOBJ *obj);
-/* 0x01630, 212 bytes */ void fn_1_1630(s16 arg);
-/* 0x01704, 364 bytes */ void fn_1_1704(OMOBJ *obj);
-/* 0x01870, 320 bytes */ void fn_1_1870(s16 arg);
-/* 0x019B0, 604 bytes */ void fn_1_19B0(u8 flags, s16 slot, f32 cx, f32 cy, f32 dx, f32 dy);
-/* 0x01C0C, 112 bytes */ void fn_1_1C0C(void);
-/* 0x01C7C, 408 bytes */ void fn_1_1C7C(void);
-/* 0x01E14, 80 bytes */ void fn_1_1E14(f32 value);
-/* 0x01E64, 196 bytes */ void fn_1_1E64(void);
-/* 0x01F28, 132 bytes */ void fn_1_1F28(void);
-/* 0x01FAC, 288 bytes */ typedef struct MdpartySprXform_s {
-    /* 0x00 */ float x;
-    /* 0x04 */ float y;
-    /* 0x08 */ float scale;
-} MDPARTY_SPRXFORM;
-
-void fn_1_1FAC(void);
-/* 0x020CC, 340 bytes */ void fn_1_20CC(s16 flag);
-/* 0x02220, 880 bytes */ void fn_1_2220(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-/* 0x02590, 340 bytes */ void fn_1_2590(MDMIC_PLAYER_REC *rec);
-/* 0x026E4, 164 bytes */ void fn_1_26E4(MDMIC_PLAYER_REC *rec);
-/* 0x02788, 220 bytes */ void fn_1_2788(MDMIC_PLAYER_REC *rec, s8 sel);
-/* 0x02864, 1348 bytes */ void fn_1_2864(void);
-/* 0x02DA8, 116 bytes */ void fn_1_2DA8(void);
-/* 0x02E1C, 1212 bytes */ void fn_1_2E1C(f32 farg1, f32 farg2);
-/* 0x032D8, 176 bytes */ void fn_1_32D8(s16 index, s32 unusedArg, s8 flag);
-/* 0x03388, 304 bytes */ void fn_1_3388(void);
-/* 0x034B8, 164 bytes */ void fn_1_34B8(s16 show, u32 messNum);
-/* 0x0355C, 1564 bytes */ void fn_1_355C(f32 farg1, f32 farg2);
-/* 0x03B78, 264 bytes */ void fn_1_3B78(OMOBJ *obj);
-/* 0x03C80, 236 bytes */ void fn_1_3C80(s16 grpNo, HuVecF *pos, s16 flag);
-/* 0x03D6C, 192 bytes */ void fn_1_3D6C(s16 grpNo, s16 memberA, s16 memberB);
-/* 0x03E2C, 420 bytes */ void fn_1_3E2C(s16 grpNo, s16 memberNo, f32 x, f32 y, f32 scale, s16 valueNo);
-/* 0x03FD0, 156 bytes */ void fn_1_3FD0(s16 slot, s16 keyB);
-/* 0x0406C, 72 bytes */ void fn_1_406C(void);
-/* 0x040B4, 164 bytes */ void fn_1_40B4(s16 slot, s16 prio);
-/* 0x04158, 76 bytes */ void fn_1_4158(s16 index, s16 memberNo, s16 bank);
-/* 0x041A4, 1316 bytes */ void fn_1_41A4(s16 index, s16 time, s16 dur, HuVecF *start, HuVecF *via, HuVecF *end);
-/* 0x046C8, 40 bytes */ void fn_1_46C8(s16 mtnNo);
-/* 0x046F0, 56 bytes */ s32 fn_1_46F0(void);
-/* 0x04728, 148 bytes */ void fn_1_4728(OMOBJFUNC callback);
-/* 0x047BC, 176 bytes */ void fn_1_47BC(void);
-/* 0x0486C, 612 bytes */ void fn_1_486C(s16 mode);
-/* 0x04AD0, 584 bytes */ void fn_1_4AD0(s32 arg1);
-/* 0x04D18, 100 bytes */ void fn_1_4D18(s16 flag);
-/* 0x04D7C, 264 bytes */ void fn_1_4D7C(OMOBJ *obj);
-/* 0x04E84, 164 bytes */ void fn_1_4E84(void);
-/* 0x04F28, 136 bytes */ void fn_1_4F28(OMOBJ *obj);
-/* 0x04FB0, 152 bytes */ void fn_1_4FB0(s16 mtnIdx, f32 shiftEnd, u32 attr, s16 nextIdx);
-/* 0x05048, 188 bytes */ void fn_1_5048(s16 type);
-/* 0x05104, 556 bytes */ void fn_1_5104(s32 arg1);
-/* 0x05330, 168 bytes */ void fn_1_5330(s16 mode);
-/* 0x053D8, 1556 bytes */ void fn_1_53D8(s32 arg1, s32 arg2, s32 arg3, f32 farg1);
-/* 0x059EC, 1072 bytes */ void fn_1_59EC(void);
-/* 0x05E1C, 1428 bytes */ void fn_1_5E1C(s32 arg1);
-/* 0x063B0, 636 bytes */ void fn_1_63B0(s16 mode);
-/* 0x0662C, 1252 bytes */ void fn_1_662C(s32 arg1, s32 arg2);
-/* 0x06B10, 108 bytes */ void fn_1_6B10(void);
-/* 0x06B7C, 948 bytes */ void fn_1_6B7C(HU3D_MODEL *model, Mtx *mtx);
-/* 0x06F30, 280 bytes */ void fn_1_6F30(void);
-/* 0x07048, 248 bytes */ void fn_1_7048(void);
-/* 0x07140, 4 bytes */ void fn_1_7140(void);
-/* 0x07144, 784 bytes */ void fn_1_7144(void);
-/* 0x07454, 2080 bytes */ void fn_1_7454(void);
-/* 0x07C74, 308 bytes */ void ObjectSetup(void);
-/* 0x07E48, 3652 bytes */ void fn_1_7E48(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-/* 0x08C8C, 2936 bytes */ s16 fn_1_8C8C(OMOBJ *obj, s16 step);
-/* 0x09804, 3360 bytes */ void fn_1_9804(s32 arg1);
-/* 0x0A524, 148 bytes */ void fn_1_A524(void);
-/* 0x0A5B8, 164 bytes */ void fn_1_A5B8(OMOBJ *obj);
-/* 0x0A65C, 260 bytes */ void fn_1_A65C(s32 arg1);
-/* 0x0A760, 732 bytes */ void fn_1_A760(s32 arg1);
-/* 0x0AA3C, 132 bytes */ void fn_1_AA3C(s32 arg1);
-/* 0x0AAC0, 104 bytes */ void fn_1_AAC0(OMOBJ *obj);
-/* 0x0AB28, 5264 bytes */ s16 fn_1_AB28(OMOBJ *obj, s16 step);
-/* 0x0BFB8, 700 bytes */ void fn_1_BFB8(OMOBJ *obj);
-/* 0x0C274, 56 bytes */ void fn_1_C274(OMOBJ *obj);
-/* 0x0C2AC, 164 bytes */ void fn_1_C2AC(s32 arg1);
-/* 0x0C350, 388 bytes */ void fn_1_C350(s32 arg1, f32 farg1, f32 farg2);
-/* 0x0C4D4, 200 bytes */ void fn_1_C4D4(s32 arg1);
-/* 0x0C59C, 104 bytes */ void fn_1_C59C(OMOBJ *obj);
-/* 0x0C604, 324 bytes */ void fn_1_C604(s32 arg1);
-/* 0x0C748, 688 bytes */ s16 fn_1_C748(OMOBJ *obj, s16 step);
-/* 0x0C9F8, 104 bytes */ void fn_1_C9F8(OMOBJ *obj);
-/* 0x0CA60, 324 bytes */ void fn_1_CA60(s32 arg1);
-/* 0x0CBA4, 104 bytes */ void fn_1_CBA4(OMOBJ *obj);
-/* 0x0CC0C, 9956 bytes */ void fn_1_CC0C(s32 arg1, s32 arg2);
-/* 0x0F2F0, 372 bytes */ void fn_1_F2F0(s32 arg1, f32 farg1, f32 farg2);
-/* 0x0F464, 2292 bytes */ void fn_1_F464(OMOBJ *obj);
-/* 0x0FD58, 124 bytes */ void fn_1_FD58(void);
-/* 0x0FDD4, 236 bytes */ void fn_1_FDD4(void);
-/* 0x0FEC0, 224 bytes */ void fn_1_FEC0(void);
-/* 0x0FFA0, 168 bytes */ void fn_1_FFA0(void *arg1, s32 arg2);
-/* 0x10048, 9068 bytes */ s16 fn_1_10048(OMOBJ *obj, s16 step);
-/* 0x123B4, 4272 bytes */ void fn_1_123B4(s32 arg1, s32 arg2);
-/* 0x13464, 484 bytes */ void fn_1_13464(s32 arg1, void *arg2);
-/* 0x13648, 340 bytes */ void fn_1_13648(s32 arg1);
-/* 0x1379C, 332 bytes */ void fn_1_1379C(s32 arg1);
-/* 0x138E8, 324 bytes */ void fn_1_138E8(s32 arg1);
-/* 0x13A2C, 104 bytes */ void fn_1_13A2C(OMOBJ *obj);
-/* 0x13A94, 156 bytes */ void fn_1_13A94(s32 arg1);
-/* 0x13B30, 3000 bytes */ void fn_1_13B30(s32 arg1);
-/* 0x146E8, 1364 bytes */ void fn_1_146E8(s32 arg1);
-/* 0x14C3C, 400 bytes */ void fn_1_14C3C(s32 arg1);
-/* 0x14DCC, 84 bytes */ void fn_1_14DCC(OMOBJ *obj);
-/* 0x14E20, 276 bytes */ void fn_1_14E20(s32 arg1);
-/* 0x14F34, 2136 bytes */ void fn_1_14F34(s32 arg1);
-/* 0x1578C, 1304 bytes */ void fn_1_1578C(s32 arg1);
-/* 0x15CA4, 344 bytes */ void fn_1_15CA4(s32 arg1);
-/* 0x15DFC, 556 bytes */ void fn_1_15DFC(void);
-/* 0x16028, 184 bytes */ void fn_1_16028(s32 arg1);
-/* 0x160E0, 284 bytes */ void fn_1_160E0(void);
-/* 0x161FC, 584 bytes */ void fn_1_161FC(f32 farg1, f32 farg2);
-/* 0x16444, 1032 bytes */ void fn_1_16444(void);
-/* 0x1684C, 1308 bytes */ void fn_1_1684C(s32 arg1);
-/* 0x16D68, 10316 bytes */ void fn_1_16D68(void);
-/* 0x195B4, 1536 bytes */ void fn_1_195B4(s32 arg1);
-/* 0x19BB4, 1580 bytes */ void fn_1_19BB4(s32 arg1);
-/* 0x1A1E0, 816 bytes */ void fn_1_1A1E0(s32 arg1);
-/* 0x1A510, 1576 bytes */ void fn_1_1A510(s32 arg1);
-/* 0x1AB38, 2364 bytes */ void fn_1_1AB38(void);
-/* 0x1B474, 620 bytes */ void fn_1_1B474(void);
-/* 0x1B6E0, 1616 bytes */ void fn_1_1B6E0(void);
-/* 0x1BD30, 92 bytes */ f32 fn_1_1BD30(f32 start, f32 middle, f32 end, f32 time);
-/* 0x1BD8C, 136 bytes */ f32 fn_1_1BD8C(s16 n, f32 a, f32 b);
-/* 0x1BE14, 68 bytes */ f32 fn_1_1BE14(f32 start, f32 end, f32 time, f32 duration);
-/* 0x1BE58, 232 bytes */ f32 fn_1_1BE58(f32 start, f32 end, f32 time, f32 duration);
-/* 0x1BF40, 220 bytes */ f32 fn_1_1BF40(f32 start, f32 end, f32 time, f32 duration);
-/* 0x1C01C, 220 bytes */ f32 fn_1_1C01C(f32 start, f32 end, f32 time, f32 duration);
-/* 0x1C0F8, 248 bytes */ f32 fn_1_1C0F8(f32 start, f32 end, f32 time, f32 duration);
-/* 0x1C1F0, 252 bytes */ void fn_1_1C1F0(s16 *list, s16 num);
-/* 0x1C2EC, 756 bytes */ void fn_1_1C2EC(HU3D_MODELID model, HuVecF *start, HuVecF *end, float time, float duration);
-/* 0x1C5E0, 972 bytes */ void fn_1_1C5E0(HU3D_MODELID model, HuVecF *start, HuVecF *control, HuVecF *end, float time, float duration);
-/* 0x1C9AC, 324 bytes */ void fn_1_1C9AC(HU3D_MODELID model, float rotY);
-/* 0x1CAF0, 1056 bytes */ void fn_1_1CAF0(HU3D_MODELID model, HuVecF *start, HuVecF *end, f32 time, f32 duration, f32 rotY);
-/* 0x1CF10, 1288 bytes */ void fn_1_1CF10(s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg1, f32 farg2, f32 farg3);
-/* 0x1D418, 104 bytes */ void fn_1_1D418(s16 index);
-/* 0x1D480, 104 bytes */ void fn_1_1D480(s16 index);
-/* 0x1D4E8, 136 bytes */ void fn_1_1D4E8(s32 arg1);
-/* 0x1D570, 176 bytes */ void fn_1_1D570(s32 arg1, s32 arg2, s32 arg3);
-/* 0x1D620, 204 bytes */ void fn_1_1D620(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-/* 0x1D6EC, 104 bytes */ void fn_1_1D6EC(s16 index, u32 messNum, s16 insertMesNo);
-/* 0x1D754, 400 bytes */ void fn_1_1D754(s16 mode, s16 pad);
-/* 0x1D8E4, 100 bytes */ void fn_1_1D8E4(s16 prio);
-/* 0x1D948, 124 bytes */ void fn_1_1D948(s16 index, s16 x, s16 y, s16 w, s16 h);
-/* 0x1D9C4, 440 bytes */ void fn_1_1D9C4(s16 prio);
-/* 0x1DB7C, 216 bytes */ void fn_1_1DB7C(s32 arg1, s32 arg2);
-/* 0x1DC54, 148 bytes */ void fn_1_1DC54(void);
-/* 0x1DCE8, 320 bytes */ void fn_1_1DCE8(s32 arg1);
-/* 0x1DE28, 200 bytes */ void fn_1_1DE28(void);
-/* 0x1DEF0, 172 bytes */ void fn_1_1DEF0(void);
-/* 0x1DF9C, 200 bytes */ void fn_1_1DF9C(s32 arg1, s32 arg2);
-/* 0x1E064, 516 bytes */ void fn_1_1E064(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-/* 0x1E268, 456 bytes */ void fn_1_1E268(s32 arg1, s32 arg2, s32 arg3);
-/* 0x1E430, 392 bytes */ void fn_1_1E430(void);
-/* 0x1E5B8, 276 bytes */ void fn_1_1E5B8(s32 arg1, s32 arg2);
-/* 0x1E6CC, 2672 bytes */ void fn_1_1E6CC(s32 arg1, s32 arg2);
-/* 0x1F13C, 1612 bytes */ void fn_1_1F13C(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-/* 0x1F788, 88 bytes */ void fn_1_1F788(void);
-/* 0x1F7E0, 136 bytes */ void fn_1_1F7E0(s16 arg);
-/* 0x1F868, 92 bytes */ void fn_1_1F868(f32 farg1);
-
-
-/* 0x07DA8 _prolog: run the constructors, then ObjectSetup. Returns 0. */
-int _prolog(void)
+void DlxCharSePlay(s16 arg1)
 {
-    const VoidFunc *ctors = _ctors;
+    s32 se[12] = { 0x209, 0x1F1, 0x251, 0x2B1, 0x281, 0x1A9, 0x299, 0x1C1, 0x269, 0x1D9, 0x221, 0x239 };
 
-    while (*ctors != 0) {
-        (**ctors)();
-        ctors++;
-    }
-    ObjectSetup();
-    return 0;
+    HuAudFXPlay(se[arg1]);
 }
 
-/* 0x07DFC _epilog: run the destructors. */
-void _epilog(void)
+/* Loads data directory arg1: waits for the async read, copies it to ARAM and closes it (0x9C). */
+void DlxDataDirLoad(s32 arg1)
 {
-    const VoidFunc *dtors = _dtors;
+    s16 statId;
 
-    while (*dtors != 0) {
-        (**dtors)();
-        dtors++;
+    statId = HuDataDirReadAsync(arg1);
+    while (HuDataGetAsyncStat(statId) == 0) {
+        HuPrcVSleep();
     }
+    HuAR_MRAMtoARAM(arg1);
+    while (HuARDMACheck() != 0) {
+        HuPrcVSleep();
+    }
+    HuDataDirClose(arg1);
 }
 
-void fn_1_A5B8(OMOBJ *obj)
+/* Overlay loader: inits character motions of the eight players, loads the data dir
+   picked by DlxSetting.modeNo from DlxDirTbl, sets DlxOvlReadF, dumps the heaps and ends the process. */
+void DlxOvlDataReadProc(void)
 {
     s16 i;
-    OMOBJ *scr;
-
-    for (i = 0; i < 4; i++) {
-        lbl_1_bss_3D4[i] = 0;
-        HuSprAttrSet(lbl_1_bss_56A[32], i, 4);
-    }
-    obj->objFunc = NULL;
-    scr = lbl_1_bss_18;
-    scr->mtnId[0] = 1;
-}
-
-/* 0x07C74 fn_1_7C74 (named ObjectSetup): module setup. Logs, saves the overlay event and status,
- * frees the six cached data directories, then runs the main setup fn_1_7454. */
-void ObjectSetup(void)
-{
-    s16 i;
-
-    OSReport(lbl_1_data_3D0);
-    OSReport(lbl_1_data_4D5);
-    OSReport(lbl_1_data_3D0);
-    lbl_1_bss_0 = omovlevtno;
-    lbl_1_bss_4 = omovlstat;
-    if (lbl_1_bss_0 == 0) {
-        GWMgPlayNumSet(0);
-    }
-    CharDataClose(-1);
-    for (i = 0; i < 6; i++) {
-        if (lbl_1_data_3C8[i] != 0) {
-            HuARDirFree(lbl_1_data_3C8[i]);
-        }
-    }
-    lbl_1_bss_2A[0] = 0;
-    OSReport(lbl_1_data_3D0);
-    HuAMemDump();
-    OSReport(lbl_1_data_3D0);
-    fn_1_7454();
-}
-
-/* 0x0AAC0 fn_1_AAC0: object callback. Once fn_1_8C8C reports step 3 done, clears the callback and
- * sets the first motion flag of the script object in lbl_1_bss_18. */
-void fn_1_AAC0(OMOBJ *obj)
-{
-    OMOBJ *script;
-
-    if (fn_1_8C8C(obj, 3)) {
-        obj->objFunc = NULL;
-        script = lbl_1_bss_18;
-        script->mtnId[0] = 1;
-    }
-}
-
-/* 0x0C59C fn_1_C59C: object callback. Once fn_1_AB28 reports step 2 done, clears the callback and
- * sets the first motion flag of the script object in lbl_1_bss_18. */
-void fn_1_C59C(OMOBJ *obj)
-{
-    OMOBJ *script;
-
-    if (fn_1_AB28(obj, 2)) {
-        obj->objFunc = NULL;
-        script = lbl_1_bss_18;
-        script->mtnId[0] = 1;
-    }
-}
-
-/* 0x0C9F8 fn_1_C9F8: object callback. Once fn_1_C748 reports step 0 done, clears the callback and
- * sets the first motion flag of the script object in lbl_1_bss_18. */
-void fn_1_C9F8(OMOBJ *obj)
-{
-    OMOBJ *script;
-
-    if (fn_1_C748(obj, 0)) {
-        obj->objFunc = NULL;
-        script = lbl_1_bss_18;
-        script->mtnId[0] = 1;
-    }
-}
-
-/* 0x0CBA4 fn_1_CBA4: object callback. Once fn_1_C748 reports step 3 done, clears the callback and
- * sets the first motion flag of the script object in lbl_1_bss_18. */
-void fn_1_CBA4(OMOBJ *obj)
-{
-    OMOBJ *script;
-
-    if (fn_1_C748(obj, 3)) {
-        obj->objFunc = NULL;
-        script = lbl_1_bss_18;
-        script->mtnId[0] = 1;
-    }
-}
-
-/* 0x13A2C fn_1_13A2C: object callback. Once fn_1_10048 reports step 3 done, clears the callback and
- * sets the first motion flag of the script object in lbl_1_bss_18. */
-void fn_1_13A2C(OMOBJ *obj)
-{
-    OMOBJ *script;
-
-    if (fn_1_10048(obj, 3)) {
-        obj->objFunc = NULL;
-        script = lbl_1_bss_18;
-        script->mtnId[0] = 1;
-    }
-}
-
-/* 0x00000 fn_1_0: plays sound effect cueIndex from the table lbl_1_rodata_10. */
-void fn_1_0(s16 cueIndex)
-{
-    MDMIC_SE_TABLE table = *(const MDMIC_SE_TABLE *) lbl_1_rodata_10;
-
-    HuAudFXPlay(table.value[cueIndex]);
-}
-
-/* 0x00114 fn_1_114: child process started by fn_1_214: loads character motion and data directories, then dumps memory. */
-void fn_1_114(void)
-{
-    s16 i;
-    s16 readNo;
-    s32 dataNo;
+    s16 statId;
+    u32 dataNum;
 
     for (i = 0; i < 8; i++) {
         CharMotionInitAsync(GwPlayer[i].charNo);
     }
-    dataNo = lbl_1_data_3C8[(s8) lbl_1_bss_476[0]];
-    readNo = HuDataDirReadAsync(dataNo);
-    while (HuDataGetAsyncStat(readNo) == 0) {
+    dataNum = DlxDirTbl[DlxSetting.modeNo];
+    statId = HuDataDirReadAsync(dataNum);
+    while (HuDataGetAsyncStat(statId) == 0) {
         HuPrcVSleep();
     }
-    HuAR_MRAMtoARAM(dataNo);
+    HuAR_MRAMtoARAM(dataNum);
     while (HuARDMACheck() != 0) {
         HuPrcVSleep();
     }
-    HuDataDirClose(dataNo);
-    lbl_1_bss_2A[0] = 1;
-    OSReport(lbl_1_data_3D0);
+    HuDataDirClose(dataNum);
+    DlxOvlReadF = 1;
+    OSReport("# --------------------------------------------------\n");
     HuAMemDump();
-    OSReport(lbl_1_data_3D0);
+    OSReport("# --------------------------------------------------\n");
     HuPrcEnd();
     while (1) {
         HuPrcVSleep();
     }
 }
 
-/* 0x00290 fn_1_290: releases character data and the six cached directories (teardown mirror of ObjectSetup). */
-void fn_1_290(void)
+/* Spawns the loader DlxOvlDataReadProc as a child process under the parent in DlxObjMan. */
+void DlxOvlDataReadStart(void)
+{
+    DlxOvlReadF = 0;
+    HuDataDirClose(0x00B30000);
+    HuPrcChildCreate(DlxOvlDataReadProc, 0x100, 0x4000, 0, (HUPROCESS *) DlxObjMan);
+    OSReport("# --------------------------------------------------\n");
+    HuAMemDump();
+    OSReport("# --------------------------------------------------\n");
+}
+
+/* Cleanup: closes all char data, frees the AR dirs in DlxDirTbl, clears DlxOvlReadF and dumps the heaps. */
+void DlxDataFree(void)
 {
     s16 i;
 
     CharDataClose(-1);
     for (i = 0; i < 6; i++) {
-        if (lbl_1_data_3C8[i] != 0) {
-            HuARDirFree(lbl_1_data_3C8[i]);
+        if (DlxDirTbl[i] != 0) {
+            HuARDirFree(DlxDirTbl[i]);
         }
     }
-    lbl_1_bss_2A[0] = 0;
-    OSReport(lbl_1_data_3D0);
+    DlxOvlReadF = 0;
+    OSReport("# --------------------------------------------------\n");
     HuAMemDump();
-    OSReport(lbl_1_data_3D0);
+    OSReport("# --------------------------------------------------\n");
 }
 
-/* 0x0037C fn_1_37C: reads save flags 1 to 3 into lbl_1_bss_2B..2D and sets the two lbl_1_data_406 bytes. */
-void fn_1_37C(void)
+/* Waits for the vsync until the byte at DlxOvlReadF is set. */
+void DlxOvlDataReadWait(void)
 {
-    lbl_1_bss_2B[0] = 0;
-    lbl_1_bss_2C[0] = 0;
-    lbl_1_bss_2D[0] = 0;
-    lbl_1_data_406[0] = 1;
-    lbl_1_data_406[1] = 1;
+    do {
+        HuPrcVSleep();
+    } while (DlxOvlReadF == 0);
+}
+
+u8 DlxModeOpen[2] = { 0, 0 };
+
+/* Board unlock flags: boards 1..3 and 6 from the save flags, the first five always on. */
+void DlxUnlockInit(void)
+{
+    DlxChar10OpenF = 0;
+    DlxChar11OpenF = 0;
+    DlxComDifMaxF = 0;
+    DlxModeOpen[0] = 1;
+    DlxModeOpen[1] = 1;
     if (GWSaveFlagGet(1)) {
-        lbl_1_bss_2B[0] = 1;
+        DlxChar10OpenF = 1;
     }
     if (GWSaveFlagGet(2)) {
-        lbl_1_bss_2C[0] = 1;
+        DlxChar11OpenF = 1;
     }
     if (GWSaveFlagGet(3)) {
-        lbl_1_bss_2D[0] = 1;
+        DlxComDifMaxF = 1;
     }
 }
 
-/* 0x0044C fn_1_44C: copies each player's team, COM flags, pad and character into lbl_1_bss_426, then counts
-   the players that are not COM-controlled. */
-void fn_1_44C(void)
-{
-    s16 i;
-
-    lbl_1_bss_476[0] = lbl_1_bss_4;
-    for (i = 0; i < 8; i++) {
-        lbl_1_bss_426[i].team = GwPlayer[i].team;
-        lbl_1_bss_426[i].comF = GwPlayer[i].comF;
-        lbl_1_bss_426[i].comDif = GwPlayer[i].comDif;
-        lbl_1_bss_426[i].padNo = GwPlayer[i].padNo;
-        lbl_1_bss_426[i].charNo = GwPlayer[i].charNo;
-    }
-    for (i = 0; i < 4; i++) {
-        if (lbl_1_bss_426[i].comF == 0) {
-            lbl_1_bss_426[i].count++;
-        }
-        if (lbl_1_bss_426[i + 4].comF == 0) {
-            lbl_1_bss_426[i + 4].count++;
-        }
-    }
-}
-
-/* 0x00648 fn_1_648: mode state setup: clears the save-flag bytes, seeds the eight player records, and when
-   lbl_1_bss_0 is 1 copies the player data again (same as fn_1_44C). */
-void fn_1_648(void)
-{
-    s16 i;
-    MDMIC_PLAYER_REC *rec;
-
-    lbl_1_bss_2B[0] = 0;
-    lbl_1_bss_2C[0] = 0;
-    lbl_1_bss_2D[0] = 0;
-    lbl_1_data_406[0] = 1;
-    lbl_1_data_406[1] = 1;
-    if (GWSaveFlagGet(1)) {
-        lbl_1_bss_2B[0] = 1;
-    }
-    if (GWSaveFlagGet(2)) {
-        lbl_1_bss_2C[0] = 1;
-    }
-    if (GWSaveFlagGet(3)) {
-        lbl_1_bss_2D[0] = 1;
-    }
-    memset(lbl_1_bss_476, 0, sizeof(lbl_1_bss_476));
-    memset(lbl_1_bss_426, 0, sizeof(lbl_1_bss_426));
-    lbl_1_bss_476[1] = 2;
-    rec = lbl_1_bss_426;
-    for (i = 0; i < 8; i++) {
-        rec->index = (s8) i;
-        rec->team = (s8) (i % 4);
-        rec->comF = 0;
-        rec->comDif = 1;
-        rec->padNo = (s8) (i % 4);
-        rec->charNo = (s8) i;
-        rec->unk06 = 0;
-        rec->unk07 = (s8) i;
-        rec++;
-    }
-    if (lbl_1_bss_0 == 1) {
-        lbl_1_bss_476[0] = lbl_1_bss_4;
-        for (i = 0; i < 8; i++) {
-            lbl_1_bss_426[i].team = GwPlayer[i].team;
-            lbl_1_bss_426[i].comF = GwPlayer[i].comF;
-            lbl_1_bss_426[i].comDif = GwPlayer[i].comDif;
-            lbl_1_bss_426[i].padNo = GwPlayer[i].padNo;
-            lbl_1_bss_426[i].charNo = GwPlayer[i].charNo;
-        }
-        for (i = 0; i < 4; i++) {
-            if (lbl_1_bss_426[i].comF == 0) {
-                lbl_1_bss_426[i].count++;
-            }
-            if (lbl_1_bss_426[i + 4].comF == 0) {
-                lbl_1_bss_426[i + 4].count++;
-            }
-        }
-    }
-}
-
-/* 0x009FC fn_1_9FC: writes the player records back into GwPlayer and GwPlayerConf, then sets the bit for
-   lbl_1_bss_476[0] in GwCommon (byte 0x488). */
-void fn_1_9FC(void)
-{
-    s16 i;
-
-    for (i = 0; i < 8; i++) {
-        GwPlayer[i].team = lbl_1_bss_426[i].team;
-        GwPlayer[i].comF = lbl_1_bss_426[i].comF;
-        GwPlayer[i].comDif = lbl_1_bss_426[i].comDif;
-        GwPlayer[i].charNo = lbl_1_bss_426[i].charNo;
-        GwPlayer[i].padNo = lbl_1_bss_426[i].padNo;
-    }
-    for (i = 0; i < 8; i++) {
-        GwPlayerConf[i].grp = lbl_1_bss_426[i].team;
-        GwPlayerConf[i].iscom = lbl_1_bss_426[i].comF;
-        GwPlayerConf[i].dif = lbl_1_bss_426[i].comDif;
-        GwPlayerConf[i].charNo = lbl_1_bss_426[i].charNo;
-        GwPlayerConf[i].padNo = lbl_1_bss_426[i].padNo;
-    }
-    GwCommon.unk487[1] = (u8) (GwCommon.unk487[1] | (1 << lbl_1_bss_476[0]));
-}
-
-/* 0x00CB8 fn_1_CB8: creates the infinite, static 3D light with constant position, direction and white color. */
-void fn_1_CB8(void)
-{
-    HU3D_LIGHTID lightId;
-
-    lightId = Hu3DGLightCreate(lbl_1_rodata_40, lbl_1_rodata_44, lbl_1_rodata_44, lbl_1_rodata_40,
-                               lbl_1_rodata_48, lbl_1_rodata_48, 255, 255, 255);
-    Hu3DGLightInfinitytSet(lightId);
-    Hu3DGLightStaticSet(lightId, 1);
-}
-
-/* 0x00D4C fn_1_D4C: creates the 3D shadow (fov, near, far from the rodata) and sets its camera vectors. */
-void fn_1_D4C(void)
-{
-    MDMIC_VEC_SET vecs = *(const MDMIC_VEC_SET *) lbl_1_rodata_4C;
-
-    Hu3DShadowCreate(lbl_1_rodata_70, lbl_1_rodata_74, lbl_1_rodata_78);
-    Hu3DShadowPosSet(&vecs.vec[0], &vecs.vec[1], &vecs.vec[2]);
-}
-
-/* 0x00E64 fn_1_E64: finds the slot for keyA and keyB, or the first free slot, and stores the entry there.
-   Does nothing when no slot matches and none is free. */
-void fn_1_E64(s16 keyA, s16 keyB, s16 value, f32 fA, f32 fB)
-{
-    s16 i;
-    MDMICSLOT *slot;
-
-    i = 0;
-    slot = lbl_1_bss_660;
-    for (; i < 32; i++, slot++) {
-        if (slot->active != 0 && slot->keyA == keyA && slot->keyB == keyB) {
-            break;
-        }
-    }
-    if (i == 32) {
-        i = 0;
-        slot = lbl_1_bss_660;
-        for (; i < 32; i++, slot++) {
-            if (slot->active == 0) {
-                break;
-            }
-        }
-        if (i == 32) {
-            return;
-        }
-    }
-    slot->active = 1;
-    slot->fA = fA;
-    slot->fB = fB;
-    slot->value = value;
-    slot->keyA = keyA;
-    slot->keyB = keyB;
-}
-
-/* 0x00448 fn_1_448: empty. */
+/* Empty stub; the caller only needs an address. */
 void fn_1_448(void)
 {
 }
 
-/* 0x00344 fn_1_344: waits a frame at a time until the byte in lbl_1_bss_2A is set. */
-void fn_1_344(void)
+/* Player snapshot: copies the overlay status into DlxSetting.modeNo, then records team, comF, comDif, padNo and charNo
+   of players 0-3 in DlxPlayer and counts in unk08 the entries whose comF is 0 (entry i+4 also feeds entry i). */
+void DlxPlayerLoad(void)
 {
-    do {
-        HuPrcVSleep();
-    } while ((s8)lbl_1_bss_2A[0] == 0);
+    s16 i;
+
+    DlxSetting.modeNo = (s8) DlxEvtStat;
+    for (i = 0; i < 8; i++) {
+        DlxPlayer[i].team = GwPlayer[i].team;
+        DlxPlayer[i].comF = GwPlayer[i].comF;
+        DlxPlayer[i].comDif = GwPlayer[i].comDif;
+        DlxPlayer[i].padNo = GwPlayer[i].padNo;
+        DlxPlayer[i].charNo = GwPlayer[i].charNo;
+    }
+    for (i = 0; i < 4; i++) {
+        if (DlxPlayer[i].comF == 0) {
+            DlxPlayer[i].unk8++;
+        }
+        if (DlxPlayer[i + 4].comF == 0) {
+            DlxPlayer[i].unk8++;
+        }
+    }
 }
 
-/* 0x07140 fn_1_7140: empty. */
-void fn_1_7140(void)
+/* Stage reset: redoes the save flag scan of DlxUnlockInit. */
+void DlxWorkInit(void)
 {
+    MDMIC_SETTING *setting;
+    s16 i;
+    MDMIC_PLAYER *rec;
+
+    setting = &DlxSetting;
+    rec = DlxPlayer;
+    DlxUnlockInit();
+    memset(setting, 0, sizeof(DlxSetting));
+    memset(rec, 0, sizeof(DlxPlayer));
+    DlxSetting.mode = 2;
+    for (i = 0; i < 8; i++, rec++) {
+        rec->slot = i;
+        rec->team = i % 4;
+        rec->comF = 0;
+        rec->comDif = 1;
+        rec->padNo = i % 4;
+        rec->charNo = i;
+        rec->handicap = 0;
+        rec->order = i;
+    }
+    if (DlxEvtNo == 1) {
+        DlxPlayerLoad();
+    }
 }
 
-/* 0x00C94 fn_1_C94: creates the 3D camera with bit 1. */
-void fn_1_C94(void)
+/* Player write-back: copies the snapshot of DlxPlayer back into GwPlayer[0-3] and GwPlayerConf[0-3], then sets
+   the bit of the cruise DlxSetting.modeNo in GwCommon.unk487[2]. */
+void DlxPlayerStore(void)
+{
+    s16 i;
+
+    for (i = 0; i < 8; i++) {
+        GwPlayer[i].team = DlxPlayer[i].team;
+        GwPlayer[i].comF = DlxPlayer[i].comF;
+        GwPlayer[i].comDif = DlxPlayer[i].comDif;
+        GwPlayer[i].charNo = DlxPlayer[i].charNo;
+        GwPlayer[i].padNo = DlxPlayer[i].padNo;
+    }
+    for (i = 0; i < 8; i++) {
+        GwPlayerConf[i].grp = DlxPlayer[i].team;
+        GwPlayerConf[i].iscom = DlxPlayer[i].comF;
+        GwPlayerConf[i].dif = DlxPlayer[i].comDif;
+        GwPlayerConf[i].charNo = DlxPlayer[i].charNo;
+        GwPlayerConf[i].padNo = DlxPlayer[i].padNo;
+    }
+    GwCommon.unk487[1] |= 1 << DlxSetting.modeNo;
+}
+
+/* Creates the 3D camera with bit 1. */
+void DlxCameraInit(void)
 {
     Hu3DCameraCreate(1);
 }
 
-/* 0x046C8 fn_1_46C8: sets the first motion number of the script object in lbl_1_bss_18. */
-void fn_1_46C8(s16 mtnNo)
+/* Creates the stage light: white point light at (0, 100, 100) aimed along (0, -1, -1), infinite and static. */
+void DlxLightInit(void)
 {
-    OMOBJ *script = lbl_1_bss_18;
+    HU3D_LIGHTID light;
 
-    script->mtnId[0] = mtnNo;
+    light = Hu3DGLightCreate(0.0f, 100.0f, 100.0f, 0.0f, -1.0f,
+                             -1.0f, 0xFF, 0xFF, 0xFF);
+    Hu3DGLightInfinitytSet(light);
+    Hu3DGLightStaticSet(light, 1);
 }
 
-/* 0x046F0 fn_1_46F0: returns 1 once the script object's work[0] has reached 10, else 0. */
-s32 fn_1_46F0(void)
+/* Creates the shadow camera and sets its position, up and target from constants on the stack. */
+void DlxShadowInit(void)
 {
-    OMOBJ *script = lbl_1_bss_18;
+    MDMIC_SHADOW cam = { { 0.0f, 3000.0f, 3000.0f }, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
 
-    if (script->work[0] >= 10) {
-        return 1;
-    }
-    return 0;
+    Hu3DShadowCreate(30.0f, 10.0f, 10000.0f);
+    Hu3DShadowPosSet(&cam.camPos, &cam.camUp, &cam.camTarget);
 }
 
-/* 0x00214 fn_1_214: resets the byte in lbl_1_bss_2A, closes directory 0xB3, starts fn_1_114 as a
- * child process of lbl_1_bss_8, then logs a memory dump. */
-void fn_1_214(void)
+/* Copies the position (x, y) and scale x of group arg1 into arg2 and, when arg3 is set, its sprite priority. */
+void DlxSprGrpInfoGet(s16 arg1, MDMIC_SPRXFORM *arg2, s16 *arg3)
 {
-    lbl_1_bss_2A[0] = 0;
-    HuDataDirClose(0xB30000);
-    HuPrcChildCreate(fn_1_114, 0x100, 0x4000, 0, lbl_1_bss_8);
-    OSReport(lbl_1_data_3D0);
-    HuAMemDump();
-    OSReport(lbl_1_data_3D0);
-}
-
-/* 0x0009C fn_1_9C: reads a data directory asynchronously, waits for it, moves it to ARAM, waits for
- * the DMA, then closes the directory. */
-void fn_1_9C(s32 dataNo)
-{
-    s16 stat;
-
-    stat = HuDataDirReadAsync(dataNo);
-    while (HuDataGetAsyncStat(stat) == 0) {
-        HuPrcVSleep();
-    }
-    HuAR_MRAMtoARAM(dataNo);
-    while (HuARDMACheck() != 0) {
-        HuPrcVSleep();
-    }
-    HuDataDirClose(dataNo);
-}
-
-/* 0x00DF0 fn_1_DF0: copies the position of sprite group grpNo to pos and, if prio is given, the
- * priority of the group's first sprite. Offsets come from the HuSprGroup and HuSprite headers. */
-void fn_1_DF0(s16 grpNo, HuVecF *pos, s16 *prio)
-{
-    HUSPR_GROUP *grp;
-    HUSPRITE *sp;
-
-    grp = &HuSprGrpData[grpNo];
-    sp = &HuSprData[*grp->sprId];
-    pos->x = grp->pos.x;
-    pos->y = grp->pos.y;
-    pos->z = grp->scale.x;
-    if (prio) {
-        *prio = sp->prio;
+    HUSPR_GROUP *grp = &HuSprGrpData[arg1];
+    HUSPRITE *spr = &HuSprData[grp->sprId[0]];
+    arg2->x = grp->pos.x;
+    arg2->y = grp->pos.y;
+    arg2->scale = grp->scale.x;
+    if (arg3) {
+        *arg3 = spr->prio;
     }
 }
 
-/* 0x00F3C fn_1_F3C: clears the active flag of every slot whose two keys match. */
-void fn_1_F3C(s16 keyA, s16 keyB)
+/* Slot update: updates the slot whose unk04 and unk06 match arg1 and arg2, else takes the first free slot
+   (unk00 == 0); stores both floats, unk02 = arg3, and marks the slot in use (unk00 = 1). */
+void DlxSprOfsSet(s16 arg1, s16 arg2, s16 arg3, f32 farg1, f32 farg2)
 {
-    MDMICSLOT *slot;
+    MDMIC_SPROFS *slot;
     s16 i;
 
-    for (i = 0, slot = lbl_1_bss_660; i < 0x20; i++, slot++) {
-        if (slot->active != 0 && slot->keyA == keyA && slot->keyB == keyB) {
+    i = 0;
+    slot = DlxSprOfs;
+    while (i < 0x20) {
+        if (slot->active != 0) {
+            if (slot->grp == arg1) {
+                if (slot->member == arg2) {
+                    break;
+                }
+            }
+        }
+        i++;
+        slot++;
+    }
+    if (i == 0x20) {
+        i = 0;
+        slot = DlxSprOfs;
+        while (i < 0x20) {
+            if (slot->active == 0) {
+                break;
+            }
+            i++;
+            slot++;
+        }
+        if (i == 0x20) {
+            return;
+        }
+    }
+    slot->active = 1;
+    slot->x = farg1;
+    slot->y = farg2;
+    slot->src = arg3;
+    slot->grp = arg1;
+    slot->member = arg2;
+}
+
+/* Clears the slots that match (arg1, arg2) in unk04 and unk06 when they are active. */
+void DlxSprOfsReset(s16 arg1, s16 arg2)
+{
+    MDMIC_SPROFS *slot;
+    s16 i;
+
+    i = 0;
+    slot = DlxSprOfs;
+    for (; i < 0x20; i++, slot++) {
+        if (slot->active != 0 && slot->grp == arg1 && slot->member == arg2) {
             slot->active = 0;
         }
     }
 }
 
-/* 0x00FB8 fn_1_FB8: clears the active flag of every slot. */
-void fn_1_FB8(void)
+/* Clears the first halfword of each of the 32 slots. */
+void DlxSprOfsClear(void)
 {
-    MDMICSLOT *slot;
+    MDMIC_SPROFS *slot;
     s16 i;
 
-    for (i = 0, slot = lbl_1_bss_660; i < 0x20; i++, slot++) {
+    i = 0;
+    slot = DlxSprOfs;
+    for (; i < 0x20; i++, slot++) {
         slot->active = 0;
     }
 }
 
-/* 0x01130 fn_1_1130: clears every slot, then installs fn_1_1000 as the callback of obj. */
-void fn_1_1130(OMOBJ *obj)
+/* Objfunc of the sprite offset object: moves every registered sprite to its source group's position
+ * plus the entry offset, then runs the four player panel updates. */
+void DlxSprOfsMain(OMOBJ *obj)
 {
-    MDMICSLOT *slot;
+    MDMIC_SPROFS *ofs;
+    MDMIC_SPRXFORM xform;
+    float x;
+    float y;
     s16 i;
 
-    for (i = 0, slot = lbl_1_bss_660; i < 0x20; i++, slot++) {
-        slot->active = 0;
+    for (i = 0, ofs = DlxSprOfs; i < 32;) {
+        if (ofs->active != 0) {
+            DlxSprGrpInfoGet(ofs->src, &xform, NULL);
+            x = xform.x + ofs->x;
+            y = xform.y + ofs->y;
+            if (ofs->member == -1) {
+                HuSprGrpPosSet(ofs->grp, x, y);
+            } else {
+                HuSprPosSet(ofs->grp, ofs->member, x, y);
+            }
+        }
+        i++;
+        ofs++;
     }
-    obj->objFunc = fn_1_1000;
+    fn_1_1FAC();
+    DlxModeCursorMain();
 }
 
-/* 0x019B0 fn_1_19B0: when slot is not -1, reads the position of group lbl_1_bss_56A[slot]. For each
- * bit of flags, marks member i active (lbl_1_bss_3D4[i] = 1), shows it on lbl_1_bss_56A[32] and places
- * it around (cx, cy): member 0 above, 1 below, 2 left, 3 right, offset by dy or dx. */
-void fn_1_19B0(u8 flags, s16 slot, f32 cx, f32 cy, f32 dx, f32 dy)
+/* Clears every slot, then points the object's function at DlxSprOfsMain. */
+void DlxSprOfsInit(OMOBJ *obj)
+{
+    DlxSprOfsClear();
+    obj->objFunc = (OMOBJFUNC) DlxSprOfsMain;
+}
+
+/* Loads the 38 sprite sheets, creates the 43 sprite groups and fills them from the DlxSprTbl table
+ * (5 bytes each: group, member, sheet, x, y), then creates the offset object. */
+void DlxSprInit(void)
+{
+    MDMIC_SPRENTRY *ent = DlxSprTbl;
+    s16 i;
+
+    for (i = 0; i < 39; i++) {
+        DlxAnim[i] = HuSprAnimRead(HuDataSelHeapReadNum(DlxSprFileTbl[i], HU_MEMNUM_OVL, 2));
+    }
+    for (i = 0; i < 44; i++) {
+        DlxGrp[i] = HuSprGrpCreate(DlxGrpMemberNumTbl[i]);
+    }
+    for (i = 0; i < 118; i++, ent++) {
+        if (ent->anim == 13 && DlxChar10OpenF == 0) {
+            ent->anim = 15;
+        }
+        if (ent->anim == 14 && DlxChar11OpenF == 0) {
+            ent->anim = 16;
+        }
+        DlxSpr[i] = HuSprCreate(DlxAnim[ent->anim], ent->prio, ent->bank);
+        HuSprGrpMemberSet(DlxGrp[ent->grp], ent->member, DlxSpr[i]);
+        HuSprPosSet(DlxGrp[ent->grp], ent->member, 0.0f, 0.0f);
+        HuSprScaleSet(DlxGrp[ent->grp], ent->member, 1.0f, 1.0f);
+        HuSprZRotSet(DlxGrp[ent->grp], ent->member, 0.0f);
+        if (ent->anim == 0) {
+            HuSprTPLvlSet(DlxGrp[ent->grp], ent->member, 0.9f);
+        }
+        if (ent->anim >= 23 && ent->anim <= 26) {
+            HuSprPosSet(DlxGrp[ent->grp], ent->member, 0.0f, 0.0f);
+            HuSprAttrReset(DlxGrp[ent->grp], ent->member, 8);
+        }
+    }
+    for (i = 0; i < 44; i++) {
+        HuSprGrpAttrSet(DlxGrp[i], 4);
+    }
+    DlxSprOfsObj = omAddObjEx(DlxObjMan, 0x4000, 2, 2, -1, DlxSprOfsInit);
+}
+
+/* Ramps the TP level of sprite group DlxGrp[30] over frames from work[0]; at 31 it zeroes the level, sets attr 4 and drops objFunc. */
+void DlxTitleFade(OMOBJ *obj)
+{
+    float f = DlxEaseOut(1.0f, 0.0f, (float)obj->work[0], 30.0f);
+    HuSprGrpTPLvlSet(DlxGrp[30], f);
+    if (++obj->work[0] > 30) {
+        HuSprGrpTPLvlSet(DlxGrp[30], 0.0f);
+        HuSprGrpAttrSet(DlxGrp[30], 4);
+        obj->objFunc = NULL;
+    }
+}
+
+/* Sprite group setup: on DlxEvtNo == 0 it clears work[0-3] of the object in DlxStageObj, places group DlxGrp[30] at (288, 164), resets attr 4, sets bank 2, and when arg1 is 0 hooks objFunc to DlxTitleFade. */
+void DlxTitleShow(s16 arg1)
+{
+    OMOBJ *obj;
+
+    obj = DlxStageObj;
+    if (DlxEvtNo == 0) {
+        obj->work[0] = 0;
+        obj->work[1] = 0;
+        obj->work[2] = 0;
+        obj->work[3] = 0;
+        HuSprGrpPosSet(DlxGrp[30], 288.0f, 164.0f);
+        HuSprGrpAttrReset(DlxGrp[30], 4);
+        HuSprBankSet(DlxGrp[30], 0, 3);
+        if (arg1 == 0) {
+            obj->objFunc = DlxTitleFade;
+        }
+    }
+}
+
+/* Sprite group fade, shared helper: work[1] picks the blend from work[0] (0 or 1), then both members of DlxGrp[31] get that TP level; after 10 frames it drops objFunc and sets attr 4 when work[1] is 0. */
+void DlxModeNameFade(OMOBJ *obj)
+{
+    float f;
+    s16 i;
+    switch (obj->work[1]) {
+        case 1:
+            f = DlxEaseOut(0.0f, 1.0f, (float)obj->work[0], 10.0f);
+            break;
+        case 0:
+            f = DlxEaseOut(1.0f, 0.0f, (float)obj->work[0], 10.0f);
+            break;
+    }
+    for (i = 0; i < 2; i++) {
+        HuSprTPLvlSet(DlxGrp[31], i, f);
+    }
+    if (++obj->work[0] > 10) {
+        obj->objFunc = NULL;
+        if (obj->work[1] == 0) {
+            HuSprGrpAttrSet(DlxGrp[31], 4);
+        }
+    }
+}
+
+/* Sprite group setup: clears work[0-3] of the object in DlxStageObj, places group DlxGrp[31] when arg1 is set, shows or hides members 0 and 1 against DlxSetting.modeNo, fades them with DlxModeNameFade and sets work[1] when arg1 is set. */
+void DlxModeNameShow(s16 arg1)
+{
+    OMOBJ *obj;
+    s16 i;
+
+    obj = DlxStageObj;
+    obj->work[0] = 0;
+    obj->work[1] = 0;
+    obj->work[2] = 0;
+    obj->work[3] = 0;
+    if (arg1 != 0) {
+        HuSprGrpPosSet(DlxGrp[31], 372.0f, 92.0f);
+    }
+    for (i = 0; i < 2; i++) {
+        if (i != DlxSetting.modeNo) {
+            HuSprAttrSet(DlxGrp[31], i, 4);
+        } else {
+            HuSprAttrReset(DlxGrp[31], i, 4);
+        }
+        HuSprTPLvlSet(DlxGrp[31], i, 0.0f);
+    }
+    if (arg1 != 0) {
+        obj->work[1] = 1;
+    }
+    obj->objFunc = DlxModeNameFade;
+}
+
+/* Sprite setup for the four corner sprites of group DlxGrp[32]: arg2 picks the group whose pos and scale.x offset the sprites; each bit of arg1 (0-3) marks DlxArrowF[i] and places member i at its corner (farg1-farg4 are the offsets). */
+void DlxArrowShow(u8 arg1, s16 arg2, f32 farg1, f32 farg2, f32 farg3, f32 farg4)
 {
     HuVecF pos = { 0.0f, 0.0f, 0.0f };
     s16 i;
 
-    if (slot != -1) {
-        fn_1_DF0(lbl_1_bss_56A[slot], &pos, NULL);
+    if (arg2 != -1) {
+        DlxSprGrpInfoGet(DlxGrp[arg2], (MDMIC_SPRXFORM *)&pos, NULL);
     }
     for (i = 0; i < 4; i++) {
-        if (flags & (1 << i)) {
-            lbl_1_bss_3D4[i] = 1;
-            HuSprAttrReset(lbl_1_bss_56A[32], i, HUSPR_ATTR_DISPOFF);
+        if (arg1 & (1 << i)) {
+            DlxArrowF[i] = 1;
+            HuSprAttrReset(DlxGrp[32], i, HUSPR_ATTR_DISPOFF);
             if (i == 0) {
-                HuSprPosSet(lbl_1_bss_56A[32], 0, pos.x + cx, pos.y + cy - dy);
+                HuSprPosSet(DlxGrp[32], 0, pos.x + farg1, pos.y + farg2 - farg4);
             }
             if (i == 1) {
-                HuSprPosSet(lbl_1_bss_56A[32], 1, pos.x + cx, dy + (pos.y + cy));
+                HuSprPosSet(DlxGrp[32], 1, pos.x + farg1, farg4 + (pos.y + farg2));
             }
             if (i == 2) {
-                HuSprPosSet(lbl_1_bss_56A[32], 2, (pos.x + cx) - dx, pos.y + cy);
+                HuSprPosSet(DlxGrp[32], 2, (pos.x + farg1) - farg3, pos.y + farg2);
             }
             if (i == 3) {
-                HuSprPosSet(lbl_1_bss_56A[32], 3, dx + (pos.x + cx), pos.y + cy);
+                HuSprPosSet(DlxGrp[32], 3, farg3 + (pos.x + farg1), pos.y + farg2);
             }
         }
     }
 }
 
-/* 0x01C0C fn_1_1C0C: for the first four members of group lbl_1_bss_56A[32], clears the entries of
- * lbl_1_bss_3D4 and sets attribute 4 on each member. */
-void fn_1_1C0C(void)
+/* Clears the four halfwords of DlxArrowF and sets attribute 4 on each of them in group DlxGrp[32]. */
+void DlxArrowHide(void)
 {
     s16 i;
 
     for (i = 0; i < 4; i++) {
-        lbl_1_bss_3D4[i] = 0;
-        HuSprAttrSet(lbl_1_bss_56A[32], i, 4);
+        DlxArrowF[i] = 0;
+        HuSprAttrSet(DlxGrp[32], i, 4);
     }
 }
 
-/* 0x01C7C fn_1_1C7C: reads the pad's stick-down bits in order 0x8, 0x4, 0x1, 0x2. */
-void fn_1_1C7C(void)
+/* Stick-down hit check: the first of pad 0's down bits 0x8, 0x4, 0x1, 0x2 that is set stores 2 * DlxArrowScaleHome in DlxArrowScale[k] and plays sound 0x25 when DlxArrowF[k] is set. */
+void DlxArrowPush(void)
 {
-    if (HuPadDStkDown[0] & 0x8) {
-        lbl_1_bss_3C4[0] = lbl_1_rodata_AC * lbl_1_bss_3C0;
-        if (lbl_1_bss_3D4[0] != 0) {
+    if ((HuPadDStkDown[0] & 0x8) != 0) {
+        DlxArrowScale[0] = 2.0f * DlxArrowScaleHome;
+        if (DlxArrowF[0] != 0) {
             HuAudFXPlay(0x25);
         }
-    } else if (HuPadDStkDown[0] & 0x4) {
-        lbl_1_bss_3C4[1] = lbl_1_rodata_AC * lbl_1_bss_3C0;
-        if (lbl_1_bss_3D4[0] != 0) {
+    } else if ((HuPadDStkDown[0] & 0x4) != 0) {
+        DlxArrowScale[1] = 2.0f * DlxArrowScaleHome;
+        if (DlxArrowF[0] != 0) {
             HuAudFXPlay(0x25);
         }
-    } else if (HuPadDStkDown[0] & 0x1) {
-        lbl_1_bss_3C4[2] = lbl_1_rodata_AC * lbl_1_bss_3C0;
-        if (lbl_1_bss_3D4[0] != 0) {
+    } else if ((HuPadDStkDown[0] & 0x1) != 0) {
+        DlxArrowScale[2] = 2.0f * DlxArrowScaleHome;
+        if (DlxArrowF[0] != 0) {
             HuAudFXPlay(0x25);
         }
-    } else if (HuPadDStkDown[0] & 0x2) {
-        lbl_1_bss_3C4[3] = lbl_1_rodata_AC * lbl_1_bss_3C0;
-        if (lbl_1_bss_3D4[0] != 0) {
+    } else if ((HuPadDStkDown[0] & 0x2) != 0) {
+        DlxArrowScale[3] = 2.0f * DlxArrowScaleHome;
+        if (DlxArrowF[0] != 0) {
             HuAudFXPlay(0x25);
         }
     }
 }
 
-/* 0x01E14 fn_1_1E14: stores value in lbl_1_bss_3C0 and in the four lbl_1_bss_3C4 slots. */
-void fn_1_1E14(f32 value)
-{
-    s16 i;
-
-    lbl_1_bss_3C0 = value;
-    for (i = 0; i < 4; i++) {
-        lbl_1_bss_3C4[i] = value;
-    }
-}
-
-/* 0x01E64 fn_1_1E64: for each of the four lbl_1_bss_3C4 slots, folds lbl_1_bss_3C0 into the slot
- * with fn_1_1BD8C(5, slot, lbl_1_bss_3C0), then sets member i of group lbl_1_bss_56A[32] to that
- * value on both axes. */
-void fn_1_1E64(void)
+/* Sets the three-float state at DlxArrowScaleHome and DlxArrowScale[0..3] to arg1. */
+void DlxArrowScaleSet(f32 farg1)
 {
     s16 i;
 
+    DlxArrowScaleHome = farg1;
     for (i = 0; i < 4; i++) {
-        lbl_1_bss_3C4[i] = fn_1_1BD8C(5, lbl_1_bss_3C4[i], lbl_1_bss_3C0);
-        HuSprScaleSet(lbl_1_bss_56A[32], i, lbl_1_bss_3C4[i], lbl_1_bss_3C4[i]);
+        DlxArrowScale[i] = farg1;
     }
 }
 
-/* 0x01F28 fn_1_1F28: clears lbl_1_bss_3D4[i] and sets lbl_1_bss_3C4[i] to lbl_1_rodata_7C for the
- * four slots, then sets lbl_1_bss_3C0 to lbl_1_rodata_7C. */
-void fn_1_1F28(void)
+/* Sprite scale setter: for members 0-3 of DlxGrp[32], eases DlxArrowScale[i] toward DlxArrowScaleHome with DlxAverage (arg 5) and sets the member scale to that value on both axes. */
+void DlxArrowMain(void)
 {
     s16 i;
 
     for (i = 0; i < 4; i++) {
-        lbl_1_bss_3D4[i] = 0;
-        lbl_1_bss_3C4[i] = lbl_1_rodata_7C;
+        DlxArrowScale[i] = DlxAverage(DlxArrowScale[i], DlxArrowScaleHome, 5);
+        HuSprScaleSet(DlxGrp[32], i, DlxArrowScale[i], DlxArrowScale[i]);
     }
-    lbl_1_bss_3C0 = lbl_1_rodata_7C;
+}
+
+/* Resets the stick state: clears DlxArrowF[0-3], sets DlxArrowScale[0-3] and DlxArrowScaleHome to 1. */
+void DlxArrowInit(void)
+{
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        DlxArrowF[i] = 0;
+        DlxArrowScale[i] = 1.0f;
+    }
+    DlxArrowScaleHome = 1.0f;
 }
 
 void fn_1_1FAC(void)
 {
-    MDPARTY_SPRXFORM xf;
+    MDMIC_SPRXFORM xf;
     s16 i;
     float x;
     float y;
     for (i = 0; i < 8; i++) {
-        fn_1_DF0(lbl_1_bss_56A[4 + i], (HuVecF *)(&xf), NULL);
+        DlxSprGrpInfoGet(DlxGrp[4 + i], &xf, NULL);
         x = xf.x;
         y = xf.y - 26.0f;
-        HuSprPosSet(lbl_1_bss_56A[33], i, x, y);
+        HuSprPosSet(DlxGrp[33], i, x, y);
     }
 }
 
-/* 0x020CC fn_1_20CC: on flag 0, sets display-off on the eight members of lbl_1_bss_56A[33]. Otherwise
- * clears display-off on the first count members (4, or 8 when lbl_1_bss_476[1] is 2) and sets each
- * member's bank from lbl_1_data_316 by the index in its player record. */
-void fn_1_20CC(s16 flag)
+/* Sprite attribute and bank setter: arg1 0 shows members 0-7 of DlxGrp[33]; else resets members 0..n-1 (n is 8 when DlxSetting.mode is 2, else 4) and sets each bank from DlxPlayerBankTbl by the record's unk00 in DlxPlayer. */
+void fn_1_20CC(s16 arg1)
 {
-    MDMIC_PLAYER_REC *rec;
-    s16 count;
+    MDMIC_PLAYER *rec;
+    s16 n;
     s16 i;
 
-    count = 4;
-    rec = lbl_1_bss_426;
-    if (lbl_1_bss_476[1] == 2) {
-        count = 8;
+    n = 4;
+    rec = DlxPlayer;
+    if (DlxSetting.mode == 2) {
+        n = 8;
     }
-    if (flag == 0) {
+    if (arg1 == 0) {
         for (i = 0; i < 8; i++) {
-            HuSprAttrSet(lbl_1_bss_56A[33], i, HUSPR_ATTR_DISPOFF);
+            HuSprAttrSet(DlxGrp[33], i, 4);
         }
-    } else {
-        for (i = 0; i < count; i++, rec++) {
-            HuSprAttrReset(lbl_1_bss_56A[33], i, HUSPR_ATTR_DISPOFF);
-            if (lbl_1_bss_476[1] == 2) {
-                HuSprBankSet(lbl_1_bss_56A[33], i, lbl_1_data_316[1][rec->index]);
-            } else {
-                HuSprBankSet(lbl_1_bss_56A[33], i, lbl_1_data_316[0][rec->index]);
-            }
+        return;
+    }
+    for (i = 0; i < n; i++, rec++) {
+        HuSprAttrReset(DlxGrp[33], i, 4);
+        if (DlxSetting.mode == 2) {
+            HuSprBankSet(DlxGrp[33], i, DlxPlayerBankTbl[1][rec->slot]);
+        } else {
+            HuSprBankSet(DlxGrp[33], i, DlxPlayerBankTbl[0][rec->slot]);
         }
     }
 }
 
-/* 0x02590 fn_1_2590: sets up the member of group lbl_1_bss_56A[index + 35] for one player record.
- * Members 2 and 3 lose display-off and get fixed positions, and member index + 8 of
- * lbl_1_bss_56A[33] gets the bank from comDif + 13. */
-void fn_1_2590(MDMIC_PLAYER_REC *rec)
+/* Shows the slot's cursor/frame: two sprites of the slot group (0x22 + slot, members 0 and 1, shown by showA and showB), copies the position and scale of the character's group (0x12 + charNo) onto it and
+ * places the badge sprite (group 0x21) 32 above; state 2 banks the badge by COM level, otherwise by slot type. */
+void fn_1_2220(MDMIC_PLAYER *player, s8 showA, s8 showB, s8 state)
 {
-    s16 slot;
+    s16 grp = 0x23 + player->slot;
+    s16 src = 0x12 + player->charNo;
+    s16 badge = 0x21;
+    MDMIC_SPRXFORM xf;
+
+    HuSprAttrSet(DlxGrp[grp], 0, 4);
+    HuSprAttrSet(DlxGrp[grp], 1, 4);
+    if (showA) {
+        HuSprAttrReset(DlxGrp[grp], 0, 4);
+    }
+    if (showB) {
+        HuSprAttrReset(DlxGrp[grp], 1, 4);
+    }
+    HuSprAttrSet(DlxGrp[badge], 8 + player->slot, 4);
+    if (state) {
+        HuSprAttrReset(DlxGrp[badge], 8 + player->slot, 4);
+    }
+    DlxSprGrpInfoGet(DlxGrp[src], &xf, NULL);
+    HuSprGrpPosSet(DlxGrp[grp], xf.x, xf.y);
+    HuSprGrpScaleSet(DlxGrp[grp], xf.scale, xf.scale);
+    HuSprPosSet(DlxGrp[badge], 8 + player->slot, xf.x, xf.y - 32.0f);
+    if (DlxSetting.mode == 2) {
+        HuSprBankSet(DlxGrp[badge], 8 + player->slot, DlxPlayerBankTbl[1][player->slot]);
+    } else {
+        HuSprBankSet(DlxGrp[badge], 8 + player->slot, DlxPlayerBankTbl[0][player->slot]);
+    }
+    if (state == 2) {
+        HuSprBankSet(DlxGrp[badge], 8 + player->slot, 13 + player->comDif);
+    }
+}
+
+/* Sprite placement for one player record: group unk00 + 0x23 gets members 2 and 3 reset and placed, and member DlxGrp[33] gets bank unk00 + 8 with comDif + 0xD; the charNo + 0x12 local is computed but never read. */
+void fn_1_2590(MDMIC_PLAYER *rec)
+{
+    s16 grpNo;
     s16 bankGrp;
-    volatile s16 unused;
+    s16 unused;
 
-    slot = rec->index + 0x23;
+    grpNo = rec->slot + 0x23;
     unused = rec->charNo + 0x12;
-    bankGrp = 33;
-    HuSprAttrReset(lbl_1_bss_56A[slot], 2, HUSPR_ATTR_DISPOFF);
-    HuSprAttrReset(lbl_1_bss_56A[slot], 3, HUSPR_ATTR_DISPOFF);
-    HuSprPosSet(lbl_1_bss_56A[slot], 2, lbl_1_rodata_B8, lbl_1_rodata_BC);
-    HuSprPosSet(lbl_1_bss_56A[slot], 3, lbl_1_rodata_C0, lbl_1_rodata_BC);
-    HuSprBankSet(lbl_1_bss_56A[bankGrp], rec->index + 8, rec->comDif + 13);
+    bankGrp = 0x21;
+    HuSprAttrReset(DlxGrp[grpNo], 2, 4);
+    HuSprAttrReset(DlxGrp[grpNo], 3, 4);
+    HuSprPosSet(DlxGrp[grpNo], 2, -52.0f, -48.0f);
+    HuSprPosSet(DlxGrp[grpNo], 3, 52.0f, -48.0f);
+    HuSprBankSet(DlxGrp[bankGrp], rec->slot + 8, rec->comDif + 0xD);
 }
 
-/* 0x026E4 fn_1_26E4: sets display-off on members 2 and 3 of group lbl_1_bss_56A[index + 35] for one
- * player record. Like fn_1_2590, the original keeps two dead stack stores (charNo + 18 and 33); the
- * volatile locals reproduce them so the frame matches. */
-void fn_1_26E4(MDMIC_PLAYER_REC *rec)
+/* Sprite attribute setter for one player record: group unk00 + 0x23 gets members 2 and 3 set to attr 4; the charNo + 0x12 and 0x21 locals are computed but never read. */
+void fn_1_26E4(MDMIC_PLAYER *rec)
 {
-    s16 slot;
-    volatile s16 charTmp;
-    volatile s16 grpTmp;
+    s16 grpNo;
+    s16 unused;
+    s16 bankGrp;
 
-    slot = rec->index + 0x23;
-    charTmp = rec->charNo + 0x12;
-    grpTmp = 33;
-    HuSprAttrSet(lbl_1_bss_56A[slot], 2, HUSPR_ATTR_DISPOFF);
-    HuSprAttrSet(lbl_1_bss_56A[slot], 3, HUSPR_ATTR_DISPOFF);
+    grpNo = rec->slot + 0x23;
+    unused = rec->charNo + 0x12;
+    bankGrp = 0x21;
+    HuSprAttrSet(DlxGrp[grpNo], 2, 4);
+    HuSprAttrSet(DlxGrp[grpNo], 3, 4);
 }
 
-/* 0x02788 fn_1_2788: sets member index + 8 of lbl_1_bss_56A[33] to the bank from comDif + 13, plays
- * SE 0x25, then stores lbl_1_rodata_AC in the float of lbl_1_bss_380[index] picked by sel (0 is a, 1 is b).
- * Like fn_1_26E4, the original keeps two dead stack stores (index + 35 and charNo + 18); the volatile
- * locals reproduce them so the frame matches. */
-void fn_1_2788(MDMIC_PLAYER_REC *rec, s8 sel)
+/* Sprite bank and sound for one player record: sets bank unk00 + 8 of DlxGrp[33] from comDif + 0xD, plays sound 0x25, and stores 2 in the arg2 float (0 or 1) of DlxDifScale[unk00]. */
+void fn_1_2788(MDMIC_PLAYER *rec, s8 arg2)
 {
-    volatile s16 slotTmp;
-    volatile s16 charTmp;
-    s16 grp;
+    s16 grpIdx;
+    s16 unused;
+    s16 bankGrp;
 
-    slotTmp = rec->index + 0x23;
-    charTmp = rec->charNo + 0x12;
-    grp = 33;
-    HuSprBankSet(lbl_1_bss_56A[grp], rec->index + 8, rec->comDif + 13);
+    grpIdx = rec->slot + 0x23;
+    unused = rec->charNo + 0x12;
+    bankGrp = 0x21;
+    HuSprBankSet(DlxGrp[bankGrp], rec->slot + 8, rec->comDif + 0xD);
     HuAudFXPlay(0x25);
-    (&lbl_1_bss_380[rec->index].a)[sel] = lbl_1_rodata_AC;
+    DlxDifScale[rec->slot][arg2] = 2.0f;
 }
 
-/* 0x02864 fn_1_2864: per frame, for each of the eight player records: eases the two scale floats of
- * lbl_1_bss_380[i] toward 1 with fn_1_1BD8C, sets the scale of the record's group (lbl_1_bss_56A[index + 35],
- * members 2 and 3), scales the badge member 8 + index of lbl_1_bss_56A[33] by the larger axis, then sets
- * the two colors of the group's member 0 (rgb from table row) and member 1 (the bump between the from and
- * to colors at time lbl_1_bss_28 over 30 frames). */
+/* Per-player sprite scale and colour pass: for each of the 8 records, eases the x and y scale pair in DlxDifScale with DlxAverage, sets group DlxGrp[unk00 + 0x23] members 2 and 3 to those scales and member 1 of DlxGrp[33] to the larger one, then colours member 0 from the row DlxColorTbl[(i % 4) + 2] and member 1 from its fn_1_1BF40 blend. */
 void fn_1_2864(void)
 {
     s16 i;
@@ -1132,553 +804,820 @@ void fn_1_2864(void)
     f32 sy;
 
     for (i = 0; i < 8; i++) {
-        sx = lbl_1_bss_380[i].a = fn_1_1BD8C(5, lbl_1_bss_380[i].a, lbl_1_rodata_7C);
-        sy = lbl_1_bss_380[i].b = fn_1_1BD8C(5, lbl_1_bss_380[i].b, lbl_1_rodata_7C);
-        HuSprScaleSet(lbl_1_bss_56A[0x23 + lbl_1_bss_426[i].index], 2, sx, sx);
-        HuSprScaleSet(lbl_1_bss_56A[0x23 + lbl_1_bss_426[i].index], 3, sy, sy);
+        sx = DlxDifScale[i][0] = DlxAverage(DlxDifScale[i][0], 1.0f, 5);
+        sy = DlxDifScale[i][1] = DlxAverage(DlxDifScale[i][1], 1.0f, 5);
+        HuSprScaleSet(DlxGrp[0x23 + DlxPlayer[i].slot], 2, sx, sx);
+        HuSprScaleSet(DlxGrp[0x23 + DlxPlayer[i].slot], 3, sy, sy);
         if (sx < sy) {
-            HuSprScaleSet(lbl_1_bss_56A[33], lbl_1_bss_426[i].index + 8, sy, sy);
+            HuSprScaleSet(DlxGrp[33], DlxPlayer[i].slot + 8, sy, sy);
         } else {
-            HuSprScaleSet(lbl_1_bss_56A[33], lbl_1_bss_426[i].index + 8, sx, sx);
+            HuSprScaleSet(DlxGrp[33], DlxPlayer[i].slot + 8, sx, sx);
         }
         row = (i % 4) + 2;
-        r = lbl_1_data_326[row * 12 + 8];
-        g = lbl_1_data_326[row * 12 + 9];
-        b = lbl_1_data_326[row * 12 + 10];
-        HuSprColorSet(lbl_1_bss_56A[0x23 + lbl_1_bss_426[i].index], 0, r, g, b);
+        r = DlxColorTbl[row][2].r;
+        g = DlxColorTbl[row][2].g;
+        b = DlxColorTbl[row][2].b;
+        HuSprColorSet(DlxGrp[0x23 + DlxPlayer[i].slot], 0, r, g, b);
         row = (i % 4) + 2;
-        r = fn_1_1BF40(lbl_1_data_326[row * 12 + 0], lbl_1_data_326[row * 12 + 4], lbl_1_bss_28,
-                       lbl_1_rodata_70);
-        g = fn_1_1BF40(lbl_1_data_326[row * 12 + 1], lbl_1_data_326[row * 12 + 5], lbl_1_bss_28,
-                       lbl_1_rodata_70);
-        b = fn_1_1BF40(lbl_1_data_326[row * 12 + 2], lbl_1_data_326[row * 12 + 6], lbl_1_bss_28,
-                       lbl_1_rodata_70);
-        HuSprColorSet(lbl_1_bss_56A[0x23 + lbl_1_bss_426[i].index], 1, r, g, b);
+        r = fn_1_1BF40(DlxColorTbl[row][0].r, DlxColorTbl[row][1].r, DlxColorTimer, 30.0f);
+        g = fn_1_1BF40(DlxColorTbl[row][0].g, DlxColorTbl[row][1].g, DlxColorTimer, 30.0f);
+        b = fn_1_1BF40(DlxColorTbl[row][0].b, DlxColorTbl[row][1].b, DlxColorTimer, 30.0f);
+        HuSprColorSet(DlxGrp[0x23 + DlxPlayer[i].slot], 1, r, g, b);
     }
 }
 
-/* 0x032D8 fn_1_32D8: sets display-off on members 0 and 1 of group lbl_1_bss_56A[index + 34], then
- * turns member 1 back on when flag is nonzero. */
-void fn_1_32D8(s16 index, s32 unusedArg, s8 flag)
+/* Stores the constant 1.0 in both floats of the eight pairs in DlxDifScale. */
+void fn_1_2DA8(void)
+{
+    s16 i;
+
+    for (i = 0; i < 8; i++) {
+        DlxDifScale[i][0] = 1.0f;
+        DlxDifScale[i][1] = 1.0f;
+    }
+}
+
+/* Panel update: for each of the 5 panel groups copies the position, scale and priority of the base group
+ * (DlxGrp ids picked by board and mode) onto the overlay group (id 42 + i) and pulses its color with the
+ * sine hump fn_1_1BF40 between two rows of DlxColorTbl. */
+void DlxModeCursorMain(void)
+{
+    MDMIC_SPRXFORM xf;
+    s16 grps[6] = { 12, 12, 12, 12, 12, 34 };
+    s16 prio;
+    s16 i;
+    s16 j;
+    s16 row;
+    s32 r;
+    s32 g;
+    s32 b;
+
+    grps[0] += DlxSetting.modeNo;
+    grps[1] += DlxSetting.mode;
+    for (i = 0; i < 1; i++) {
+        DlxSprGrpInfoGet(DlxGrp[grps[i]], &xf, &prio);
+        HuSprGrpPosSet(DlxGrp[grps[5] + i], xf.x, xf.y);
+        HuSprGrpScaleSet(DlxGrp[grps[5] + i], xf.scale, xf.scale);
+        for (j = 0; j < 2; j++) {
+            HuSprPriSet(DlxGrp[grps[5] + i], j, prio + j - 5);
+        }
+        row = i + 6;
+        r = DlxColorTbl[row][2].r;
+        g = DlxColorTbl[row][2].g;
+        b = DlxColorTbl[row][2].b;
+        HuSprColorSet(DlxGrp[grps[5] + i], 0, r, g, b);
+        row = i + 6;
+        r = fn_1_1BF40(DlxColorTbl[row][0].r, DlxColorTbl[row][1].r, DlxColorTimer, 30.0f);
+        g = fn_1_1BF40(DlxColorTbl[row][0].g, DlxColorTbl[row][1].g, DlxColorTimer, 30.0f);
+        b = fn_1_1BF40(DlxColorTbl[row][0].b, DlxColorTbl[row][1].b, DlxColorTimer, 30.0f);
+        HuSprColorSet(DlxGrp[grps[5] + i], 1, r, g, b);
+    }
+}
+
+/* Sprite attribute helper: group DlxGrp[0x22 + idx] gets members 0 and 1 set to attr 4; member 1 is reset to attr 4 when enable is set; unused is the (ignored) second argument. */
+void fn_1_32D8(s16 idx, s16 unused, s8 enable)
 {
     s16 grp;
 
-    grp = index + 0x22;
-    HuSprAttrSet(lbl_1_bss_56A[grp], 0, HUSPR_ATTR_DISPOFF);
-    HuSprAttrSet(lbl_1_bss_56A[grp], 1, HUSPR_ATTR_DISPOFF);
-    if (flag != 0) {
-        HuSprAttrReset(lbl_1_bss_56A[grp], 1, HUSPR_ATTR_DISPOFF);
+    grp = 0x22 + idx;
+    HuSprAttrSet(DlxGrp[grp], 0, 4);
+    HuSprAttrSet(DlxGrp[grp], 1, 4);
+    if (enable) {
+        HuSprAttrReset(DlxGrp[grp], 1, 4);
     }
 }
 
-/* 0x03388 fn_1_3388: builds the screen's message window (lbl_1_data_408) and its sprite group
- * (lbl_1_data_40A). The group gets one sprite loaded from data 0xB30013 and sits at a fixed position. */
-void fn_1_3388(void)
+s16 DlxSubWin = -1;
+s16 DlxSubWinGrp = -1;
+
+/* Window and sprite group setup: creates window DlxSubWin (0xFC x 0x20, speaker -1, frame 0), sets its TP level, hides it and sets attr 0x4800. Then creates group DlxSubWinGrp with five slots, adds one sprite read from data 0xB30013, places the group at (372, 326) and sets attr 4. */
+void DlxSubHelpWinInit(void)
 {
     HUSPR_GROUPID grp;
     HUSPRID spr;
     ANIMDATA *anim;
 
-    lbl_1_data_408 = HuWinExCreateFrame(lbl_1_rodata_DC, lbl_1_rodata_E0, 0xFC, 0x20, -1, 0);
-    HuWinBGTPLvlSet(lbl_1_data_408, lbl_1_rodata_40);
-    HuWinDispOff(lbl_1_data_408);
-    HuWinAttrSet(lbl_1_data_408, 0x4800);
-    grp = lbl_1_data_40A = HuSprGrpCreate(5);
+    DlxSubWin = HuWinExCreateFrame(242.0f, 306.0f, 0xFC, 0x20, -1, 0);
+    HuWinBGTPLvlSet(DlxSubWin, 0.0f);
+    HuWinDispOff(DlxSubWin);
+    HuWinAttrSet(DlxSubWin, 0x4800);
+    grp = DlxSubWinGrp = HuSprGrpCreate(5);
     anim = HuSprAnimRead(HuDataSelHeapReadNum(0xB30013, 0x10000000, 2));
     spr = HuSprCreate(anim, 0x1770, 0);
     HuSprGrpMemberSet(grp, 0, spr);
-    HuSprGrpPosSet(grp, lbl_1_rodata_98, lbl_1_rodata_E4);
+    HuSprGrpPosSet(grp, 372.0f, 326.0f);
     HuSprGrpAttrSet(grp, 4);
 }
 
-/* 0x034B8 fn_1_34B8: show is 0 to hide the message window lbl_1_data_408 and set display-off on its sprite
- * group lbl_1_data_40A. Otherwise shows the window, clears display-off on the group, sets message messNum
- * and a speed of 0. */
-void fn_1_34B8(s16 show, u32 messNum)
+/* Window show/hide and message helper: arg1 0 hides window DlxSubWin and sets attr 4 on group DlxSubWinGrp; otherwise shows the window, resets attr 4 on the group, and sets message arg2 with speed 0. */
+void DlxSubHelpWinShow(s16 arg1, u32 arg2)
 {
-    if (show == 0) {
-        HuWinDispOff(lbl_1_data_408);
-        HuSprGrpAttrSet(lbl_1_data_40A, 4);
+    if (arg1 == 0) {
+        HuWinDispOff(DlxSubWin);
+        HuSprGrpAttrSet(DlxSubWinGrp, 4);
     } else {
-        HuWinDispOn(lbl_1_data_408);
-        HuSprGrpAttrReset(lbl_1_data_40A, 4);
-        HuWinMesSet(lbl_1_data_408, messNum);
-        HuWinMesSpeedSet(lbl_1_data_408, 0);
+        HuWinDispOn(DlxSubWin);
+        HuSprGrpAttrReset(DlxSubWinGrp, 4);
+        HuWinMesSet(DlxSubWin, arg2);
+        HuWinMesSpeedSet(DlxSubWin, 0);
     }
 }
 
-/* 0x03C80 fn_1_3C80: for group lbl_1_bss_56A[grpNo], when pos is not NULL, moves the group to pos x and y
- * and sets both scale axes to pos z. When flag is not -1, sets display-off on the group if flag is 0,
- * otherwise clears it. */
-void fn_1_3C80(s16 grpNo, HuVecF *pos, s16 flag)
+/* Per frame: eases the 8 slot portrait scales (380) toward 1.0, mirrors the larger axis onto the badge sprite, and pulses the portrait color (DlxColorTbl rows of 12: from rgb at +0, to rgb at +4, flash rgb at +8). */
+void fn_1_355C(void)
 {
-    if (pos) {
-        HuSprGrpPosSet(lbl_1_bss_56A[grpNo], pos->x, pos->y);
-        HuSprGrpScaleSet(lbl_1_bss_56A[grpNo], pos->z, pos->z);
+    DlxArrowMain();
+    fn_1_2864();
+    if (++DlxColorTimer > 30) {
+        DlxColorTimer = 0;
     }
-    if (flag != -1) {
-        if (flag == 0) {
-            HuSprGrpAttrSet(lbl_1_bss_56A[grpNo], 4);
+}
+
+/* Module object init: clears the four DlxArrowF flags and sets the four DlxArrowScale values and DlxArrowScaleHome to 1; sets both members of the eight DlxDifScale pairs to it, clears DlxColorTimer and installs fn_1_355C as the object's objFunc. */
+void fn_1_3B78(OMOBJ *obj)
+{
+    DlxArrowInit();
+    fn_1_2DA8();
+    DlxColorTimer = 0;
+    obj->objFunc = (OMOBJFUNC) fn_1_355C;
+}
+
+/* Sprite group position, scale and attribute helper: when posScale is not null, group DlxGrp[idx] gets position (posScale[0], posScale[1]) and scale posScale[2] on both axes. attrMode -1 does nothing; 0 sets attr 4 on the group and any other value resets it. */
+void fn_1_3C80(s16 idx, f32 *posScale, s16 attrMode)
+{
+    if ((u32) posScale != 0) {
+        HuSprGrpPosSet(DlxGrp[idx], posScale[0], posScale[1]);
+        HuSprGrpScaleSet(DlxGrp[idx], posScale[2], posScale[2]);
+    }
+    if (attrMode != -1) {
+        if (attrMode == 0) {
+            HuSprGrpAttrSet(DlxGrp[idx], 4);
         } else {
-            HuSprGrpAttrReset(lbl_1_bss_56A[grpNo], 4);
+            HuSprGrpAttrReset(DlxGrp[idx], 4);
         }
     }
 }
 
-/* 0x03D6C fn_1_3D6C: sets display-off on group lbl_1_bss_56A[grpNo], then clears display-off on
- * memberA and memberB when each is not -1. */
-void fn_1_3D6C(s16 grpNo, s16 memberA, s16 memberB)
+/* Sprite group attribute helper: group DlxGrp[idx] gets attr 4 (HuSprGrpAttrSet); members member1 and member2 each get attr 4 reset (HuSprAttrReset), skipped when the member is -1. */
+void fn_1_3D6C(s16 idx, s16 member1, s16 member2)
 {
-    HuSprGrpAttrSet(lbl_1_bss_56A[grpNo], 4);
-    if (memberA != -1) {
-        HuSprAttrReset(lbl_1_bss_56A[grpNo], memberA, 4);
+    HuSprGrpAttrSet(DlxGrp[idx], 4);
+    if (member1 != -1) {
+        HuSprAttrReset(DlxGrp[idx], member1, 4);
     }
-    if (memberB != -1) {
-        HuSprAttrReset(lbl_1_bss_56A[grpNo], memberB, 4);
+    if (member2 != -1) {
+        HuSprAttrReset(DlxGrp[idx], member2, 4);
     }
 }
 
-/* 0x03E2C fn_1_3E2C: registers a slot for group lbl_1_bss_56A[grpNo] and member memberNo (keys), with
- * position x and y and value group lbl_1_bss_56A[valueNo]. The slot is an active one with the same keys
- * when it exists, otherwise the first inactive one; nothing is written when all 32 are active. Then
- * scales the group (memberNo -1) or the member to scale on both axes. */
-void fn_1_3E2C(s16 grpNo, s16 memberNo, f32 x, f32 y, f32 scale, s16 valueNo)
+/* Sprite slot record and scale helper: finds the DlxSprOfs slot for group DlxGrp[grpIdx] and sprite sprNo, or the first free slot. Stores altIdx's group, the group, sprNo, posX and posY there. Then scales: sprNo -1 scales the whole group, otherwise member sprNo, both axes by scale. */
+void fn_1_3E2C(s16 grpIdx, s16 sprNo, f32 posX, f32 posY, f32 scale, s16 altIdx)
 {
-    fn_1_E64(lbl_1_bss_56A[grpNo], memberNo, lbl_1_bss_56A[valueNo], x, y);
-    if (memberNo == -1) {
-        HuSprGrpScaleSet(lbl_1_bss_56A[grpNo], scale, scale);
+    DlxSprOfsSet(DlxGrp[grpIdx], sprNo, DlxGrp[altIdx], posX, posY);
+    if (sprNo == -1) {
+        HuSprGrpScaleSet(DlxGrp[grpIdx], scale, scale);
     } else {
-        HuSprScaleSet(lbl_1_bss_56A[grpNo], memberNo, scale, scale);
+        HuSprScaleSet(DlxGrp[grpIdx], sprNo, scale, scale);
     }
 }
 
-/* 0x03FD0 fn_1_3FD0: clears the active flag of every slot whose keyA is the group id lbl_1_bss_56A[slot]
-   and whose keyB is keyB. */
-void fn_1_3FD0(s16 slot, s16 keyB)
+/* Slot release: clears unk00 of every DlxSprOfs slot that is in use for group DlxGrp[grpIdx] and sprite sprNo. */
+void fn_1_3FD0(s16 grpIdx, s16 sprNo)
 {
-    MDMICSLOT *entry;
-    s16 group;
-    s16 i;
-
-    group = lbl_1_bss_56A[slot];
-    for (i = 0, entry = lbl_1_bss_660; i < 0x20; i++, entry++) {
-        if (entry->active != 0 && entry->keyA == group && entry->keyB == keyB) {
-            entry->active = 0;
-        }
-    }
+    DlxSprOfsReset(DlxGrp[grpIdx], sprNo);
 }
 
-/* 0x0406C fn_1_406C: clears every slot. */
+/* Same as DlxSprOfsClear. */
 void fn_1_406C(void)
 {
-    MDMICSLOT *slot;
-    s16 i;
-
-    for (i = 0, slot = lbl_1_bss_660; i < 0x20; i++, slot++) {
-        slot->active = 0;
-    }
+    DlxSprOfsClear();
 }
 
-/* 0x040B4 fn_1_40B4: sets the priority of every sprite of group lbl_1_bss_56A[slot] to prio. */
-void fn_1_40B4(s16 slot, s16 prio)
+/* Sprite priority setter: sets prio on every member of group DlxGrp[grpIdx], up to the member count (sprNum) of its HuSprGrpData entry. */
+void fn_1_40B4(s16 grpIdx, s16 prio)
 {
     HUSPR_GROUP *grp;
     s16 i;
 
-    grp = &HuSprGrpData[lbl_1_bss_56A[slot]];
+    grp = &HuSprGrpData[DlxGrp[grpIdx]];
     for (i = 0; i < grp->sprNum; i++) {
-        HuSprPriSet(lbl_1_bss_56A[slot], i, prio);
+        HuSprPriSet(DlxGrp[grpIdx], i, prio);
     }
 }
 
-/* 0x04158 fn_1_4158: sets the bank of member memberNo in the group whose id is lbl_1_bss_56A[index]. */
-void fn_1_4158(s16 index, s16 memberNo, s16 bank)
+/* Sets the bank of group DlxGrp[arg1]. */
+void fn_1_4158(s16 arg1, s16 arg2, s16 arg3)
 {
-    HuSprBankSet(lbl_1_bss_56A[index], memberNo, bank);
+    HuSprBankSet(DlxGrp[arg1], arg2, arg3);
 }
 
-/* 0x041A4 fn_1_41A4: moves and scales sprite group lbl_1_bss_56A[index] along start -> via (-> end when
-   given) at frame time of dur. Without end the path is start -> via; with end it is start -> via -> end. */
-void fn_1_41A4(s16 index, s16 time, s16 dur, HuVecF *start, HuVecF *via, HuVecF *end)
+/* Group path interpolation: cur runs from 0 to end. Without to, the position lerps from from to mid; with to, it lerps from to mid over the first half and mid to to over the second. cur at or below 0 copies from, at or past end copies the last point. The result x, y set the group position and z sets its scale on both axes. */
+void fn_1_41A4(s16 grpIdx, s16 cur, s16 end, HuVecF *from, HuVecF *mid, HuVecF *to)
 {
     HuVecF v;
 
-    if (!end) {
-        if (time <= 0) {
-            memcpy(&v, start, sizeof(HuVecF));
-        } else if (time >= dur) {
-            memcpy(&v, via, sizeof(HuVecF));
+    if (!to) {
+        if (cur <= 0) {
+            memcpy(&v, from, sizeof(HuVecF));
+        } else if (cur >= end) {
+            memcpy(&v, mid, sizeof(HuVecF));
         } else {
-            v.x = fn_1_1BE58(start->x, via->x, time, dur);
-            v.y = fn_1_1BE58(start->y, via->y, time, dur);
-            v.z = fn_1_1BE58(start->z, via->z, time, dur);
+            v.x = DlxEaseOut(from->x, mid->x, cur, end);
+            v.y = DlxEaseOut(from->y, mid->y, cur, end);
+            v.z = DlxEaseOut(from->z, mid->z, cur, end);
         }
     } else {
-        if (time <= 0) {
-            memcpy(&v, start, sizeof(HuVecF));
-        } else if (time >= dur) {
-            memcpy(&v, end, sizeof(HuVecF));
-        } else if (time <= dur / 2) {
-            v.x = fn_1_1BE58(start->x, via->x, time, dur / 2);
-            v.y = fn_1_1BE58(start->y, via->y, time, dur / 2);
-            v.z = fn_1_1BE58(start->z, via->z, time, dur / 2);
+        if (cur <= 0) {
+            memcpy(&v, from, sizeof(HuVecF));
+        } else if (cur >= end) {
+            memcpy(&v, to, sizeof(HuVecF));
+        } else if (cur <= end / 2) {
+            v.x = DlxEaseOut(from->x, mid->x, cur, end / 2);
+            v.y = DlxEaseOut(from->y, mid->y, cur, end / 2);
+            v.z = DlxEaseOut(from->z, mid->z, cur, end / 2);
         } else {
-            v.x = fn_1_1BE58(via->x, end->x, time - dur / 2, dur / 2);
-            v.y = fn_1_1BE58(via->y, end->y, time - dur / 2, dur / 2);
-            v.z = fn_1_1BE58(via->z, end->z, time - dur / 2, dur / 2);
+            v.x = DlxEaseOut(mid->x, to->x, cur - end / 2, end / 2);
+            v.y = DlxEaseOut(mid->y, to->y, cur - end / 2, end / 2);
+            v.z = DlxEaseOut(mid->z, to->z, cur - end / 2, end / 2);
         }
     }
-    HuSprGrpPosSet(lbl_1_bss_56A[index], v.x, v.y);
-    HuSprGrpScaleSet(lbl_1_bss_56A[index], v.z, v.z);
+    HuSprGrpPosSet(DlxGrp[grpIdx], v.x, v.y);
+    HuSprGrpScaleSet(DlxGrp[grpIdx], v.z, v.z);
 }
 
-/* 0x063B0 fn_1_63B0: model state machine. Mode 0 sets the attr on the two models in lbl_1_bss_96 and clears
-   lbl_1_bss_9A. Otherwise it plays two sounds, resets those two models, sets the flag at +0x58 of the work
-   pointer at +0x120 of their Hu3DData record, sets lbl_1_bss_9A, waits a frame, and shifts the lbl_1_bss_C
-   models to their motions. Then it sets the attr on lbl_1_bss_10's model, clears objFunc of lbl_1_bss_14,
-   sets the attr on the eight model records in lbl_1_bss_A0, and sleeps 300 frames. */
-void fn_1_63B0(s16 mode)
+/* Sets the 16-bit value through the module object's motion-id pointer. */
+void DlxPageStatSet(s16 arg1)
 {
-    HU3D_MODEL *model = NULL;
-    void *work = NULL;
-    OMOBJ *obj;
-    OMOBJ *guide;
-    MDMIC_MODEL_REC *rec;
-    s16 i;
-    s16 j;
+    OMOBJ *work;
 
-    if (mode == 0) {
-        Hu3DModelAttrSet(lbl_1_bss_96[0], 1);
-        Hu3DModelAttrSet(lbl_1_bss_96[1], 1);
-        lbl_1_bss_9A = 0;
-    } else {
-        HuAudFXPlay(0x38C);
-        HuAudFXPlay(0x38F);
-        Hu3DModelAttrReset(lbl_1_bss_96[0], 1);
-        Hu3DModelAttrReset(lbl_1_bss_96[1], 1);
-        model = &Hu3DData[lbl_1_bss_96[0]];
-        work = *(void **) ((u8 *) model + 0x120);
-        *(s16 *) ((u8 *) work + 0x58) = 1;
-        lbl_1_bss_9A = 1;
-        HuPrcVSleep();
-        obj = lbl_1_bss_C;
-        Hu3DModelCameraInfoSet(obj->mdlId[0], 1);
-        for (i = 0; i < 4; i++) {
-            Hu3DModelAttrSet(obj->mdlId[i], 1);
-            Hu3DMotionShiftSet(obj->mdlId[i], obj->mtnId[i], lbl_1_rodata_40, lbl_1_rodata_40, HU3D_MOTATTR_LOOP);
-        }
-        for (i = 0; i < 3; i++) {
-            Hu3DModelAttrReset(obj->mdlId[i + 5], 1);
-            Hu3DMotionShiftSet(obj->mdlId[i + 5], obj->mtnId[i + 5], lbl_1_rodata_40, lbl_1_rodata_40,
-                               HU3D_MOTATTR_LOOP);
-        }
-        guide = lbl_1_bss_10;
-        Hu3DModelAttrSet(guide->mdlId[0], 1);
-        lbl_1_bss_14->objFunc = NULL;
-        for (j = 0, rec = lbl_1_bss_A0; j < 8; j++, rec++) {
-            Hu3DModelAttrSet(rec->modelId, 1);
-        }
-        HuPrcSleep(300);
-    }
+    work = DlxPageObj;
+    *work->mtnId = arg1;
 }
 
-/* 0x05330 fn_1_5330: on mode 0 clears objFunc of lbl_1_bss_14. Then every model record in lbl_1_bss_A0 gets
-   attr 1 set on mode 0 and reset otherwise. */
-void fn_1_5330(s16 mode)
+/* Returns 1 once the module object's work[0] has reached 10. */
+s16 DlxPageReadyCheck(void)
 {
-    MDMIC_MODEL_REC *rec = NULL;
-    s16 i;
+    OMOBJ *work;
 
-    if (mode == 0) {
-        lbl_1_bss_14->objFunc = NULL;
+    work = DlxPageObj;
+    if ((u32) work->work[0] >= 10) {
+        return 1;
     }
-    for (i = 0, rec = lbl_1_bss_A0; i < 8; i++, rec++) {
-        if (mode == 0) {
-            Hu3DModelAttrSet(rec->modelId, 1);
-        } else {
-            Hu3DModelAttrReset(rec->modelId, 1);
-        }
-    }
+    return 0;
 }
 
-/* 0x05048 fn_1_5048: plays sound effect 0x347, 0x348 or 0x349 for type 1, 2 or 3, then shifts lbl_1_bss_10's
-   model to mtnId[2] over 10 frames (no attr) and installs fn_1_4F28 to wait for the motion to end. */
-void fn_1_5048(s16 type)
+/* Module hand-off wait: clears the module object's motion value, work[0-3] and objFunc, sets objFunc to func, then sleeps a frame at a time until the motion value is nonzero. */
+void DlxPageExec(OMOBJFUNC func)
 {
-    OMOBJ *obj;
+    OMOBJ *obj = DlxPageObj;
 
-    if (type == 1) {
-        HuAudFXPlay(0x347);
-    }
-    if (type == 2) {
-        HuAudFXPlay(0x348);
-    }
-    if (type == 3) {
-        HuAudFXPlay(0x349);
-    }
-    obj = lbl_1_bss_10;
-    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[2], lbl_1_rodata_40, lbl_1_rodata_74, 0);
+    DlxPageStatSet(0);
     obj->work[0] = 0;
-    obj->objFunc = fn_1_4F28;
-}
-
-/* 0x04FB0 fn_1_4FB0: shifts lbl_1_bss_10's model to motion mtnId[mtnIdx] with the given end time and attr. When
-   nextIdx is not -1, stores it in work[0] and installs fn_1_4F28 to wait for the motion to end. */
-void fn_1_4FB0(s16 mtnIdx, f32 shiftEnd, u32 attr, s16 nextIdx)
-{
-    OMOBJ *obj;
-
-    obj = lbl_1_bss_10;
-    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[mtnIdx], lbl_1_rodata_40, shiftEnd, attr);
-    if (nextIdx != -1) {
-        obj->work[0] = nextIdx;
-        obj->objFunc = fn_1_4F28;
-    }
-}
-
-/* 0x04F28 fn_1_4F28: once the model's motion has ended, shifts it to the loop motion mtnId[work[0]] over 10
-   frames, clears work[0] and objFunc. */
-void fn_1_4F28(OMOBJ *obj)
-{
-    if (Hu3DMotionEndCheck(obj->mdlId[0])) {
-        Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[obj->work[0]], lbl_1_rodata_40, lbl_1_rodata_74, HU3D_MOTATTR_LOOP);
-        obj->work[0] = 0;
-        obj->objFunc = NULL;
-    }
-}
-
-/* 0x04E84 fn_1_4E84: starts the walk on lbl_1_bss_10. Sets the second motion (loop, from 0 to 10 frames), the
-   motion speed lbl_1_rodata_AC, installs fn_1_4D7C and waits until that callback clears objFunc. */
-void fn_1_4E84(void)
-{
-    OMOBJ *obj;
-
-    obj = lbl_1_bss_10;
-    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[1], lbl_1_rodata_40, lbl_1_rodata_74, HU3D_MOTATTR_LOOP);
-    Hu3DMotionShiftSpeedSet(obj->mdlId[0], lbl_1_rodata_AC);
-    obj->work[0] = 0;
-    obj->objFunc = fn_1_4D7C;
-    while (obj->objFunc) {
+    obj->work[1] = 0;
+    obj->work[2] = 0;
+    obj->work[3] = 0;
+    obj->objFunc = func;
+    while (obj->mtnId[0] == 0) {
         HuPrcVSleep();
     }
 }
 
-/* 0x04D7C fn_1_4D7C: walks the model along the two-point track for 90 frames (time is work[0]), then sets its
-   loop motion and clears objFunc. */
-void fn_1_4D7C(OMOBJ *obj)
+/* Module object spawn: adds the two plain objects DlxPageObj and DlxSlotObj in the object manager DlxObjMan (prio 0x1000, 2 models, 2 motions, no group, no callback), then adds DlxCursorObj the same way with fn_1_3B78 as its callback. */
+void DlxObjInit(void)
 {
-    HuVecF track[2] = { { 0.0f, 0.0f, 300.0f }, { -290.0f, 0.0f, 800.0f } };
-
-    fn_1_1CAF0(obj->mdlId[0], &track[0], &track[1], (f32) obj->work[0], lbl_1_rodata_100, lbl_1_rodata_70);
-    if (++obj->work[0] > 90) {
-        Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[0], lbl_1_rodata_40, lbl_1_rodata_74, HU3D_MOTATTR_LOOP);
-        obj->work[0] = 0;
-        obj->objFunc = NULL;
-    }
+    DlxPageObj = omAddObjEx(DlxObjMan, 0x1000, 2, 2, -1, NULL);
+    DlxSlotObj = omAddObjEx(DlxObjMan, 0x1000, 2, 2, -1, NULL);
+    DlxCursorObj = omAddObjEx(DlxObjMan, 0x1000, 2, 2, -1, fn_1_3B78);
 }
 
-/* 0x1CAF0 fn_1_1CAF0: moves model from start to end at time of duration (eased linearly) and turns it toward
-   its travel direction; past duration it only turns the model toward rotY. Turns are eased over 10 frames. */
-void fn_1_1CAF0(HU3D_MODELID model, HuVecF *start, HuVecF *end, f32 time, f32 duration, f32 rotY)
-{
-    HuVecF pos;
-    HuVecF rot;
-    HuVecF newPos;
-    HuVecF newRot;
-    f32 startX;
-    f32 endX;
-    f32 startZ;
-    f32 endZ;
-
-    if (time <= duration) {
-        Hu3DModelPosGet(model, &pos);
-        Hu3DModelRotGet(model, &rot);
-        endX = end->x;
-        startX = start->x;
-        if (time <= 0.0f) {
-            newPos.x = startX;
-        } else if (time >= duration) {
-            newPos.x = endX;
-        } else {
-            newPos.x = startX + (time / duration) * (endX - startX);
-        }
-        newPos.y = pos.y;
-        endZ = end->z;
-        startZ = start->z;
-        if (time <= 0.0f) {
-            newPos.z = startZ;
-        } else if (time >= duration) {
-            newPos.z = endZ;
-        } else {
-            newPos.z = startZ + (time / duration) * (endZ - startZ);
-        }
-        pos.x -= newPos.x;
-        pos.z -= newPos.z;
-        newRot.y = -(180.0 * (atan2(pos.x, -pos.z) / M_PI));
-        if (rot.y - newRot.y > 180.0f) {
-            rot.y -= 360.0f;
-        } else if (rot.y - newRot.y < -180.0f) {
-            rot.y += 360.0f;
-        }
-        newRot.x = rot.x;
-        if (rot.y != newRot.y) {
-            newRot.y = (newRot.y + rot.y * 9.0f) / 10.0f;
-        }
-        newRot.z = rot.z;
-        Hu3DModelPosSetV(model, &newPos);
-        Hu3DModelRotSetV(model, &newRot);
-    } else {
-        Hu3DModelRotGet(model, &rot);
-        newRot.y = rotY;
-        if (rot.y - newRot.y > 180.0f) {
-            rot.y -= 360.0f;
-        } else if (rot.y - newRot.y < -180.0f) {
-            rot.y += 360.0f;
-        }
-        newRot.x = rot.x;
-        if (rot.y != newRot.y) {
-            newRot.y = (newRot.y + rot.y * 9.0f) / 10.0f;
-        }
-        newRot.z = rot.z;
-        Hu3DModelRotSetV(model, &newRot);
-    }
-}
-
-/* 0x0486C fn_1_486C: 3D model setup for lbl_1_bss_C. Mode 0 sets camera info on model 0, resets attributes on
-   models 0-3 and sets them on models 4-6; mode 1 swaps the two. Every model gets a Hu3DMotionShiftSet to its motion id. */
-void fn_1_486C(s16 mode)
+/* Model camera and attribute setter: on mode 0 model 0 of DlxStageObj gets camera bit 1, models 0-3 attr reset and models 5-7 attr set; mode 1 swaps the set and reset. Each model gets a Hu3DMotionShiftSet with attr 0x40001 and its motion id. */
+void DlxStageSet(s16 mode)
 {
     OMOBJ *obj;
     s16 i;
 
-    obj = lbl_1_bss_C;
+    obj = DlxStageObj;
     if (mode == 0) {
         Hu3DModelCameraInfoSet(obj->mdlId[0], 1);
         for (i = 0; i < 4; i++) {
             Hu3DModelAttrReset(obj->mdlId[i], 1);
-            Hu3DMotionShiftSet(obj->mdlId[i], obj->mtnId[i], lbl_1_rodata_40, lbl_1_rodata_40, 0x40000001);
+            Hu3DMotionShiftSet(obj->mdlId[i], obj->mtnId[i], 0.0f, 0.0f, 0x40000001);
         }
         for (i = 0; i < 3; i++) {
             Hu3DModelAttrSet(obj->mdlId[i + 5], 1);
-            Hu3DMotionShiftSet(obj->mdlId[i + 5], obj->mtnId[i + 5], lbl_1_rodata_40, lbl_1_rodata_40, 0x40000001);
+            Hu3DMotionShiftSet(obj->mdlId[i + 5], obj->mtnId[i + 5], 0.0f, 0.0f, 0x40000001);
         }
     }
     if (mode == 1) {
         Hu3DModelCameraInfoSet(obj->mdlId[0], 1);
         for (i = 0; i < 4; i++) {
             Hu3DModelAttrSet(obj->mdlId[i], 1);
-            Hu3DMotionShiftSet(obj->mdlId[i], obj->mtnId[i], lbl_1_rodata_40, lbl_1_rodata_40, 0x40000001);
+            Hu3DMotionShiftSet(obj->mdlId[i], obj->mtnId[i], 0.0f, 0.0f, 0x40000001);
         }
         for (i = 0; i < 3; i++) {
             Hu3DModelAttrReset(obj->mdlId[i + 5], 1);
-            Hu3DMotionShiftSet(obj->mdlId[i + 5], obj->mtnId[i + 5], lbl_1_rodata_40, lbl_1_rodata_40, 0x40000001);
+            Hu3DMotionShiftSet(obj->mdlId[i + 5], obj->mtnId[i + 5], 0.0f, 0.0f, 0x40000001);
         }
     }
 }
 
-/* 0x047BC fn_1_47BC: creates the two script objects lbl_1_bss_18 and lbl_1_bss_1C (no callback), and the
-   object lbl_1_bss_20 whose callback is fn_1_3B78. All three pass lbl_1_bss_8 as the first omAddObjEx argument. */
-void fn_1_47BC(void)
-{
-    lbl_1_bss_18 = omAddObjEx(lbl_1_bss_8, 0x1000, 2, 2, -1, NULL);
-    lbl_1_bss_1C = omAddObjEx(lbl_1_bss_8, 0x1000, 2, 2, -1, NULL);
-    lbl_1_bss_20 = omAddObjEx(lbl_1_bss_8, 0x1000, 2, 2, -1, fn_1_3B78);
-}
-
-/* 0x03B78 fn_1_3B78: object setup. Clears the four cursor directions (lbl_1_bss_3D4 to 0 and lbl_1_bss_3C4 to
-   1.0), sets lbl_1_bss_3C0 and both floats of the eight pairs in lbl_1_bss_380 to 1.0, clears lbl_1_bss_28 and
-   installs fn_1_355C as obj->objFunc. */
-void fn_1_3B78(OMOBJ *obj)
+/* Init objfunc of DlxStageObj: creates the seven stage models (0xB30000 to 6) with their motions, the shadow map on
+ * model 1 and the camera of model 0. Models 0 to 3 are shown, 5 to 7 hidden. */
+void DlxStageInit(OMOBJ *obj)
 {
     s16 i;
-    s16 j;
 
     for (i = 0; i < 4; i++) {
-        lbl_1_bss_3D4[i] = 0;
-        lbl_1_bss_3C4[i] = lbl_1_rodata_7C;
+        obj->mdlId[i] = Hu3DModelCreate(HuDataSelHeapReadNum(i + 0xB30000, HU_MEMNUM_OVL, 2));
+        obj->mtnId[i] = Hu3DMotionIDGet(obj->mdlId[i]);
     }
-    lbl_1_bss_3C0 = lbl_1_rodata_7C;
-    for (j = 0; j < 8; j++) {
-        lbl_1_bss_380[j].a = lbl_1_rodata_7C;
-        lbl_1_bss_380[j].b = lbl_1_rodata_7C;
+    for (i = 0; i < 3; i++) {
+        obj->mdlId[i + 5] = Hu3DModelCreate(HuDataSelHeapReadNum(i + 0xB30000 + 4, HU_MEMNUM_OVL, 2));
+        obj->mtnId[i + 5] = Hu3DMotionIDGet(obj->mdlId[i + 5]);
     }
-    lbl_1_bss_28 = 0;
-    obj->objFunc = (OMOBJFUNC) fn_1_355C;
+    Hu3DModelShadowMapSet(obj->mdlId[1]);
+    DlxStageSet(0);
+    obj->objFunc = NULL;
+    omSetStatBit(obj, 0x100);
 }
 
-/* 0x04728 fn_1_4728: starts a script step. Clears the done flag mtnId[0] and work[0..3] of the script object
-   lbl_1_bss_18, installs callback as its objFunc, then sleeps a frame at a time until the flag is set. */
-void fn_1_4728(OMOBJFUNC callback)
+/* Sets (arg1 == 0) or resets the attribute 1 of the object's first model. */
+void DlxGuideShow(s16 arg1)
 {
     OMOBJ *obj;
-    OMOBJ *flag;
 
-    obj = lbl_1_bss_18;
-    flag = lbl_1_bss_18;
-    flag->mtnId[0] = 0;
-    obj->work[0] = 0;
-    obj->work[1] = 0;
-    obj->work[2] = 0;
-    obj->work[3] = 0;
-    obj->objFunc = callback;
-    while (obj->mtnId[0] == 0) {
-        HuPrcVSleep();
-    }
-}
-
-/* 0x02DA8 fn_1_2DA8: sets both floats of the eight pairs in lbl_1_bss_380 to lbl_1_rodata_7C. */
-void fn_1_2DA8(void)
-{
-    s16 i;
-
-    for (i = 0; i < 8; i++) {
-        lbl_1_bss_380[i].a = lbl_1_rodata_7C;
-        lbl_1_bss_380[i].b = lbl_1_rodata_7C;
-    }
-}
-
-/* 0x04D18 fn_1_4D18: turns the attribute 1 of the model of lbl_1_bss_10 on (flag 0) or off. */
-void fn_1_4D18(s16 flag)
-{
-    OMOBJ *obj = lbl_1_bss_10;
-
-    if (flag == 0) {
+    obj = DlxGuideObj;
+    if (arg1 == 0) {
         Hu3DModelAttrSet(obj->mdlId[0], 1);
     } else {
         Hu3DModelAttrReset(obj->mdlId[0], 1);
     }
 }
 
-/* 0x0C274 fn_1_C274: installs fn_1_BFB8 as the callback of obj and sets the first motion flag of the
- * script object in lbl_1_bss_18. */
-void fn_1_C274(OMOBJ *obj)
+void fn_1_4D7C(OMOBJ *obj)
 {
-    OMOBJ *script;
+    HuVecF path[2] = { { 0.0f, 0.0f, 300.0f }, { -290.0f, 0.0f, 800.0f } };
 
-    obj->objFunc = fn_1_BFB8;
-    script = lbl_1_bss_18;
-    script->mtnId[0] = 1;
+    DlxModelMoveLineTurn(obj->mdlId[0], &path[0], &path[1], (f32) obj->work[0], 60.0f, 30.0f);
+    if (++obj->work[0] > 90) {
+        Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[0], 0.0f, 10.0f, 0x40000001);
+        obj->work[0] = 0;
+        obj->objFunc = NULL;
+    }
 }
 
-/* 0x14DCC fn_1_14DCC: clears two flag bytes, drops the callback of obj and sets the first motion flag
- * of the script object in lbl_1_bss_18. */
-void fn_1_14DCC(OMOBJ *obj)
+/* Model motion shift and wait: on the object in DlxGuideObj, shifts model 0 to motion 1 over 0 to 10 (attr 0x40000001) at speed 2, zeroes work[0] and sets objFunc to fn_1_4D7C, then sleeps a frame at a time until objFunc is cleared. */
+void DlxGuideWalk(void)
 {
-    OMOBJ *script;
+    OMOBJ *obj;
 
-    lbl_1_bss_476[7] = 0;
-    lbl_1_bss_476[5] = 0;
+    obj = DlxGuideObj;
+    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[1], 0.0f, 10.0f, 0x40000001);
+    Hu3DMotionShiftSpeedSet(obj->mdlId[0], 2.0f);
+    obj->work[0] = 0;
+    obj->objFunc = fn_1_4D7C;
+    while ((u32) obj->objFunc != 0) {
+        HuPrcVSleep();
+    }
+}
+
+void fn_1_4F28(OMOBJ *obj)
+{
+    if (Hu3DMotionEndCheck(obj->mdlId[0])) {
+        Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[obj->work[0]], 0.0f, 10.0f, HU3D_MOTATTR_LOOP);
+        obj->work[0] = 0;
+        obj->objFunc = NULL;
+    }
+}
+
+void fn_1_4FB0(s16 motion, f32 time, u32 attr, s16 next)
+{
+    OMOBJ *obj = DlxGuideObj;
+
+    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[motion], 0.0f, time, attr);
+    if (next != -1) {
+        obj->work[0] = next;
+        obj->objFunc = (OMOBJFUNC)fn_1_4F28;
+    }
+}
+
+void DlxGuideTalk(s16 mode)
+{
+    OMOBJ *obj;
+
+    if (mode == 1) {
+        HuAudFXPlay(0x347);
+    }
+    if (mode == 2) {
+        HuAudFXPlay(0x348);
+    }
+    if (mode == 3) {
+        HuAudFXPlay(0x349);
+    }
+    obj = DlxGuideObj;
+    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[2], 0.0f, 10.0f, 0);
+    obj->work[0] = 0;
+    obj->objFunc = (OMOBJFUNC)fn_1_4F28;
+}
+
+/* Init objfunc of the guide object (DlxGuideObj): creates the guide model and its three motions, puts
+ * it on the shadow layer and places it (a different spot when the menu is entered fresh). */
+void DlxGuideInit(OMOBJ *obj)
+{
+    s16 i;
+
+    obj->mdlId[0] = Hu3DModelCreate(HuDataSelHeapReadNum(0xB30007, HU_MEMNUM_OVL, 2));
+    for (i = 0; i < 3; i++) {
+        obj->mtnId[i] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(0xB30008 + i, HU_MEMNUM_OVL, 2));
+    }
+    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[0], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+    Hu3DModelShadowSet(obj->mdlId[0]);
+    if (DlxEvtNo == 0) {
+        Hu3DModelPosSet(obj->mdlId[0], 0.0f, 0.0f, 300.0f);
+        Hu3DModelRotSet(obj->mdlId[0], 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(obj->mdlId[0], 1.45f, 1.45f, 1.45f);
+    } else {
+        Hu3DModelPosSet(obj->mdlId[0], -290.0f, 0.0f, 800.0f);
+        Hu3DModelRotSet(obj->mdlId[0], 0.0f, 30.0f, 0.0f);
+        Hu3DModelScaleSet(obj->mdlId[0], 1.45f, 1.45f, 1.45f);
+    }
     obj->objFunc = NULL;
-    script = lbl_1_bss_18;
-    script->mtnId[0] = 1;
+    omSetStatBit(obj, 0x100);
 }
 
-/* 0x06B10 fn_1_6B10: copies the framebuffer to lbl_1_bss_9C when that buffer is set and lbl_1_bss_9A
- * is zero. */
+/* Shows (mode != 0) or hides all walkers; hiding also stops their object function. */
+void DlxWalkerShow(s16 mode)
+{
+    MDMIC_WALKER *w = NULL;
+    s16 i;
+
+    if (mode == 0) {
+        DlxWalkerObj->objFunc = NULL;
+    }
+    for (i = 0, w = DlxWalker; i < 8; i++, w++) {
+        if (mode == 0) {
+            Hu3DModelAttrSet(w->model, 1);
+        } else {
+            Hu3DModelAttrReset(w->model, 1);
+        }
+    }
+}
+
+/* Walker step: state 0 picks a random next state (1 wait, 2 walk to a random point around center, 3 turn),
+   1 waits, 2 walks pathA -> pathB with DlxModelMoveLineTurn, 3 eases the yaw from motStart to motEnd. */
+void fn_1_53D8(MDMIC_WALKER *walker, s16 stateNum, HuVecF *center, float radius)
+{
+    HuVecF v;
+    float ang;
+    float r;
+    switch (walker->state) {
+        case 0:
+            walker->state = frandmod(stateNum) + 1;
+            walker->subState = 0;
+            walker->timer = frandmod(180) + 180;
+            Hu3DModelPosGet(walker->model, &walker->pathA);
+            ang = 360.0f * frandf();
+            r = radius + 50.0f * frandf();
+            walker->pathB.x = center->x + r * sin(M_PI * ang / 180.0);
+            walker->pathB.y = center->y;
+            walker->pathB.z = center->z + r * cos(M_PI * ang / 180.0);
+            Hu3DModelRotGet(walker->model, &v);
+            if (v.y < 0.0f) {
+                v.y += 360.0f;
+            }
+            if (v.y >= 360.0f) {
+                v.y -= 360.0f;
+            }
+            Hu3DModelRotSetV(walker->model, &v);
+            walker->motStart = v.y;
+            walker->motEnd = v.y + (180.0f * frandf() - 90.0f);
+            if (radius == 0.0f && walker->state == 2) {
+                walker->state = 3;
+            }
+            if (walker->state == 2) {
+                v.x = walker->pathA.x - walker->pathB.x;
+                v.y = walker->pathA.y - walker->pathB.y;
+                v.z = walker->pathA.z - walker->pathB.z;
+                walker->timer = 0.75f * sqrtf(v.x * v.x + v.z * v.z);
+                if (walker->timer <= 30) {
+                    walker->state = 1;
+                    walker->subState = 0;
+                    walker->timer = frandmod(180) + 180;
+                    Hu3DMotionShiftSet(walker->model, walker->mtn[0], 0.0f, 10.0f, 0x40000001);
+                    ang = 1.0f + frandf();
+                    Hu3DMotionShiftSpeedSet(walker->model, ang);
+                } else {
+                    Hu3DMotionShiftSet(walker->model, walker->mtn[1], 0.0f, 10.0f, 0x40000001);
+                }
+            } else {
+                Hu3DMotionShiftSet(walker->model, walker->mtn[0], 0.0f, 10.0f, 0x40000001);
+                ang = 1.0f + frandf();
+                Hu3DMotionShiftSpeedSet(walker->model, ang);
+            }
+            break;
+        case 1:
+            if (++walker->subState > walker->timer) {
+                walker->state = 0;
+            }
+            break;
+        case 2:
+            DlxModelMoveLineTurn(walker->model, &walker->pathA, &walker->pathB, walker->subState, walker->timer, 30.0f);
+            if (++walker->subState > walker->timer) {
+                walker->state = 0;
+            }
+            break;
+        case 3:
+            ang = DlxLerp(walker->motStart, walker->motEnd, walker->subState, walker->timer);
+            Hu3DModelRotSet(walker->model, 0.0f, ang, 0.0f);
+            if (++walker->subState > walker->timer) {
+                walker->state = 0;
+            }
+            break;
+    }
+}
+
+/* The two ends of the way of walker 3. */
+HuVecF DlxWalkerCrossPos[2] = {
+    { 1000.0f, 0.0f, 0.0f },
+    { -1000.0f, 0.0f, 0.0f },
+};
+/* Home of walkers 0 to 2. */
+HuVecF DlxWalkerPos[3] = {
+    { 60.0f, 710.0f, -940.0f },
+    { -125.0f, 0.0f, -715.0f },
+    { -490.0f, 0.0f, -400.0f },
+};
+
+/* Walker objfunc: walkers 0 and 1 stay in place and play a random motion now and then; walker 2 wanders within
+ * radius 100; walker 3 crosses between the two DlxWalkerCrossPos points and rests 3600 frames. */
+void DlxWalkerMain(OMOBJ *obj)
+{
+    MDMIC_WALKER *w;
+    s16 i;
+    s16 no;
+    float speed;
+
+    for (i = 0; i < 2; i++) {
+        w = &DlxWalker[i];
+        switch (w->state) {
+            case 0:
+                w->subState = 0;
+                w->timer = frandmod(300) + 300;
+                w->state = 1;
+                no = frandmod(4);
+                speed = 1.0f + frandf();
+                if (no == 0) {
+                    w->state = 2;
+                    Hu3DMotionShiftSet(w->model, w->mtn[0], 0.0f, 10.0f, HU3D_MOTATTR_LOOP);
+                    Hu3DMotionSpeedSet(w->model, speed);
+                } else {
+                    Hu3DMotionShiftSet(w->model, w->mtn[no], 0.0f, 10.0f, 0);
+                    Hu3DMotionSpeedSet(w->model, speed);
+                }
+                break;
+            case 1:
+                if (Hu3DMotionEndCheck(w->model)) {
+                    w->state = 2;
+                    w->subState = 0;
+                    w->timer = 30;
+                    Hu3DMotionShiftSet(w->model, w->mtn[0], 0.0f, 10.0f, HU3D_MOTATTR_LOOP);
+                }
+                break;
+            case 2:
+                if (++w->subState > w->timer) {
+                    w->state = 0;
+                }
+                break;
+        }
+    }
+    i = 2;
+    w = &DlxWalker[i];
+    fn_1_53D8(w, 3, &DlxWalkerPos[2], 100.0f);
+    i = 3;
+    w = &DlxWalker[i];
+    switch (w->state) {
+        case 0:
+            w->state = 1;
+            w->subState = 0;
+            w->timer = 900;
+            w->side = frandmod(2);
+            if (w->side == 0) {
+                Hu3DModelPosSetV(w->model, &DlxWalkerCrossPos[0]);
+            } else {
+                Hu3DModelPosSetV(w->model, &DlxWalkerCrossPos[1]);
+            }
+            Hu3DModelAttrReset(w->model, 1);
+            break;
+        case 1:
+            if (w->side == 0) {
+                DlxModelMoveLineTurn(w->model, &DlxWalkerCrossPos[0], &DlxWalkerCrossPos[1], w->subState, w->timer, 30.0f);
+            } else {
+                DlxModelMoveLineTurn(w->model, &DlxWalkerCrossPos[1], &DlxWalkerCrossPos[0], w->subState, w->timer, 30.0f);
+            }
+            if (++w->subState > w->timer) {
+                w->state = 2;
+                w->subState = 0;
+                w->timer = 3600;
+            }
+            break;
+        case 2:
+            if (++w->subState > w->timer) {
+                w->state = 0;
+            }
+            break;
+    }
+}
+
+/* Init objfunc of DlxWalkerObj: two owner models with their motions, then eight walkers (0 and 1 of the first kind, the
+ * others of the second) at a random scale. Walkers 0 to 2 stand at DlxWalkerPos, walker 3 waits far away. */
+void DlxWalkerInit(OMOBJ *obj)
+{
+    MDMIC_WALKER *w;
+    s16 i;
+    float val;
+
+    obj->mdlId[0] = Hu3DModelCreate(HuDataSelHeapReadNum(0xB3000E, HU_MEMNUM_OVL, 2));
+    obj->mdlId[1] = Hu3DModelCreate(HuDataSelHeapReadNum(0xB3000B, HU_MEMNUM_OVL, 2));
+    obj->mtnId[0] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(0xB3000F, HU_MEMNUM_OVL, 2));
+    obj->mtnId[1] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(0xB30010, HU_MEMNUM_OVL, 2));
+    obj->mtnId[2] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(0xB30011, HU_MEMNUM_OVL, 2));
+    obj->mtnId[3] = Hu3DJointMotion(obj->mdlId[0], HuDataSelHeapReadNum(0xB30012, HU_MEMNUM_OVL, 2));
+    obj->mtnId[4] = Hu3DJointMotion(obj->mdlId[1], HuDataSelHeapReadNum(0xB3000C, HU_MEMNUM_OVL, 2));
+    obj->mtnId[5] = Hu3DJointMotion(obj->mdlId[1], HuDataSelHeapReadNum(0xB3000D, HU_MEMNUM_OVL, 2));
+    for (i = 0, w = DlxWalker; i < 8; i++, w++) {
+        if (i == 0 || i == 1) {
+            w->model = Hu3DModelCreate(HuDataSelHeapReadNum(0xB3000E, HU_MEMNUM_OVL, 2));
+            w->mtn[0] = obj->mtnId[0];
+            w->mtn[1] = obj->mtnId[1];
+            w->mtn[2] = obj->mtnId[2];
+            w->mtn[3] = obj->mtnId[3];
+        } else {
+            w->model = Hu3DModelCreate(HuDataSelHeapReadNum(0xB3000B, HU_MEMNUM_OVL, 2));
+            w->mtn[0] = obj->mtnId[4];
+            w->mtn[1] = obj->mtnId[5];
+        }
+        val = 1.0f + 0.2f * frandf();
+        Hu3DModelPosSet(w->model, 0.0f, 0.0f, 0.0f);
+        Hu3DModelRotSet(w->model, 0.0f, 0.0f, 0.0f);
+        Hu3DModelScaleSet(w->model, val, val, val);
+        Hu3DModelAttrSet(w->model, 1);
+        Hu3DMotionShiftSet(w->model, w->mtn[0], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+    }
+    for (i = 0; i < 2; i++) {
+        w = &DlxWalker[i];
+        val = 40.0f * frandf() - 20.0f;
+        Hu3DModelPosSetV(w->model, &DlxWalkerPos[i]);
+        Hu3DModelRotSet(w->model, 0.0f, val, 0.0f);
+        Hu3DModelAttrReset(w->model, 1);
+        Hu3DMotionShiftSet(w->model, w->mtn[0], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+        if (i == 1) {
+            Hu3DModelShadowSet(w->model);
+        }
+    }
+    i = 2;
+    w = &DlxWalker[i];
+    val = 360.0f * frandf();
+    Hu3DModelPosSetV(w->model, &DlxWalkerPos[i]);
+    Hu3DModelRotSet(w->model, 0.0f, val, 0.0f);
+    Hu3DModelAttrReset(w->model, 1);
+    Hu3DMotionShiftSet(w->model, w->mtn[0], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+    Hu3DModelShadowSet(w->model);
+    i = 3;
+    w = &DlxWalker[i];
+    val = 360.0f * frandf();
+    Hu3DModelPosSet(w->model, 0.0f, 0.0f, 10000.0f);
+    Hu3DModelRotSet(w->model, 0.0f, val, 0.0f);
+    Hu3DModelAttrReset(w->model, 1);
+    Hu3DMotionShiftSet(w->model, w->mtn[1], 0.0f, 0.0f, HU3D_MOTATTR_LOOP);
+    Hu3DModelShadowSet(w->model);
+    Hu3DModelAttrSet(obj->mdlId[0], 1);
+    Hu3DModelAttrSet(obj->mdlId[1], 1);
+    obj->objFunc = DlxWalkerMain;
+    omSetStatBit(obj, 0x100);
+}
+
+/* Stage model switch: mode 0 hides the two DlxWarpMdl models and clears DlxWarpCopyF. Otherwise it plays 0x38C and
+   0x38F, shows them, sets the halfword at +0x58 of the first model's hook work, sets DlxWarpCopyF, waits a frame, hides
+   models 0-4 of DlxStageObj and shows 5-8 (each shifted to its motion), hides the DlxGuideObj model and the eight walkers,
+   and sleeps 300 frames. */
+void DlxWarpExec(s16 mode)
+{
+    HU3D_MODEL *model = NULL;
+    MDMIC_FXP *fx = NULL;
+    s32 unused = 0;
+
+    if (mode == 0) {
+        Hu3DModelAttrSet(DlxWarpMdl[0], 1);
+        Hu3DModelAttrSet(DlxWarpMdl[1], 1);
+        DlxWarpCopyF = 0;
+    } else {
+        HuAudFXPlay(0x38C);
+        HuAudFXPlay(0x38F);
+        Hu3DModelAttrReset(DlxWarpMdl[0], 1);
+        Hu3DModelAttrReset(DlxWarpMdl[1], 1);
+        model = &Hu3DData[DlxWarpMdl[0]];
+        fx = model->hookData;
+        fx->state = 1;
+        DlxWarpCopyF = 1;
+        HuPrcVSleep();
+        DlxStageSet(1);
+        DlxGuideShow(0);
+        DlxWalkerShow(0);
+        HuPrcSleep(300);
+    }
+}
+
+void DlxWarpHook(HU3D_MODEL *model, MDMIC_FXP *p)
+{
+    MDMIC_FXENT *ent;
+    s16 i;
+    float v;
+
+    if (p->state == 0) {
+        return;
+    }
+    p->attr = 12;
+    if (p->state == 1) {
+        p->variant = frandmod(4);
+        for (i = 0, ent = p->ent; i < p->cnt; i++, ent++) {
+            ent->on = 1;
+            ent->pos[0] = (float)((i % 9) * 200 - 0x32A);
+            ent->pos[1] = (float)(0x43C - (i / 9) * 200);
+            ent->pos[2] = -300.0f;
+            ent->vel[0] = 0.0f;
+            ent->vel[1] = 0.0f;
+            ent->vel[2] = 0.0f;
+            ent->scale[0] = 0.0f;
+            ent->scale[1] = 0.0f;
+            ent->scale[2] = 0.0f;
+            ent->unk2C[0][0] = ent->unk2C[0][1] = 0.0f;
+            ent->unk2C[1][0] = ent->unk2C[1][1] = 0.0f;
+            ent->unk2C[2][0] = ent->unk2C[2][1] = 0.0f;
+            ent->unk2C[3][0] = ent->unk2C[3][1] = 0.0f;
+            ent->color[0] = 0xFF;
+            ent->color[1] = 0xFF;
+            ent->color[2] = 0xFF;
+            ent->color[3] = 0xFF;
+            ent->time = 0;
+            switch (p->variant) {
+            case 0:
+                ent->time = i * -1;
+                break;
+            case 1:
+                ent->time = (0x50 - i) * -1;
+                break;
+            case 2:
+                ent->time = i * -1;
+                break;
+            case 3:
+                ent->time = (0x50 - i) * -1;
+                break;
+            default:
+                ent->time = i * -1;
+                break;
+            }
+            ent->dur = 60;
+        }
+        p->state = 2;
+        p->time = 0;
+        p->dur = 180;
+    }
+    if (p->state == 2) {
+        for (i = 0, ent = p->ent; i < p->cnt; i++, ent++) {
+            v = DlxEaseOut(0.0f, 450.0f, ent->time, ent->dur);
+            ent->scale[0] = v;
+            ent->scale[1] = v;
+            ent->scale[2] = v;
+            if (++ent->time > ent->dur) {
+                ent->time = ent->dur + 10;
+            }
+        }
+        if (++p->time > p->dur) {
+            p->state = 3;
+            p->time = 0;
+            p->dur = 60;
+            Hu3DModelAttrSet(DlxWarpMdl[1], 1);
+        }
+    }
+    if (p->state == 3) {
+        v = DlxLerp(255.0f, 0.0f, p->time, p->dur);
+        for (i = 0, ent = p->ent; i < p->cnt; i++, ent++) {
+            ent->color[3] = (u8)v;
+        }
+        if (++p->time > p->dur) {
+            p->state = 4;
+            p->time = 0;
+            p->dur = 60;
+            Hu3DModelAttrSet(DlxWarpMdl[0], 1);
+        }
+    }
+}
+
+/* Copies the frame to the FB buffer when DlxWarpBuf is set and DlxWarpCopyF is 0. */
 void fn_1_6B10(void)
 {
-    if (lbl_1_bss_9C && lbl_1_bss_9A == 0) {
-        Hu3DFbCopyExec(0, 0, 0x280, 0x1E0, 4, 1, lbl_1_bss_9C);
+    if ((u32) DlxWarpBuf != 0 && DlxWarpCopyF == 0) {
+        Hu3DFbCopyExec(0, 0, 0x280, 0x1E0, 4, 1, DlxWarpBuf);
     }
 }
 
@@ -1687,10 +1626,10 @@ void fn_1_6B7C(HU3D_MODEL *model, Mtx *mtx)
     Mtx pos;
     Mtx44 proj;
 
-    if (lbl_1_bss_9C) {
+    if (DlxWarpBuf) {
         C_MTXOrtho(proj, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 10.0f);
         GXSetProjection(proj, GX_ORTHOGRAPHIC);
-        Hu3DTexLoad(lbl_1_bss_9C, 320, 240, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE, GX_TEXMAP0);
+        Hu3DTexLoad(DlxWarpBuf, 320, 240, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, GX_FALSE, GX_TEXMAP0);
         GXSetNumChans(0);
         GXSetNumTexGens(1);
         GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
@@ -1724,461 +1663,2501 @@ void fn_1_6B7C(HU3D_MODEL *model, Mtx *mtx)
     }
 }
 
-/* 0x01BD30 fn_1_1BD30: quadratic Bezier between start, middle and end at time. Same body as MP6
- * fn_1_10AC. */
-f32 fn_1_1BD30(f32 start, f32 middle, f32 end, f32 time)
+/* Setup-scene effect: particle grid model plus the framebuffer-copy hook layer. */
+void DlxWarpInit(void)
 {
-    f32 inverse = 1.0f - time;
+    ANIMDATA *anim;
+    s16 m;
 
-    return end * (time * time)
-        + (start * (inverse * inverse)
-        + 2.0f * (middle * (inverse * time)));
+    fn_1_1F7E0(4);
+    anim = HuSprAnimRead(HuDataSelHeapReadNum(0xB30032, HU_MEMNUM_OVL, 2));
+    m = DlxParticleCreate(anim, 0x51, (HU3D_PARTICLE_HOOK)DlxWarpHook, 1);
+    Hu3DModelAttrSet(m, 1);
+    Hu3DModelLayerSet(m, 7);
+    DlxWarpMdl[0] = m;
+    DlxWarpBuf = HuMemDirectMallocNum(0, GXGetTexBufferSize(320, 240, 4, 0, 0), HU_MEMNUM_OVL);
+    Hu3DLayerHookSet(5, (HU3D_LAYER_HOOK)fn_1_6B10);
+    m = Hu3DHookFuncCreate(fn_1_6B7C);
+    Hu3DModelAttrSet(m, 1);
+    Hu3DModelLayerSet(m, 6);
+    DlxWarpMdl[1] = m;
+    DlxWarpCopyF = 0;
 }
 
-/* 0x01630 fn_1_1630: on the first pass (lbl_1_bss_0 is 0) clears the object's work words, positions and resets
- * group 30, and when arg is 0 installs fn_1_1548 as the object's callback. */
-void fn_1_1630(s16 arg)
-{
-    OMOBJ *obj;
-
-    obj = lbl_1_bss_C;
-    if (lbl_1_bss_0 == 0) {
-        obj->work[0] = 0;
-        obj->work[1] = 0;
-        obj->work[2] = 0;
-        obj->work[3] = 0;
-        HuSprGrpPosSet(lbl_1_bss_56A[30], lbl_1_rodata_90, lbl_1_rodata_94);
-        HuSprGrpAttrReset(lbl_1_bss_56A[30], 4);
-        HuSprBankSet(lbl_1_bss_56A[30], 0, 3);
-        if (arg == 0) {
-            obj->objFunc = fn_1_1548;
-        }
-    }
-}
-
-/* 0x01548 fn_1_1548: sprite group update for an object: sets the TP level of group 30 from the eased value
- * for work[0], and after 30 frames sets the group's attribute and clears objFunc. */
-void fn_1_1548(OMOBJ *obj)
-{
-    float f = fn_1_1BE58(1.0f, 0.0f, (float)obj->work[0], 30.0f);
-    HuSprGrpTPLvlSet(lbl_1_bss_56A[30], f);
-    if (++obj->work[0] > 30) {
-        HuSprGrpTPLvlSet(lbl_1_bss_56A[30], 0.0f);
-        HuSprGrpAttrSet(lbl_1_bss_56A[30], 4);
-        obj->objFunc = NULL;
-    }
-}
-
-/* 0x01704 fn_1_1704: sprite group state helper. work[1] picks the eased TP level (1 fades in, 0 fades out, other
- * values leave the level unset); after 10 frames it clears objFunc and sets group 31's attribute when work[1] is 0. */
-void fn_1_1704(OMOBJ *obj)
+/* Shutdown: stops the objfuncs of the module objects, hides all 43 sprite groups, closes the window and the
+   guide, then waits 5 frames. */
+void DlxClose(void)
 {
     s16 i;
-    f32 tpLvl;
 
-    if ((s32) obj->work[1] == 1) {
-        tpLvl = fn_1_1BE58(lbl_1_rodata_40, lbl_1_rodata_7C, (f32) obj->work[0], lbl_1_rodata_74);
-    } else if ((s32) obj->work[1] > 1) {
-        /* tpLvl is not set on this path. */
-    } else if ((s32) obj->work[1] >= 0) {
-        tpLvl = fn_1_1BE58(lbl_1_rodata_7C, lbl_1_rodata_40, (f32) obj->work[0], lbl_1_rodata_74);
+    DlxStageObj->objFunc = NULL;
+    DlxGuideObj->objFunc = NULL;
+    DlxWalkerObj->objFunc = NULL;
+    DlxPageObj->objFunc = NULL;
+    DlxSlotObj->objFunc = NULL;
+    DlxCursorObj->objFunc = NULL;
+    DlxSprOfsObj->objFunc = NULL;
+    for (i = 0; i < 44; i++) {
+        HuSprGrpAttrSet(DlxGrp[i], 4);
     }
-    for (i = 0; i < 2; i++) {
-        HuSprTPLvlSet(lbl_1_bss_56A[31], i, tpLvl);
+    DlxHelpWinClose();
+    DlxMesWinClose();
+    HuPrcSleep(5);
+}
+
+/* Empty stub. */
+void fn_1_7140(void)
+{
+}
+
+/* Main process: runs the setup (DlxMenuMain), fades out, clears the minigame exit flags, then by result
+   returns to the caller after banking the play count (0) or starts the picked board's minigame overlay once the
+   preload is done (1). */
+void DlxMenuProc(void)
+{
+    s16 result;
+    OMOVLHIS *his;
+
+    result = DlxMenuMain();
+    if (DlxSeId[0] != -1) {
+        HuAudFXFadeOut(DlxSeId[0], 1000);
+        DlxSeId[0] = -1;
     }
-    obj->work[0]++;
-    if (obj->work[0] > 10) {
-        obj->objFunc = NULL;
-        if (obj->work[1] == 0) {
-            HuSprGrpAttrSet(lbl_1_bss_56A[31], 4);
-        }
+    HuAudSStreamAllFadeOut(1000);
+    WipeCreate(WIPE_MODE_IN + 1, 0, 60);
+    while (WipeCheckEnd()) {
+        HuPrcVSleep();
+    }
+    MgInstExitF = 0;
+    MgPauseExitF = 0;
+    MgExitReq = 0;
+    _ClearFlag(0x30001);
+    _ClearFlag(0x30002);
+    _ClearFlag(0x30003);
+    _ClearFlag(0x30004);
+    _ClearFlag(0x30005);
+    switch (result) {
+        case 0:
+            DlxClose();
+            OSReport("\n# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
+            OSReport("# SAVE :: Mileage point (%5d)\n", GWMgPlayNumGet() * 10);
+            OSReport("# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\n");
+            GWBankStarAdd(GWMgPlayNumGet() * 10);
+            SLSaveMode(0);
+            omOvlReturnEx(1, 1);
+            break;
+        case 1:
+            his = omOvlHisGet(0);
+            omOvlHisChg(0, his->ovl, 1, DlxSetting.modeNo);
+            _SetFlag(0x30001);
+            if (DlxSetting.modeNo == 0) {
+                MgModeWork[0] = 1;
+                _SetFlag(0x30004);
+            }
+            DlxOvlDataReadWait();
+            omOvlCallEx(DlxOvlTbl[DlxSetting.modeNo], 1, 0, 0);
+            break;
+    }
+    HuPrcEnd();
+    while (1) {
+        HuPrcVSleep();
     }
 }
 
-/* 0x01870 fn_1_1870: sprite position helper built on fn_1_1704. Clears the object's work words, sets group 31's
- * position when arg is nonzero, sets the member attributes from lbl_1_bss_476[0] and installs fn_1_1704. */
-void fn_1_1870(s16 arg)
+/* Main process setup: object manager, default setup values, camera, light, shadow, the script/page/guide objects,
+ * the hook model of the scene effect, the dialog window frame and the 3 D background sprite, then the main
+ * process DlxMenuProc. */
+void DlxInit(void)
+{
+    DlxObjMan = omInitObjMan(0x20, 0x2000);
+    omGameSysInit(DlxObjMan);
+    DlxWorkInit();
+    DlxCameraInit();
+    DlxLightInit();
+    DlxShadowInit();
+    DlxSprInit();
+    DlxMesWinInit(10);
+    DlxObjInit();
+    DlxWarpInit();
+    DlxSubHelpWinInit();
+    DlxStageObj = omAddObjEx(DlxObjMan, 0x1000, 0x10, 0x10, -1, DlxStageInit);
+    DlxGuideObj = omAddObjEx(DlxObjMan, 0x1000, 0x10, 0x10, -1, DlxGuideInit);
+    DlxWalkerObj = omAddObjEx(DlxObjMan, 0x1000, 0x10, 0x10, -1, DlxWalkerInit);
+    HuPrcChildCreate(DlxMenuProc, 0x3000, 0x3000, 0, DlxObjMan);
+}
+
+/* Module setup: logs the overlay state, frees the AR directories and starts DlxInit. */
+void ObjectSetup(void)
+{
+    OSReport("# --------------------------------------------------\n");
+    OSReport("# MARIO PARTY 7 :: MP7-SYS-\?\?\? MIC MODE\n");
+    OSReport("# --------------------------------------------------\n");
+    DlxEvtNo = omovlevtno;
+    DlxEvtStat = omovlstat;
+    if (DlxEvtNo == 0) {
+        GWMgPlayNumSet(0);
+    }
+    DlxDataFree();
+    DlxInit();
+}
+
+typedef void (*VoidFunc)(void);
+extern const VoidFunc _ctors[];
+extern const VoidFunc _dtors[];
+
+/* REL entry: runs the static constructors, then the module setup. Same shape as REL/executor.c. */
+s32 _prolog(void)
+{
+    const VoidFunc *ctors = _ctors;
+
+    while (*ctors != 0) {
+        (**ctors)();
+        ctors++;
+    }
+    ObjectSetup();
+    return 0;
+}
+
+/* REL exit: runs the static destructors. */
+void _epilog(void)
+{
+    const VoidFunc *dtors = _dtors;
+
+    while (*dtors != 0) {
+        (**dtors)();
+        dtors++;
+    }
+}
+
+/* Places of the panels, pictures and characters: x, y, scale. */
+HuVecF DlxLayoutTbl[52] = {
+    { 288.0f, 92.0f, 1.0f }, { 288.0f, 164.0f, 1.0f }, { 288.0f, 236.0f, 1.0f }, { 288.0f, 308.0f, 1.0f },
+    { 100.0f, 92.0f, 1.0f }, { 100.0f, 164.0f, 1.0f }, { 100.0f, 236.0f, 1.0f }, { 100.0f, 308.0f, 1.0f },
+    { 246.0f, 104.0f, 0.65f }, { 330.0f, 104.0f, 0.65f }, { 414.0f, 104.0f, 0.65f }, { 498.0f, 104.0f, 0.65f },
+    { 246.0f, 182.0f, 0.65f }, { 330.0f, 182.0f, 0.65f }, { 414.0f, 182.0f, 0.65f }, { 498.0f, 182.0f, 0.65f },
+    { 246.0f, 260.0f, 0.65f }, { 330.0f, 260.0f, 0.65f }, { 414.0f, 260.0f, 0.65f }, { 498.0f, 260.0f, 0.65f },
+    { 70.0f, 92.0f, 0.45f }, { 70.0f, 164.0f, 0.45f }, { 70.0f, 236.0f, 0.45f }, { 70.0f, 308.0f, 0.45f },
+    { 130.0f, 92.0f, 0.45f }, { 130.0f, 164.0f, 0.45f }, { 130.0f, 236.0f, 0.45f }, { 130.0f, 308.0f, 0.45f },
+    { 316.0f, 236.0f, 0.85f }, { 428.0f, 236.0f, 0.85f }, { 316.0f, 236.0f, 0.85f }, { 428.0f, 236.0f, 0.85f },
+    { 316.0f, 236.0f, 0.85f }, { 428.0f, 236.0f, 0.85f }, { 744.0f, 92.0f, 1.0f }, { 744.0f, 164.0f, 1.0f },
+    { 744.0f, 236.0f, 1.0f }, { 744.0f, 308.0f, 1.0f }, { 708.0f, 182.0f, 0.65f }, { 372.0f, 182.0f, 0.65f },
+    { 708.0f, 236.0f, 0.85f }, { 372.0f, 236.0f, 0.85f }, { 160.0f, 92.0f, 1.0f }, { 160.0f, 164.0f, 1.0f },
+    { 160.0f, 236.0f, 1.0f }, { 160.0f, 308.0f, 1.0f }, { 372.0f, 236.0f, 1.25f }, { -168.0f, 92.0f, 1.0f },
+    { -168.0f, 164.0f, 1.0f }, { -168.0f, 236.0f, 1.0f }, { -168.0f, 308.0f, 1.0f }, { 708.0f, 236.0f, 1.25f },
+};
+
+/* Shared page layout animator step. Moves and scales the page sprite group a2 along the DlxLayoutTbl rows a4 -> a5
+ * (-> a6 when a6 != -1) at the frame obj->work[0]; a3 selects the staggered form (20 frames, delayed by five
+ * frames times the slot index obj->work[2]) over the plain 30 frame form, and obj->work[1] overrides the length. */
+void fn_1_7E48(OMOBJ *obj, s16 a2, s16 a3, s16 a4, s16 a5, s16 a6)
+{
+    s16 time = obj->work[0];
+    s16 dur = 30;
+    s16 delay;
+
+    if (a3) {
+        dur = 20;
+    }
+    delay = 0;
+    if (a3) {
+        delay = obj->work[2];
+    }
+    if (a6 == -1) {
+        fn_1_41A4(a2, time - delay * 5, dur, &DlxLayoutTbl[a4],
+            &DlxLayoutTbl[a5], NULL);
+    } else {
+        fn_1_41A4(a2, time - delay * 5, dur, &DlxLayoutTbl[a4],
+            &DlxLayoutTbl[a5], &DlxLayoutTbl[a6]);
+    }
+}
+
+/* Page 6 element animator (panels 0-3 with their controller icons in groups 4-7 and 8-11). Mode 0 sets the page up (priorities, icon placement beside the
+ * panel through the sprite offset registry, icon members by the slot state unk8) and slides it in, 3 slides it out
+ * and hides everything again (clearing the registry), 1 and 2 slide between layouts. Returns 1 after 36 frames. */
+s16 fn_1_8C8C(OMOBJ *obj, s16 mode)
 {
     s16 i;
-    OMOBJ *obj;
 
-    obj = lbl_1_bss_C;
-    obj->work[0] = 0;
+    if (obj->work[0] == 0) {
+        if (mode == 0 || mode == 2) {
+            HuAudFXPlay(0x2D);
+        }
+        if (mode == 1 || mode == 3) {
+            HuAudFXPlay(0x2E);
+        }
+    }
+    if (obj->work[0] == 0) {
+        for (i = 0; i < 4; i++) {
+            fn_1_40B4(i, 0x5A);
+        }
+        for (i = 0; i < 8; i++) {
+            fn_1_40B4(i + 4, 0x50);
+        }
+        if (mode == 0) {
+            for (i = 0; i < 4; i++) {
+                HuSprBankSet(DlxGrp[i], 0, 0);
+                fn_1_3C80(i, NULL, 1);
+            }
+            for (i = 0; i < 4; i++) {
+                fn_1_3E2C(i + 4, -1, -30.0f, 0.0f, 0.45f, i);
+                fn_1_3E2C(i + 8, -1, 30.0f, 0.0f, 0.45f, i);
+                if (DlxPlayer[i].unk8 == 0) {
+                    fn_1_3D6C(i + 4, 0, 2);
+                    fn_1_3D6C(i + 8, 0, 2);
+                }
+                if (DlxPlayer[i].unk8 == 1) {
+                    fn_1_3D6C(i + 4, 0, 1);
+                    fn_1_3D6C(i + 8, 0, 2);
+                }
+                if (DlxPlayer[i].unk8 == 2) {
+                    fn_1_3D6C(i + 4, 0, 1);
+                    fn_1_3D6C(i + 8, 0, 1);
+                }
+            }
+            fn_1_20CC(1);
+        }
+    }
+    if (mode == 0) {
+        for (i = 0; i < 4; i++) {
+            obj->work[2] = i;
+            fn_1_7E48(obj, (s32)i, 1, i + 0x22, (s32)i, -1);
+        }
+    }
+    if (mode == 3) {
+        for (i = 0; i < 4; i++) {
+            obj->work[2] = i;
+            fn_1_7E48(obj, (s32)i, 1, (s32)i, i + 0x22, -1);
+        }
+    }
+    if (mode == 1) {
+        for (i = 0; i < 4; i++) {
+            obj->work[2] = i;
+            fn_1_7E48(obj, (s32)i, 1, (s32)i, i + 4, -1);
+        }
+    }
+    if (mode == 2) {
+        for (i = 0; i < 4; i++) {
+            obj->work[2] = i;
+            fn_1_7E48(obj, (s32)i, 1, i + 4, (s32)i, -1);
+        }
+    }
+    if (++obj->work[0] > 35) {
+        if (mode == 3) {
+            for (i = 0; i < 4; i++) {
+                fn_1_3C80(i, NULL, 0);
+            }
+            for (i = 0; i < 8; i++) {
+                fn_1_3C80(i + 4, NULL, 0);
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
+
+/* Page 6 input: D-pad moves the cursor between the four pad slots (up/down) and changes the selected pad's unk8
+ * (left/right); the slot markers and the row sprites follow. */
+void fn_1_9804(OMOBJ *obj)
+{
+    s16 lo;
+    s16 hi;
+    s16 i;
+
+    lo = 0;
+    hi = 3;
     obj->work[1] = 0;
-    obj->work[2] = 0;
-    obj->work[3] = 0;
-    if (arg != 0) {
-        HuSprGrpPosSet(lbl_1_bss_56A[31], lbl_1_rodata_98, lbl_1_rodata_9C);
+    if (DlxSetting.unk7 == 0) {
+        lo = 1;
+        hi = 2;
     }
-    for (i = 0; i < 2; i++) {
-        if (i != (s8) lbl_1_bss_476[0]) {
-            HuSprAttrSet(lbl_1_bss_56A[31], i, 4);
-        } else {
-            HuSprAttrReset(lbl_1_bss_56A[31], i, 4);
-        }
-        HuSprTPLvlSet(lbl_1_bss_56A[31], i, lbl_1_rodata_40);
-    }
-    if (arg != 0) {
-        obj->work[1] = 1;
-    }
-    obj->objFunc = fn_1_1704;
-}
-
-/* 0x01BD8C fn_1_1BD8C: returns b when a equals b or n is 1 or less. Otherwise returns
- * (b + a * (n - 1)) / n, one averaging step that folds the value a into the running value b over n samples. */
-f32 fn_1_1BD8C(s16 n, f32 a, f32 b)
-{
-    if (a == b || n <= 1) {
-        return b;
-    }
-    return (b + a * (f32) (n - 1)) / (f32) n;
-}
-
-/* 0x01BE14 fn_1_1BE14: interpolates start toward end over duration; returns start while time is
- * above the lbl_1_rodata_1E0 threshold and end past the duration. */
-f32 fn_1_1BE14(f32 start, f32 end, f32 time, f32 duration)
-{
-    if (time <= 0.0f) {
-        return start;
-    }
-    if (time >= duration) {
-        return end;
-    }
-    return start + (time / duration) * (end - start);
-}
-
-/* 0x01BE58 fn_1_1BE58: eased sine interpolation from start to end over duration; returns start while time
- * is at or below zero and end once time reaches duration. */
-#pragma dont_inline on
-f32 fn_1_1BE58(f32 start, f32 end, f32 time, f32 duration)
-{
-    if (time <= 0.0f) {
-        return start;
-    }
-    if (time >= duration) {
-        return end;
-    }
-    return start + (end - start) * sin(M_PI * (90.0f / duration * time) / 180.0);
-}
-#pragma dont_inline off
-
-/* 0x01BF40 fn_1_1BF40: half-sine bump from start toward end. Returns start when time is at or below zero
- * or at or past duration; in between it returns start + (end - start) * sin(pi * time / duration). */
-f32 fn_1_1BF40(f32 start, f32 end, f32 time, f32 duration)
-{
-    if (time <= 0.0f) {
-        return start;
-    }
-    if (time >= duration) {
-        return start;
-    }
-    return start + (end - start) * sin(M_PI * (180.0f / duration * time) / 180.0);
-}
-
-static inline float mdparty_smooth(float cur, float target, s16 frames)
-{
-    if (cur == target || frames <= 1) {
-        return target;
-    }
-    return (target + cur * (frames - 1)) / frames;
-}
-static inline float mdparty_lerp(float start, float end, float time, float duration)
-{
-    if (time <= 0.0f) {
-        return start;
-    }
-    if (time >= duration) {
-        return end;
-    }
-    return start + (time / duration) * (end - start);
-}
-static inline float mdparty_bezier(float a, float b, float c, float t)
-{
-    float inv = 1.0f - t;
-
-    return c * (t * t) + (a * (inv * inv) + 2.0f * (b * (inv * t)));
-}
-void fn_1_1C5E0(HU3D_MODELID model, HuVecF *start, HuVecF *control, HuVecF *end, float time, float duration)
-{
-    HuVecF pos;
-    HuVecF newPos;
-    HuVecF rot;
-    HuVecF newRot;
-    float t;
-
-    Hu3DModelPosGet(model, &pos);
-    Hu3DModelRotGet(model, &rot);
-    t = mdparty_lerp(0.0f, 1.0f, time, duration);
-    newPos.x = mdparty_bezier(start->x, control->x, end->x, t);
-    newPos.y = pos.y;
-    newPos.z = mdparty_bezier(start->z, control->z, end->z, t);
-    pos.x -= newPos.x;
-    pos.z -= newPos.z;
-    newRot.y = -(180.0 * (atan2(pos.x, -pos.z) / M_PI));
-    if (rot.y - newRot.y > 180.0f) {
-        rot.y -= 360.0f;
-    } else if (rot.y - newRot.y < -180.0f) {
-        rot.y += 360.0f;
-    }
-    newRot.x = rot.x;
-    newRot.y = mdparty_smooth(rot.y, newRot.y, 10);
-    newRot.z = rot.z;
-    Hu3DModelPosSetV(model, &newPos);
-    Hu3DModelRotSetV(model, &newRot);
-}
-
-void fn_1_1C9AC(HU3D_MODELID model, float rotY)
-{
-    HuVecF rot;
-    HuVecF newRot;
-
-    Hu3DModelRotGet(model, &rot);
-    newRot.y = rotY;
-    if (rot.y - newRot.y > 180.0f) {
-        rot.y -= 360.0f;
-    } else if (rot.y - newRot.y < -180.0f) {
-        rot.y += 360.0f;
-    }
-    newRot.x = rot.x;
-    newRot.y = mdparty_smooth(rot.y, newRot.y, 10);
-    newRot.z = rot.z;
-    Hu3DModelRotSetV(model, &newRot);
-}
-
-f32 fn_1_1C01C(f32 start, f32 end, f32 time, f32 duration)
-{
-    if (time <= 0.0f) {
-        return start;
-    }
-    if (time >= duration) {
-        return start;
-    }
-    return start + (end - start) * sin(M_PI * (360.0f / duration * time) / 180.0);
-}
-
-#pragma dont_inline on
-void fn_1_1C1F0(s16 *list, s16 num)
-{
-    s16 copy[132];
-    s16 i;
-    s16 j;
-
-    for (i = 0; i < num; i++) {
-        copy[i] = list[i];
-    }
-    for (i = 0; i < num; i++) {
-        j = rand8() % (num - i);
-        list[i] = copy[j];
-        copy[j] = copy[num - 1 - i];
-    }
-}
-
-#pragma dont_inline off
-void fn_1_1C2EC(HU3D_MODELID model, HuVecF *start, HuVecF *end, float time, float duration)
-{
-    HuVecF pos;
-    HuVecF newPos;
-    HuVecF rot;
-    HuVecF newRot;
-
-    Hu3DModelPosGet(model, &pos);
-    Hu3DModelRotGet(model, &rot);
-    newPos.x = mdparty_lerp(start->x, end->x, time, duration);
-    newPos.y = pos.y;
-    newPos.z = mdparty_lerp(start->z, end->z, time, duration);
-    pos.x -= newPos.x;
-    pos.z -= newPos.z;
-    newRot.y = -(180.0 * (atan2(pos.x, -pos.z) / M_PI));
-    if (rot.y - newRot.y > 180.0f) {
-        rot.y -= 360.0f;
-    } else if (rot.y - newRot.y < -180.0f) {
-        rot.y += 360.0f;
-    }
-    newRot.x = rot.x;
-    newRot.y = mdparty_smooth(rot.y, newRot.y, 10);
-    newRot.z = rot.z;
-    Hu3DModelPosSetV(model, &newPos);
-    Hu3DModelRotSetV(model, &newRot);
-}
-#pragma dont_inline on
-#pragma dont_inline off
-
-f32 fn_1_1C0F8(f32 start, f32 end, f32 time, f32 duration)
-{
-    if (time <= 0.0f) {
-        return start;
-    }
-    if (time >= duration) {
-        return end;
-    }
-    return start + (end - start) * (1.0 - cos(M_PI * (90.0f / duration * time) / 180.0));
-}
-
-/* 0x01D418 fn_1_1D418: shows window index (display on for index 0, else open). */
-void fn_1_1D418(s16 index)
-{
-    s16 *win = lbl_1_bss_89C;
-
-    if (index == 0) {
-        HuWinDispOn(win[index]);
-    } else {
-        HuWinExOpen(win[index]);
-    }
-}
-
-/* 0x01D480 fn_1_1D480: hides window index (display off for index 0, else close). */
-void fn_1_1D480(s16 index)
-{
-    s16 *win = lbl_1_bss_89C;
-
-    if (index == 0) {
-        HuWinDispOff(win[index]);
-    } else {
-        HuWinExClose(win[index]);
-    }
-}
-
-/* 0x01D6EC fn_1_1D6EC: clears the home of window index, then inserts message messNum into it. */
-void fn_1_1D6EC(s16 index, u32 messNum, s16 insertMesNo)
-{
-    s16 *win = lbl_1_bss_89C;
-
-    HuWinHomeClear(win[index]);
-    HuWinInsertMesSet(win[index], messNum, insertMesNo);
-}
-
-void fn_1_1D754(s16 mode, s16 pad)
-{
-    HUWINID *ids;
-    s16 mask;
-    s16 i;
-
-    mask = 0;
-    ids = lbl_1_bss_89C;
-    ids[0x2A] = 0;
-    switch (mode) {
-    case 0:
-        mask = 0xF;
-        for (i = 0; i < 4; i++) {
-            if (GwPlayerConf[i].iscom == 0) {
-                break;
+    if (++obj->work[0] > 10) {
+        obj->work[0] = 100;
+        if (HuPadDStkDown[0] & PAD_BUTTON_UP) {
+            if (--DlxSetting.unk7 <= -1) {
+                DlxSetting.unk7 += 4;
+            }
+            obj->work[0] = 0;
+            obj->work[1] = 1;
+        } else if (HuPadDStkDown[0] & PAD_BUTTON_DOWN) {
+            if (++DlxSetting.unk7 >= 4) {
+                DlxSetting.unk7 -= 4;
+            }
+            obj->work[0] = 0;
+            obj->work[1] = 1;
+        } else if (HuPadDStkDown[0] & PAD_BUTTON_LEFT) {
+            if (HuPadStatGet(DlxSetting.unk7) == 0) {
+                if (--DlxPlayer[DlxSetting.unk7].unk8 < lo) {
+                    DlxPlayer[DlxSetting.unk7].unk8 += hi;
+                }
+                obj->work[0] = 0;
+                obj->work[1] = 1;
+            }
+        } else if (HuPadDStkDown[0] & PAD_BUTTON_RIGHT) {
+            if (HuPadStatGet(DlxSetting.unk7) == 0) {
+                if (++DlxPlayer[DlxSetting.unk7].unk8 > 2) {
+                    DlxPlayer[DlxSetting.unk7].unk8 -= hi;
+                }
+                obj->work[0] = 0;
+                obj->work[1] = 1;
             }
         }
-        if (i == 4) {
-            ids[0x2A] = 1;
+    }
+    for (i = 1; i < 4; i++) {
+        if (HuPadStatGet(i) != 0) {
+            DlxPlayer[i].unk8 = 0;
         }
-        break;
-    case 1:
-        for (i = 0; i < 4; i++) {
-            if (GwPlayerConf[i].iscom == 0) {
-                mask |= 1 << GwPlayerConf[i].padNo;
-            }
-        }
-        if (mask == 0) {
-            ids[0x2A] = 1;
-        }
-        break;
-    case 2:
-        ids[0x2A] = 1;
-        break;
-    case 3:
-        mask = 1 << pad;
-        break;
     }
-    for (i = 0; i < 3; i++) {
-        HuWinActivePadSet(ids[i], mask);
-    }
-}
-
-/* 0x01D8E4 fn_1_1D8E4: sets the priority of the first three windows in lbl_1_bss_89C. */
-void fn_1_1D8E4(s16 prio)
-{
-    s16 *win = lbl_1_bss_89C;
-    s16 i;
-
-    for (i = 0; i < 3; i++) {
-        HuWinPriSet(win[i], prio);
-    }
-}
-
-/* 0x01D948 fn_1_1D948: sets the message rectangle of window index. Each value is applied only when
- * it is positive. */
-void fn_1_1D948(s16 index, s16 x, s16 y, s16 w, s16 h)
-{
-    HUWIN *win = &winData[lbl_1_bss_89C[index]];
-
-    if (x > 0) {
-        win->mesRectX = x;
-    }
-    if (y > 0) {
-        win->mesRectY = y;
-    }
-    if (w > 0) {
-        win->mesRectW = w;
-    }
-    if (h > 0) {
-        win->mesRectH = h;
-    }
-}
-
-void fn_1_1D9C4(s16 prio)
-{
-    HUWINID *tbl;
-    s16 i;
-
-    tbl = lbl_1_bss_89C;
-    HuWinInit(0);
-    tbl[0] = HuWinExCreateFrame(lbl_1_rodata_21C, lbl_1_rodata_220, 0x220, 0x20, -1, 0);
-    tbl[1] = HuWinExCreateFrame(lbl_1_rodata_21C, lbl_1_rodata_224, 0xA0, 0x40, -1, 7);
-    tbl[2] = HuWinExCreateFrame(lbl_1_rodata_228, lbl_1_rodata_224, 0xA0, 0x40, -1, 7);
-    HuWinDispOff(tbl[0]);
-    HuWinDispOff(tbl[1]);
-    HuWinDispOff(tbl[2]);
-    HuWinAttrSet(tbl[0], HUWIN_ATTR_UPAUSE);
-    HuWinAttrSet(tbl[1], HUWIN_ATTR_UPAUSE);
-    HuWinAttrSet(tbl[2], HUWIN_ATTR_UPAUSE);
-    HuWinBGTPLvlSet(tbl[0], lbl_1_rodata_1E0);
-    tbl[5] = -1;
-    tbl[4] = -1;
-    *(s32 *)&tbl[8] = -1;
-    *(s32 *)&tbl[6] = -1;
     for (i = 0; i < 4; i++) {
-        *(s32 *)&tbl[10 + i * 2] = -1;
+        if (DlxPlayer[i].unk8 == 0) {
+            HuSprGrpAttrSet(DlxGrp[(s16)(i + 4)], 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 4)], 0, 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 4)], 2, 4);
+            HuSprGrpAttrSet(DlxGrp[(s16)(i + 8)], 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 8)], 0, 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 8)], 2, 4);
+        }
+        if (DlxPlayer[i].unk8 == 1) {
+            HuSprGrpAttrSet(DlxGrp[(s16)(i + 4)], 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 4)], 0, 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 4)], 1, 4);
+            HuSprGrpAttrSet(DlxGrp[(s16)(i + 8)], 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 8)], 0, 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 8)], 2, 4);
+        }
+        if (DlxPlayer[i].unk8 == 2) {
+            HuSprGrpAttrSet(DlxGrp[(s16)(i + 4)], 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 4)], 0, 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 4)], 1, 4);
+            HuSprGrpAttrSet(DlxGrp[(s16)(i + 8)], 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 8)], 0, 4);
+            HuSprAttrReset(DlxGrp[(s16)(i + 8)], 1, 4);
+        }
     }
-    fn_1_1D754(3, 0);
-    if (prio >= 0) {
-        for (i = 0; i < 3; i++) {
-            HuWinPriSet(tbl[i], prio);
+    DlxArrowHide();
+    if (DlxSetting.unk7 == 0 || HuPadStatGet(DlxSetting.unk7) == 0) {
+        DlxArrowShow(0xF, DlxSetting.unk7, 0.0f, -4.0f, 84.0f, 36.0f);
+    } else {
+        DlxArrowShow(3, DlxSetting.unk7, 0.0f, -4.0f, 84.0f, 36.0f);
+    }
+    if (obj->work[1] == 1) {
+        DlxArrowPush();
+    }
+}
+
+/* Page 4 init: resets the pop scales and installs the page 4 input objfunc. */
+void fn_1_A524(OMOBJ *obj)
+{
+    DlxArrowScaleSet(1.0f);
+    obj->objFunc = fn_1_9804;
+    DlxPageStatSet(1);
+}
+
+void fn_1_A5B8(OMOBJ *obj)
+{
+
+    DlxArrowHide();
+    obj->objFunc = NULL;
+    DlxPageStatSet(1);
+}
+
+/* Page 6 step 0: counts the connected controllers into slot unk8 flags of the four human slots (slot 0 is always 1), then runs the animator in mode 0. */
+void fn_1_A65C(OMOBJ *obj)
+{
+    OMOBJ *script;
+    s16 i;
+
+    if (obj->work[0] == 0) {
+        DlxSetting.unk7 = 0;
+        for (i = 0; i < 4; i++) {
+            if (HuPadStatGet(i) == 0) {
+                DlxPlayer[i].unk8 = 1;
+            } else {
+                DlxPlayer[i].unk8 = 0;
+            }
+        }
+        DlxPlayer[0].unk8 = 1;
+    }
+    if (fn_1_8C8C(obj, 0)) {
+        obj->objFunc = NULL;
+        script = DlxPageObj;
+        script->mtnId[0] = 1;
+    }
+}
+
+/* Page 6 step 1: fills the eight slots (slot i and i + 4 share team i % 4, all COM) and sets comF from the slot unk8 mode, then runs the animator in mode 1. */
+void fn_1_A760(OMOBJ *obj)
+{
+    OMOBJ *script;
+    s16 i;
+
+    if (obj->work[0] == 0) {
+        for (i = 0; i < 4; i++) {
+            DlxPlayer[i].team = i % 4;
+            DlxPlayer[i].comF = 1;
+            DlxPlayer[i].comDif = 1;
+            DlxPlayer[i].order = (s16)i; // MATCH HACK
+            DlxPlayer[i + 4].team = i % 4;
+            DlxPlayer[i + 4].comF = 1;
+            DlxPlayer[i + 4].comDif = 1;
+            DlxPlayer[i + 4].order = i + 4;
+            if (DlxPlayer[i].unk8 == 0) {
+                DlxPlayer[i].comF = 1;
+                DlxPlayer[i + 4].comF = 1;
+            }
+            if (DlxPlayer[i].unk8 == 1) {
+                DlxPlayer[i].comF = 0;
+                DlxPlayer[i + 4].comF = 1;
+            }
+            if (DlxPlayer[i].unk8 == 2) {
+                DlxPlayer[i].comF = 0;
+                DlxPlayer[i + 4].comF = 0;
+            }
+        }
+    }
+    if (fn_1_8C8C(obj, 1)) {
+        obj->objFunc = NULL;
+        script = DlxPageObj;
+        script->mtnId[0] = 1;
+    }
+}
+
+/* Page 6 step 2: clears unk7 on the first frame, then runs the animator in mode 2. */
+void fn_1_AA3C(OMOBJ *obj)
+{
+    OMOBJ *script;
+
+    if (obj->work[0] == 0) {
+        DlxSetting.unk7 = 0;
+    }
+    if (fn_1_8C8C(obj, 2)) {
+        obj->objFunc = NULL;
+        script = DlxPageObj;
+        script->mtnId[0] = 1;
+    }
+}
+
+/* Clears the function and sets the motion id when fn_1_8C8C (kind 0) is nonzero. */
+void fn_1_AAC0(OMOBJ *obj)
+{
+    if (fn_1_8C8C(obj, 3) != 0) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Page 2 element animator (board panels 0xC-0x11 and the player slot panels): when work[0] is 0 it sets the board
+ * panel priorities (the picked cruise on top), greys out cruises not unlocked (DlxModeOpen != 2) and in mode 0 shows the
+ * panels. Mode 0 slides the board panels in, 3 slides them out together with the player panels, hiding each
+ * player's character and slot sprites as its panel passes; at the end mode 3 hides the board, character and slot
+ * groups and frees their offset slots. 1 and 2 finish at once. Returns 1 when done. */
+s16 fn_1_AB28(OMOBJ *obj, s16 mode)
+{
+    s16 i;
+
+    if (obj->work[0] == 0) {
+        if (mode == 0 || mode == 2) {
+            HuAudFXPlay(0x2D);
+        }
+        if (mode == 1 || mode == 3) {
+            HuAudFXPlay(0x2E);
+        }
+    }
+    if (obj->work[0] == 0) {
+        for (i = 0; i < 2; i++) {
+            fn_1_40B4(i + 0xC, i * 10 + 0x50);
+        }
+        fn_1_40B4(DlxSetting.modeNo + 0xC, 0x46);
+        if (mode == 0) {
+            for (i = 0; i < 2; i++) {
+                fn_1_3C80(i + 0xC, NULL, 1);
+            }
+        }
+    }
+    if (mode == 0) {
+        for (i = 0; i < 2; i++) {
+            fn_1_7E48(obj, i + 0xC, 0, 0x28, 0x29, i + 0x1C);
+        }
+    }
+    if (mode == 3) {
+        for (i = 0; i < 2; i++) {
+            fn_1_7E48(obj, i + 0xC, 0, i + 0x1C, 0x29, 0x28);
+        }
+        for (i = 0; i < 4; i++) {
+            obj->work[2] = i;
+            fn_1_7E48(obj, 0 + i, 1, i + 4, i + 0x2F, i + 4); // MATCH HACK
+            if (obj->work[0] - i * 5 == 10) {
+                if (DlxSetting.mode == 0) {
+                    fn_1_3C80(DlxPlayer[i].charNo + 0x12, NULL, 0);
+                    fn_1_2220(&DlxPlayer[i], 0, 0, 0);
+                } else {
+                    fn_1_3C80(DlxPlayer[i].charNo + 0x12, NULL, 0);
+                    fn_1_2220(&DlxPlayer[i], 0, 0, 0);
+                    fn_1_3C80(DlxPlayer[i + 4].charNo + 0x12, NULL, 0);
+                    fn_1_2220(&DlxPlayer[i + 4], 0, 0, 0);
+                }
+            }
+        }
+    }
+    if (mode == 1) {
+        obj->work[0] = 40;
+    }
+    if (mode == 2) {
+        obj->work[0] = 40;
+    }
+    if (++obj->work[0] > 35) {
+        if (mode == 3) {
+            for (i = 0; i < 2; i++) {
+                fn_1_3C80(i + 0xC, NULL, 0);
+            }
+            for (i = 0; i < 12; i++) {
+                fn_1_3C80(i + 0x12, NULL, 0);
+                fn_1_3FD0(i + 0x12, -1);
+            }
+            for (i = 0; i < 8; i++) {
+                fn_1_2220(&DlxPlayer[i], 0, 0, 0);
+                fn_1_3FD0(i + 0x23, -1);
+                fn_1_3FD0(33, i + 8);
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
+
+/* Page 2 input objfunc: the D-pad moves the board selection on a 2x3 grid (up/down by 3, left/right by 1, wrapping),
+ * then refreshes the board sheet highlight and keeps group 42 hidden. */
+void fn_1_BFB8(OMOBJ *obj)
+{
+    obj->work[1] = 0;
+    if (++obj->work[0] > 10) {
+        obj->work[0] = 100;
+        if (HuPadDStkDown[0] & PAD_BUTTON_LEFT) {
+            if (--DlxSetting.modeNo <= -1) {
+                DlxSetting.modeNo += 2;
+            }
+            obj->work[0] = 0;
+            obj->work[1] = 1;
+            HuAudFXPlay(0x25);
+        } else if (HuPadDStkDown[0] & PAD_BUTTON_RIGHT) {
+            if (++DlxSetting.modeNo >= 2) {
+                DlxSetting.modeNo -= 2;
+            }
+            obj->work[0] = 0;
+            obj->work[1] = 1;
+            HuAudFXPlay(0x25);
+        }
+    }
+    if (obj->work[1] == 1) {
+        DlxModeNameShow(1);
+    }
+    fn_1_32D8(0, 0, 1);
+}
+
+/* Sets the object's function to fn_1_BFB8 and the motion id to 1. */
+void fn_1_C274(OMOBJ *obj)
+{
+    obj->objFunc = (OMOBJFUNC) fn_1_BFB8;
+    DlxPageStatSet(1);
+}
+
+/* Cursor hide objfunc (page 2): hides members 0 and 1 of panel group 42 and tells the script object to go on. */
+void fn_1_C2AC(OMOBJ *obj)
+{
+    s16 grp = 34;
+
+    HuSprAttrSet(DlxGrp[grp], 0, 4);
+    HuSprAttrSet(DlxGrp[grp], 1, 4);
+    obj->objFunc = NULL;
+    DlxPageStatSet(1);
+}
+
+/* Page 2 step 0: resets the selection, parks the element sheet and slides the elements in. */
+void fn_1_C350(OMOBJ *obj)
+{
+    if (obj->work[0] == 0) {
+        DlxSetting.modeNo = 0;
+        DlxModeNameShow(1);
+    }
+    if (fn_1_AB28(obj, 0)) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Page 3 step 1: hides the member sheet group 33 and runs the animator in mode 1. */
+void fn_1_C4D4(OMOBJ *obj)
+{
+    s16 grp;
+
+    if (obj->work[0] == 0) {
+        grp = 34;
+        HuSprAttrSet(DlxGrp[grp], 0, 4);
+        HuSprAttrSet(DlxGrp[grp], 1, 4);
+    }
+    if (fn_1_AB28(obj, 1)) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Same as fn_1_AAC0 with fn_1_AB28 kind 2. */
+void fn_1_C59C(OMOBJ *obj)
+{
+    if (fn_1_AB28(obj, 2) != 0) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Page 2 step 3: slides the elements out. */
+void fn_1_C604(OMOBJ *obj)
+{
+    if (obj->work[0] == 0) {
+        DlxModeNameShow(0);
+    }
+    if (fn_1_AB28(obj, 3)) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Page element animator: mode 0 slides the four player panels and the two mode pictures in, 3 slides them
+   out, 1 moves them to the side; past 35 frames mode 1 hides every sprite group and clears the offset slots.
+   Returns 1 when done. */
+s16 fn_1_C748(OMOBJ *obj, s16 mode)
+{
+    s16 i;
+
+    if (obj->work[0] == 0) {
+        if (mode == 0 || mode == 2) {
+            HuAudFXPlay(0x2D);
+        }
+        if (mode == 1 || mode == 3) {
+            HuAudFXPlay(0x2E);
+        }
+    }
+    if (mode == 0) {
+        for (i = 0; i < 4; i++) {
+            obj->work[2] = i;
+            fn_1_7E48(obj, (s32)i, 1, i + 4, i + 0x2A, -1); // MATCH HACK
+        }
+        for (i = 0; i < 6; i++) {
+            fn_1_7E48(obj, i + 0xC, 0, i + 0x1C, 0x29, 0x2E);
+        }
+    }
+    if (mode == 3) {
+        for (i = 0; i < 4; i++) {
+            obj->work[2] = i;
+            fn_1_7E48(obj, (s32)i, 1, i + 0x2A, i + 4, -1); // MATCH HACK
+        }
+        for (i = 0; i < 6; i++) {
+            fn_1_7E48(obj, i + 0xC, 0, 0x2E, 0x29, i + 0x1C);
+        }
+    }
+    if (mode == 1) {
+        for (i = 0; i < 4; i++) {
+            obj->work[2] = i;
+            fn_1_7E48(obj, (s32)i, 1, i + 0x2A, i + 0x2F, -1); // MATCH HACK
+        }
+        for (i = 0; i < 6; i++) {
+            fn_1_7E48(obj, i + 0xC, 0, 0x2E, 0x33, -1);
+        }
+    }
+    if (++obj->work[0] > 35) {
+        if (mode == 1) {
+            for (i = 0; i < 44; i++) {
+                HuSprGrpAttrSet(DlxGrp[i], 4);
+            }
+            DlxSprOfsClear();
+        }
+        return 1;
+    }
+    return 0;
+}
+
+/* Clears the object's function and sets the motion id to 1 when fn_1_C748 returns nonzero. */
+void fn_1_C9F8(OMOBJ *obj)
+{
+    if (fn_1_C748(obj, 0) != 0) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Page 2 step 3: slides the elements out. */
+void fn_1_CA60(OMOBJ *obj)
+{
+    if (obj->work[0] == 0) {
+        DlxModeNameShow(0);
+    }
+    if (fn_1_C748(obj, 1)) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Same as fn_1_AAC0 with fn_1_C748 kind 3. */
+void fn_1_CBA4(OMOBJ *obj)
+{
+    if (fn_1_C748(obj, 3) != 0) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Page animator that brings back the cruise choice after a minigame. The first frame rebuilds the whole layout: the
+ * two cruise pictures, the four team panels with their controllers, characters, slot plates and tags. Mode 0 slides
+ * panels and pictures in. Returns 1 after 36 frames. */
+s32 fn_1_CC0C(OMOBJ *obj, s16 mode)
+{
+    s16 i;
+
+    if (obj->work[0] == 0) {
+        if (mode == 0 || mode == 2) {
+            HuAudFXPlay(0x2D);
+        }
+        if (mode == 1 || mode == 3) {
+            HuAudFXPlay(0x2E);
+        }
+    }
+    if (obj->work[0] == 0) {
+        for (i = 0; i < 2; i++) {
+            fn_1_40B4(i + 0xC, 0x50);
+            fn_1_3C80(i + 0xC, NULL, 1);
+        }
+        for (i = 0; i < 4; i++) {
+            fn_1_40B4(i, 0x5A);
+            fn_1_3C80(i, NULL, 1);
+        }
+        for (i = 0; i < 4; i++) {
+            fn_1_40B4(i + 4, 0x50);
+            fn_1_40B4(i + 8, 0x50);
+            fn_1_3E2C(i + 4, -1, -30.0f, 0.0f, 0.45f, i);
+            fn_1_3E2C(i + 8, -1, 30.0f, 0.0f, 0.45f, i);
+            if (DlxPlayer[i].unk8 == 0) {
+                fn_1_3D6C(i + 4, 0, 2);
+                fn_1_3D6C(i + 8, 0, 2);
+            }
+            if (DlxPlayer[i].unk8 == 1) {
+                fn_1_3D6C(i + 4, 0, 1);
+                fn_1_3D6C(i + 8, 0, 2);
+            }
+            if (DlxPlayer[i].unk8 == 2) {
+                fn_1_3D6C(i + 4, 0, 1);
+                fn_1_3D6C(i + 8, 0, 1);
+            }
+        }
+        fn_1_20CC(1);
+        for (i = 0; i < 4; i++) {
+            fn_1_40B4(DlxPlayer[i].charNo + 0x12, 0x46);
+            fn_1_40B4(DlxPlayer[i + 4].charNo + 0x12, 0x46);
+            fn_1_3C80(DlxPlayer[i].charNo + 0x12, NULL, 1);
+            fn_1_3C80(DlxPlayer[i + 4].charNo + 0x12, NULL, 1);
+            fn_1_3E2C(DlxPlayer[i].charNo + 0x12, -1, -30.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+            fn_1_3E2C(DlxPlayer[i + 4].charNo + 0x12, -1, 30.0f, 0.0f, 0.45f, DlxPlayer[i + 4].team);
+            fn_1_3E2C(DlxPlayer[i].slot + 0x23, -1, -30.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+            fn_1_3E2C(DlxPlayer[i + 4].slot + 0x23, -1, 30.0f, 0.0f, 0.45f, DlxPlayer[i + 4].team);
+            fn_1_3E2C(33, DlxPlayer[i].slot + 8, -30.0f, 24.0f, 1.0f, DlxPlayer[i].team);
+            fn_1_3E2C(33, DlxPlayer[i + 4].slot + 8, 30.0f, 24.0f, 1.0f, DlxPlayer[i + 4].team);
+            if (DlxPlayer[i].comF == 0) {
+                fn_1_2220(&DlxPlayer[i], 1, 0, 0);
+            } else {
+                fn_1_2220(&DlxPlayer[i], 1, 0, 2);
+            }
+            if (DlxPlayer[i + 4].comF == 0) {
+                fn_1_2220(&DlxPlayer[i + 4], 1, 0, 0);
+            } else {
+                fn_1_2220(&DlxPlayer[i + 4], 1, 0, 2);
+            }
+        }
+    }
+    if (mode == 0) {
+        for (i = 0; i < 4; i++) {
+            obj->work[2] = i;
+            fn_1_7E48(obj, i, 1, i + 0x2F, i + 4, -1);
+        }
+        for (i = 0; i < 2; i++) {
+            fn_1_7E48(obj, i + 0xC, 0, 0x28, 0x29, i + 0x1C);
+        }
+    }
+    if (++obj->work[0] > 35) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Page 2 step 2: slides the elements in without moving the group. */
+void fn_1_F2F0(OMOBJ *obj)
+{
+    if (obj->work[0] == 0) {
+        DlxModeNameShow(1);
+    }
+    if ((s16)fn_1_CC0C(obj, 0)) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Page 8 slot list objfunc (script object DlxSlotObj): every slot whose DlxSlotMove state is 1 (sliding in) or -1 (sliding
+ * out) moves its character group, its slot group and its slot marker along the DlxLayoutTbl rows (charNo + 0x1F ->
+ * order + the first row of the party mode) over 10 frames, easing in or out and sinking the marker by a scale
+ * term; when the ten frames are done the state becomes 2 (in) or -2 (out, which also resets the character
+ * priority). */
+void fn_1_F464(OMOBJ *obj)
+{
+    Vec out;
+    s16 t;
+    s16 pri;
+    HUSPR_GROUP *grpData;
+    s16 i;
+    s16 k;
+    s16 grp;
+    MDMIC_PLAYER *p;
+    Vec from;
+    HUSPR_GROUP *grpData2;
+    Vec to;
+    s16 homeRow = 8;
+    s16 k2;
+    s16 dur;
+    s16 grp2;
+    s16 slotRow = 0x14;
+
+    switch (DlxSetting.mode) {
+        case 0:
+            slotRow = 0x14;
+            break;
+        case 1:
+            slotRow = 0x14;
+            break;
+        case 2:
+            slotRow = 0x14;
+            break;
+    }
+    for (i = 0; i < 8; i++) {
+        p = &DlxPlayer[i];
+        if (DlxSlotMove[i][0] == 1 || DlxSlotMove[i][0] == -1) {
+            from.x = DlxLayoutTbl[homeRow + p->charNo].x;
+            from.y = DlxLayoutTbl[homeRow + p->charNo].y;
+            from.z = DlxLayoutTbl[homeRow + p->charNo].z;
+            to.x = DlxLayoutTbl[slotRow + p->order].x;
+            to.y = DlxLayoutTbl[slotRow + p->order].y;
+            to.z = DlxLayoutTbl[slotRow + p->order].z;
+            t = DlxSlotMove[p->slot][1];
+            dur = 10;
+            if (DlxSlotMove[i][0] == 1) {
+                out.x = DlxEaseOut(from.x, to.x, t, dur);
+                out.y = DlxEaseOut(from.y, to.y, t, dur);
+                out.z = DlxEaseOut(from.z, to.z, t, dur);
+            } else {
+                out.x = DlxEaseIn(to.x, from.x, t, dur);
+                out.y = DlxEaseIn(to.y, from.y, t, dur);
+                out.z = DlxEaseIn(to.z, from.z, t, dur);
+            }
+            HuSprGrpPosSet(DlxGrp[p->charNo + 0x12], out.x, out.y);
+            HuSprGrpScaleSet(DlxGrp[p->charNo + 0x12], out.z, out.z);
+            HuSprGrpPosSet(DlxGrp[p->slot + 0x23], out.x, out.y);
+            HuSprGrpScaleSet(DlxGrp[p->slot + 0x23], out.z, out.z);
+            if (p->comF == 1) {
+                if (DlxSlotMove[i][0] == 1) {
+                    out.z = DlxEaseOut(-32.0f, 24.0f, t, dur);
+                } else {
+                    out.z = DlxEaseIn(24.0f, -32.0f, t, dur);
+                }
+            } else {
+                if (DlxSlotMove[i][0] == 1) {
+                    out.z = DlxEaseOut(-26.0f, 24.0f, t, dur);
+                } else {
+                    out.z = DlxEaseIn(-26.0f, -32.0f, t, dur);
+                }
+            }
+            HuSprPosSet(DlxGrp[33], p->slot + 8, out.x, out.y + out.z);
+            grp = p->charNo + 0x12;
+            grpData = &HuSprGrpData[DlxGrp[grp]];
+            for (k = 0; k < grpData->sprNum; k++) {
+                HuSprPriSet(DlxGrp[grp], k, 0x32);
+            }
+            if (++DlxSlotMove[i][1] > 10) {
+                if (DlxSlotMove[i][0] == 1) {
+                    DlxSlotMove[i][0] = 2;
+                } else {
+                    DlxSlotMove[i][0] = -2;
+                    pri = p->charNo + 0x3C;
+                    grp2 = p->charNo + 0x12;
+                    grpData2 = &HuSprGrpData[DlxGrp[grp2]];
+                    for (k2 = 0; k2 < grpData2->sprNum; k2++) {
+                        HuSprPriSet(DlxGrp[grp2], k2, pri);
+                    }
+                }
+            }
         }
     }
 }
 
-/* 0x01F788 fn_1_1F788: copies the framebuffer to lbl_1_bss_860 when that buffer is set. */
-void fn_1_1F788(void)
-{
-    if (lbl_1_bss_860) {
-        Hu3DFbCopyExec(0, 0, 0x280, 0x1E0, 4, 1, lbl_1_bss_860);
-    }
-}
-
-void fn_1_1F7E0(s16 arg)
-{
-    lbl_1_bss_860 = NULL;
-    if (arg != -1) {
-        lbl_1_bss_860 = HuMemDirectMallocNum(0, GXGetTexBufferSize(320, 240, 4, 0, 0), HU_MEMNUM_OVL);
-        Hu3DLayerHookSet(arg, (HU3D_LAYER_HOOK)fn_1_1F788);
-    }
-}
-
-/* 0x0FD58 fn_1_FD58: resets the eight two-byte flags in lbl_1_bss_86 to (-2, 0) and installs fn_F464
- * as the callback of the object in lbl_1_bss_1C. */
+/* Clears the eight byte pairs of DlxSlotMove to (-2, 0) and points DlxSlotObj's function at fn_1_F464. */
 void fn_1_FD58(void)
 {
     s16 i;
 
     for (i = 0; i < 8; i++) {
-        *(lbl_1_bss_86 + (i * 2)) = -2;
-        *(lbl_1_bss_86 + (i * 2) + 1) = 0;
+        DlxSlotMove[i][0] = -2;
+        DlxSlotMove[i][1] = 0;
     }
-    lbl_1_bss_1C->objFunc = (OMOBJFUNC) fn_1_F464;
+    DlxSlotObj->objFunc = (OMOBJFUNC) fn_1_F464;
+}
+
+/* Page 8 slot table check: returns 1 when the page object has finished, otherwise stops it once every slot is
+ * unused or empty and returns 0. */
+s16 fn_1_FDD4(void)
+{
+    s16 count = 4;
+    s16 i;
+
+    if (DlxSetting.mode == 2) {
+        count = 8;
+    }
+    if (DlxSlotObj->objFunc == NULL) {
+        return 1;
+    }
+    for (i = 0; i < count; i++) {
+        if (DlxSlotMove[i][0] != 2 && DlxSlotMove[i][0] != -2) {
+            break;
+        }
+    }
+    if (i == count) {
+        DlxSlotObj->objFunc = NULL;
+    }
+    return 0;
+}
+
+/* Page 8 slot table check: returns 1 when the page object has finished or every slot is unused or empty. */
+s16 fn_1_FEC0(void)
+{
+    s16 count = 4;
+    s16 i;
+
+    if (DlxSetting.mode == 2) {
+        count = 8;
+    }
+    if (DlxSlotObj->objFunc == NULL) {
+        return 1;
+    }
+    for (i = 0; i < count; i++) {
+        if (DlxSlotMove[i][0] != 2 && DlxSlotMove[i][0] != -2) {
+            break;
+        }
+    }
+    if (i == count) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Page 8 slot table setter: stores val for slot *slot unless it already points that way (negative with -1,
+ * positive with 1), and clears the second byte. */
+void fn_1_FFA0(s8 *slot, s8 val)
+{
+    if (DlxSlotMove[*slot][0] >= 0 || val != -1) {
+        if (DlxSlotMove[*slot][0] <= 0 || val != 1) {
+            DlxSlotMove[*slot][0] = val;
+            DlxSlotMove[*slot][1] = 0;
+        }
+    }
+}
+
+/* Page 8 element animator. Per mode: 0 and 2 slide the twelve character sprite groups (0x12..0x1D) in from the
+ * DlxLayoutTbl rows 0x2B/0x2C, 3 slides them out again, 1 slides in the characters nobody picked and first places
+ * the picked ones (character group, slot marker group and the slot's bank sprite of group 33) next to the team
+ * group of their slot through the sprite offset registry. Mode 3 first undoes those registry entries and moves
+ * the slot marker groups onto the characters. Returns 1 after 36 frames. */
+s16 fn_1_10048(OMOBJ *obj, s16 mode)
+{
+    s16 k;
+    s16 lo = 0;
+    s16 hi = 4;
+    s16 count = 4;
+    HUSPR_GROUP *grp;
+    s16 i;
+    s16 j;
+
+    if (obj->work[0] == 0) {
+        if (mode == 0 || mode == 2) {
+            HuAudFXPlay(0x2D);
+        }
+        if (mode == 1 || mode == 3) {
+            HuAudFXPlay(0x2E);
+        }
+    }
+    if (DlxSetting.mode == 2) {
+        count = 8;
+    }
+    if (DlxSetting.mode == 1) {
+        lo = 1;
+        hi = 2;
+    }
+    if (obj->work[0] == 0) {
+        for (i = 0; i < 12; i++) {
+            grp = &HuSprGrpData[DlxGrp[(s16)(0x12 + i)]];
+            for (j = 0; j < grp->sprNum; j++) {
+                HuSprPriSet(DlxGrp[(s16)(0x12 + i)], j, 0x3C + i);
+            }
+        }
+        if (mode == 0 || mode == 2) {
+            for (i = 0; i < 12; i++) {
+                fn_1_3C80(0x12 + i, NULL, 1);
+            }
+        }
+        if (mode == 3) {
+            for (i = 0; i < 8; i++) {
+                fn_1_2220(&DlxPlayer[i], 0, 0, 0);
+                fn_1_3FD0(i + 0x23, -1);
+                fn_1_3FD0(33, i + 8);
+            }
+        }
+        if (mode == 1) {
+            switch (DlxSetting.mode) {
+                case 0:
+                    for (i = 0; i < 4; i++) {
+                        fn_1_3E2C(DlxPlayer[i].charNo + 0x12, -1, 0.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+                        fn_1_3E2C(DlxPlayer[i].slot + 0x23, -1, 0.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+                        fn_1_3E2C(33, DlxPlayer[i].slot + 8, 0.0f, 24.0f, 1.0f, DlxPlayer[i].team);
+                    }
+                    break;
+                case 1:
+                    for (i = 0; i < 4; i++) {
+                        if (DlxPlayer[i].order % 2 == 0) {
+                            fn_1_3E2C(DlxPlayer[i].charNo + 0x12, -1, -30.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+                            fn_1_3E2C(DlxPlayer[i].slot + 0x23, -1, -30.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+                            fn_1_3E2C(33, DlxPlayer[i].slot + 8, -30.0f, 24.0f, 1.0f, DlxPlayer[i].team);
+                        } else {
+                            fn_1_3E2C(DlxPlayer[i].charNo + 0x12, -1, 30.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+                            fn_1_3E2C(DlxPlayer[i].slot + 0x23, -1, 30.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+                            fn_1_3E2C(33, DlxPlayer[i].slot + 8, 30.0f, 24.0f, 1.0f, DlxPlayer[i].team);
+                        }
+                    }
+                    break;
+                case 2:
+                    for (i = 0; i < 4; i++) {
+                        fn_1_3E2C(DlxPlayer[i].charNo + 0x12, -1, -30.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+                        fn_1_3E2C(DlxPlayer[i].slot + 0x23, -1, -30.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+                        fn_1_3E2C(33, DlxPlayer[i].slot + 8, -30.0f, 24.0f, 1.0f, DlxPlayer[i].team);
+                        fn_1_3E2C(DlxPlayer[i + 4].charNo + 0x12, -1, 30.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+                        fn_1_3E2C(DlxPlayer[i + 4].slot + 0x23, -1, 30.0f, 0.0f, 0.45f, DlxPlayer[i].team);
+                        fn_1_3E2C(33, DlxPlayer[i + 4].slot + 8, 30.0f, 24.0f, 1.0f, DlxPlayer[i].team);
+                    }
+                    break;
+            }
+        }
+    }
+    if (mode == 0 || mode == 2) {
+        for (i = 0; i < 12; i++) {
+            fn_1_7E48(obj, 0x12 + i, 0, 0x26, 0x27, 8 + i);
+        }
+    }
+    if (mode == 3) {
+        for (i = 0; i < 12; i++) {
+            fn_1_7E48(obj, 0x12 + i, 0, 8 + i, 0x27, 0x26);
+        }
+    }
+    if (mode == 1) {
+        for (i = 0; i < 12; i++) {
+            for (k = 0; k < count; k++) {
+                if (i == DlxPlayer[k].charNo) {
+                    break;
+                }
+            }
+            if (k == count) {
+                fn_1_7E48(obj, 0x12 + i, 0, 8 + i, 0x27, 0x26);
+            }
+        }
+    }
+    if (++obj->work[0] > 35) {
+        if (mode == 3) {
+            for (i = 0; i < 12; i++) {
+                fn_1_3C80(0x12 + i, NULL, 0);
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
+
+/* Per slot sprite state of the player pages (fn_1_2220 with fixed flags): mode 0 hides the slot marker, 1 shows
+ * the second marker member and the badge, 2 and 4 show the first member and the badge banked by COM level, 3 shows
+ * the first member only. The slot table entry DlxSlotMove (see fn_1_FFA0) is set to -1 for modes 0 to 2 and to 1 for
+ * 3 and 4. */
+void fn_1_123B4(MDMIC_PLAYER *player, s8 mode)
+{
+    switch (mode) {
+        case 0:
+            fn_1_2220(player, 0, 0, 0);
+            fn_1_FFA0(&player->slot, -1);
+            break;
+        case 1:
+            fn_1_2220(player, 0, 1, 1);
+            fn_1_FFA0(&player->slot, -1);
+            break;
+        case 2:
+            fn_1_2220(player, 1, 0, 2);
+            fn_1_FFA0(&player->slot, -1);
+            break;
+        case 3:
+            fn_1_2220(player, 1, 0, 0);
+            fn_1_FFA0(&player->slot, 1);
+            break;
+        case 4:
+            fn_1_2220(player, 1, 0, 2);
+            fn_1_FFA0(&player->slot, 1);
+            break;
+    }
+}
+
+/* Moves the cell cursor (12 cells, 4 per row) with the d-stick of pad, skipping to the next candidate. Returns 0 if the
+ * cursor did not move, 1 if it did. */
+s16 fn_1_13464(s8 pad, MDMIC_SETTING *rules)
+{
+    s16 ret = 1;
+    s16 j;
+    s16 dx = 0;
+    s16 dy = 0;
+    s16 idx = rules->unk5;
+
+    if (HuPadDStkDown[pad] & PAD_BUTTON_UP) {
+        dy = -1;
+    } else if (HuPadDStkDown[pad] & PAD_BUTTON_DOWN) {
+        dy = 1;
+    } else if (HuPadDStkDown[pad] & PAD_BUTTON_LEFT) {
+        dx = -1;
+    } else if (HuPadDStkDown[pad] & PAD_BUTTON_RIGHT) {
+        dx = 1;
+    }
+    if (dx == 0 && dy == 0) {
+        return 0;
+    }
+    DlxCharUsedF[rules->unk5] = 0;
+    while (TRUE) {
+        idx += dx;
+        idx = idx + dy * 4;
+        if (idx <= -1) {
+            idx += 12;
+        }
+        if (idx >= 12) {
+            idx -= 12;
+        }
+        if (idx == rules->unk5) {
+            break;
+        }
+        for (j = 0; j < 12; j++) {
+            if (DlxCharUsedF[idx] == 0) {
+                break;
+            }
+        }
+        if (j != 12) {
+            break;
+        }
+    }
+    if (idx == rules->unk5) {
+        ret = 0;
+    }
+    rules->unk5 = idx;
+    DlxCharUsedF[rules->unk5] = 1;
+    return ret;
+}
+
+/* Page 8 step 0: on the first frame frees every cell, resets the 8 slots to human setup (comDif 1, charNo = slot,
+ * unk9 = 0) and installs the page animator, then runs the page 8 animator in mode 0. */
+void fn_1_13648(OMOBJ *obj)
+{
+    OMOBJ *guide;
+    MDMIC_PLAYER *p;
+    s16 i;
+    s16 j;
+    s16 k;
+
+    if (obj->work[0] == 0) {
+        for (i = 0; i < 12; i++) {
+            DlxCharUsedF[i] = 0;
+        }
+        for (i = 0; i < 8; i++) {
+            p = &DlxPlayer[i];
+            p->comDif = 1;
+            p->charNo = i;
+            p->unk9 = 0;
+        }
+        fn_1_FD58();
+    }
+    if (fn_1_10048(obj, 0)) {
+        obj->objFunc = NULL;
+        guide = DlxPageObj;
+        guide->mtnId[0] = 1;
+    }
+}
+
+/* Page 8 step 1: once every used slot (4, or 8 in mode 2) is placed (DlxSlotMove[i][0] is 2 or -2) it releases the page
+ * animator; otherwise it keeps running the page 8 animator in mode 1. */
+void fn_1_1379C(OMOBJ *obj)
+{
+    s16 run;
+    s16 unused = 4;
+    s16 count = 4;
+    s16 i;
+
+    if (DlxSetting.mode == 2) {
+        count = 8;
+    }
+    if (DlxSlotObj->objFunc == NULL) {
+        run = 1;
+    } else {
+        for (i = 0; i < count; i++) {
+            if (DlxSlotMove[i][0] != 2 && DlxSlotMove[i][0] != -2) {
+                break;
+            }
+        }
+        if (i == count) {
+            DlxSlotObj->objFunc = NULL;
+        }
+        run = 0;
+    }
+    if (run) {
+        if (fn_1_10048(obj, 1)) {
+            obj->objFunc = NULL;
+            DlxPageStatSet(1);
+        }
+    }
+}
+
+/* Page 8 step 2: like step 0 but only clears the cells and the slot placement (unk9), then runs the page 8 animator
+ * in mode 2. */
+void fn_1_138E8(OMOBJ *obj)
+{
+    MDMIC_PLAYER *p;
+    s16 i;
+    s16 j;
+    s16 k;
+
+    if (obj->work[0] == 0) {
+        for (i = 0; i < 12; i++) {
+            DlxCharUsedF[i] = 0;
+        }
+        for (i = 0; i < 8; i++) {
+            p = &DlxPlayer[i];
+            p->unk9 = 0;
+        }
+        fn_1_FD58();
+    }
+    if (fn_1_10048(obj, 2)) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Same as fn_1_AAC0 with fn_1_10048 kind 3. */
+void fn_1_13A2C(OMOBJ *obj)
+{
+    if (fn_1_10048(obj, 3) != 0) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+void fn_1_13A94(MDMIC_PLAYER *player)
+{
+    s16 i;
+
+    for (i = 0; i < 12; i++) {
+        if (DlxCharUsedF[i] == 0) {
+            DlxCharUsedF[i] = 1;
+            break;
+        }
+    }
+    player->charNo = i;
+    fn_1_123B4(player, 1);
+}
+
+/* Page 8b main objfunc A (character pick for the human slots, one cooldown counter work[slot] per pad). unk9 is the
+ * slot state: 0 browsing the character cells (d-stick via fn_1_13464, A takes the cell unless it is a locked
+ * character, then goes to the COM level state, or straight to "ready" for a COM slot), 1 choosing the COM level
+ * (left/right, A confirms, B goes back), 2 ready (B releases the pick; in mode 2 the second slot of the pair is
+ * handled through the flag). Afterwards DlxSetting.unk5 is set to 1 when every human slot is ready, which also makes
+ * the next input pass run at once. */
+void fn_1_13B30(OMOBJ *obj)
+{
+    MDMIC_PLAYER *p;
+    s16 n;
+    s16 flag;
+    s16 i;
+    s16 ch;
+
+    n = 3;
+    if (DlxComDifMaxF == 1) {
+        n = 4;
+    }
+    for (i = 0; i < 4; i++) {
+        p = &DlxPlayer[i];
+        if (p->comF == 1) {
+            continue;
+        }
+        flag = 0;
+        if (p->unk9 == 2 && DlxSetting.mode == 2) {
+            flag = 1;
+            p = &DlxPlayer[i + 4];
+        }
+        if (++obj->work[i] <= 10) {
+            continue;
+        }
+        obj->work[i] = 100;
+        switch (p->unk9) {
+            case 0:
+                if (fn_1_13464(p->padNo, (MDMIC_SETTING *)p)) {
+                    fn_1_123B4(p, 1);
+                    obj->work[i] = 0;
+                    HuAudFXPlay(0x25);
+                } else if (HuPadBtnDown[p->padNo] & PAD_BUTTON_A) {
+                    if (p->charNo == 10 && DlxChar10OpenF == 0) {
+                        HuAudFXPlay(0x29);
+                        break;
+                    }
+                    if (p->charNo == 11 && DlxChar11OpenF == 0) {
+                        HuAudFXPlay(0x29);
+                        break;
+                    }
+                    ch = p->charNo;
+                    DlxCharSePlay(ch);
+                    DlxCharUsedF[p->charNo] = 1;
+                    p->unk9 = 2;
+                    if (p->comF == 1) {
+                        p->unk9 = 1;
+                    }
+                    if (p->unk9 == 2) {
+                        if (flag == 0 && DlxSetting.mode == 2) {
+                            fn_1_13A94(&DlxPlayer[i + 4]);
+                        }
+                        fn_1_123B4(p, 3);
+                    } else {
+                        fn_1_123B4(p, 2);
+                        fn_1_2590(p);
+                    }
+                    obj->work[i] = 0;
+                } else if (flag == 1) {
+                    if (HuPadBtnDown[p->padNo] & PAD_BUTTON_B) {
+                        HuAudFXPlay(0x28);
+                        DlxCharUsedF[p->charNo] = 0;
+                        p->unk9 = 0;
+                        fn_1_123B4(p, 0);
+                        obj->work[i] = 0;
+                        p = &DlxPlayer[i];
+                        DlxCharUsedF[p->charNo] = 1;
+                        p->unk9 = 0;
+                        fn_1_123B4(p, 1);
+                    }
+                }
+                break;
+            case 1:
+                if (HuPadDStkDown[p->padNo] & PAD_BUTTON_LEFT) {
+                    if (--p->comDif <= -1) {
+                        p->comDif += n;
+                    }
+                    fn_1_123B4(p, 2);
+                    fn_1_2788(p, 0);
+                    obj->work[i] = 0;
+                } else if (HuPadDStkDown[p->padNo] & PAD_BUTTON_RIGHT) {
+                    if (++p->comDif >= n) {
+                        p->comDif -= n;
+                    }
+                    fn_1_123B4(p, 2);
+                    fn_1_2788(p, 1);
+                    obj->work[i] = 0;
+                } else if (HuPadBtnDown[p->padNo] & PAD_BUTTON_A) {
+                    HuAudFXPlay(0x26);
+                    p->unk9 = 2;
+                    fn_1_123B4(p, 4);
+                    fn_1_26E4(p);
+                    obj->work[i] = 0;
+                } else if (HuPadBtnDown[p->padNo] & PAD_BUTTON_B) {
+                    HuAudFXPlay(0x28);
+                    p->unk9 = 0;
+                    fn_1_123B4(p, 1);
+                    fn_1_26E4(p);
+                    obj->work[i] = 0;
+                }
+                break;
+            case 2:
+                if (HuPadBtnDown[p->padNo] & PAD_BUTTON_B) {
+                    HuAudFXPlay(0x28);
+                    if (p->comF == 0) {
+                        p->unk9 = 0;
+                        fn_1_123B4(p, 1);
+                        obj->work[i] = 0;
+                    } else if (p->comF == 1) {
+                        p->unk9 = 1;
+                        fn_1_123B4(p, 2);
+                        fn_1_2590(p);
+                        obj->work[i] = 0;
+                    }
+                }
+                break;
+        }
+    }
+    n = 4;
+    if (DlxSetting.mode == 2) {
+        n = 8;
+    }
+    DlxSetting.unk5 = 0;
+    if (DlxPlayer[0].unk9 == 0) {
+        DlxSetting.unk5 = -1;
+    }
+    for (i = 0; i < n; i++) {
+        if (DlxPlayer[i % 4].comF == 0 && DlxPlayer[i].unk9 != 2) {
+            break;
+        }
+    }
+    if (i == n) {
+        DlxSetting.unk5 = 1;
+    }
+    if (DlxSetting.unk5 == 1) {
+        obj->work[0] = 100;
+    }
+}
+
+/* Page 8b init objfunc B: for each of the 4 human setup slots, assigns the first free cell if the slot is unplaced
+ * (unk9 == 0), or, if it is placed (unk9 == 1), refreshes its sprite group from the cell group and sets the face/ready
+ * banks. Then switches to the page 8b main objfunc (fn_1_13B30) and sets the guide motion. */
+void fn_1_146E8(OMOBJ *obj)
+{
+    MDMIC_PLAYER *p;
+    OMOBJ *guide;
+    s16 j;
+    s16 i;
+
+    for (i = 0; i < 4; i++) {
+        p = &DlxPlayer[i];
+        if (p->comF == 1) {
+            continue;
+        }
+        if (p->unk9 == 2 && DlxSetting.mode == 2) {
+            p = &DlxPlayer[i + 4];
+        }
+        if (p->unk9 == 0) {
+            for (j = 0; j < 12; j++) {
+                if (DlxCharUsedF[j] == 0) {
+                    DlxCharUsedF[j] = 1;
+                    break;
+                }
+            }
+            p->charNo = j;
+            fn_1_123B4(p, 1);
+        } else if (p->unk9 == 1) {
+            fn_1_2220(p, 1, 0, 2);
+            fn_1_2590(p);
+        }
+    }
+    obj->objFunc = fn_1_13B30;
+    guide = DlxPageObj;
+    guide->mtnId[0] = 1;
+}
+
+/* Page 8b exit objfunc: frees the cell of each unplaced slot (unk9 == 0), hides the ready markers of placed slots
+ * (unk9 == 1), then ends itself and sets the guide motion. */
+void fn_1_14C3C(OMOBJ *obj)
+{
+    MDMIC_PLAYER *p;
+    s16 i;
+    for (i = 0; i < 4; i++) {
+        p = &DlxPlayer[i];
+        if (p->comF == 1) {
+            continue;
+        }
+        if (p->unk9 == 2 && DlxSetting.mode == 2) {
+            p = &DlxPlayer[i + 4];
+        }
+        if (p->unk9 == 0) {
+            DlxCharUsedF[p->charNo] = 0;
+            fn_1_123B4(p, 0);
+        } else if (p->unk9 == 1) {
+            fn_1_26E4(p);
+        }
+    }
+    obj->objFunc = NULL;
+    DlxPageStatSet(1);
+}
+
+/* Clears the two flags of DlxSetting, zeroes the object's function and sets the motion id to 1. */
+void fn_1_14DCC(OMOBJ *obj)
+{
+    DlxSetting.unk7 = 0;
+    DlxSetting.unk5 = 0;
+    obj->objFunc = NULL;
+    DlxPageStatSet(1);
+}
+
+/* Page 8b init objfunc: clears the cursor state and every slot's marker, then ends itself 16 frames later. */
+void fn_1_14E20(OMOBJ *obj)
+{
+    MDMIC_PLAYER *player;
+    s16 i;
+
+    if (obj->work[0] == 0) {
+        DlxSetting.unk7 = 0;
+        DlxSetting.unk5 = 0;
+        for (i = 0; i < 12; i++) {
+            DlxCharUsedF[i] = 0;
+        }
+        for (i = 0; i < 8; i++) {
+            player = &DlxPlayer[i];
+            player->unk9 = 0;
+            fn_1_123B4(player, 0);
+        }
+    }
+    if (++obj->work[0] > 15) {
+        obj->objFunc = NULL;
+        DlxPageStatSet(1);
+    }
+}
+
+/* Page 8c main objfunc (character pick for the extra slots of mode 2, one slot at a time: DlxSetting.unk7 indexes the
+ * pick order DlxComOrder, DlxComNum is the number of picks). Same slot states as fn_1_13B30 but on pad 0 only: 0 browsing the
+ * cells (A takes the cell, B steps back to the previous slot or, from the first, leaves with unk5 = -1), 1 choosing
+ * the COM level (A confirms and advances to the next slot, or finishes with unk5 = 1; B goes back). Hands control to
+ * fn_1_1578C for each new slot and removes itself when done. */
+void fn_1_14F34(OMOBJ *obj)
+{
+    s16 n;
+    MDMIC_PLAYER *p;
+    s16 ch;
+
+    n = 3;
+    p = &DlxPlayer[DlxComOrder[DlxSetting.unk7]];
+    if (DlxComDifMaxF == 1) {
+        n = 4;
+    }
+    DlxSetting.unk5 = 0;
+    if (++obj->work[0] > 10) {
+        obj->work[0] = 100;
+        switch (p->unk9) {
+            case 0:
+                if (fn_1_13464(0, (MDMIC_SETTING *)p)) {
+                    fn_1_123B4(p, 1);
+                    obj->work[0] = 0;
+                    HuAudFXPlay(0x25);
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_A) {
+                    if (p->charNo == 10 && DlxChar10OpenF == 0) {
+                        HuAudFXPlay(0x29);
+                        break;
+                    }
+                    if (p->charNo == 11 && DlxChar11OpenF == 0) {
+                        HuAudFXPlay(0x29);
+                        break;
+                    }
+                    ch = p->charNo;
+                    DlxCharSePlay(ch);
+                    DlxCharUsedF[p->charNo] = 1;
+                    p->unk9 = 1;
+                    fn_1_123B4(p, 2);
+                    fn_1_2590(p);
+                    obj->work[0] = 0;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_B) {
+                    HuAudFXPlay(0x28);
+                    DlxCharUsedF[p->charNo] = 0;
+                    p->unk9 = 0;
+                    fn_1_123B4(p, 0);
+                    obj->work[0] = 0;
+                    if (--DlxSetting.unk7 >= 0) {
+                        p = &DlxPlayer[DlxComOrder[DlxSetting.unk7]];
+                        DlxCharUsedF[p->charNo] = 1;
+                        p->unk9 = 1;
+                        obj->objFunc = fn_1_1578C;
+                    } else {
+                        DlxSetting.unk7 = -1;
+                        DlxSetting.unk5 = -1;
+                        obj->objFunc = NULL;
+                    }
+                }
+                break;
+            case 1:
+                if (HuPadDStkDown[0] & PAD_BUTTON_LEFT) {
+                    if (--p->comDif <= -1) {
+                        p->comDif += n;
+                    }
+                    fn_1_123B4(p, 2);
+                    fn_1_2788(p, 0);
+                    obj->work[0] = 0;
+                } else if (HuPadDStkDown[0] & PAD_BUTTON_RIGHT) {
+                    if (++p->comDif >= n) {
+                        p->comDif -= n;
+                    }
+                    fn_1_123B4(p, 2);
+                    fn_1_2788(p, 1);
+                    obj->work[0] = 0;
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_A) {
+                    HuAudFXPlay(0x26);
+                    p->unk9 = 2;
+                    fn_1_123B4(p, 4);
+                    fn_1_26E4(p);
+                    obj->work[0] = 0;
+                    if (++DlxSetting.unk7 < DlxComNum) {
+                        obj->objFunc = fn_1_1578C;
+                    } else {
+                        DlxSetting.unk7 = -1;
+                        DlxSetting.unk5 = 1;
+                        obj->objFunc = NULL;
+                    }
+                } else if (HuPadBtnDown[0] & PAD_BUTTON_B) {
+                    HuAudFXPlay(0x28);
+                    p->unk9 = 0;
+                    fn_1_123B4(p, 1);
+                    fn_1_26E4(p);
+                    obj->work[0] = 0;
+                }
+                break;
+        }
+        if (DlxSetting.unk5 == 1 || DlxSetting.unk5 == -1) {
+            obj->work[0] = 100;
+        }
+    }
+}
+
+/* Page 8c init objfunc B: for the slot under the cursor assigns the first free cell if unplaced (unk9 == 0), or, if
+ * placed (unk9 == 1), refreshes its sprite group from the cell group and sets the face/ready banks. Then switches to
+ * the page 8c main objfunc (fn_1_14F34) and sets the guide motion. */
+void fn_1_1578C(OMOBJ *obj)
+{
+    MDMIC_PLAYER *p;
+    OMOBJ *guide;
+    s16 j;
+
+    p = &DlxPlayer[DlxComOrder[DlxSetting.unk7]];
+    if (p->unk9 == 0) {
+        for (j = 0; j < 12; j++) {
+            if (DlxCharUsedF[j] == 0) {
+                DlxCharUsedF[j] = 1;
+                break;
+            }
+        }
+        p->charNo = j;
+        fn_1_123B4(p, 1);
+    } else if (p->unk9 == 1) {
+        fn_1_123B4(p, 2);
+        fn_1_2220(p, 1, 0, 2);
+        fn_1_2590(p);
+    }
+    obj->objFunc = fn_1_14F34;
+    guide = DlxPageObj;
+    guide->mtnId[0] = 1;
+}
+
+/* Page 8c exit objfunc: for the slot under the cursor frees its cell if unplaced (unk9 == 0) or hides its ready
+ * markers if placed (unk9 == 1), then ends itself and sets the guide motion. */
+void fn_1_15CA4(OMOBJ *obj)
+{
+    MDMIC_PLAYER *p;
+
+    p = &DlxPlayer[DlxComOrder[DlxSetting.unk7]];
+    if (p->unk9 == 0) {
+        DlxCharUsedF[p->charNo] = 0;
+        fn_1_123B4(p, 0);
+    } else if (p->unk9 == 1) {
+        fn_1_26E4(p);
+    }
+    obj->objFunc = NULL;
+    DlxPageStatSet(1);
+}
+
+/* Page 8c init objfunc: builds the list of slots (DlxComOrder, count in DlxComNum, -1 terminated) that are not already set
+ * to unk9 == 2, in the display order for the current mode (4 slots, or 8 in mode 2). Ends itself and sets the guide
+ * motion. */
+void fn_1_15DFC(OMOBJ *obj)
+{
+    s16 count = 4;
+    s16 num;
+    s16 i;
+    s16 order[3][8] = {
+        { 0, 1, 2, 3, 4, 5, 6, 7 },
+        { 0, 1, 2, 3, 4, 5, 6, 7 },
+        { 0, 4, 1, 5, 2, 6, 3, 7 },
+    };
+
+    DlxSetting.unk7 = 0;
+    DlxSetting.unk5 = 0;
+    if (DlxSetting.mode == 2) {
+        count = 8;
+    }
+    for (i = 0, num = 0; i < count; i++) {
+        if (DlxPlayer[order[DlxSetting.mode][i]].unk9 != 2) {
+            DlxComOrder[num++] = order[DlxSetting.mode][i];
+        }
+    }
+    DlxComNum = num;
+    DlxComOrder[num] = -1;
+    obj->objFunc = NULL;
+    DlxPageStatSet(1);
+}
+
+/* Guide reaction (type 0 also plays SE 0x28) and the window prompt 0x80048 with a yes/no choice. */
+void fn_1_16028(s16 type)
+{
+    if (type == 0) {
+        HuAudFXPlay(0x28);
+    }
+    DlxGuideTalk(3);
+    DlxMesShow(2, 0x80048, 1, -1);
+    DlxMesChoiceGet(1, 1);
+}
+
+/* Page 0 intro: waits five frames, on a first entry (evtno 0) clears the setup object and shows sprite group 30 at (288, 164),
+ * starts BGM 4, runs the camera script (DlxWarpExec) and fades in. Returns 1. */
+s16 DlxOpen(void)
+{
+    HuPrcSleep(5);
+    DlxTitleShow(1);
+    HuAudBGMPlay(4);
+    if (DlxSeId[0] == -1) {
+        DlxSeId[0] = HuAudFXPlay(0x391);
+    }
+    WipeCreate(WIPE_MODE_IN, 0, 60);
+    while (WipeCheckEnd()) {
+        HuPrcVSleep();
+    }
+    return 1;
+}
+
+/* Outro line: slides sprite group 58 in from the right over 31 frames, the guide says message 0x8003A, then the group
+ * slides back out to the left and is hidden off screen. */
+void fn_1_161FC(void)
+{
+    OMOBJ *obj;
+    s16 i;
+    float x;
+
+    HuSprGrpPosSet(DlxGrp[43], 999.0f, 999.0f);
+    HuSprGrpAttrReset(DlxGrp[43], 4);
+    for (i = 0; i <= 30; i++) {
+        HuPrcVSleep();
+        x = DlxEaseOut(864.0f, 288.0f, i, 30.0f);
+        HuSprGrpPosSet(DlxGrp[43], x, 200.0f);
+    }
+    HuAudFXPlay(0x348);
+    obj = DlxGuideObj;
+    Hu3DMotionShiftSet(obj->mdlId[0], obj->mtnId[2], 0.0f, 10.0f, 0);
+    obj->work[0] = 0;
+    obj->objFunc = fn_1_4F28;
+    DlxMesShow(2, 0x8003A, 1, -1);
+    DlxMesKeyWait();
+    for (i = 0; i <= 30; i++) {
+        HuPrcVSleep();
+        x = DlxEaseIn(288.0f, -288.0f, i, 30.0f);
+        HuSprGrpPosSet(DlxGrp[43], x, 200.0f);
+    }
+    HuSprGrpPosSet(DlxGrp[43], 999.0f, 999.0f);
+    HuSprGrpAttrSet(DlxGrp[43], 4);
+}
+
+/* Start of the mode, not after a minigame: the guide greets, the title fades, the guide walks in and explains. */
+s16 DlxGreeting(void)
+{
+    if (DlxEvtNo == 1) {
+        return 1;
+    }
+    DlxGuideTalk(1);
+    DlxMesShow(1, 0x80046, 1, -1);
+    DlxMesKeyWait();
+    DlxMesWinClose();
+    DlxTitleShow(0);
+    DlxGuideWalk();
+    HuPrcSleep(60);
+    fn_1_161FC();
+    return 1;
+}
+
+/* Page 5b flow: animates the page in (step 0 or 1), then asks about the slot type of the current slot (unk7)
+ * with A (confirm), B (back) or X (help). Returns 1 for confirm, 0 for back. */
+s16 DlxPadNumSelect(s16 step)
+{
+    s16 choice;
+
+    if (step == 0) {
+        DlxPageExec(fn_1_A65C);
+    } else if (step == 1) {
+        DlxPageExec(fn_1_AA3C);
+    }
+    while (1) {
+        HuPrcVSleep();
+        DlxPageExec(fn_1_A524);
+        DlxHelpWinSet(0x20000, 1);
+        DlxGuideTalk(2);
+        DlxMesShow(2, 0x80025 - DlxPlayer[DlxSetting.unk7].unk8, 0, -1);
+        while (1) {
+            HuPrcVSleep();
+            DlxMesShow(2, 0x80025 - DlxPlayer[DlxSetting.unk7].unk8, 0, -1);
+            if (!DlxPageReadyCheck()) {
+                continue;
+            }
+            if (HuPadBtnDown[0] & PAD_BUTTON_A) {
+                HuAudFXPlay(0x26);
+                choice = 1;
+                break;
+            } else if (HuPadBtnDown[0] & PAD_BUTTON_B) {
+                HuAudFXPlay(0x28);
+                choice = 3;
+                break;
+            } else if (HuPadBtnDown[0] & PAD_BUTTON_X) {
+                choice = 3;
+                break;
+            }
+        }
+        DlxHelpWinClose();
+        DlxPageExec(fn_1_A5B8);
+        if (choice == 3) {
+            HuAudFXPlay(0x28);
+            DlxGuideTalk(3);
+            DlxMesShow(2, 0x80048, 1, -1);
+            if (DlxMesChoiceGet(1, 1)) {
+                continue;
+            }
+        }
+        if (choice == 1) {
+            DlxPageExec(fn_1_A760);
+        } else if (choice == 0) {
+            DlxPageExec(fn_1_AAC0);
+        }
+        break;
+    }
+    return choice;
+}
+
+/* Shows the setup window with message 0x20008 and the guide prompt 0x80039. */
+static inline void DlxRandomMesOpen(void)
+{
+    DlxHelpWinSet(0x20000, 1);
+    HuWinDispOn(DlxSubWin);
+    HuSprGrpAttrReset(DlxSubWinGrp, 4);
+    HuWinMesSet(DlxSubWin, 0x20008);
+    HuWinMesSpeedSet(DlxSubWin, 0);
+    DlxGuideTalk(2);
+    DlxMesShow(2, 0x80039, 0, -1);
+}
+
+/* Guide reaction 3 and the yes/no prompt 0x80048. */
+static inline void DlxRandomRetryAsk(void)
+{
+    DlxGuideTalk(3);
+    DlxMesShow(2, 0x80048, 1, -1);
+}
+
+/* Closes the setup window and asks the 0x80048 question. */
+static inline void DlxRandomRetry(void)
+{
+    DlxHelpWinClose();
+    HuWinDispOff(DlxSubWin);
+    HuSprGrpAttrSet(DlxSubWinGrp, 4);
+    HuAudFXPlay(0x28);
+    DlxRandomRetryAsk();
+}
+
+/* Page 8 character picker (shared by page flows 7a/7b). Gives every slot a character (kept ones, unk9 2 or 3, stay;
+ * the rest get a random free one), shows the slot sprites for the mode (mode 1 splits slots by order parity, mode 2 puts
+ * slots 4..7 on the right), then waits for a button: R resets the unlocked slots and restarts, A confirms (returns 1),
+ * B restores the saved settings and returns 0, X asks a help question and returns 3 when answered no.
+ * unk9: 0 free, 1 placed, 2 random pick, 3 kept. */
+s16 DlxCharRandomSelect(void)
+{
+    MDMIC_PLAYER *p;
+    s16 ret;
+    s16 count;
+    s16 used[12];
+    s16 i;
+
+    ret = 0;
+    memcpy(DlxSettingBackup, &DlxSetting, 8);
+    for (i = 0; i < 8; i++) {
+        memcpy(&DlxPlayerBackup[i * 10], &DlxPlayer[i], 10);
+    }
+    DlxRandomMesOpen();
+    do {
+        for (i = 0; i < 12; i++) {
+            used[i] = 0;
+        }
+        if (DlxChar10OpenF == 0) {
+            used[10] = 1;
+        }
+        if (DlxChar11OpenF == 0) {
+            used[11] = 1;
+        }
+        if (DlxSetting.mode == 2) {
+            count = 8;
+        } else {
+            count = 4;
+        }
+        for (i = 0; i < count; i++) {
+            p = &DlxPlayer[i];
+            if (p->unk9 == 2 || p->unk9 == 3) {
+                used[p->charNo] = 1;
+                p->unk9 = 3;
+            }
+        }
+        for (i = 0; i < count; i++) {
+            p = &DlxPlayer[i];
+            if (p->unk9 != 3) {
+                p->comDif = 1;
+                p->unk9 = 2;
+                do {
+                    p->charNo = frandmod(12);
+                } while (used[p->charNo] != 0);
+                used[p->charNo] = 1;
+            }
+        }
+        switch (DlxSetting.mode) {
+            case 0:
+                for (i = 0; i < 4; i++) {
+                    p = &DlxPlayer[i];
+                    if (p->comF == 1) {
+                        fn_1_2220(p, 1, 0, 2);
+                    } else {
+                        fn_1_2220(p, 1, 0, 0);
+                    }
+                    fn_1_3E2C(p->charNo + 0x12, -1, 0.0f, 0.0f, 0.45f, p->team);
+                    fn_1_3E2C(p->slot + 0x23, -1, 0.0f, 0.0f, 0.45f, p->team);
+                    fn_1_3E2C(33, p->slot + 8, 0.0f, 24.0f, 1.0f, p->team);
+                }
+                break;
+            case 1:
+                for (i = 0; i < 4; i++) {
+                    p = &DlxPlayer[i];
+                    if (p->comF == 1) {
+                        fn_1_2220(p, 1, 0, 2);
+                    } else {
+                        fn_1_2220(p, 1, 0, 0);
+                    }
+                    if (DlxPlayer[i].order % 2 == 0) {
+                        fn_1_3E2C(p->charNo + 0x12, -1, -30.0f, 0.0f, 0.45f, p->team);
+                        fn_1_3E2C(p->slot + 0x23, -1, -30.0f, 0.0f, 0.45f, p->team);
+                        fn_1_3E2C(33, p->slot + 8, -30.0f, 24.0f, 1.0f, p->team);
+                    } else {
+                        fn_1_3E2C(p->charNo + 0x12, -1, 30.0f, 0.0f, 0.45f, p->team);
+                        fn_1_3E2C(p->slot + 0x23, -1, 30.0f, 0.0f, 0.45f, p->team);
+                        fn_1_3E2C(33, p->slot + 8, 30.0f, 24.0f, 1.0f, p->team);
+                    }
+                }
+                break;
+            case 2:
+                for (i = 0; i < 4; i++) {
+                    p = &DlxPlayer[i];
+                    if (p->comF == 1) {
+                        fn_1_2220(p, 1, 0, 2);
+                    } else {
+                        fn_1_2220(p, 1, 0, 0);
+                    }
+                    fn_1_3E2C(p->charNo + 0x12, -1, -30.0f, 0.0f, 0.45f, p->team);
+                    fn_1_3E2C(p->slot + 0x23, -1, -30.0f, 0.0f, 0.45f, p->team);
+                    fn_1_3E2C(33, p->slot + 8, -30.0f, 24.0f, 1.0f, p->team);
+                    p = &DlxPlayer[i + 4];
+                    if (p->comF == 1) {
+                        fn_1_2220(p, 1, 0, 2);
+                    } else {
+                        fn_1_2220(p, 1, 0, 0);
+                    }
+                    fn_1_3E2C(p->charNo + 0x12, -1, 30.0f, 0.0f, 0.45f, p->team);
+                    fn_1_3E2C(p->slot + 0x23, -1, 30.0f, 0.0f, 0.45f, p->team);
+                    fn_1_3E2C(33, p->slot + 8, 30.0f, 24.0f, 1.0f, p->team);
+                }
+                break;
+        }
+        while (1) {
+            HuPrcVSleep();
+            if (HuPadBtnDown[0] & PAD_TRIGGER_R) {
+                HuAudFXPlay(0x2C);
+                for (i = 0; i < count; i++) {
+                    p = &DlxPlayer[i];
+                    if (p->unk9 != 3) {
+                        fn_1_2220(p, 0, 0, 0);
+                        fn_1_3FD0(p->charNo + 0x12, -1);
+                        fn_1_3FD0(p->slot + 0x23, -1);
+                        fn_1_3FD0(33, p->slot + 8);
+                        HuSprGrpPosSet(DlxGrp[p->charNo + 0x12],
+                            DlxLayoutTbl[p->charNo + 8].x,
+                            DlxLayoutTbl[p->charNo + 8].y);
+                        HuSprGrpScaleSet(DlxGrp[p->charNo + 0x12],
+                            DlxLayoutTbl[p->charNo + 8].z,
+                            DlxLayoutTbl[p->charNo + 8].z);
+                        p->unk9 = 0;
+                    }
+                }
+                ret = 5;
+                break;
+            } else if (HuPadBtnDown[0] & PAD_BUTTON_A) {
+                HuAudFXPlay(0x26);
+                ret = 1;
+                break;
+            } else if (HuPadBtnDown[0] & PAD_BUTTON_B) {
+                HuAudFXPlay(0x28);
+                for (i = 0; i < count; i++) {
+                    p = &DlxPlayer[i];
+                    if (p->unk9 != 3) {
+                        fn_1_2220(p, 0, 0, 0);
+                        fn_1_3FD0(p->charNo + 0x12, -1);
+                        fn_1_3FD0(p->slot + 0x23, -1);
+                        fn_1_3FD0(33, p->slot + 8);
+                        HuSprGrpPosSet(DlxGrp[p->charNo + 0x12],
+                            DlxLayoutTbl[p->charNo + 8].x,
+                            DlxLayoutTbl[p->charNo + 8].y);
+                        HuSprGrpScaleSet(DlxGrp[p->charNo + 0x12],
+                            DlxLayoutTbl[p->charNo + 8].z,
+                            DlxLayoutTbl[p->charNo + 8].z);
+                        p->unk9 = 0;
+                    } else {
+                        fn_1_3FD0(p->charNo + 0x12, -1);
+                        fn_1_3FD0(p->slot + 0x23, -1);
+                        fn_1_3FD0(33, p->slot + 8);
+                        p->unk9 = 2;
+                    }
+                }
+                memcpy(&DlxSetting, DlxSettingBackup, 8);
+                for (i = 0; i < 8; i++) {
+                    memcpy(&DlxPlayer[i], &DlxPlayerBackup[i * 10], 10);
+                }
+                ret = 0;
+                break;
+            } else if (HuPadBtnDown[0] & PAD_BUTTON_X) {
+                DlxRandomRetry();
+                if (DlxMesChoiceGet(1, 1) != 0) {
+                    DlxRandomMesOpen();
+                } else {
+                    ret = 3;
+                    break;
+                }
+            }
+        }
+    } while (ret == 5);
+    if (ret != 0) {
+        DlxHelpWinClose();
+        HuWinDispOff(DlxSubWin);
+        HuSprGrpAttrSet(DlxSubWinGrp, 4);
+    }
+    return ret;
+}
+
+/* Page 7a flow: slides the page in (step 0 or 1), shows the player slot help window and lets the player confirm
+ * (unk5 == 1), go back (B, only with unk5 == -1), ask for help (X) or open the slot setup with R (when every slot
+ * is placed). The slot setup DlxCharRandomSelect returns 1 (done, flow result 7) or 3 (help). Returns 0 back, 1 or 7 done,
+ * 3 help. */
+s16 DlxCharSelectHuman(s16 step)
+{
+    s16 choice;
+
+    if (step == 0) {
+        DlxPageExec(fn_1_14DCC);
+    } else if (step == 1) {
+        DlxPageExec(fn_1_14E20);
+    }
+    while (1) {
+        HuPrcVSleep();
+        DlxPageExec(fn_1_146E8);
+        DlxHelpWinSet(0x20000, 1);
+        DlxSubHelpWinShow(1, 0x20008);
+        DlxGuideTalk(2);
+        if (DlxSetting.mode != 2) {
+            DlxMesShow(2, 0x80026, 0, -1);
+        } else {
+            DlxMesShow(2, 0x80027, 0, -1);
+        }
+        while (1) {
+            HuPrcVSleep();
+            if (DlxSetting.mode != 2) {
+                DlxMesShow(2, 0x80026, 0, -1);
+            } else {
+                DlxMesShow(2, 0x80027, 0, -1);
+            }
+            if (!DlxPageReadyCheck()) {
+                continue;
+            }
+            if (DlxSetting.unk5 == 1) {
+                choice = 1;
+                break;
+            } else if (DlxSetting.unk5 == -1 && (HuPadBtnDown[0] & PAD_BUTTON_B)) {
+                HuAudFXPlay(0x28);
+                choice = 0;
+                break;
+            } else if (HuPadBtnDown[0] & PAD_BUTTON_X) {
+                choice = 3;
+                break;
+            } else if (HuPadBtnDown[0] & PAD_TRIGGER_R) {
+                if (fn_1_FEC0()) {
+                    HuAudFXPlay(0x2C);
+                    choice = 5;
+                    break;
+                }
+            }
+        }
+        if (choice != 5 && choice != 1) {
+            DlxHelpWinClose();
+            DlxSubHelpWinShow(0, 0);
+        }
+        DlxPageExec(fn_1_14C3C);
+        if (choice == 3) {
+            HuAudFXPlay(0x28);
+            DlxGuideTalk(3);
+            DlxMesShow(2, 0x80048, 1, -1);
+            if (DlxMesChoiceGet(1, 1) != 0) {
+                continue;
+            }
+        }
+        if (choice == 5) {
+            choice = DlxCharRandomSelect();
+            if (choice == 1) {
+                choice = 5;
+            } else if (choice != 3) {
+                continue;
+            }
+        }
+        break;
+    }
+    return choice;
+}
+
+/* Page 7b flow: like page 7a for a single slot (rules.unk7 indexes the slot order list DlxComOrder). A free slot
+ * (unk9 == 0) shows its numbered help, otherwise the text 0x80031. Returns 0 back, 1 or 7 done, 3 help. */
+s16 DlxCharSelectCom(s16 step)
+{
+    s16 choice;
+
+    if (step == 0) {
+        DlxPageExec(fn_1_15DFC);
+    }
+    while (1) {
+        HuPrcVSleep();
+        DlxPageExec(fn_1_1578C);
+        DlxHelpWinSet(0x20000, 1);
+        DlxSubHelpWinShow(1, 0x20008);
+        DlxGuideTalk(2);
+        if (DlxPlayer[DlxComOrder[DlxSetting.unk7]].unk9 == 0) {
+            DlxMesInsert(2, 0x80028 + DlxComNum - DlxSetting.unk7, 0);
+            DlxMesShow(2, 0x80028, 0, -1);
+        } else {
+            DlxMesShow(2, 0x80031, 0, -1);
+        }
+        while (1) {
+            HuPrcVSleep();
+            if (DlxSetting.unk5 != -1) {
+                if (DlxPlayer[DlxComOrder[DlxSetting.unk7]].unk9 == 0) {
+                    DlxMesInsert(2, 0x80028 + DlxComNum - DlxSetting.unk7, 0);
+                    DlxMesShow(2, 0x80028, 0, -1);
+                } else {
+                    DlxMesShow(2, 0x80031, 0, -1);
+                }
+            }
+            if (!DlxPageReadyCheck()) {
+                continue;
+            }
+            if (DlxSetting.unk5 == 1) {
+                choice = 1;
+                break;
+            } else if (DlxSetting.unk5 == -1) {
+                choice = 0;
+                break;
+            } else if (HuPadBtnDown[0] & PAD_BUTTON_X) {
+                choice = 3;
+                break;
+            } else if (HuPadBtnDown[0] & PAD_TRIGGER_R) {
+                if (fn_1_FEC0()) {
+                    HuAudFXPlay(0x2C);
+                    choice = 5;
+                    break;
+                }
+            }
+        }
+        if (choice != 5) {
+            DlxHelpWinClose();
+            DlxSubHelpWinShow(0, 0);
+        }
+        DlxPageExec(fn_1_15CA4);
+        if (choice == 3) {
+            HuAudFXPlay(0x28);
+            DlxGuideTalk(3);
+            DlxMesShow(2, 0x80048, 1, -1);
+            if (DlxMesChoiceGet(1, 1) != 0) {
+                continue;
+            }
+        }
+        if (choice == 5) {
+            choice = DlxCharRandomSelect();
+            if (choice == 1) {
+                choice = 5;
+            } else if (choice != 3) {
+                continue;
+            }
+        }
+        break;
+    }
+    return choice;
+}
+
+/* Page 8 flow: animates the page in (step 0 or 1) and, when no slot is a COM player, runs the slot picker once;
+ * otherwise runs it (and the follow up picker) until the user confirms. Returns 1 to confirm, 0 to go back. */
+s16 DlxCharSelect(s16 step)
+{
+    s16 count = 0;
+    s16 ret;
+    s16 i;
+
+    if (step == 0) {
+        DlxPageExec(fn_1_13648);
+    } else if (step == 1) {
+        DlxPageExec(fn_1_138E8);
+    }
+    for (i = 0; i < 4; i++) {
+        if (DlxPlayer[i].comF == 1) {
+            count++;
+        }
+    }
+    if (count == 0) {
+        ret = DlxCharSelectHuman(0);
+        if (ret == 5) {
+            ret = 1;
+        }
+        DlxHelpWinClose();
+        DlxSubHelpWinShow(0, 0);
+    } else {
+        while (1) {
+            HuPrcVSleep();
+            ret = DlxCharSelectHuman(step);
+            step = 0;
+            if (ret == 5) {
+                ret = 1;
+            } else if (ret == 1) {
+                ret = DlxCharSelectCom(0);
+                if (ret == 0) {
+                    step = 1;
+                    continue;
+                } else if (ret == 5) {
+                    ret = 1;
+                }
+            }
+            break;
+        }
+        DlxHelpWinClose();
+        DlxSubHelpWinShow(0, 0);
+    }
+    if (ret == 1) {
+        DlxPageExec(fn_1_1379C);
+    } else if (ret == 0) {
+        DlxPageExec(fn_1_13A2C);
+    }
+    return ret;
+}
+
+/* Page 2 flow: slides the element page in (step 0 or 1), lets the player pick a mode with the D-pad objfunc and
+ * A (a locked mode refuses), B (back) or X (help). Returns 1 for a pick, 0 for back, 3 when help was shown. */
+s16 DlxModeSelect(s16 step)
+{
+    s16 choice;
+
+    if (step == 0) {
+        DlxPageExec(fn_1_C350);
+    } else if (step == 1) {
+        DlxPageExec(fn_1_C59C);
+    } else if (step == 2) {
+        DlxPageExec(fn_1_F2F0);
+    }
+    while (1) {
+        HuPrcVSleep();
+        DlxPageExec(fn_1_C274);
+        DlxHelpWinSet(0x20000, 1);
+        DlxGuideTalk(2);
+        if (DlxModeOpen[DlxSetting.modeNo] == 1) {
+            DlxMesShow(2, 0x80049 + DlxSetting.modeNo, 0, -1);
+        } else {
+            DlxMesShow(2, 0x80044, 0, -1);
+        }
+        while (1) {
+            HuPrcVSleep();
+            if (DlxModeOpen[DlxSetting.modeNo] == 1) {
+                DlxMesShow(2, 0x80049 + DlxSetting.modeNo, 0, -1);
+            } else {
+                DlxMesShow(2, 0x80044, 0, -1);
+            }
+            if (!DlxPageReadyCheck()) {
+                continue;
+            }
+            if (HuPadBtnDown[0] & PAD_BUTTON_A) {
+                if (DlxModeOpen[DlxSetting.modeNo] == 1) {
+                    HuAudFXPlay(0x26);
+                    choice = 1;
+                    break;
+                }
+                HuAudFXPlay(0x29);
+                continue;
+            } else if (HuPadBtnDown[0] & PAD_BUTTON_B) {
+                HuAudFXPlay(0x28);
+                choice = 0;
+                break;
+            } else if (HuPadBtnDown[0] & PAD_BUTTON_X) {
+                choice = 3;
+                break;
+            }
+        }
+        DlxHelpWinClose();
+        DlxPageExec(fn_1_C2AC);
+        if (choice == 3) {
+            HuAudFXPlay(0x28);
+            DlxGuideTalk(3);
+            DlxMesShow(2, 0x80048, 1, -1);
+            if (DlxMesChoiceGet(1, 1)) {
+                continue;
+            }
+        }
+        if (choice == 1) {
+            DlxPageExec(fn_1_C4D4);
+        } else if (choice == 0) {
+            DlxPageExec(fn_1_C604);
+        }
+        break;
+    }
+    return choice;
+}
+
+/* Page 2 confirm flow: waits for the board page intro, then asks whether to start on the picked board. Yes (0)
+ * writes the players back, starts the board loader and returns 4 after the guide's line; 1 returns 0 (back);
+ * 2 resets the settings and players and returns 2. Results 2 and 4 close the window and run the page exit. */
+s16 DlxStartAsk(s16 back)
+{
+    s16 result;
+    s16 i;
+    MDMIC_SETTING *setting;
+    MDMIC_PLAYER *rec;
+
+    DlxPageExec(fn_1_C9F8);
+    while (1) {
+        HuPrcVSleep();
+        DlxGuideTalk(2);
+        DlxMesShow(2, 0x80034, 1, -1);
+        result = DlxMesChoiceGet(1, 1);
+        if (result == 0) {
+            HuAudFXPlay(0x27);
+            DlxPlayerStore();
+            DlxOvlDataReadStart();
+            DlxGuideTalk(1);
+            DlxMesShow(2, 0x80047, 1, -1);
+            HuPrcSleep(180);
+            result = 4;
+            break;
+        }
+        if (result == 1) {
+            result = 0;
+            break;
+        }
+        if (result == 2) {
+            result = 2;
+            break;
+        }
+    }
+    if (result == 2 || result == 4) {
+        DlxMesWinClose();
+        DlxPageExec(fn_1_CA60);
+    }
+    if (result == 0) {
+        DlxPageExec(fn_1_CBA4);
+    }
+    if (result == 2) {
+        setting = &DlxSetting;
+        rec = DlxPlayer;
+        DlxUnlockInit();
+        memset(setting, 0, sizeof(DlxSetting));
+        memset(rec, 0, sizeof(DlxPlayer));
+        DlxSetting.mode = 2;
+        for (i = 0; i < 8; i++, rec++) {
+            rec->slot = i;
+            rec->team = i % 4;
+            rec->comF = 0;
+            rec->comDif = 1;
+            rec->padNo = i % 4;
+            rec->charNo = i;
+            rec->handicap = 0;
+            rec->order = i;
+        }
+        if (DlxEvtNo == 1) {
+            DlxPlayerLoad();
+        }
+    }
+    return result;
+}
+
+/* Stage switch to the play view: DlxWarpExec mode 1; returns 1. */
+s16 DlxGameWarp(s16 step)
+{
+    if (DlxSeId[0] != -1) {
+        HuAudFXFadeOut(DlxSeId[0], 1000);
+        DlxSeId[0] = -1;
+    }
+    DlxWarpExec(1);
+    return 1;
+}
+
+/* Setup dispatcher: plays the intro (DlxOpen, DlxGreeting), then walks the pages by step number
+ * (20 controllers, 30 page 3, 40 mode pick, 50 confirm) with a "came back" flag until a page returns an exit
+ * code: 3 leaves (returns 0), 4 switches to the play view (DlxGameWarp) and returns 1. */
+s16 DlxMenuMain(void)
+{
+    s16 ret = 0;
+    s16 step = 20;
+    s16 back = 0;
+
+    DlxOpen();
+    DlxGreeting();
+    if (DlxEvtNo == 0) {
+        step = 20;
+        back = 0;
+    } else {
+        step = 40;
+        back = 2;
+    }
+    while (1) {
+        HuPrcVSleep();
+        switch (step) {
+            case 20:
+                ret = DlxPadNumSelect(back);
+                if (ret == 1) {
+                    back = 0;
+                    step = 30;
+                }
+                break;
+            case 30:
+                ret = DlxCharSelect(back);
+                if (ret == 1) {
+                    back = 0;
+                    step = 40;
+                }
+                if (ret == 0) {
+                    back = 1;
+                    step = 20;
+                }
+                break;
+            case 40:
+                ret = DlxModeSelect(back);
+                if (ret == 1) {
+                    back = 0;
+                    step = 50;
+                }
+                if (ret == 0) {
+                    back = 1;
+                    step = 30;
+                }
+                break;
+            case 50:
+                ret = DlxStartAsk(back);
+                if (ret == 2) {
+                    back = 0;
+                    step = 20;
+                }
+                if (ret == 0) {
+                    back = 1;
+                    step = 40;
+                }
+                break;
+        }
+        if (ret == 3) {
+            return 0;
+        }
+        if (ret == 4) {
+            DlxGameWarp(0);
+            return 1;
+        }
+    }
 }

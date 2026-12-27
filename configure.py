@@ -171,7 +171,7 @@ config.asflags = [
 ]
 # Modules whose original link kept everything: functions whose every call was inlined and
 # unreferenced local statics (sqrtf's _half/_three) are still in the shipped REL.
-config.rel_no_strip_partial = ["mdsel7dll", "mdparty7dll", "m786dll", "w01Dll", "bdresultdll", "m755dll", "mggachidll", "mgkachidll", "mgicedll", "mgdecadll", "mgmitsudll", "actmanDLL", "m701DLL", "m702DLL", "m703Dll", "m709DLL", "m725DLL", "m726DLL", "m727DLL", "m735DLL", "m739DLL", "m741DLL", "m748DLL", "m749DLL", "m750dll", "m751DLL", "m752DLL", "m753DLL", "m761DLL", "m762dll", "m777DLL", "m778Dll", "m780Dll", "m781DLL", "m783DLL", "m784DLL", "m789Dll", "m790dll", "w06Dll", "m722DLL", "m775dll", "m782DLL", "w10Dll", "m711DLL", "m756DLL", "resultsdll", "mgfreedll", "selmenuDll", "mdsing7dll", "mdmini7dll", "w03Dll", "endingdll", "m723dll", "mdoption7dll"]
+config.rel_no_strip_partial = ["mdsel7dll", "mdparty7dll", "m786dll", "w01Dll", "bdresultdll", "m755dll", "mggachidll", "mgkachidll", "mgicedll", "mgdecadll", "mgmitsudll", "actmanDLL", "m701DLL", "m702DLL", "m703Dll", "m709DLL", "m725DLL", "m726DLL", "m727DLL", "m735DLL", "m739DLL", "m741DLL", "m748DLL", "m749DLL", "m750dll", "m751DLL", "m752DLL", "m753DLL", "m761DLL", "m762dll", "m777DLL", "m778Dll", "m780Dll", "m781DLL", "m783DLL", "m784DLL", "m789Dll", "m790dll", "w06Dll", "m722DLL", "m775dll", "m782DLL", "w10Dll", "m711DLL", "m756DLL", "resultsdll", "mgfreedll", "selmenuDll", "mdsing7dll", "mdmini7dll", "mdmic7dll", "w03Dll", "endingdll", "m723dll", "mdoption7dll"]
 config.ldflags = [
     "-fp hardware",
     "-nodefaults",
@@ -1105,7 +1105,8 @@ config.libs = [
     Rel(
         "mdmic7dll",
         objects=[
-            Object(NonMatching, "REL/mdmic7dll/main.c"),
+            Object(Matching, "REL/mdmic7dll/main.c"),
+            Object(Matching, "REL/mdmic7dll/sub.c"),
             Object(
                 Matching,
                 "REL/mdmic7dll/runtime.c",
